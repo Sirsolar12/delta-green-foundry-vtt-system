@@ -303,7 +303,7 @@
     },
     {
       "name": "operation-code-name-generator-macro",
-      "label": "Генератор кодовых названий операций",
+      "label": "Макросы и генераторы Куратора",
       "system": "deltagreen",
       "path": "packs/operation-code-name-generator-macro",
       "type": "Macro",

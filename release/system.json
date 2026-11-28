@@ -15,7 +15,7 @@
       "discord": "jalensailin"
     }
   ],
-  "version": "2.1.0-ru.2",
+  "version": "2.1.0-ru.3",
   "compatibility": {
     "minimum": "14",
     "verified": "14",
@@ -303,7 +303,7 @@
     },
     {
       "name": "operation-code-name-generator-macro",
-      "label": "Генератор кодовых названий операций",
+      "label": "Макросы и генераторы Куратора",
       "system": "deltagreen",
       "path": "packs/operation-code-name-generator-macro",
       "type": "Macro",

@@ -22,6 +22,12 @@ import {
   rollSkillMacro,
   rollSkillTestAndDamageForOwnedItem,
 } from "./macros/macro-functions.js";
+import {
+  generateCoverLegendChat,
+  openCellGroupRollDialog,
+  openChaseResolutionDialog,
+  postCellStatusSummary,
+} from "./macros/handler-tools.js";
 import { handleInlineActions } from "./chat/inline.js";
 import { enrichDGChatCardMessage } from "./chat/dg-chat-card.js";
 import runWorldMigration from "./utils/world-migration.js";
@@ -101,6 +107,10 @@ Hooks.once("init", async () => {
     rollSkillMacro,
     ParseDeltaGreenStatBlock,
     rollSkillTestAndDamageForOwnedItem,
+    postCellStatusSummary,
+    openCellGroupRollDialog,
+    openChaseResolutionDialog,
+    generateCoverLegendChat,
   };
 
   /**

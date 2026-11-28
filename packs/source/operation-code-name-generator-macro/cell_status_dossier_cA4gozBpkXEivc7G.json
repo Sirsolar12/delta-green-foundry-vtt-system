@@ -1,0 +1,27 @@
+{
+  "name": "Сводка состояния ячейки (Досье Куратора)",
+  "type": "script",
+  "author": "961R6wJiqwnS0zD3",
+  "img": "icons/svg/book.svg",
+  "scope": "global",
+  "command": "await game.deltagreen.postCellStatusSummary();",
+  "folder": null,
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.3",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_id": "cA4gozBpkXEivc7G",
+  "_key": "!macros!cA4gozBpkXEivc7G"
+}

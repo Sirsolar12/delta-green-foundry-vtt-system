@@ -1,0 +1,27 @@
+{
+  "name": "Встречная проверка и Погоня (стр. 45–46)",
+  "type": "script",
+  "author": "961R6wJiqwnS0zD3",
+  "img": "icons/svg/direction.svg",
+  "scope": "global",
+  "command": "await game.deltagreen.openChaseResolutionDialog();",
+  "folder": null,
+  "sort": 300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.3",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_id": "sUDqHZVtIrHmqn6K",
+  "_key": "!macros!sUDqHZVtIrHmqn6K"
+}

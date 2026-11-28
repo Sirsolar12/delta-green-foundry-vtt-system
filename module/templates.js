@@ -15,5 +15,8 @@ export default async function preloadHandlebarsTemplates() {
     "systems/deltagreen/templates/dialog/apply-sanity-loss.hbs",
     "systems/deltagreen/templates/dialog/repress-insanity.hbs",
     "systems/deltagreen/templates/dialog/home-pursuit.hbs",
+    "systems/deltagreen/templates/dialog/requisition-gear.hbs",
+    "systems/deltagreen/templates/dialog/standard-loadout.hbs",
+    "systems/deltagreen/templates/dialog/medical-care.hbs",
   ]);
 }

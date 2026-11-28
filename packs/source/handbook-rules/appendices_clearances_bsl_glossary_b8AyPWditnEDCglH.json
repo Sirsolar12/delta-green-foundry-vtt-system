@@ -1,0 +1,61 @@
+{
+  "folder": null,
+  "name": "Приложения: Допуски секретности, уровни биозащиты (BSL-1..4) и глоссарий спецслужб (стр. 176–179)",
+  "_id": "b8AyPWditnEDCglH",
+  "pages": [
+    {
+      "sort": 100000,
+      "name": "Приложения: Допуски секретности, уровни биозащиты (BSL-1..4) и глоссарий спецслужб (стр. 176–179)",
+      "type": "text",
+      "_id": "pq4PVEF5Qt3F6q6B",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<h2>Допуски секретности США и спецпрограммы (стр. 176–179)</h2>\n   <ul>\n     <li><strong>Confidential / Secret / Top Secret (TS):</strong> стандартная трёхуровневая иерархия государственной тайны США; для TS проводится углублённая проверка биографии и связей (SSBI).</li>\n     <li><strong>SCI (Sensitive Compartmented Information):</strong> особо охраняемые закрытые контуры разведывательных данных внутри Top Secret; доступ строго по принципу <em>Need-to-Know</em> («необходимость знать»).</li>\n     <li><strong>SAP / USAP (Special Access Program):</strong> «чёрные программы» Министерства обороны и разведсообщества; негласная «Программа» Дельта Грин маскируется под межведомственные SAP-проекты.</li>\n     <li><strong>Операция «Чёрная сумка» (Black Bag Job):</strong> негласное проникновение без судебного ордера ради копирования носителей, установки жучков или изъятия образцов без следов присутствия.</li>\n   </ul>\n   <h2>Уровни биологической безопасности (BSL-1 — BSL-4, стр. 178)</h2>\n   <table>\n     <thead>\n       <tr><th>Уровень</th><th>Описание патогенов</th><th>Требуемая защита</th></tr>\n     </thead>\n     <tbody>\n       <tr><td><strong>BSL-1</strong></td><td>Неопасные для здоровых взрослых штаммы</td><td>Халат, перчатки, базовая лаборатория</td></tr>\n       <tr><td><strong>BSL-2</strong></td><td>Умеренный риск (гепатиты, стафилококк, сальмонелла)</td><td>Боксы биозащиты, автоклавы, ограниченный вход</td></tr>\n       <tr><td><strong>BSL-3</strong></td><td>Смертельные аэрозольные инфекции (сибирская язва, чума, туляремия)</td><td>Отрицательное давление, фильтры HEPA, респираторы / СИЗОД</td></tr>\n       <tr><td><strong>BSL-4</strong></td><td>Смертельные патогены без лечения (Эбола, Марбург, оспа, аномальные штаммы)</td><td>Герметичный скафандр с подачей воздуха (КХЗ Уровня А), химдуш на шлюзе</td></tr>\n     </tbody>\n   </table>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.3",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!journal.pages!b8AyPWditnEDCglH.pq4PVEF5Qt3F6q6B"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.3",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1000,
+  "_key": "!journal!b8AyPWditnEDCglH"
+}

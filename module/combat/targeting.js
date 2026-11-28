@@ -1,3 +1,5 @@
+import { evaluatePhysicalDamageAlerts } from "../medical/medical-automation.js";
+
 /**
  * @typedef {object} DGTargetSnapshot
  * @property {string|null} tokenUuid
@@ -312,9 +314,48 @@ export async function applyDamagePayloadToTargets(
           });
         }
 
+        const updatePatch = { "system.health.value": newHp };
+        const alerts = evaluatePhysicalDamageAlerts({
+          previousHp: currentHp,
+          newHp,
+          conScore:
+            actor.system?.statistics?.con?.effectiveValue ??
+            actor.system?.statistics?.con?.value ??
+            10,
+        });
+        if (
+          alerts.resetFirstAid &&
+          actor.system?.physical?.firstAidAttempted === true
+        ) {
+          updatePatch["system.physical.firstAidAttempted"] = false;
+        }
+
         // eslint-disable-next-line no-await-in-loop
-        await actor.update({ "system.health.value": newHp });
+        await actor.update(updatePatch);
         summaryLines.push(`<li>${lineHtml}</li>`);
+
+        if (actor.type === "agent" || actor.type === "npc") {
+          if (alerts.isDead) {
+            summaryLines.push(
+              `<li><b>${game.i18n.format("DG.Combat.AlertDeathResuscitate", {
+                name: foundry.utils.escapeHTML(name),
+                minutes: alerts.resuscitationMinutes,
+              })}</b></li>`,
+            );
+          } else if (alerts.needsPermanentInjuryCheck) {
+            summaryLines.push(
+              `<li><b>${game.i18n.format("DG.Combat.AlertPermanentInjuryRisk", {
+                name: foundry.utils.escapeHTML(name),
+              })}</b></li>`,
+            );
+          } else if (alerts.isAutoStunned) {
+            summaryLines.push(
+              `<li><b>${game.i18n.format("DG.Combat.AlertAutoStun", {
+                name: foundry.utils.escapeHTML(name),
+              })}</b></li>`,
+            );
+          }
+        }
         appliedCount += 1;
       }
     }

@@ -1,5 +1,14 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.3 - 2026-11-28
+
+### **Features:**
+
+- Added **25 Optional Bonus Skill Packages («Опциональные наборы бонусных навыков», стр. 26–27)** directly inside the Character Creation dialog (`module/profession/bonus-packages.js`), pre-populating all 8 `+20%` bonus skill slots (including pre-labeled typed subskills such as _Тренировка «Чёрная сумка»_, _Компьютерный энтузиаст или хакер_, _Автор/журналист_, _Фотограф_, etc.) in 1 click.
+- Added **Equipment Requisition & Acquisition Automation** (`module/gear/requisition.js`, `templates/dialog/requisition-gear.hbs`) covering Official Requisitions (Bureaucracy / Military Science with Expense & Operation Priority modifiers + Accounting paper-trail cover-up), Personal Funds / Debt, Calling In a Favor from a Bond, and Black Market sourcing, plus **1-Click Standard Field Loadouts** (`module/gear/loadouts.js`, _Agent's Handbook_ p. 84).
+- Added **Medical, Stabilization, Resuscitation, Hospital Care & Permanent Injury Automation** (`module/medical/medical-automation.js`, `templates/dialog/medical-care.hbs`) + automatic reset of `firstAidAttempted` on new HP damage and automatic chat alerts for **Auto-Stun** (`≥ 50%` current HP), **Unconsciousness / Permanent Injury Risk** (`≤ 2` HP), and **Death / Resuscitation Window** (`0` HP, `CON` minutes).
+- Expanded **Макросы и генераторы Куратора (`deltagreen.operation-code-name-generator-macro`)** to 6 ready-to-use Handler macros (`Сводка состояния ячейки`, `Групповая / скрытая проверка ячейки`, `Встречная проверка и Погоня`, `Генератор легенды прикрытия и «Зелёного ящика»`, `Импорт статблока NPC`, `Генератор кодового названия операции`) and completed **`deltagreen.handbook-rules`** to 10 comprehensive Russian reference journals covering Tradecraft, Chases, Medicine, Security Clearances (`TS/SCI/SAP`), and Biosafety Levels (`BSL-1..4`).
+
 ## Version 2.1.0-ru.2 - 2026-11-28
 
 ### **Features:**

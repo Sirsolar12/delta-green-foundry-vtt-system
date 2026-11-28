@@ -35,6 +35,18 @@
             <span class="centered-item-property">{{localize 'DG.Gear.Equipped'}}</span>
 
             <div class="item-controls">
+                {{#if_eq actor.type 'agent'}}
+                    <a class="item-control action-pill"
+                       data-action="openStandardLoadout"
+                       title="{{localize 'DG.Loadouts.DialogHint'}}">
+                        <i class="fas fa-briefcase"></i> {{localize 'DG.Loadouts.ShortButton'}}
+                    </a>
+                    <a class="item-control action-pill"
+                       data-action="openRequisition"
+                       title="{{localize 'DG.Requisition.DialogHint'}}">
+                        <i class="fas fa-file-signature"></i> {{localize 'DG.Requisition.ShortButton'}}
+                    </a>
+                {{/if_eq}}
                 <a class="item-control action-pill"
                    data-action="itemAction"
                    data-action-type="create"

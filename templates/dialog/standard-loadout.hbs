@@ -1,0 +1,18 @@
+<div class="dg-dialog-content">
+    <p class="notes">{{localize "DG.Loadouts.DialogHint"}}</p>
+
+    <div class="form-group">
+        <label>{{localize "DG.Loadouts.SelectLabel"}}</label>
+        <select name="loadoutId">
+            {{#each loadouts}}
+                <option value="{{id}}">{{label}}</option>
+            {{/each}}
+        </select>
+    </div>
+
+    <ul class="notes">
+        {{#each loadouts}}
+            <li><b>{{label}}:</b> {{description}}</li>
+        {{/each}}
+    </ul>
+</div>

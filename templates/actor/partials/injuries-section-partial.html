@@ -14,6 +14,11 @@
                {{checked actor.system.physical.firstAidAttempted}}
                data-dtype="Boolean"
                title="{{localize 'DG.Tooltip.FirstAidAttempted'}}" />
+        <a class="action-pill"
+           data-action="openMedicalCare"
+           title="{{localize 'DG.Medical.DialogHint'}}">
+            <i class="fas fa-kit-medical"></i> {{localize 'DG.Medical.ButtonLabel'}}
+        </a>
     </div>
     <div class="wounds-block">
         <label class="bolded-label">{{localize 'DG.Physical.Wounds'}}</label>

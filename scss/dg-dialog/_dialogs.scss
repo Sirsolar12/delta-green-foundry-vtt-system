@@ -928,3 +928,29 @@
 .dg-dialog--damage-or-lethality .damage-or-lethality-weapon {
   margin: 0.5rem 0 0;
 }
+
+.character-creation-bonus-package-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.04);
+
+  .character-creation-bonus-package-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    select {
+      flex: 1 1 auto;
+    }
+
+    button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+  }
+}

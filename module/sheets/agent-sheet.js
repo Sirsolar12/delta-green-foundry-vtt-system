@@ -28,6 +28,9 @@ import {
   getNextAgentAliasState,
   normalizeAliasList,
 } from "../actor/token-alias.js";
+import { showStandardLoadoutDialog } from "../gear/loadouts.js";
+import { showRequisitionDialog } from "../gear/requisition.js";
+import { showMedicalCareDialog } from "../medical/medical-automation.js";
 import { showHomePursuitDialog } from "../sanity/home-pursuits.js";
 import {
   applyPermanentAdaptationCost,
@@ -78,6 +81,9 @@ export default class DGAgentSheet extends AgentSheetBase {
       repressInsanity: DGAgentSheet._repressInsanity,
       completeAdaptation: DGAgentSheet._completeAdaptation,
       openHomePursuit: DGAgentSheet._openHomePursuit,
+      openMedicalCare: DGAgentSheet._openMedicalCare,
+      openRequisition: DGAgentSheet._openRequisition,
+      openStandardLoadout: DGAgentSheet._openStandardLoadout,
     },
   });
 
@@ -457,6 +463,28 @@ export default class DGAgentSheet extends AgentSheetBase {
   static async _openHomePursuit(event) {
     event.preventDefault();
     await showHomePursuitDialog(this.actor);
+  }
+
+  static async _openMedicalCare(event) {
+    event.preventDefault();
+    await showMedicalCareDialog(this.actor);
+  }
+
+  static async _openRequisition(event, target) {
+    event.preventDefault();
+    const itemId =
+      target?.dataset?.itemId ??
+      target?.closest("[data-item-id]")?.dataset?.itemId;
+    const item = itemId ? this.actor.items.get(itemId) : null;
+    await showRequisitionDialog(this.actor, {
+      itemName: item?.name ?? "",
+      expense: item?.system?.expense ?? "standard",
+    });
+  }
+
+  static async _openStandardLoadout(event) {
+    event.preventDefault();
+    await showStandardLoadoutDialog(this.actor);
   }
 
   /**

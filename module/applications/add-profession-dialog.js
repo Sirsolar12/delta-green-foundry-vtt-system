@@ -11,6 +11,7 @@ import {
 } from "./character-creation-ui.js";
 import {
   BONUS_SKILL_COUNT,
+  buildBonusPackageOptions,
   buildBonusSkillCatalog,
   buildCharacterCreationPayload,
   computeSkillValues,
@@ -18,6 +19,7 @@ import {
   getTypedGroupDisplayName,
   parseProfessionSkillKey,
   prepareProfessionSkillRows,
+  resolveBonusPackageSelection,
   splitProfessionSkillMap,
 } from "../profession/index.js";
 import { splitIntoColumns } from "../utils/skill-layout.js";
@@ -261,6 +263,7 @@ class AddProfessionDialogController {
       optionColumns,
       automaticChooseOneRows,
       catalog: buildBonusSkillCatalog(),
+      bonusPackages: buildBonusPackageOptions(),
       bonusSlots,
       ...this.#getDisplayMessages(computed),
       bondRows,
@@ -290,6 +293,10 @@ class AddProfessionDialogController {
     root.querySelectorAll("[data-bonus-typed-index]").forEach((el) => {
       el.addEventListener("input", () => this.#refreshUi());
     });
+
+    root
+      .querySelector("[data-apply-bonus-package]")
+      ?.addEventListener("click", () => this.#onApplyBonusPackage());
 
     for (let i = 0; i < this.#bondCount(); i++) {
       root
@@ -363,6 +370,33 @@ class AddProfessionDialogController {
         this.bonusTypedLabels[index] = "";
       }
     }
+    this.#syncFormStateFromDom();
+    this.#refreshUi();
+  }
+
+  #onApplyBonusPackage() {
+    const root = this.#contentRoot();
+    const pkgSelect = root?.querySelector('[name="bonusSkillPackage"]');
+    const packageId = pkgSelect?.value ?? "";
+    if (!packageId) return;
+
+    const resolved = resolveBonusPackageSelection(packageId);
+    if (!resolved) return;
+
+    this.bonusCatalogIds = [...resolved.bonusCatalogIds];
+    this.bonusTypedLabels = [...resolved.bonusTypedLabels];
+
+    for (let i = 0; i < BONUS_SKILL_COUNT; i++) {
+      const select = root.querySelector(`[name="bonusSkill-${i}"]`);
+      if (select) select.value = this.bonusCatalogIds[i] ?? "";
+      const typedInput = root.querySelector(`[name="bonusTypedLabel-${i}"]`);
+      const isTyped = (this.bonusCatalogIds[i] ?? "").startsWith("typed:");
+      if (typedInput) {
+        typedInput.classList.toggle("hidden", !isTyped);
+        typedInput.value = this.bonusTypedLabels[i] ?? "";
+      }
+    }
+
     this.#syncFormStateFromDom();
     this.#refreshUi();
   }
