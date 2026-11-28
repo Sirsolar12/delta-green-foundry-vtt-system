@@ -54,6 +54,55 @@
                placeholder="{{localize 'DG.CV.EducationPlaceholder'}}" />
     </div>
 
+    <div class="horizontal-bar-section-divider">
+        <span>{{localize "DG.CV.AliasesSectionHeader"}}</span>
+    </div>
+    <div class="agent-aliases-panel">
+        <div class="agent-aliases-add-row">
+            <input class="fill-remaining-space"
+                   type="text"
+                   data-alias-new-input="true"
+                   placeholder="{{localize 'DG.CV.AliasInputPlaceholder'}}" />
+            <button type="button"
+                    class="alias-action-btn"
+                    data-action="addAgentAlias"
+                    title="{{localize 'DG.CV.AddAliasButton'}}">
+                <i class="fas fa-plus"></i> {{localize 'DG.CV.AddAliasButton'}}
+            </button>
+            {{#if activeAlias}}
+                <button type="button"
+                        class="alias-action-btn alias-action-btn--reset"
+                        data-action="activateAgentAlias"
+                        data-alias=""
+                        title="{{localize 'DG.CV.ResetAliasTooltip'}}">
+                    <i class="fas fa-undo"></i> {{localize 'DG.CV.ResetAliasButton'}}
+                </button>
+            {{/if}}
+        </div>
+
+        {{#if hasAliases}}
+            <ul class="agent-aliases-list">
+                {{#each agentAliases as |alias|}}
+                    <li class="agent-alias-chip {{#if alias.isActive}}agent-alias-chip--active{{/if}}">
+                        <a class="agent-alias-chip__activate"
+                           data-action="activateAgentAlias"
+                           data-alias="{{alias.name}}"
+                           title="{{localize 'DG.CV.ActivateAliasTooltip'}}">
+                            <i class="fas {{#if alias.isActive}}fa-check-circle{{else}}fa-user-secret{{/if}}"></i>
+                            <span>{{alias.name}}</span>
+                        </a>
+                        <a class="agent-alias-chip__remove"
+                           data-action="removeAgentAlias"
+                           data-alias="{{alias.name}}"
+                           title="{{localize 'DG.Generic.DeleteItem'}}">
+                            <i class="fas fa-times"></i>
+                        </a>
+                    </li>
+                {{/each}}
+            </ul>
+        {{/if}}
+    </div>
+
     {{#if (showImpossibleLandscapesContent) }}
 
         <div class="horizontal-bar-section-divider">

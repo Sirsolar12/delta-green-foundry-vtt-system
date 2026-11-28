@@ -1,0 +1,31 @@
+{
+  "folder": "01zdrrlh3hxgj0nX",
+  "name": "Направленный / лазерный микрофон дальнего прослушивания",
+  "type": "gear",
+  "_id": "Mjx15x0ZmWY5HhSp",
+  "img": "systems/deltagreen/assets/icons/microphone.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Параболическая антенна или лазерный виброакустический съёмник с оконного стекла: позволяет прослушивать и записывать разговор шёпотом на расстоянии до 100–200 метров при проверке <strong>Бдительности</strong> или <strong>Радиоэлектронной разведки</strong> (стр. 101).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2000,
+  "_key": "!items!Mjx15x0ZmWY5HhSp"
+}

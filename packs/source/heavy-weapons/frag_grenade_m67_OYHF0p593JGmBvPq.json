@@ -1,0 +1,40 @@
+{
+  "folder": "keBjLzj5mNXUPt5x",
+  "name": "Ручная осколочная граната (M67 / РГД-5)",
+  "type": "weapon",
+  "_id": "OYHF0p593JGmBvPq",
+  "img": "systems/deltagreen/assets/icons/grenade.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Штатная оборонительная осколочная граната с замедлителем 4–5 секунд. Применяется проверкой <strong>Атлетики</strong> на бросок в заданную точку. Потребуется официальная заявка или чёрный рынок (стр. 90, 97 «Справочника агента»).</p>",
+    "skill": "athletics",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "20 м",
+    "damage": "",
+    "armorPiercing": 0,
+    "lethality": 15,
+    "killRadius": "10 м",
+    "ammo": "1",
+    "expense": "Incidental",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 100,
+  "_key": "!items!OYHF0p593JGmBvPq"
+}

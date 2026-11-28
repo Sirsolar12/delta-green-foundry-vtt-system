@@ -1,0 +1,31 @@
+{
+  "folder": "BulAuexW5MqNO9yK",
+  "name": "Военный противогаз РХБЗ (M50 / ПМК)",
+  "type": "gear",
+  "_id": "mg5eQ3kGC6RNT4do",
+  "img": "systems/deltagreen/assets/icons/gas-mask.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Защищает органы дыхания и глаза от слезоточивого газа (CS/OC), дыма, радиоактивной пыли, спор и большинства боевых отравляющих веществ при исправной фильтрующей коробке; накладывает штраф −10% к обзору/Бдительности по усмотрению Куратора (стр. 96, 102).</p>",
+    "equipped": true,
+    "expense": "Standard"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3300,
+  "_key": "!items!mg5eQ3kGC6RNT4do"
+}

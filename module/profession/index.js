@@ -13,7 +13,13 @@ export {
   computeHardExperienceSkillValues,
 } from "./damaged-veteran-modifiers.js";
 export {
+  BONUS_SKILL_PACKAGES,
+  buildBonusPackageOptions,
+  resolveBonusPackageSelection,
+} from "./bonus-packages.js";
+export {
   DISORDER_OPTIONS,
+  ALL_DISORDER_OPTIONS,
   getDisorderLabel,
   isKnownDisorderId,
   resolveDisorderId,

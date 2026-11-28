@@ -13,6 +13,20 @@ packs/pregens
 packs/pregens*
 packs/professions
 packs/professions*
+packs/equipment
+packs/equipment*
+packs/federal-agencies
+packs/federal-agencies*
+packs/handbook-rules
+packs/handbook-rules*
+packs/hazards
+packs/hazards*
+packs/heavy-weapons
+packs/heavy-weapons*
+packs/vehicles
+packs/vehicles*
+packs/disorders
+packs/disorders*
 deltagreen.lock
 
 # Ignore npm modules

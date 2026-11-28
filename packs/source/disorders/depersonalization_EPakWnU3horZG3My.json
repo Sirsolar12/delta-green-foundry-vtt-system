@@ -1,0 +1,33 @@
+{
+  "folder": "GMJC8Np5lbU7ZYhL",
+  "name": "Утраченная мотивация (Деперсонализация)",
+  "type": "motivation",
+  "_id": "EPakWnU3horZG3My",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Расстройство деперсонализации",
+    "description": "<p><strong>Источник:</strong> Сверхъестественное (стр. 72).</p><p>Мучительное ощущение нереальности собственного тела, мыслей и окружающего мира — словно агент смотрит кино о чужой жизни со стороны. Во время <strong>Обострения</strong> все проверки проходят со штрафом <strong>−20%</strong>.</p>",
+    "disorder": "depersonalizationDisorder",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1600,
+  "_key": "!items!EPakWnU3horZG3My"
+}

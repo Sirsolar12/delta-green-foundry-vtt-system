@@ -1,3 +1,5 @@
+import { parseKillRadiusMeters } from "../combat/blast-template.js";
+import { parseWeaponAmmoState } from "../combat/weapon-ammo.js";
 import { getDisorderLabel } from "../profession/disorders.js";
 import DGUtils from "./utility-functions.js";
 
@@ -105,6 +107,22 @@ export default function registerHandlebarsHelpers() {
       return getDisorderLabel(value);
     } catch {
       return value ?? "";
+    }
+  });
+
+  Handlebars.registerHelper("dgWeaponAmmoState", (item) => {
+    try {
+      return parseWeaponAmmoState(item);
+    } catch {
+      return { hasAmmo: false, current: 0, max: 0, display: "" };
+    }
+  });
+
+  Handlebars.registerHelper("dgBlastRadiusMeters", (killRadius) => {
+    try {
+      return parseKillRadiusMeters(killRadius);
+    } catch {
+      return null;
     }
   });
 

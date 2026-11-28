@@ -1,0 +1,40 @@
+{
+  "folder": "99ru7TVS0SBb6iZt",
+  "name": "Переносной ПТРК (FGM-148 Javelin)",
+  "type": "weapon",
+  "_id": "oqntgUaXw9On74Ty",
+  "img": "systems/deltagreen/assets/icons/rocket.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Самоприцеливающийся противотанковый ракетный комплекс «выстрелил-забыл» с тепловизионным командно-пусковым блоком CLU (может использоваться отдельно как мощный тепловизор) и атакой в верхнюю полусферу (стр. 98).</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "2000 м",
+    "damage": "",
+    "armorPiercing": 25,
+    "lethality": 45,
+    "killRadius": "5 м",
+    "ammo": "1",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1800,
+  "_key": "!items!oqntgUaXw9On74Ty"
+}

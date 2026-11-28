@@ -1,0 +1,31 @@
+{
+  "folder": "01zdrrlh3hxgj0nX",
+  "name": "Очки ночного видения поколения III+ (AN/PVS-14 / PVS-31)",
+  "type": "gear",
+  "_id": "wLlCX5Lg4g1gbNFp",
+  "img": "systems/deltagreen/assets/icons/goggles.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Армейский прибор ночного видения на шлем или оголовье: снимает штрафы за темноту при наличии хотя бы звёздного света или ИК-подсветки, а также позволяет видеть инфракрасные лазерные целеуказатели. Внезапная яркая вспышка (например, светошумовая граната) может временно ослепить оператора (стр. 101).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1600,
+  "_key": "!items!wLlCX5Lg4g1gbNFp"
+}

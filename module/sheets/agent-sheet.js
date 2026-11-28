@@ -23,6 +23,20 @@ import assignProfessionToAgent from "../applications/profession-setup-flow.js";
 import { showDgDialog } from "../applications/dg-dialog.js";
 import showRenameProfessionDialog from "../applications/rename-profession-dialog.js";
 import { PROFESSION_OPTION_PICKS_KEY } from "../data/item/profession.js";
+import {
+  applyAgentAliasToTokens,
+  getNextAgentAliasState,
+  normalizeAliasList,
+} from "../actor/token-alias.js";
+import { showStandardLoadoutDialog } from "../gear/loadouts.js";
+import { showRequisitionDialog } from "../gear/requisition.js";
+import { showMedicalCareDialog } from "../medical/medical-automation.js";
+import { showHomePursuitDialog } from "../sanity/home-pursuits.js";
+import {
+  applyPermanentAdaptationCost,
+  showApplySanityLossDialog,
+  showRepressInsanityDialog,
+} from "../sanity/sanity-automation.js";
 
 const { renderTemplate } = foundry.applications.handlebars;
 
@@ -59,6 +73,17 @@ export default class DGAgentSheet extends AgentSheetBase {
       restAgent: DGAgentSheet._restAgent,
       takeStimulants: DGAgentSheet._takeStimulants,
       openProfessionItem: DGAgentSheet._openProfessionItem,
+      cycleTokenAlias: DGAgentSheet._cycleTokenAlias,
+      addAgentAlias: DGAgentSheet._addAgentAlias,
+      activateAgentAlias: DGAgentSheet._activateAgentAlias,
+      removeAgentAlias: DGAgentSheet._removeAgentAlias,
+      openApplySanityLoss: DGAgentSheet._openApplySanityLoss,
+      repressInsanity: DGAgentSheet._repressInsanity,
+      completeAdaptation: DGAgentSheet._completeAdaptation,
+      openHomePursuit: DGAgentSheet._openHomePursuit,
+      openMedicalCare: DGAgentSheet._openMedicalCare,
+      openRequisition: DGAgentSheet._openRequisition,
+      openStandardLoadout: DGAgentSheet._openStandardLoadout,
     },
   });
 
@@ -159,6 +184,23 @@ export default class DGAgentSheet extends AgentSheetBase {
       "keepSanityPrivate",
     );
     context.hideBreakingPoint = keepSanityPrivate && !game.user.isGM;
+    context.hideUnnatural =
+      Boolean(game.settings.get(DG.ID, "hideUnnaturalFromPlayers")) &&
+      !game.user.isGM;
+
+    const aliases = normalizeAliasList(
+      this.actor.system.biography?.aliases ?? [],
+    );
+    const activeAlias = String(
+      this.actor.system.biography?.activeAlias ?? "",
+    ).trim();
+    context.agentAliases = aliases.map((alias, index) => ({
+      index,
+      name: alias,
+      isActive: alias === activeAlias,
+    }));
+    context.activeAlias = activeAlias;
+    context.hasAliases = aliases.length > 0;
 
     const sortSkillsByColumn = game.settings.get("deltagreen", "sortSkills");
     context.sortSkillsByColumn = sortSkillsByColumn;
@@ -321,6 +363,128 @@ export default class DGAgentSheet extends AgentSheetBase {
     await item.update({
       "system.acuteEpisode": !item.system.acuteEpisode,
     });
+  }
+
+  /**
+   * Cycle the agent's token name through primary name and configured operational aliases (#164).
+   * @param {PointerEvent} event
+   */
+  static async _cycleTokenAlias(event) {
+    event.preventDefault();
+    const aliases = normalizeAliasList(
+      this.actor.system.biography?.aliases ?? [],
+    );
+    if (!aliases.length) {
+      ui.notifications.info(game.i18n.localize("DG.CV.AliasesEmptyHint"));
+      return;
+    }
+    const { nextActiveAlias, tokenDisplayName } = getNextAgentAliasState({
+      actorName: this.actor.name,
+      aliases,
+      activeAlias: this.actor.system.biography?.activeAlias ?? "",
+    });
+    await applyAgentAliasToTokens(this.actor, nextActiveAlias);
+    ui.notifications.info(
+      game.i18n.format("DG.CV.AliasSwitchedNotification", {
+        name: tokenDisplayName,
+      }),
+    );
+  }
+
+  /**
+   * Add a new operational alias from the Personal tab input (#164).
+   * @param {PointerEvent} event
+   */
+  static async _addAgentAlias(event) {
+    event.preventDefault();
+    const input = this.element?.querySelector('[data-alias-new-input="true"]');
+    const candidate = String(input?.value ?? "").trim();
+    if (!candidate) return;
+    const current = normalizeAliasList(
+      this.actor.system.biography?.aliases ?? [],
+    );
+    const updated = normalizeAliasList([...current, candidate]);
+    if (input) input.value = "";
+    await this.actor.update({ "system.biography.aliases": updated });
+  }
+
+  /**
+   * Activate a chosen alias (or `""` to reset to primary name) on the Agent's tokens (#164).
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _activateAgentAlias(event, target) {
+    event.preventDefault();
+    const alias = String(target.dataset.alias ?? "").trim();
+    const displayName = await applyAgentAliasToTokens(this.actor, alias);
+    ui.notifications.info(
+      game.i18n.format("DG.CV.AliasSwitchedNotification", {
+        name: displayName,
+      }),
+    );
+  }
+
+  /**
+   * Delete an operational alias from the Agent's list (#164).
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _removeAgentAlias(event, target) {
+    event.preventDefault();
+    const aliasToRemove = String(target.dataset.alias ?? "").trim();
+    if (!aliasToRemove) return;
+    const current = normalizeAliasList(
+      this.actor.system.biography?.aliases ?? [],
+    );
+    const updated = current.filter((a) => a !== aliasToRemove);
+    await this.actor.update({ "system.biography.aliases": updated });
+    if (this.actor.system.biography?.activeAlias === aliasToRemove) {
+      await applyAgentAliasToTokens(this.actor, "");
+    }
+  }
+
+  static async _openApplySanityLoss(event) {
+    event.preventDefault();
+    await showApplySanityLossDialog(this.actor);
+  }
+
+  static async _repressInsanity(event) {
+    event.preventDefault();
+    await showRepressInsanityDialog(this.actor);
+  }
+
+  static async _completeAdaptation(event, target) {
+    event.preventDefault();
+    const { source } = target.dataset;
+    if (source !== "violence" && source !== "helplessness") return;
+    await applyPermanentAdaptationCost(this.actor, source);
+  }
+
+  static async _openHomePursuit(event) {
+    event.preventDefault();
+    await showHomePursuitDialog(this.actor);
+  }
+
+  static async _openMedicalCare(event) {
+    event.preventDefault();
+    await showMedicalCareDialog(this.actor);
+  }
+
+  static async _openRequisition(event, target) {
+    event.preventDefault();
+    const itemId =
+      target?.dataset?.itemId ??
+      target?.closest("[data-item-id]")?.dataset?.itemId;
+    const item = itemId ? this.actor.items.get(itemId) : null;
+    await showRequisitionDialog(this.actor, {
+      itemName: item?.name ?? "",
+      expense: item?.system?.expense ?? "standard",
+    });
+  }
+
+  static async _openStandardLoadout(event) {
+    event.preventDefault();
+    await showStandardLoadoutDialog(this.actor);
   }
 
   /**

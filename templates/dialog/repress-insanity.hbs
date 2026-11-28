@@ -1,0 +1,13 @@
+<div class="dg-dialog dg-dialog--repress-insanity">
+  <p class="dg-dialog__hint">{{localize "DG.Mental.RepressInsanityHint"}}</p>
+  <div class="dg-dialog__field form-group">
+    <label class="dg-dialog__field-label" for="dg-repress-bond-select">
+      {{localize "DG.Bonds.Bond"}}
+    </label>
+    <select id="dg-repress-bond-select" name="bondId">
+      {{#each bonds as |b|}}
+        <option value="{{b.id}}">{{b.name}} ({{b.score}})</option>
+      {{/each}}
+    </select>
+  </div>
+</div>

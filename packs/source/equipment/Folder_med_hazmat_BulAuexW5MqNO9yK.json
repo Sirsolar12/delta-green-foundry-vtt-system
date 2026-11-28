@@ -1,0 +1,22 @@
+{
+  "name": "5. Медицина, биозащита (СИЗ) и выживание",
+  "type": "Item",
+  "_id": "BulAuexW5MqNO9yK",
+  "folder": null,
+  "sorting": "a",
+  "sort": 500,
+  "color": "#5e3329",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!folders!BulAuexW5MqNO9yK"
+}

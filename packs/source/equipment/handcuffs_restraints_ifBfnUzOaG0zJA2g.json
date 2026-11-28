@@ -1,0 +1,31 @@
+{
+  "folder": "dAqrpxRWaYx4GZ3X",
+  "name": "Стальные наручники / пачка силовых стяжек",
+  "type": "gear",
+  "_id": "ifBfnUzOaG0zJA2g",
+  "img": "systems/deltagreen/assets/icons/handcuffs.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Штатное средство сковывания задержанных (предел прочности сопоставим с проверкой СИЛ×5 со штрафом −40% или требует ключа/ножа/отмычки, стр. 102).</p>",
+    "equipped": true,
+    "expense": "Incidental"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2800,
+  "_key": "!items!ifBfnUzOaG0zJA2g"
+}

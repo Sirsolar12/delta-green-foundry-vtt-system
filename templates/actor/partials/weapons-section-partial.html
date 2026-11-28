@@ -7,11 +7,15 @@
         <li class="item flexrow item-header">
             <div class="item-image">
                 {{#if actor.system.settings.sorting.weaponSortAlphabetical }}
-                    <a data-action="toggleItemSortMode" data-gear-type="weapon">
+                    <a data-action="toggleItemSortMode"
+                       data-gear-type="weapon"
+                       title="{{localize 'DG.Tooltip.SortAlphabetical'}}">
                         <i class="fa-solid fa-arrow-down-a-z"></i>
                     </a>
                 {{else}}
-                    <a data-action="toggleItemSortMode" data-gear-type="weapon">
+                    <a data-action="toggleItemSortMode"
+                       data-gear-type="weapon"
+                       title="{{localize 'DG.Tooltip.SortManual'}}">
                         <i class="fa-solid fa-arrow-down-short-wide"></i>
                     </a>
                 {{/if}}
@@ -103,7 +107,40 @@
 
                 <span class="centered-item-property weapons-col-armor-piercing">{{item.system.armorPiercing}}</span>
 
+                {{#with (dgWeaponAmmoState item) as |ammoState|}}
+                    {{#if ammoState.hasAmmo}}
+                        <span class="dg-weapon-ammo-counter" title="{{localize 'DG.Gear.Ammo'}}">
+                            <a class="dg-weapon-ammo-step"
+                               data-action="adjustWeaponAmmo"
+                               data-item-id="{{../item._id}}"
+                               data-delta="-1">−</a>
+                            <span class="dg-weapon-ammo-value {{#if_eq ammoState.current 0}}is-empty{{/if_eq}}">{{ammoState.display}}</span>
+                            <a class="dg-weapon-ammo-step"
+                               data-action="adjustWeaponAmmo"
+                               data-item-id="{{../item._id}}"
+                               data-delta="1">+</a>
+                            <a class="dg-weapon-ammo-reload"
+                               data-action="reloadWeaponAmmo"
+                               data-item-id="{{../item._id}}"
+                               title="{{localize 'DG.Combat.ReloadWeapon'}}">
+                                <i class="fas fa-rotate-right"></i>
+                            </a>
+                        </span>
+                    {{/if}}
+                {{/with}}
+
                 <div class="item-controls">
+                    {{#with (dgBlastRadiusMeters item.system.killRadius) as |blastRadius|}}
+                        {{#if blastRadius}}
+                            <a class="item-control"
+                               data-action="placeWeaponBlastTemplate"
+                               data-item-id="{{../item._id}}"
+                               data-radius="{{blastRadius}}"
+                               title="{{localize 'DG.Combat.PlaceBlastTemplate'}} ({{blastRadius}} м)">
+                                <i class="fas fa-explosion"></i>
+                            </a>
+                        {{/if}}
+                    {{/with}}
                     <a class="item-control"
                        data-action="itemAction"
                        data-action-type="edit"

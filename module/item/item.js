@@ -1,6 +1,7 @@
 import { getDGRollToken } from "../chat/dg-chat-card.js";
+import { captureCurrentTargets } from "../combat/targeting.js";
 import appendMeleeDamageBonus from "../roll/melee-damage.js";
-import { DGDamageRoll, DGLethalityRoll } from "../roll/roll.js";
+import { DGDamageRoll, DGLethalityRoll, processDGRoll } from "../roll/roll.js";
 
 /**
  * Extend the basic Item with some very simple modifications.
@@ -8,14 +9,26 @@ import { DGDamageRoll, DGLethalityRoll } from "../roll/roll.js";
  */
 export default class DeltaGreenItem extends Item {
   /**
-   * Handle clickable rolls.
-   * @param {Event} event   The originating click event
-   * @private
+   * Handle clickable damage or lethality rolls (including from attack chat cards).
+   *
+   * @param {object} [params]
+   * @param {boolean} [params.critical=false]
+   * @param {boolean} [params.lethal=false]
+   * @param {import("../combat/targeting.js").DGTargetSnapshot[]|null} [params.targets=null]
+   * @param {Event|object} [params.event={}]
+   * @returns {Promise<void>}
    */
-  async roll({ critical = false, lethal = false }) {
-    // Basic template rendering data
+  async roll({
+    critical = false,
+    lethal = false,
+    targets = null,
+    event = {},
+  } = {}) {
     const item = this;
     const { actor } = this;
+    const resolvedTargets = targets?.length ? targets : captureCurrentTargets();
+    const token = actor ? getDGRollToken(actor, actor.sheet?.token) : null;
+
     let roll;
     if (lethal) {
       roll = new DGLethalityRoll(
@@ -25,11 +38,12 @@ export default class DeltaGreenItem extends Item {
           rollType: "lethality",
           actor,
           item,
-          token: getDGRollToken(actor, actor.sheet?.token),
+          token,
+          critical: Boolean(critical),
+          targets: resolvedTargets,
         },
       );
     } else {
-      // regular damage roll
       let diceFormula = appendMeleeDamageBonus(
         item.system.damage,
         actor,
@@ -47,10 +61,16 @@ export default class DeltaGreenItem extends Item {
           rollType: "damage",
           actor,
           item,
-          token: getDGRollToken(actor, actor.sheet?.token),
+          token,
+          critical: Boolean(critical),
+          targets: resolvedTargets,
         },
       );
     }
-    return actor.sheet.processRoll({}, roll);
+
+    if (actor?.sheet?.processRoll) {
+      return actor.sheet.processRoll(event, roll);
+    }
+    return processDGRoll(event, roll);
   }
 }

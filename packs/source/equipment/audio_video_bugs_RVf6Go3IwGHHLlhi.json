@@ -1,0 +1,31 @@
+{
+  "folder": "01zdrrlh3hxgj0nX",
+  "name": "Комплект миниатюрных «жучков» и пинхол-камер",
+  "type": "gear",
+  "_id": "RVf6Go3IwGHHLlhi",
+  "img": "systems/deltagreen/assets/icons/sound.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Скрытые радиозакладки и микрокамеры с датчиком движения/голоса. Качество маскировки определяется встречной проверкой <strong>Скрытности</strong> (или <strong>Ремесла: Микроэлектроника</strong>) против <strong>Поиска</strong> (стр. 101).</p>",
+    "equipped": true,
+    "expense": "Standard"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2100,
+  "_key": "!items!RVf6Go3IwGHHLlhi"
+}

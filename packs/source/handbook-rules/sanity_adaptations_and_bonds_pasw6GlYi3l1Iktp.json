@@ -1,0 +1,61 @@
+{
+  "folder": null,
+  "name": "Правила: Рассудок, адаптация, проецирование и подавление безумия (стр. 66–75)",
+  "_id": "pasw6GlYi3l1Iktp",
+  "pages": [
+    {
+      "sort": 100000,
+      "name": "Правила: Рассудок, адаптация, проецирование и подавление безумия (стр. 66–75)",
+      "type": "text",
+      "_id": "p9LHYd2hd9pbkPQj",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<h2>Сводка механики Рассудка</h2>\n   <ul>\n     <li><strong>Временное помешательство (стр. 69):</strong> потеря <strong>5 и более ОР</strong> за одну проверку — агент впадает в панику (<em>«Беги»</em>, <em>«Сражайся»</em> или <em>«Замри»</em>).</li>\n     <li><strong>Точка надлома (стр. 69):</strong> когда текущий ОР опускается до Точки надлома или ниже, агент вычёркивает одну Мотивацию, получает <strong>Расстройство</strong> и записывает новую Точку надлома = <strong>текущий ОР − ВОЛ</strong>.</li>\n     <li><strong>Адаптация к Насилию и Беспомощности (стр. 73):</strong> три потери ОР подряд от одного типа угрозы без временного помешательства и без достижения Точки надлома делают агента адаптированным (автоуспех будущих проверок ОР этого типа). Цена: <strong>−1d6 ХАР и всех Связей</strong> (Насилие) или <strong>−1d6 ВОЛ</strong> (Беспомощность). К Сверхъестественному адаптироваться невозможно.</li>\n     <li><strong>Проецирование на Связь (стр. 74):</strong> при потере ОР потратьте <strong>1d4 ОВ</strong>; если осталось ≥ 1 ОВ, уменьшите потерю ОР и выбранную Связь на выпавшее значение.</li>\n     <li><strong>Подавление безумия / обострения (стр. 74):</strong> потратьте <strong>1d4 ОВ</strong> и уменьшите Связь на то же число (при остатке ≥ 1 ОВ), чтобы пройти проверку ОР и вернуть самообладание.</li>\n     <li><strong>Седативные средства и алкоголь (стр. 70):</strong> бензодиазепины дают <strong>+20% к проверке ОР</strong> против обострения расстройства (алкоголь — +10%) ценой штрафа <strong>−20% ко всем остальным проверкам</strong> и риска Зависимости.</li>\n   </ul>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.2",
+        "createdTime": 1785001000000,
+        "modifiedTime": 1785001000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!journal.pages!pasw6GlYi3l1Iktp.p9LHYd2hd9pbkPQj"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 600,
+  "_key": "!journal!pasw6GlYi3l1Iktp"
+}

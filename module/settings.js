@@ -217,6 +217,14 @@ class AutomationSettings extends SettingForm {
         default: false,
         type: Boolean,
       },
+      autoDexInitiative: {
+        default: true,
+        type: Boolean,
+      },
+      trackWeaponAmmo: {
+        default: true,
+        type: Boolean,
+      },
     };
   }
 }
@@ -250,6 +258,11 @@ class HandlerSettings extends SettingForm {
         default: true,
       },
       keepSanityPrivate: {
+        requiresReload: true,
+        type: Boolean,
+        default: false,
+      },
+      hideUnnaturalFromPlayers: {
         requiresReload: true,
         type: Boolean,
         default: false,
@@ -335,6 +348,15 @@ export default function registerSystemSettings() {
         }
       });
     },
+  });
+
+  game.settings.register("deltagreen", "customPauseIcon", {
+    name: game.i18n.localize("DG.Settings.customPauseIcon.name"),
+    hint: game.i18n.localize("DG.Settings.customPauseIcon.hint"),
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
   });
 
   game.settings.register(DG.ID, "schemaMigrationVersion", {

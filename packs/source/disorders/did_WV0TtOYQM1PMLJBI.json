@@ -1,0 +1,33 @@
+{
+  "folder": "d5stHQeh9BiC4GL8",
+  "name": "Утраченная мотивация (Расщепление личности)",
+  "type": "motivation",
+  "_id": "WV0TtOYQM1PMLJBI",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Диссоциативное расстройство личности",
+    "description": "<p><strong>Источник:</strong> Беспомощность или Сверхъестественное (стр. 71).</p><p>При <strong>Обострении</strong> контроль над телом агента перехватывает альтернативная личность со своими манерами, воспоминаниями и мотивами. Куратор определяет, сохраняет ли игрок управление персонажем на время эпизода.</p>",
+    "disorder": "dissociativeIdentityDisorder",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1100,
+  "_key": "!items!WV0TtOYQM1PMLJBI"
+}

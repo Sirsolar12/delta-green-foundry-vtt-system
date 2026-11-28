@@ -1,0 +1,40 @@
+{
+  "folder": "O5tpTxfMSMv4vvtd",
+  "name": "Яд: Рицин / Полоний-210 (отсроченное устранение)",
+  "type": "weapon",
+  "_id": "nUYwIJtj5V1i3hsh",
+  "img": "systems/deltagreen/assets/icons/acid.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Яд спецслужб (стр. 60):</strong> симптомы напоминают тяжёлый грипп и проявляются спустя 12–24 часа, когда отравитель уже далеко. <strong>Смертельность: 25%</strong> каждые 12 часов (проверка <strong>ВЫН×5 −20%</strong> для сопротивления; специфического антидота к рицину не существует).</p>",
+    "skill": "custom",
+    "skillModifier": 0,
+    "customSkillTarget": 100,
+    "range": "Инъекция / пища",
+    "damage": "",
+    "armorPiercing": 20,
+    "lethality": 25,
+    "killRadius": "Скорость: 12–24 часа",
+    "ammo": "",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 200,
+  "_key": "!items!nUYwIJtj5V1i3hsh"
+}

@@ -1,0 +1,61 @@
+{
+  "folder": null,
+  "name": "Правила этапа «Дом»: Личные цели, терапия, увольнение и суд (стр. 76–80)",
+  "_id": "X1vz7UB90kOHT8Xc",
+  "pages": [
+    {
+      "sort": 100000,
+      "name": "Правила этапа «Дом»: Личные цели, терапия, увольнение и суд (стр. 76–80)",
+      "type": "text",
+      "_id": "sy4Gtpghx0WCkR7f",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<h2>Занятия между операциями («Этап „Дом“»)</h2>\n   <table>\n     <thead>\n       <tr><th>Личная цель</th><th>Цена для Связи</th><th>Проверка и эффект</th></tr>\n     </thead>\n     <tbody>\n       <tr><td><strong>Выполнение обязанностей</strong></td><td>—</td><td>Проверка ОР: успех +1d6 к Связи (крит: ещё +1 ОР); неудача +1 к Связи; крит. провал −1d4 к Связи и −1 ОР</td></tr>\n       <tr><td><strong>Назад к природе</strong></td><td>−1 к Связи</td><td>Проверка ОР: успех +1d4 ОР (крит: +4 ОР); неудача +1 ОР; крит. провал −1d4 ОР</td></tr>\n       <tr><td><strong>Установить новую Связь</strong></td><td>−1d4 к Связи</td><td>Проверка ХАР×5: при успехе создаётся новая Связь со значением ⌈ХАР÷2⌉</td></tr>\n       <tr><td><strong>Психотерапия (скрыть правду)</strong></td><td>−1 к Связи</td><td>Бросок Удачи (50%): успех +1d4 ОР (крит: +4 ОР и излечение расстройства); неудача +1 ОР; крит. провал −1 ОР</td></tr>\n       <tr><td><strong>Психотерапия (сказать правду)</strong></td><td>−1 к Связи</td><td>Проверка ОР (со штрафом −20%, если терапевт считает рассказ бредом): успех +1d6 ОР (крит: +6 ОР и излечение расстройства); риск утечки секретности!</td></tr>\n       <tr><td><strong>Улучшить навык / стат</strong></td><td>−1 к Связи</td><td>Проверка навыка или стата×5: <strong>при провале</strong> +1d10% к навыку (до 99%) или +1 к характеристике (до 18)</td></tr>\n       <tr><td><strong>Личная мотивация</strong></td><td>−1 к Связи</td><td>Проверка ОР: успех +1 ОР (крит: +1d4 ОР); крит. провал −1 ОР</td></tr>\n       <tr><td><strong>Оставаться в деле</strong></td><td>−1 к Связи</td><td>Скрытый бросок Криминологии/Оккультизма Куратором; сдвиг Рассудка 1d6−3 ОР</td></tr>\n     </tbody>\n   </table>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.2",
+        "createdTime": 1785001000000,
+        "modifiedTime": 1785001000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!journal.pages!X1vz7UB90kOHT8Xc.sy4Gtpghx0WCkR7f"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 700,
+  "_key": "!journal!X1vz7UB90kOHT8Xc"
+}

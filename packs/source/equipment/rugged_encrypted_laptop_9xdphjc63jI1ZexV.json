@@ -1,0 +1,31 @@
+{
+  "folder": "tz5S12JgZISUiM0x",
+  "name": "Защищённый ноутбук с криптозащитой и спецПО",
+  "type": "gear",
+  "_id": "9xdphjc63jI1ZexV",
+  "img": "systems/deltagreen/assets/icons/computer.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Армейский ударопрочный ноутбук (Panasonic Toughbook) с аппаратным шифрованием накопителя, экранированием, виртуальными средами анализа данных, криминалистическим ПО и спутниковым модемом (стр. 100).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1100,
+  "_key": "!items!9xdphjc63jI1ZexV"
+}

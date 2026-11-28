@@ -1,0 +1,46 @@
+<div class="dg-dialog-content">
+    <p class="notes">
+        {{localize "DG.Medical.DialogHint"}}
+        (<b>{{currentHp}} / {{maxHp}} {{localize "DG.Attributes.HP"}}</b>{{#if firstAidAttempted}} — {{localize "DG.Physical.FirstAidLabel"}} ✓{{/if}})
+    </p>
+
+    <div class="form-group">
+        <label>{{localize "DG.Medical.ModeLabel"}}</label>
+        <select name="mode">
+            <option value="first_aid" {{#unless defaultResuscitate}}{{#unless defaultPermanentInjury}}selected{{/unless}}{{/unless}}>
+                {{localize "DG.Medical.Modes.FirstAid"}}
+            </option>
+            <option value="resuscitation" {{#if defaultResuscitate}}selected{{/if}}>
+                {{localize "DG.Medical.Modes.Resuscitation"}}
+            </option>
+            <option value="hospital">
+                {{localize "DG.Medical.Modes.Hospital"}}
+            </option>
+            <option value="convalescence">
+                {{localize "DG.Medical.Modes.Convalescence"}}
+            </option>
+            <option value="permanent_injury" {{#if defaultPermanentInjury}}selected{{/if}}>
+                {{localize "DG.Medical.Modes.PermanentInjury"}}
+            </option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>{{localize "DG.Medical.HospitalSkillLabel"}}</label>
+        <select name="skillKey">
+            <option value="medicine">{{localize "DG.Skills.medicine"}}</option>
+            <option value="surgery">{{localize "DG.Skills.surgery"}}</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>{{localize "DG.ModifySkillRollDialogue.Modifier"}}</label>
+        <select name="modifier">
+            <option value="-40">−40%</option>
+            <option value="-20">−20%</option>
+            <option value="0" selected>0%</option>
+            <option value="20">+20% ({{localize "DG.Medical.EquipmentBonusLabel"}})</option>
+            <option value="40">+40%</option>
+        </select>
+    </div>
+</div>

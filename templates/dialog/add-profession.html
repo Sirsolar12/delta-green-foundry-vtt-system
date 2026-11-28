@@ -103,6 +103,26 @@
                 <div class="tab{{#if defaultTabBonus}} active{{/if}}"
                      data-tab="bonus-skills">
                     <p class="dg-dialog__intro character-creation-bonus-intro">{{localize "DG.Profession.Dialog.BonusSkillsIntro"}}</p>
+                    {{#if bonusPackages.length}}
+                        <div class="character-creation-bonus-package-bar">
+                            <label class="dg-dialog__field-label" for="dg-bonus-package-select">
+                                {{localize "DG.Profession.BonusPackages.Label"}}
+                            </label>
+                            <div class="character-creation-bonus-package-controls">
+                                <select id="dg-bonus-package-select" name="bonusSkillPackage">
+                                    <option value="">{{localize "DG.Profession.BonusPackages.Placeholder"}}</option>
+                                    {{#each bonusPackages}}
+                                        <option value="{{id}}">{{label}}</option>
+                                    {{/each}}
+                                </select>
+                                <button type="button"
+                                        class="action-pill"
+                                        data-apply-bonus-package>
+                                    {{localize "DG.Profession.BonusPackages.ApplyButton"}}
+                                </button>
+                            </div>
+                        </div>
+                    {{/if}}
                     <div class="character-creation-bonus-grid">
                         {{#each bonusSlots}}
                             <div class="character-creation-bonus-slot" data-bonus-index="{{index}}">

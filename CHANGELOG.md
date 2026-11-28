@@ -1,5 +1,40 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.3 - 2026-11-28
+
+### **Features:**
+
+- Added **25 Optional Bonus Skill Packages («Опциональные наборы бонусных навыков», стр. 26–27)** directly inside the Character Creation dialog (`module/profession/bonus-packages.js`), pre-populating all 8 `+20%` bonus skill slots (including pre-labeled typed subskills such as _Тренировка «Чёрная сумка»_, _Компьютерный энтузиаст или хакер_, _Автор/журналист_, _Фотограф_, etc.) in 1 click.
+- Added **Equipment Requisition & Acquisition Automation** (`module/gear/requisition.js`, `templates/dialog/requisition-gear.hbs`) covering Official Requisitions (Bureaucracy / Military Science with Expense & Operation Priority modifiers + Accounting paper-trail cover-up), Personal Funds / Debt, Calling In a Favor from a Bond, and Black Market sourcing, plus **1-Click Standard Field Loadouts** (`module/gear/loadouts.js`, _Agent's Handbook_ p. 84).
+- Added **Medical, Stabilization, Resuscitation, Hospital Care & Permanent Injury Automation** (`module/medical/medical-automation.js`, `templates/dialog/medical-care.hbs`) + automatic reset of `firstAidAttempted` on new HP damage and automatic chat alerts for **Auto-Stun** (`≥ 50%` current HP), **Unconsciousness / Permanent Injury Risk** (`≤ 2` HP), and **Death / Resuscitation Window** (`0` HP, `CON` minutes).
+- Expanded **Макросы и генераторы Куратора (`deltagreen.operation-code-name-generator-macro`)** to 6 ready-to-use Handler macros (`Сводка состояния ячейки`, `Групповая / скрытая проверка ячейки`, `Встречная проверка и Погоня`, `Генератор легенды прикрытия и «Зелёного ящика»`, `Импорт статблока NPC`, `Генератор кодового названия операции`) and completed **`deltagreen.handbook-rules`** to 10 comprehensive Russian reference journals covering Tradecraft, Chases, Medicine, Security Clearances (`TS/SCI/SAP`), and Biosafety Levels (`BSL-1..4`).
+
+## Version 2.1.0-ru.2 - 2026-11-28
+
+### **Features:**
+
+- Added **Психические расстройства (`deltagreen.disorders`)** compendium with all 19 canonical _Agent's Handbook_ disorders across 4 folders (Violence, Helplessness, Unnatural, Permanent Insanity 0 SAN) + expanded `ALL_DISORDER_OPTIONS` registry and 2 new reference journals in `deltagreen.handbook-rules` (Sanity/Adaptation/Projection & Home Scenes/Therapy).
+- Added interactive **Sanity Loss, Adaptation & Bond Projection** workflow (`applySanityLossToAgent`, `showApplySanityLossDialog`) on `DGSanityDamageRoll` chat cards and Agent sheets (tracks Violence/Helplessness incidents, resets on Temporary Insanity ≥ 5 SAN or Breaking Point, rolls permanent `-1d6 CHA & Bonds` / `-1d6 POW` adaptation cost, and automates `1d4` WP Bond Projection).
+- Added **Repress Insanity / Acute Episode** (`showRepressInsanityDialog`) and interactive **Between-Missions Home Scene («Этап „Дом“»)** Personal Pursuits dialog (`showHomePursuitDialog`) covering all 8 canonical pursuits from _Agent's Handbook_ pp. 76–80.
+- Added **Weapon Magazine / Ammo Counter & 1-Click Reload** (`trackWeaponAmmo` automation setting, `- X/Y + ↻` controls on weapon rows) and **1-Click Blast Radius (`killRadius`) MeasuredTemplate** placement from weapon rows and chat cards.
+- Registered 8 canonical Delta Green combat & psychological **Token HUD Status Effects** (`Pinned -20%`, `Aiming +20%`, `Stunned`, `Acute Episode -20%`, `Sedatives +20% SAN / -20% Skills`, `Temporary Insanity: Flee / Struggle / Submit`) backed by `system.rollTarget.*` ActiveEffect modifiers.
+
+## Version 2.1.0-ru.1 - 2026-11-28
+
+### **Features:**
+
+- Added 6 new Russian compendia based on the _Agent's Handbook_: **Федеральные агентства США** (42 agency/SOCOM department professions), **Тяжёлое вооружение и взрывчатка** (30 items), **Снаряжение, спецтехника и комплекты** (37 items & standard loadouts), **Транспортные средства и техника** (15 vehicles & UAVs), **Яды, болезни и факторы риска** (10 rollable hazards), and **Памятки правил («Справочник агента»)** (5 quick-reference rule journals).
+- [#461](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/461) - Deterministic DEX-based combat initiative (`autoDexInitiative` world setting).
+- [#446](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/446) & [#447](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/447) - Critical attack `2x` Damage / `2x` Lethality propagation, target snapshotting, RAW Armor/Armor Piercing & Vehicle ("Huge" target) Lethality calculation, and chat card **Apply Damage** / **Apply to Selected** buttons.
+- [#238](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/238) - Added **Hide Unnatural Skill Value** (`hideUnnaturalFromPlayers`) Handler setting across sheets, tooltips, roll dialogs, and chat cards.
+- [#164](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/164) - Operational cover aliases (`aliases`, `activeAlias`) on Agent sheets with 1-click header token synchronization.
+- [#457](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/457) & [#435](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/435) - Added `customPauseIcon` setting and item sort mode tooltips.
+
+### **Bug Fixes:**
+
+- [#475](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/475) - Flush pending form edits when closing item/actor sheets so unsaved weapon stat edits are never lost.
+- [#470](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/470) - Restrict `@Secret` blocks in rich-text editors to the Handler (GM) and bind `HTMLSecret` reveal/hide actions.
+
 ## Unreleased
 
 ### **Bug Fixes:**

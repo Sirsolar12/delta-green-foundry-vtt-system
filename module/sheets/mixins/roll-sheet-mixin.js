@@ -1,4 +1,9 @@
 import { getDGRollToken } from "../../chat/dg-chat-card.js";
+import {
+  adjustWeaponAmmo,
+  parseWeaponAmmoState,
+} from "../../combat/weapon-ammo.js";
+import DG from "../../config/index.js";
 import { showDamageOrLethalityChoiceDialog } from "../../roll/roll-dialogs.js";
 import { createDGRollFromDataset, processDGRoll } from "../../roll/roll.js";
 
@@ -48,6 +53,25 @@ export default function RollSheetMixin(Base) {
 
       const item = this.actor.items.get(target.dataset.iid);
       const rollDataset = { ...target.dataset };
+
+      if (
+        rollDataset.rolltype === "weapon" &&
+        item?.type === "weapon" &&
+        game.settings?.get(DG.ID, "trackWeaponAmmo")
+      ) {
+        const ammoState = parseWeaponAmmoState(item);
+        if (ammoState.hasAmmo) {
+          if (ammoState.current <= 0) {
+            ui.notifications.warn(
+              game.i18n.format("DG.Combat.OutOfAmmoWarning", {
+                name: item.name,
+              }),
+            );
+            return;
+          }
+          await adjustWeaponAmmo(item, -1);
+        }
+      }
 
       if (rollDataset.rolltype === "damage-or-lethality") {
         const choice = await showDamageOrLethalityChoiceDialog({

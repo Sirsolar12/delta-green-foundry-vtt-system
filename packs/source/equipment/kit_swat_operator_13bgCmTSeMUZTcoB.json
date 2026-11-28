@@ -1,0 +1,31 @@
+{
+  "folder": "KtZWiisHmVFxQuHC",
+  "name": "Комплект: Боец спецназа / SWAT / HRT (стр. 86)",
+  "type": "gear",
+  "_id": "13bgCmTSeMUZTcoB",
+  "img": "systems/deltagreen/assets/icons/tactical-body-armor.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Штурмовой комплект тактической группы (стр. 86):</strong></p><ul><li>Карабин (5,56 мм) с коллиматорным прицелом, тактическим фонарём, ЛЦУ и тактическим ремнём;</li><li>Средний пистолет в набедренной кобуре;</li><li>Тактический бронежилет с керамическими плитами и кевларовый шлем (Броня 5+);</li><li>Светошумовые гранаты M84 (×2), дымовая или газовая граната CS, пластиковые стяжки-наручники;</li><li>Гарнитура защищённой тактической радиосвязи, противогаз, очки ночного видения (ПНВ), индивидуальная аптечка IFAK и инструмент взлома дверей.</li></ul>",
+    "equipped": true,
+    "expense": "Major"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 200,
+  "_key": "!items!13bgCmTSeMUZTcoB"
+}

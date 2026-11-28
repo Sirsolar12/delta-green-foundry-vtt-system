@@ -1,0 +1,40 @@
+{
+  "folder": "99ru7TVS0SBb6iZt",
+  "name": "Подствольный / ручной 40-мм гранатомёт (M203 / M320 / ГП-25)",
+  "type": "weapon",
+  "_id": "i4dOGf1pRdVaxhjY",
+  "img": "systems/deltagreen/assets/icons/gun-stock.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Однозарядный 40-мм гранатомёт (осколочно-кумулятивные выстрелы M433 HEDP пробивают до 50 мм брони, ББ 5). Минимальная дистанция взведения взрывателя — 14–30 м (стр. 97–98).</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "150 м",
+    "damage": "",
+    "armorPiercing": 5,
+    "lethality": 15,
+    "killRadius": "10 м",
+    "ammo": "1",
+    "expense": "Major",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1300,
+  "_key": "!items!i4dOGf1pRdVaxhjY"
+}

@@ -1,0 +1,61 @@
+{
+  "folder": null,
+  "name": "Правила: Категории расходов и официальные реквизиции (стр. 82–85)",
+  "_id": "D3KsuW8Lux5GoEms",
+  "pages": [
+    {
+      "sort": 100000,
+      "name": "Правила: Категории расходов и официальные реквизиции (стр. 82–85)",
+      "type": "text",
+      "_id": "a2d19ju1aA7AtZOW",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<h2>Приобретение снаряжения за личный счёт и через ведомство</h2>\n   <p>В «Дельта Грин» не ведётся поштучный учёт долларов: любое приобретение относится к одной из пяти категорий расходов и разрешается проверкой <strong>Бюрократии</strong> (официальная заявка в ведомстве), <strong>Бухгалтерии</strong> или <strong>Криминологии</strong> (чёрный рынок).</p>\n   <table>\n     <thead>\n       <tr><th>Категория расхода</th><th>Ориентир цены</th><th>За личный счёт</th><th>Официальная реквизиция (Бюрократия)</th></tr>\n     </thead>\n     <tbody>\n       <tr><td><strong>Повседневный (Incidental)</strong></td><td>До ~150 $</td><td>Без проверки</td><td>Автоматически</td></tr>\n       <tr><td><strong>Стандартный (Standard)</strong></td><td>Несколько сотен $</td><td>Автоматически в пределах разумного</td><td>Обычная проверка <strong>Бюрократии</strong> (или автоуспех, если предмет входит в штатный профиль службы)</td></tr>\n       <tr><td><strong>Необычный (Unusual)</strong></td><td>От 1 000 $ до 5 000 $</td><td>Требует продажи активов / снижения Связи на 1</td><td>Проверка <strong>Бюрократии</strong>; при провале привлекает внимание руководства</td></tr>\n       <tr><td><strong>Крупный (Major)</strong></td><td>Десятки тысяч $</td><td>Снижение 1 Связи на <strong>1d4</strong> (кредиты, залог имущества)</td><td>Проверка <strong>Бюрократии −20%</strong>; предмет под строгой отчётностью, возможна служебная проверка</td></tr>\n       <tr><td><strong>Чрезвычайный (Extreme)</strong></td><td>Сотни тысяч $ и выше</td><td>Недоступен частному лицу (или разрушает Связь на 1d4+ и грозит тюрьмой)</td><td>Проверка <strong>Бюрократии −40%</strong> и убедительное оперативное обоснование; гарантированный аудит после операции</td></tr>\n     </tbody>\n   </table>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!journal.pages!D3KsuW8Lux5GoEms.a2d19ju1aA7AtZOW"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 400,
+  "_key": "!journal!D3KsuW8Lux5GoEms"
+}

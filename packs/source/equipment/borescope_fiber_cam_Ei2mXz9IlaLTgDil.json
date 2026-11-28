@@ -1,0 +1,31 @@
+{
+  "folder": "dAqrpxRWaYx4GZ3X",
+  "name": "Тактический гибкий видеоэндоскоп (досмотр под дверью)",
+  "type": "gear",
+  "_id": "Ei2mXz9IlaLTgDil",
+  "img": "systems/deltagreen/assets/icons/wire-coil.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Тонкий оптоволоконный зонд с ИК-подсветкой, просовываемый в замочную скважину, вентиляцию или щель под дверью для бесшумного осмотра помещения перед штурмом (стр. 101–102).</p>",
+    "equipped": true,
+    "expense": "Standard"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2900,
+  "_key": "!items!Ei2mXz9IlaLTgDil"
+}

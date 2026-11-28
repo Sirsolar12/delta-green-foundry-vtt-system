@@ -1,0 +1,56 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "ЦРУ — Директорат анализа (Аналитик Лэнгли)",
+  "type": "profession",
+  "_id": "KEI2B61tctGhcCYn",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Центральное разведывательное управление (CIA)</p><p>Профильные аналитики штаб-квартиры ЦРУ в Лэнгли, сводящие воедино спутниковые снимки, перехваты АНБ и донесения агентуры в стратегические доклады вплоть до ежедневного брифинга Президента.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Антропология, Агентурная разведка, Радиоэлектронная разведка, История.</p><p><strong>Служебное снаряжение и допуск:</strong> Допуск к межведомственным базам Разведывательного сообщества США.</p><p><em>См. стр. 152 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "anthropology": 40,
+      "bureaucracy": 50,
+      "computer_science": 40,
+      "criminology": 40,
+      "history": 40,
+      "humint": 50,
+      "sigint": 40,
+      "typed:ForeignLanguage:yMmcHCyY": 50,
+      "typed:ForeignLanguage:g7lf0kn9": 50,
+      "typed:ForeignLanguage:jw3S0Ddu": 40
+    },
+    "automaticSkillMeta": {
+      "typed:ForeignLanguage:yMmcHCyY": {
+        "chooseOne": true
+      },
+      "typed:ForeignLanguage:g7lf0kn9": {
+        "chooseOne": true
+      },
+      "typed:ForeignLanguage:jw3S0Ddu": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3600,
+  "_key": "!items!KEI2B61tctGhcCYn"
+}

@@ -1,0 +1,40 @@
+{
+  "folder": "O5tpTxfMSMv4vvtd",
+  "name": "Токсин: Сильнодействующее снотворное / Кетамин / Фентанил",
+  "type": "weapon",
+  "_id": "3v2apkCi9DtSXiwo",
+  "img": "systems/deltagreen/assets/icons/ppe.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Применяется для негласного захвата языка (шприц-тюбик требует попадания в <strong>Рукопашном бою</strong> и игнорирует мягкие жилеты при уколе в шею/бедро). Цель проходит проверку <strong>ВЫН×5 (−20%)</strong> или теряет сознание на 1d6×10 минут; при передозировке опиоидами возможна остановка дыхания (<strong>Смертельность 10%</strong>, антидот — налоксон).</p>",
+    "skill": "unarmed_combat",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "Шприц / аэрозоль",
+    "damage": "1d6 (или потеря сознания)",
+    "armorPiercing": 10,
+    "lethality": 10,
+    "killRadius": "Скорость: 1–3 хода",
+    "ammo": "",
+    "expense": "Unusual",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 400,
+  "_key": "!items!3v2apkCi9DtSXiwo"
+}

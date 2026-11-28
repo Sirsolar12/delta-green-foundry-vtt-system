@@ -14,9 +14,28 @@
 
             <li class="item flexrow item-header">
                 <div class="item-name">{{localize 'DG.Mental.Motivations'}}</div>
-                <div class="item-name">{{localize 'DG.Mental.Disorders'}}</div>
+                <div class="item-name">
+                    {{localize 'DG.Mental.Disorders'}}
+                    <a data-action="browsePack"
+                       data-pack-type="disorders"
+                       title="{{localize 'DG.Mental.BrowseDisordersTooltip'}}">
+                        <i class="fas fa-search"></i>
+                    </a>
+                </div>
                 <div class="item-name acute-episode-col">{{localize 'DG.ItemWindow.Motivations.AcuteEpisode'}}</div>
                 <div class="item-controls">
+                    <a class="item-control action-pill"
+                       data-action="repressInsanity"
+                       title="{{localize 'DG.Mental.RepressInsanityHint'}}">
+                        <i class="fas fa-hand-fist"></i>
+                        {{localize 'DG.Mental.RepressInsanityShort'}}
+                    </a>
+                    <a class="item-control action-pill"
+                       data-action="openHomePursuit"
+                       title="{{localize 'DG.Home.DialogHint'}}">
+                        <i class="fas fa-house"></i>
+                        {{localize 'DG.Home.ButtonLabel'}}
+                    </a>
                     <a class="item-control action-pill"
                        data-action="itemAction"
                        data-action-type="create"
@@ -37,7 +56,12 @@
                         </span>
 
                         <span class="item-name">
-                            {{#if item.system.crossedOut }}{{dgDisorderLabel item.system.disorder}}{{/if}}
+                            {{#if item.system.crossedOut }}
+                                {{dgDisorderLabel item.system.disorder}}
+                                {{#if item.system.disorderCured}}
+                                    <span class="dg-disorder-cured-tag">({{localize 'DG.ItemWindow.Motivations.DisorderHasBeenCured'}})</span>
+                                {{/if}}
+                            {{/if}}
                         </span>
 
                         <span class="acute-episode-col">

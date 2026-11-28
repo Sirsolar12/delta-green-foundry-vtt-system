@@ -1,0 +1,40 @@
+{
+  "folder": "QYiSqOB1ZEyb443P",
+  "name": "Биоугроза: Вирусная геморрагическая лихорадка (Эбола / Марбург)",
+  "type": "weapon",
+  "_id": "IGGyZOpz0qrcdTLG",
+  "img": "systems/deltagreen/assets/icons/hazmat-suit.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Патоген уровня биозащиты BSL-4 (стр. 60–61, 130):</strong> передаётся через кровь и биологические жидкости (проверка <strong>ВЫН×5</strong>). Вызывает тяжёлую лихорадку, внутренние кровотечения и шок (потеря <strong>0/1d4 РАСС</strong> от беспомощности у заболевшего агента). Требует изолирующего скафандра положительного давления при работе с очагом.</p>",
+    "skill": "custom",
+    "skillModifier": 0,
+    "customSkillTarget": 100,
+    "range": "Контакт с биожидкостями",
+    "damage": "2d6 ОЗ / сутки",
+    "armorPiercing": 20,
+    "lethality": 30,
+    "killRadius": "Инкубация: 2–10 суток",
+    "ammo": "",
+    "expense": "NA",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 700,
+  "_key": "!items!IGGyZOpz0qrcdTLG"
+}

@@ -1,0 +1,31 @@
+{
+  "folder": "01zdrrlh3hxgj0nX",
+  "name": "Разведывательный квадрокоптер с тепловизором",
+  "type": "gear",
+  "_id": "aZvhwaXmjMhn54Sg",
+  "img": "systems/deltagreen/assets/icons/drone.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Компактный складной беспилотник (управляется навыком <strong>Пилотирование (Дрон)</strong> или <strong>ЛВК×5</strong> в простых условиях): дальность связи до 5 км, время полёта 35 минут, стабилизированная дневная и ИК-камера 4K (стр. 99, 101).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2500,
+  "_key": "!items!aZvhwaXmjMhn54Sg"
+}

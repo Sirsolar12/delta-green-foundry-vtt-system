@@ -1,0 +1,90 @@
+{
+  "folder": "cgUqfeDdpb3cMdf6",
+  "name": "Бронированный внедорожник / Инкассаторский броневик (B6)",
+  "type": "vehicle",
+  "_id": "6vQX7cxZq33NwcJ0",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "description": "<p>Спецавтомобиль Службы дипломатической безопасности (DSS), ЦРУ или группы SWAT с бронекапсулой, усиленной подвеской и шинами Run-Flat, выдерживающий обстрел из автоматов (стр. 99, 156).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>41%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "Скрытое капсульное бронирование и пулестойкие стёкла",
+    "health": {
+      "value": 35,
+      "min": 0,
+      "max": 35
+    },
+    "speed": "Средняя",
+    "expense": "Extreme",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Бронированный внедорожник / Инкассаторский броневик (B6)",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 6,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "W6BaMiuO43tgKua5",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!6vQX7cxZq33NwcJ0.W6BaMiuO43tgKua5"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 400,
+  "_key": "!actors!6vQX7cxZq33NwcJ0"
+}

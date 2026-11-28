@@ -1,0 +1,49 @@
+{
+  "folder": "01vANS2YH1AEZvXc",
+  "name": "SOCOM — 160-й авиаполк спецопераций («Ночные сталкеры»)",
+  "type": "profession",
+  "_id": "ICV1995BAgPx33bb",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Командование спецопераций США (160th SOAR)</p><p>Лучшие вертолётчики специальных операций в мире: ночные полёты на предельно малой высоте в любых метеоусловиях для тайной заброски и эвакуации групп JSOC и ЦРУ.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бдительность, Пилотирование, Выживание, Скрытность.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект спецназа, панорамные авиационные ПНВ, бортовые руководства и ремкомплекты вертолётной техники.</p><p><em>См. стр. 144 «Справочника агента».</em></p>",
+    "bonds": 1,
+    "automaticSkills": {
+      "alertness": 60,
+      "athletics": 50,
+      "Military Science (Воздушная)": 60,
+      "Military Science (Сухопутная)": 20,
+      "navigate": 60,
+      "Science (Метеорология)": 50,
+      "firearms": 40,
+      "Pilot (Вертолёт)": 60,
+      "swim": 50,
+      "Craft (Механика)": 40,
+      "Craft (Электрика)": 40,
+      "heavy_weapons": 50,
+      "survival": 50
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2800,
+  "_key": "!items!ICV1995BAgPx33bb"
+}

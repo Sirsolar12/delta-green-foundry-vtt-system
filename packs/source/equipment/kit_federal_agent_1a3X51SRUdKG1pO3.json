@@ -1,0 +1,31 @@
+{
+  "folder": "KtZWiisHmVFxQuHC",
+  "name": "Комплект: Федеральный агент (стр. 86)",
+  "type": "gear",
+  "_id": "1a3X51SRUdKG1pO3",
+  "img": "systems/deltagreen/assets/icons/papers.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Стандартная служебная выкладка федерального агента (стр. 86 «Справочника агента»):</strong></p><ul><li>Жетон и служебное удостоверение ведомства;</li><li>Средний пистолет с кобурой и запасными магазинами;</li><li>Лёгкий кевларовый жилет скрытого ношения (Броня 3);</li><li>Стальные наручники и тактический фонарь;</li><li>Зашифрованная служебная рация и смартфон;</li><li>Полевой набор для сбора улик и латексные перчатки;</li><li>В багажнике служебного автомобиля: карабин (AR-15/M4) или помповый дробовик, аптечка первой помощи и светоотражающая куртка ведомства.</li></ul>",
+    "equipped": true,
+    "expense": "Standard"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 100,
+  "_key": "!items!1a3X51SRUdKG1pO3"
+}

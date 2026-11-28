@@ -1,0 +1,130 @@
+{
+  "folder": "2iM64SmMQdaTLnAn",
+  "name": "Противоминный бронеавтомобиль MRAP (Oshkosh M-ATV / BearCat)",
+  "type": "vehicle",
+  "_id": "SnYsy5G6GQ71fV5D",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "description": "<p>Тяжёлая колёсная бронемашина армейского спецназа, ФБР HRT и команд разминирования с противоминным корпусом (стр. 99).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>58%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "V-образное днище для защиты от мин и фугасов",
+    "health": {
+      "value": 50,
+      "min": 0,
+      "max": 50
+    },
+    "speed": "Средняя",
+    "expense": "Extreme",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Противоминный бронеавтомобиль MRAP (Oshkosh M-ATV / BearCat)",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 8,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "3LZzKIjpnj4m9oDx",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!SnYsy5G6GQ71fV5D.3LZzKIjpnj4m9oDx"
+    },
+    {
+      "name": "Автоматический гранатомёт Mk 19 (40 мм)",
+      "type": "weapon",
+      "img": "systems/deltagreen/assets/icons/autocannon.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 1,
+      "flags": {},
+      "system": {
+        "name": "",
+        "description": "<p>Дистанционно управляемый боевой модуль CROWS с 40-мм гранатомётом.</p>",
+        "skill": "heavy_weapons",
+        "skillModifier": 0,
+        "customSkillTarget": 50,
+        "range": "500 м",
+        "damage": "",
+        "armorPiercing": 5,
+        "lethality": 20,
+        "killRadius": "10 м",
+        "ammo": "48",
+        "expense": "NA",
+        "equipped": true
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "953uMW2QukrJw9An",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!SnYsy5G6GQ71fV5D.953uMW2QukrJw9An"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 700,
+  "_key": "!actors!SnYsy5G6GQ71fV5D"
+}

@@ -1,0 +1,33 @@
+{
+  "folder": "rye6ril2h9sjMxHv",
+  "name": "Утраченная мотивация (Лигирофобия)",
+  "type": "motivation",
+  "_id": "7JNEPaB17JG23MSj",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Лигирофобия (боязнь громких звуков / «контузия»)",
+    "description": "<p><strong>Источник:</strong> Насилие (стр. 70).</p><p>Рёв взрывов, грохот очередей или внезапный громкий хлопок вызывают панический ужас. При провале проверки ОР в присутствии громких звуков агент впадает в состояние, аналогичное временному помешательству (<strong>«Беги»</strong> или <strong>«Замри»</strong>), либо получает −20% ко всем действиям.</p>",
+    "disorder": "ligyrophobia",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 400,
+  "_key": "!items!7JNEPaB17JG23MSj"
+}

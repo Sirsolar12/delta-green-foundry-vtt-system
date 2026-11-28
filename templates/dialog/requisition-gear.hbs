@@ -1,0 +1,74 @@
+<div class="dg-dialog-content">
+    <p class="notes">{{localize "DG.Requisition.DialogHint"}}</p>
+
+    <div class="form-group">
+        <label>{{localize "DG.Requisition.ItemNameLabel"}}</label>
+        <input type="text"
+               name="itemName"
+               value="{{itemName}}"
+               placeholder="{{localize 'DG.Requisition.ItemNamePlaceholder'}}" />
+    </div>
+
+    <div class="form-group">
+        <label>{{localize "DG.Requisition.ChannelLabel"}}</label>
+        <select name="channel">
+            <option value="official">{{localize "DG.Requisition.Channels.Official"}}</option>
+            <option value="personal_funds">{{localize "DG.Requisition.Channels.PersonalFunds"}}</option>
+            <option value="favor">{{localize "DG.Requisition.Channels.Favor"}}</option>
+            <option value="black_market">{{localize "DG.Requisition.Channels.BlackMarket"}}</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>{{localize "DG.Gear.Expense"}}</label>
+        <select name="expense">
+            <option value="incidental" {{#if_eq defaultExpense "incidental"}}selected{{/if_eq}}>{{localize "DG.Gear.Expense.Incidental"}}</option>
+            <option value="standard" {{#if_eq defaultExpense "standard"}}selected{{/if_eq}}>{{localize "DG.Gear.Expense.Standard"}}</option>
+            <option value="unusual" {{#if_eq defaultExpense "unusual"}}selected{{/if_eq}}>{{localize "DG.Gear.Expense.Unusual"}}</option>
+            <option value="major" {{#if_eq defaultExpense "major"}}selected{{/if_eq}}>{{localize "DG.Gear.Expense.Major"}} (−20%)</option>
+            <option value="extreme" {{#if_eq defaultExpense "extreme"}}selected{{/if_eq}}>{{localize "DG.Gear.Expense.Extreme"}} (−40%)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>{{localize "DG.Requisition.PriorityLabel"}}</label>
+        <select name="priority">
+            <option value="low">{{localize "DG.Requisition.Priority.Low"}} (−20%)</option>
+            <option value="normal" selected>{{localize "DG.Requisition.Priority.Normal"}} (0%)</option>
+            <option value="high">{{localize "DG.Requisition.Priority.High"}} (+20%)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>{{localize "DG.Requisition.SkillChoiceLabel"}}</label>
+        <select name="skillChoice">
+            <option value="bureaucracy">{{localize "DG.Skills.bureaucracy"}}</option>
+            <option value="military">{{localize "DG.TypeSkills.MilitaryScience"}}</option>
+        </select>
+    </div>
+
+    {{#if hasBonds}}
+        <div class="form-group">
+            <label>{{localize "DG.Home.SelectBondLabel"}}</label>
+            <select name="bondId">
+                {{#each bonds}}
+                    <option value="{{id}}">{{label}}</option>
+                {{/each}}
+            </select>
+        </div>
+    {{/if}}
+
+    <div class="form-group">
+        <label>
+            <input type="checkbox" name="isWealthy" />
+            {{localize "DG.Requisition.WealthyAgentLabel"}}
+        </label>
+    </div>
+
+    <div class="form-group">
+        <label>
+            <input type="checkbox" name="coverTracks" />
+            {{localize "DG.Requisition.CoverTracksLabel"}}
+        </label>
+    </div>
+</div>

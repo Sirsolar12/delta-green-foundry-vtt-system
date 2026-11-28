@@ -1,0 +1,33 @@
+{
+  "folder": "rye6ril2h9sjMxHv",
+  "name": "Утраченная мотивация (Тотемический предмет)",
+  "type": "motivation",
+  "_id": "Zj3K01UNnSDzDO2J",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Тотемический невроз навязчивости",
+    "description": "<p><strong>Источник:</strong> Насилие (стр. 71).</p><p>Агент зацикливается на конкретном предмете, бывшем при нём в момент травмы (табельный пистолет, жетон, зажигалка, бронежилет), приписывая ему своё «спасение». Если предмет отнят, утерян или оставлен, агент охвачен паникой и получает штраф <strong>−20% (или проваливает проверки по решению Куратора)</strong>, пока не вернёт талисман.</p>",
+    "disorder": "totemicCompulsion",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 800,
+  "_key": "!items!Zj3K01UNnSDzDO2J"
+}

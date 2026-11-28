@@ -26,4 +26,20 @@
     </div>
     <h4 class="dice-total">{{lowResult}} / {{highResult}}</h4>
   </div>
+
+  <div class="dg-damage-apply-actions">
+    <button type="button"
+            data-action="apply-san-loss"
+            data-san-loss="{{lowResult}}"
+            data-actor-uuid="{{actorUuid}}">
+      <i class="fas fa-brain"></i> {{localize 'DG.Mental.ApplyLowSanLoss'}} (−{{lowResult}})
+    </button>
+    <button type="button"
+            class="dg-damage-apply-actions__override"
+            data-action="apply-san-loss"
+            data-san-loss="{{highResult}}"
+            data-actor-uuid="{{actorUuid}}">
+      <i class="fas fa-skull"></i> {{localize 'DG.Mental.ApplyHighSanLoss'}} (−{{highResult}})
+    </button>
+  </div>
 </div>

@@ -1,4 +1,20 @@
 <div class="dice-roll" data-action="expandRoll">
+  {{#if hasTargets}}
+    <div class="dg-target-strip">
+      <span class="dg-target-strip__label"><i class="fas fa-crosshairs"></i> {{localize 'DG.Combat.TargetsLabel'}}:</span>
+      {{#each targetPreviews as |t|}}
+        <span class="dg-target-chip">
+          <span class="dg-target-chip__name">{{t.name}}</span>
+          {{#if t.isLethalSuccess}}
+            <span class="dg-target-chip__lethal">→ 0 {{localize 'DG.Attributes.HP'}}!</span>
+          {{else}}
+            <span class="dg-target-chip__net">→ −{{t.netDamage}} {{localize 'DG.Attributes.HP'}}</span>
+          {{/if}}
+        </span>
+      {{/each}}
+    </div>
+  {{/if}}
+
   <div class="dice-result">
     <div style="{{styleOverride}}" class="dice-formula">{{resultString}}</div>
     <div class="dice-tooltip">
@@ -14,7 +30,7 @@
             </ol>
             <hr>
             <header class="part-header flexrow">
-              <span class="part-formula">2d10 (d10 + d10)</span>
+              <span class="part-formula">2d10{{#if isCriticalAttack}} × 2{{/if}}</span>
               <span class="part-total">{{nonLethalTotal}}</span>
             </header>
             <ol class="dice-rolls">
@@ -26,5 +42,28 @@
       </div>
     </div>
     <h4 class="dice-total">{{total}} ({{nonLethalTotal}} {{damageLabel}})</h4>
+  </div>
+
+  <div class="dg-damage-apply-actions">
+    {{#if hasTargets}}
+      <button type="button" data-action="apply-damage-to-target">
+        <i class="fas fa-skull-crossbones"></i> {{localize 'DG.Combat.ApplyDamageToTarget'}}
+      </button>
+    {{/if}}
+    <button type="button"
+            class="dg-damage-apply-actions__override"
+            data-action="apply-damage-to-selected"
+            title="{{localize 'DG.Combat.ApplyDamageToSelectedTooltip'}}">
+      <i class="fas fa-bullseye"></i> {{localize 'DG.Combat.ApplyDamageToSelected'}}
+    </button>
+    {{#if blastRadiusMeters}}
+      <button type="button"
+              class="dg-damage-apply-actions__override"
+              data-action="place-blast-template"
+              data-radius="{{blastRadiusMeters}}"
+              data-weapon-name="{{weaponName}}">
+        <i class="fas fa-explosion"></i> {{localize 'DG.Combat.PlaceBlastTemplate'}} ({{blastRadiusMeters}} м)
+      </button>
+    {{/if}}
   </div>
 </div>

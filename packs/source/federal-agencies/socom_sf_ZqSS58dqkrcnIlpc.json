@@ -1,0 +1,55 @@
+{
+  "folder": "01vANS2YH1AEZvXc",
+  "name": "SOCOM — 1-я группа спецназа Армии США («Зелёные береты»)",
+  "type": "profession",
+  "_id": "ZqSS58dqkrcnIlpc",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Командование спецопераций США (USASOC)</p><p>Мастера нетрадиционной войны, глубинной разведки, работы с местными партизанскими формированиями, поиска и захвата ключевых целей за рубежом.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Огнестрельное оружие, Подрывное дело, Убеждение, Радиоэлектронная разведка.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект спецназа.</p><p><em>См. стр. 143 «Справочника агента».</em></p>",
+    "bonds": 1,
+    "automaticSkills": {
+      "humint": 40,
+      "athletics": 60,
+      "alertness": 50,
+      "Military Science (Сухопутная)": 60,
+      "survival": 50,
+      "navigate": 50,
+      "firearms": 60,
+      "melee_weapons": 50,
+      "swim": 50,
+      "demolitions": 40,
+      "unarmed_combat": 60,
+      "stealth": 50,
+      "heavy_weapons": 50,
+      "persuade": 40,
+      "typed:ForeignLanguage:l4FbTTEp": 20
+    },
+    "automaticSkillMeta": {
+      "typed:ForeignLanguage:l4FbTTEp": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2600,
+  "_key": "!items!ZqSS58dqkrcnIlpc"
+}

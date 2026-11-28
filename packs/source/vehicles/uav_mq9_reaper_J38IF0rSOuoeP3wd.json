@@ -1,0 +1,130 @@
+{
+  "folder": "H9U3WoDX0vhCYjQq",
+  "name": "Разведывательно-ударный БПЛА (MQ-9 Reaper)",
+  "type": "vehicle",
+  "_id": "J38IF0rSOuoeP3wd",
+  "img": "systems/deltagreen/assets/icons/drone.svg",
+  "system": {
+    "description": "<p>Управляется по спутниковому каналу операторами 432-го крыла ВВС США или ЦРУ (навык <strong>Пилотирование (Дрон)</strong>). Оснащён мультиспектральной оптико-электронной станцией и лазерным целеуказателем с высоты до 15 км (стр. 99, 133).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>27%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "Высотный беспилотник дальнего действия (ВВС США / ЦРУ)",
+    "health": {
+      "value": 25,
+      "min": 0,
+      "max": 25
+    },
+    "speed": "Очень быстрая (до 24 часов в воздухе)",
+    "expense": "Extreme",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Разведывательно-ударный БПЛА (MQ-9 Reaper)",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/drone.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 2,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "aStmJmnprRCiUMK1",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!J38IF0rSOuoeP3wd.aStmJmnprRCiUMK1"
+    },
+    {
+      "name": "Управляемая ракета AGM-114 Hellfire",
+      "type": "weapon",
+      "img": "systems/deltagreen/assets/icons/rocket.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 1,
+      "flags": {},
+      "system": {
+        "name": "",
+        "description": "<p>Высокоточная ракета с лазерным наведением.</p>",
+        "skill": "artillery",
+        "skillModifier": 0,
+        "customSkillTarget": 50,
+        "range": "8000 м",
+        "damage": "",
+        "armorPiercing": 25,
+        "lethality": 55,
+        "killRadius": "15 м",
+        "ammo": "4",
+        "expense": "NA",
+        "equipped": true
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "lsB5qpaJyhF4GCVR",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!J38IF0rSOuoeP3wd.lsB5qpaJyhF4GCVR"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1500,
+  "_key": "!actors!J38IF0rSOuoeP3wd"
+}

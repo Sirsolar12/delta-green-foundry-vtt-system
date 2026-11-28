@@ -1,0 +1,61 @@
+{
+  "folder": null,
+  "name": "Сводная таблица защиты и укрытий в бою (стр. 58)",
+  "_id": "t6LlN5mABnASkWSV",
+  "pages": [
+    {
+      "sort": 100000,
+      "name": "Сводная таблица защиты и укрытий в бою (стр. 58)",
+      "type": "text",
+      "_id": "Xo6WD6pjTnm3R5gU",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "\n      <p>Броня и укрытия снижают урон обычных атак и нелетальный урон провалившихся проверок <strong>Смертельности</strong> (за вычетом показателя <strong>Бронебойности / ББ</strong> оружия). Нательные бронежилеты <em>не защищают</em> от успешного броска Смертельности, но капитальное физическое укрытие способно полностью поглотить удар или защитить от взрыва (стр. 58 «Справочника агента»).</p>\n      <table>\n        <thead>\n          <tr><th>Тип брони или укрытия</th><th>Защита (Броня)</th><th>Примечания (стр. 58)</th></tr>\n        </thead>\n        <tbody>\n          <tr><td>Плотная кожаная куртка / защитная экипировка</td><td>1</td><td>Только от тупого оружия и осколков на излёте</td></tr>\n          <tr><td>Кевларовый шлем</td><td>2</td><td>Складывается с жилетом при укрытии или по решению Куратора</td></tr>\n          <tr><td>Скрытый кевларовый жилет (Класс II / IIIA)</td><td>3</td><td>Можно носить незаметно под одеждой</td></tr>\n          <tr><td>Тактический бронежилет с бронеплитами</td><td>5</td><td>Очевиден окружающим; защищает от автоматных пуль</td></tr>\n          <tr><td>Костюм сапёра (EOD)</td><td>10 (взрыв) / 6 (пули)</td><td>Штраф −20% ко всем физическим действиям</td></tr>\n          <tr><td>Деревянная дверь, гипсокартон, кузов автомобиля</td><td>3</td><td>Легко прошивается винтовками и крупным калибром</td></tr>\n          <tr><td>Толстая деревянная стена, мешки с песком, кирпичная кладка</td><td>5–8</td><td>Защищает от стрелкового огня и мелких осколков</td></tr>\n          <tr><td>Блок двигателя авто, бетонная опора, стальная плита</td><td>10+</td><td>Надёжное укрытие в перестрелке</td></tr>\n        </tbody>\n      </table>\n    "
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!journal.pages!t6LlN5mABnASkWSV.Xo6WD6pjTnm3R5gU"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 100,
+  "_key": "!journal!t6LlN5mABnASkWSV"
+}

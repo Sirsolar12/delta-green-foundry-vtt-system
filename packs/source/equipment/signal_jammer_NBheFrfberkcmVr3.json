@@ -1,0 +1,31 @@
+{
+  "folder": "tz5S12JgZISUiM0x",
+  "name": "Постановщик радиопомех («Глушилка» GSM / Wi-Fi / GPS)",
+  "type": "gear",
+  "_id": "NBheFrfberkcmVr3",
+  "img": "systems/deltagreen/assets/icons/jammer.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Портативный генератор помех в кейсе или ранце: блокирует сотовую связь, GPS-трекеры, бытовые дроны и радиоуправляемые взрыватели СВУ в радиусе от 15 до 50 метров. Строго ограничен федеральным законодательством (стр. 100).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1300,
+  "_key": "!items!NBheFrfberkcmVr3"
+}

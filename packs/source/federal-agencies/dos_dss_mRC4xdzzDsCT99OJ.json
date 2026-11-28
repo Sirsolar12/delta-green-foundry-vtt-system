@@ -1,0 +1,54 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "Госдепартамент — Служба дипломатической безопасности (DSS)",
+  "type": "profession",
+  "_id": "mRC4xdzzDsCT99OJ",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Государственный департамент США (DOS)</p><p>Федеральные спецагенты Госдепартамента: охраняют дипломатов и посольства США за рубежом, ведут контртеррористические расследования, пресекают паспортно-визовое мошенничество и взаимодействуют с иностранной полицией.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бюрократия, Иностранный язык, Агентурная разведка, Огнестрельное оружие.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект федерального агента, дипломатический паспорт, защищённая связь посольств США.</p><p><em>См. стр. 156 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "alertness": 50,
+      "bureaucracy": 40,
+      "criminology": 50,
+      "drive": 50,
+      "firearms": 50,
+      "forensics": 30,
+      "humint": 60,
+      "law": 30,
+      "persuade": 50,
+      "search": 50,
+      "unarmed_combat": 60
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 1,
+      "bureaucracy": 60,
+      "computer_science": 50,
+      "typed:ForeignLanguage:lIc2RsVO": 50
+    },
+    "optionSkillMeta": {
+      "typed:ForeignLanguage:lIc2RsVO": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3700,
+  "_key": "!items!mRC4xdzzDsCT99OJ"
+}

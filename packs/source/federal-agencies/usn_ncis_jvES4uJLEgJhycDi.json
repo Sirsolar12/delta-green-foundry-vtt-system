@@ -1,0 +1,55 @@
+{
+  "folder": "6BCrzooWwYw0dgn1",
+  "name": "ВМС США — Служба уголовных расследований ВМС (NCIS)",
+  "type": "profession",
+  "_id": "jvES4uJLEgJhycDi",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Военно-морские силы США (USN)</p><p>Гражданские федеральные спецагенты и контрразведчики, расследующие тяжкие преступления, шпионаж и терроризм на кораблях и базах ВМС и Корпуса морской пехоты по всему миру.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Криминология, Убеждение, Агентурная разведка, Юриспруденция.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект федерального агента, допуск на военно-морские базы и корабли США.</p><p><em>См. стр. 135 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "alertness": 50,
+      "bureaucracy": 40,
+      "criminology": 50,
+      "drive": 50,
+      "firearms": 50,
+      "forensics": 30,
+      "humint": 60,
+      "law": 30,
+      "persuade": 50,
+      "search": 50,
+      "unarmed_combat": 60
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 1,
+      "accounting": 60,
+      "computer_science": 50,
+      "Military Science (Морская)": 50,
+      "typed:ForeignLanguage:0r7UHJ6d": 50
+    },
+    "optionSkillMeta": {
+      "typed:ForeignLanguage:0r7UHJ6d": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2100,
+  "_key": "!items!jvES4uJLEgJhycDi"
+}

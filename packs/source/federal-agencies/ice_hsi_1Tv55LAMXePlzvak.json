@@ -1,0 +1,54 @@
+{
+  "folder": "YBbObYCWyF7hGRNW",
+  "name": "ИТС (ICE) — Расследования внутренней безопасности (HSI)",
+  "type": "profession",
+  "_id": "1Tv55LAMXePlzvak",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Иммиграционно-таможенная служба США (DHS / ICE)</p><p>Второе по численности следственное ведомство США после ФБР: расследует контрабанду оружия, артефактов, биоматериалов, торговлю людьми, подделку документов и трансграничные сети.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бюрократия, Криминология, Криминалистика, Агентурная разведка.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект федерального агента, допуск к таможенным и пограничным базам данных TECS.</p><p><em>См. стр. 121 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "alertness": 50,
+      "bureaucracy": 40,
+      "criminology": 50,
+      "drive": 50,
+      "firearms": 50,
+      "forensics": 30,
+      "humint": 60,
+      "law": 30,
+      "persuade": 50,
+      "search": 50,
+      "unarmed_combat": 60
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 1,
+      "accounting": 60,
+      "computer_science": 50,
+      "typed:ForeignLanguage:3luErkCx": 50
+    },
+    "optionSkillMeta": {
+      "typed:ForeignLanguage:3luErkCx": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 800,
+  "_key": "!items!1Tv55LAMXePlzvak"
+}

@@ -1,0 +1,61 @@
+{
+  "folder": null,
+  "name": "Конспирация и полевая работа: Взлом, ордера, допрос, лечение без записи и зачистка улик (стр. 165–175)",
+  "_id": "8xNVShvXbZenIA2e",
+  "pages": [
+    {
+      "sort": 100000,
+      "name": "Конспирация и полевая работа: Взлом, ордера, допрос, лечение без записи и зачистка улик (стр. 165–175)",
+      "type": "text",
+      "_id": "YZfNUOfbeQbg3i7H",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<h2>Шпаргалка проверок полевой конспирации («Справочник агента», стр. 165–175)</h2>\n   <table>\n     <thead>\n       <tr><th>Полевая задача</th><th>Основной навык агента</th><th>Встречная проверка / риск</th></tr>\n     </thead>\n     <tbody>\n       <tr><td><strong>Придумать законный повод для ареста / ордера</strong></td><td>Юриспруденция</td><td>Юриспруденция судьи / защиты</td></tr>\n       <tr><td><strong>Нащупать рычаг давления на допрашиваемого</strong></td><td>Агентурная разведка (HUMINT)</td><td>Убеждение субъекта</td></tr>\n       <tr><td><strong>Разговорить субъекта на допросе</strong></td><td>Убеждение</td><td>Убеждение / ВОЛ×5</td></tr>\n       <tr><td><strong>Вскрыть замок / обойти сигнализацию («Чёрная сумка»)</strong></td><td>Ремесло (Слесарное дело / Электрика) + Скрытность</td><td>Бдительность охраны</td></tr>\n       <tr><td><strong>Скрыть следы взлома или подменить улику</strong></td><td>Криминалистика</td><td>Криминалистика следствия</td></tr>\n       <tr><td><strong>Подчистить электронные / бумажные архивы дела</strong></td><td>Бухгалтерия, Бюрократия, Информатика или Юриспруденция</td><td>Криминология / Аудит</td></tr>\n       <tr><td><strong>Найти подпольного врача / ветеринара без протокола</strong></td><td>Криминология (или Убеждение в приёмном покое)</td><td>Агентурная разведка / Бюрократия</td></tr>\n       <tr><td><strong>Уничтожить останки без криминалистических следов</strong></td><td>Криминалистика + Наука (Химия) / Тяжёлая техника</td><td>Поиск / Криминалистика</td></tr>\n     </tbody>\n   </table>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.3",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!journal.pages!8xNVShvXbZenIA2e.YZfNUOfbeQbg3i7H"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.3",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 900,
+  "_key": "!journal!8xNVShvXbZenIA2e"
+}

@@ -1,0 +1,48 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "EPA — Полевой инспектор и специалист экомониторинга",
+  "type": "profession",
+  "_id": "vKEmJxQ4PBiGh1uK",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Агентство по охране окружающей среды США (EPA)</p><p>Инженеры, химики и инспекторы аварийного реагирования EPA, имеющие законный повод проверить любую промзону, коллектор, шахту или заражённый участок.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Криминология, Криминалистика, Агентурная разведка, Убеждение.</p><p><strong>Служебное снаряжение и допуск:</strong> Газоанализаторы, фотоионизационный детектор, георадар, казённый ноутбук, ребризер и защитный костюм уровня B.</p><p><em>См. стр. 163 «Справочника агента».</em></p>",
+    "bonds": 4,
+    "automaticSkills": {
+      "alertness": 60,
+      "bureaucracy": 40,
+      "forensics": 40,
+      "Science (Химия)": 60,
+      "Science (Биология)": 50,
+      "search": 60,
+      "law": 40,
+      "typed:Science:RDS1l8Vk": 50
+    },
+    "automaticSkillMeta": {
+      "typed:Science:RDS1l8Vk": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 4200,
+  "_key": "!items!vKEmJxQ4PBiGh1uK"
+}

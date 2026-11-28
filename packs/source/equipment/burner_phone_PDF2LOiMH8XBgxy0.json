@@ -1,0 +1,31 @@
+{
+  "folder": "tz5S12JgZISUiM0x",
+  "name": "Одноразовый предоплаченный телефон («Бёрнер»)",
+  "type": "gear",
+  "_id": "PDF2LOiMH8XBgxy0",
+  "img": "systems/deltagreen/assets/icons/phone.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Дешёвый кнопочный телефон или смартфон, купленный за наличные без привязки к паспорту. Базовый инструмент ячеек «Дельта Грин» для связи между оперативниками и куратором; после операции аккумулятор извлекается, а аппарат уничтожается (стр. 100).</p>",
+    "equipped": true,
+    "expense": "Incidental"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 800,
+  "_key": "!items!PDF2LOiMH8XBgxy0"
+}

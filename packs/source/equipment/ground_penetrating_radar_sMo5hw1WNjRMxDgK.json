@@ -1,0 +1,31 @@
+{
+  "folder": "01zdrrlh3hxgj0nX",
+  "name": "Георадар (GPR) поиска подземных пустот и захоронений",
+  "type": "gear",
+  "_id": "sMo5hw1WNjRMxDgK",
+  "img": "systems/deltagreen/assets/icons/ground-penetrating-radar.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Спецоборудование ФБР, EPA и археологов: сканирует грунт, бетон и фундаменты на глубину до 10–15 метров, выявляя свежие могилы, замурованные комнаты, бункеры и тайники (стр. 101, 163).</p>",
+    "equipped": true,
+    "expense": "Major"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2400,
+  "_key": "!items!sMo5hw1WNjRMxDgK"
+}

@@ -1,0 +1,56 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "ЦРУ — Оперативный директорат (DO / Офицер разведки)",
+  "type": "profession",
+  "_id": "z2sw3IUR3MbuqRFz",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Центральное разведывательное управление (CIA)</p><p>Кадровые оперативники Национальной тайной службы ЦРУ: работают под дипломатическим или нелегальным прикрытием за рубежом, вербуют агентуру и ведут тайные операции.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бюрократия, Агентурная разведка, Убеждение, Радиоэлектронная разведка.</p><p><strong>Служебное снаряжение и допуск:</strong> Легенда прикрытия, средства тайниковой и спутниковой связи, доступ к закрытой отчётности резидентуры ЦРУ.</p><p><em>См. стр. 152 «Справочника агента».</em></p>",
+    "bonds": 2,
+    "automaticSkills": {
+      "alertness": 50,
+      "bureaucracy": 40,
+      "criminology": 50,
+      "disguise": 50,
+      "drive": 40,
+      "firearms": 40,
+      "humint": 60,
+      "persuade": 60,
+      "sigint": 40,
+      "stealth": 50,
+      "unarmed_combat": 50,
+      "typed:ForeignLanguage:opwVm7fB": 50,
+      "typed:ForeignLanguage:hvTHrAQE": 40
+    },
+    "automaticSkillMeta": {
+      "typed:ForeignLanguage:opwVm7fB": {
+        "chooseOne": true
+      },
+      "typed:ForeignLanguage:hvTHrAQE": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3300,
+  "_key": "!items!z2sw3IUR3MbuqRFz"
+}

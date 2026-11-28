@@ -1,0 +1,130 @@
+{
+  "folder": "H9U3WoDX0vhCYjQq",
+  "name": "Военно-транспортный вертолёт (UH-60 Black Hawk / HH-60G Pave Hawk)",
+  "type": "vehicle",
+  "_id": "hLG4Nj3j7fPnLubx",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "description": "<p>Основной вертолёт тактической переброски и боевого поиска и спасения Армии, ВВС (41-я эскадрилья) и 160-го авиаполка спецопераций «Ночные сталкеры» с бронированными креслами пилотов и системой отстрела тепловых ловушек (стр. 99, 132, 144).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>61%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "Многоцелевой тактический вертолёт спецопераций (экипаж 4 + до 11 бойцов)",
+    "health": {
+      "value": 55,
+      "min": 0,
+      "max": 55
+    },
+    "speed": "Очень быстрая",
+    "expense": "Extreme",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Военно-транспортный вертолёт (UH-60 Black Hawk / HH-60G Pave Hawk)",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 6,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "b1Ya0xnlaNH1hnX1",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!hLG4Nj3j7fPnLubx.b1Ya0xnlaNH1hnX1"
+    },
+    {
+      "name": "Бортовой шестиствольный пулемёт M134 Minigun (7,62 мм)",
+      "type": "weapon",
+      "img": "systems/deltagreen/assets/icons/minigun.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 1,
+      "flags": {},
+      "system": {
+        "name": "",
+        "description": "<p>Скорострельный пулемёт бортстрелка в боковом проёме кабины.</p>",
+        "skill": "heavy_weapons",
+        "skillModifier": 0,
+        "customSkillTarget": 50,
+        "range": "300 м",
+        "damage": "",
+        "armorPiercing": 5,
+        "lethality": 30,
+        "killRadius": "3 м",
+        "ammo": "2000",
+        "expense": "NA",
+        "equipped": true
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "JALTv3F5hhbKG49I",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!hLG4Nj3j7fPnLubx.JALTv3F5hhbKG49I"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1300,
+  "_key": "!actors!hLG4Nj3j7fPnLubx"
+}

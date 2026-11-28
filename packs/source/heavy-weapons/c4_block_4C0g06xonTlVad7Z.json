@@ -1,0 +1,40 @@
+{
+  "folder": "Ad8eNcYA00iL0T4K",
+  "name": "Брикет пластита C4 (M112, 0,57 кг)",
+  "type": "weapon",
+  "_id": "4C0g06xonTlVad7Z",
+  "img": "systems/deltagreen/assets/icons/c4.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Армейское пластичное взрывчатое вещество (RDX): не детонирует от удара или огня, требует электродетонатора или капсюля-детонатора и навыка <strong>Подрывное дело</strong>. Идеально для направленного сноса конструкций и перебивания опор (стр. 97).</p>",
+    "skill": "demolitions",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "Установка / радиоподрыв",
+    "damage": "",
+    "armorPiercing": 10,
+    "lethality": 30,
+    "killRadius": "10 м",
+    "ammo": "1",
+    "expense": "Unusual",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 900,
+  "_key": "!items!4C0g06xonTlVad7Z"
+}

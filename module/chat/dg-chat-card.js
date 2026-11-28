@@ -50,7 +50,10 @@ export function getDGSpeaker({
 } = {}) {
   const tokenDoc = resolveDGTokenDocument(token, scene);
   const sceneDoc = scene ?? tokenDoc?.parent ?? canvas.scene ?? null;
-  const alias = tokenDoc?.name ?? actor?.name;
+  const activeCoverAlias = String(
+    actor?.system?.biography?.activeAlias ?? "",
+  ).trim();
+  const alias = tokenDoc?.name ?? (activeCoverAlias || actor?.name);
 
   return ChatMessage.getSpeaker({
     actor,
@@ -176,6 +179,8 @@ export function enrichDGChatCardMessage(message, element) {
 
   card.classList.remove("program-style", "cowboy-style", "outlaw-style");
   card.classList.add(getCharacterSheetThemeClass());
+  card.classList.toggle("dg-viewer-is-gm", Boolean(game.user?.isGM));
+  card.classList.toggle("dg-viewer-is-player", !game.user?.isGM);
 
   const foundryHeader = element.querySelector(".message-header");
   const header = card.querySelector(".dg-chat-card__header");
@@ -219,13 +224,30 @@ export function enrichDGChatCardMessage(message, element) {
 
   const applyDamage = card.querySelector(".dg-result-actions");
   if (applyDamage) {
-    applyDamage.querySelectorAll("[data-action]").forEach((damageButton) => {
-      damageButton.addEventListener("click", async () => {
-        const item = await foundry.utils.fromUuid(damageButton.dataset.itemId);
-        const lethal = damageButton.dataset.action === "roll-lethality";
-        item.roll({ lethal });
+    applyDamage
+      .querySelectorAll(
+        '[data-action="roll-damage"], [data-action="roll-lethality"]',
+      )
+      .forEach((damageButton) => {
+        if (damageButton.dataset.dgListenerBound === "true") return;
+        damageButton.dataset.dgListenerBound = "true";
+        damageButton.addEventListener("click", async (event) => {
+          const attackCtx = message.getFlag(DG.ID, "attackContext") ?? {};
+          const itemUuid = damageButton.dataset.itemId || attackCtx.itemUuid;
+          const item = itemUuid ? await foundry.utils.fromUuid(itemUuid) : null;
+          if (!item) return;
+          const lethal = damageButton.dataset.action === "roll-lethality";
+          const critical =
+            damageButton.dataset.critical === "true" ||
+            Boolean(attackCtx.isCritical);
+          await item.roll({
+            lethal,
+            critical,
+            targets: attackCtx.targets ?? null,
+            event,
+          });
+        });
       });
-    });
   }
 
   const foundryMetadata = foundryHeader?.querySelector(".message-metadata");

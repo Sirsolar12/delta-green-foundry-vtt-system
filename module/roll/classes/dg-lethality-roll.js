@@ -1,5 +1,10 @@
 /** @internal Import roll subclasses only from ../roll.js. */
 /* eslint-disable import/prefer-default-export */
+import { parseKillRadiusMeters } from "../../combat/blast-template.js";
+import {
+  captureCurrentTargets,
+  computeLethalityOutcome,
+} from "../../combat/targeting.js";
 import { buildRollTargetDisplayHtml } from "../../utils/roll-target-tooltip.js";
 import { DGPercentileRoll } from "./dg-percentile-roll.js";
 
@@ -7,26 +12,34 @@ const { renderTemplate } = foundry.applications.handlebars;
 
 export class DGLethalityRoll extends DGPercentileRoll {
   /**
-   * See constructor for DGPercentileRoll. This theoretically could be done in the parent class'
-   * constructor, but since Lethality rolls needs its own class for custom methods anyway,
-   * we will set the target and localized key here.
-   *
    * @param {String} formula
    * @param {Object} data
    * @param {Object} options
    */
   constructor(formula, data, options) {
     super(formula, data, options);
-    this.target = options.item.system.lethality;
+    this.isCriticalAttack = Boolean(options?.critical);
+    this.baseLethality = Number(options?.item?.system?.lethality) || 0;
+    this.target = this.isCriticalAttack
+      ? Math.min(100, this.baseLethality * 2)
+      : this.baseLethality;
+    this.targets = options?.targets?.length
+      ? options.targets
+      : captureCurrentTargets();
     this.localizedKey = game.i18n.localize("DG.ItemWindow.Weapons.Lethality");
   }
 
   /**
-   * Prepares data for a chat message and then passes that data
-   * to a method that actually creates a ChatMessage.
-   *
-   * Lays out and styles message based on outcome of the roll.
-   *
+   * Effective Lethality rating after Critical doubling and manual dialog modifiers.
+   * @returns {number}
+   */
+  get effectiveLethalityTarget() {
+    const base = Number(this.target) || 0;
+    const manualModifier = Number(this.modifier) || 0;
+    return Math.max(0, base + manualModifier);
+  }
+
+  /**
    * Overrides `DGPercentileRoll.toChat()`
    *
    * @returns {Promise<ChatMessage>} - the created chat message.
@@ -35,7 +48,7 @@ export class DGLethalityRoll extends DGPercentileRoll {
   async toChat() {
     let resultString = "";
     let styleOverride = "";
-    if (this.total <= this.target) {
+    if (this.total <= this.effectiveLethalityTarget) {
       resultString = `${game.i18n.localize("DG.Roll.Lethal").toUpperCase()}`;
       styleOverride = "color: red";
     } else {
@@ -44,6 +57,31 @@ export class DGLethalityRoll extends DGPercentileRoll {
 
     const { nonLethalDamage } = this;
     const { rollLabel } = this.createChatHeader();
+    const armorPiercing = Number(this.item?.system?.armorPiercing) || 0;
+    const targets = this.targets ?? [];
+
+    const targetPreviews = targets.map((t) => {
+      const outcome = computeLethalityOutcome({
+        rollTotal: this.total,
+        baseLethality: this.baseLethality,
+        modifier: this.modifier,
+        isCritical: this.isCriticalAttack,
+        targetType: t.actorType,
+        targetArmor: t.armor,
+        armorPiercing,
+      });
+      return {
+        ...t,
+        effectiveArmor: outcome.effectiveArmor,
+        isLethalSuccess: outcome.isLethalSuccess,
+        isHugeTarget: outcome.isHugeTarget,
+        netDamage: outcome.netDamage,
+      };
+    });
+
+    const blastRadiusMeters = parseKillRadiusMeters(
+      this.item?.system?.killRadius,
+    );
 
     const html = await renderTemplate(
       "systems/deltagreen/templates/roll/lethality-roll.hbs",
@@ -54,11 +92,33 @@ export class DGLethalityRoll extends DGPercentileRoll {
         die1: nonLethalDamage.die1,
         die2: nonLethalDamage.die2,
         nonLethalTotal: nonLethalDamage.total,
+        isCriticalAttack: this.isCriticalAttack,
         damageLabel: game.i18n.localize("DG.Roll.Damage"),
+        weaponName: this.item?.name ?? "",
+        blastRadiusMeters,
+        targetPreviews,
+        hasTargets: targetPreviews.length > 0,
       },
     );
 
-    return this.toMessage({ content: html, rollLabel });
+    return this.toMessage({
+      flags: {
+        deltagreen: {
+          damagePayload: {
+            mode: "lethality",
+            rollTotal: this.total,
+            baseLethality: this.baseLethality,
+            modifier: Number(this.modifier) || 0,
+            isCritical: this.isCriticalAttack,
+            armorPiercing,
+            weaponName: this.item?.name ?? "",
+            targets,
+          },
+        },
+      },
+      content: html,
+      rollLabel,
+    });
   }
 
   /**
@@ -67,13 +127,18 @@ export class DGLethalityRoll extends DGPercentileRoll {
   createChatHeader() {
     const base = Number(this.target) || 0;
     const manualModifier = Number(this.modifier) || 0;
-    const effectiveTarget = base + manualModifier;
+    const effectiveTarget = this.effectiveLethalityTarget;
     const targetLine = buildRollTargetDisplayHtml({
       targetValue: `${effectiveTarget}%`,
       base,
       manualModifier,
       finalTarget: effectiveTarget,
     });
+    const critTag = this.isCriticalAttack
+      ? ` <span class="dg-crit-tag">[${game.i18n.localize(
+          "DG.Combat.CritMultiplierTag",
+        )}]</span>`
+      : "";
 
     const title = `${game.i18n.localize("DG.Roll.Rolling")} <b>${game.i18n
       .localize("DG.Roll.Lethality")
@@ -82,51 +147,33 @@ export class DGLethalityRoll extends DGPercentileRoll {
     )} <b>${this.item.name.toUpperCase()}</b>`;
 
     return {
-      rollLabel: `${title}: ${targetLine}`,
+      rollLabel: `${title}: ${targetLine}${critTag}`,
     };
   }
 
   /**
-   * Calculates the damage for when a lethality roll fails.
-   * If roll has not been evaluated, return null.
+   * Calculates the damage for when a lethality roll fails (doubled on critical attack, p. 57).
    *
-   * See full rules on page 57 of agent's handbook.
-   *
-   * Note, this getter does not actually care if the roll has failed.
-   *
-   * @returns {null|Object} - return data about the non-lethal damage.
+   * @returns {null|Object}
    */
   get nonLethalDamage() {
     if (!this.total) {
       return null;
     }
 
-    // Try to determine what the d100 result would be as if it was two d10's being rolled.
-    const totalString = this.total.toString();
-    const digits = totalString.length;
-    let die1;
-    let die2;
-    switch (digits) {
-      case 1:
-        // If one digit in the result, one die is a 10, and the other is the result.
-        [die1, die2] = [10, this.total];
-        break;
-      case 2:
-        // If two digits in the result, each die is the value of one of the digits. If one of those digits is 0, make it 10.
-        [die1, die2] = totalString
-          .split("")
-          .map((digit) => parseInt(digit))
-          .map((digit) => digit || 10);
-        break;
-      case 3:
-        // If three digits in the result (aka result === 100), each die is a 10.
-        [die1, die2] = [10, 10];
-        break;
-      default:
-        break;
-    }
+    const outcome = computeLethalityOutcome({
+      rollTotal: this.total,
+      baseLethality: this.baseLethality,
+      modifier: this.modifier,
+      isCritical: this.isCriticalAttack,
+    });
 
-    const total = die1 + die2;
-    return { die1, die2, total };
+    return {
+      die1: outcome.die1,
+      die2: outcome.die2,
+      rawTotal: outcome.rawSum,
+      total: outcome.nonLethalTotal,
+      isDoubled: this.isCriticalAttack,
+    };
   }
 }

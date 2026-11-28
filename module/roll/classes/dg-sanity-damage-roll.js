@@ -38,6 +38,7 @@ export class DGSanityDamageRoll extends DGRoll {
         highFaces: highDie.faces,
         lowResult,
         highResult,
+        actorUuid: this.actor?.uuid ?? "",
       },
     );
 

@@ -1,0 +1,40 @@
+{
+  "folder": "9iwQ1sXITH2Crgdz",
+  "name": "Угроза среды: Интенсивный пожар / Горящее топливо",
+  "type": "weapon",
+  "_id": "SFotAKsu5ZfhkP6Q",
+  "img": "systems/deltagreen/assets/icons/flamethrower.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Огонь и задымление (стр. 61):</strong> наносит <strong>1d10 ОЗ</strong> каждый боевой ход (или проверку <strong>Смертельности 15%</strong> в эпицентре взрыва паров топлива) и одновременно запускает правила <strong>удушья угарным газом</strong> без изолирующего дыхательного аппарата.</p>",
+    "skill": "custom",
+    "skillModifier": 0,
+    "customSkillTarget": 100,
+    "range": "В очаге пламени",
+    "damage": "1d10",
+    "armorPiercing": 10,
+    "lethality": 15,
+    "killRadius": "Очаг пожара",
+    "ammo": "",
+    "expense": "NA",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 900,
+  "_key": "!items!SFotAKsu5ZfhkP6Q"
+}

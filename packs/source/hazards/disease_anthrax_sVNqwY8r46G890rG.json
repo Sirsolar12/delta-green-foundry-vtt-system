@@ -1,0 +1,40 @@
+{
+  "folder": "QYiSqOB1ZEyb443P",
+  "name": "Биоугроза: Лёгочная сибирская язва (Bacillus anthracis)",
+  "type": "weapon",
+  "_id": "sVNqwY8r46G890rG",
+  "img": "systems/deltagreen/assets/icons/hazmat-suit.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Боевой биоагент категории A (стр. 60–61, 130, 160):</strong> заражение при провале <strong>ВЫН×5 (−20%)</strong> при вдыхании спор без респиратора/противогаза. После начала второй фазы — штраф −20% ко всем действиям и ежедневная проверка <strong>ВЫН×5 (−20%)</strong> (без раннего курса ципрофлоксацина/доксициклина летальность превышает 80%).</p>",
+    "skill": "custom",
+    "skillModifier": 0,
+    "customSkillTarget": 100,
+    "range": "Вдыхание спор",
+    "damage": "2d6 ОЗ / сутки",
+    "armorPiercing": 20,
+    "lethality": 25,
+    "killRadius": "Инкубация: 1–5 суток",
+    "ammo": "",
+    "expense": "NA",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 600,
+  "_key": "!items!sVNqwY8r46G890rG"
+}

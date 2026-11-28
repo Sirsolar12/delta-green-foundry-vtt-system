@@ -1,0 +1,40 @@
+{
+  "folder": "94SYLiF1YYDPnGwQ",
+  "name": "Полевая гаубица (155-мм M777 / 120-мм танковая пушка)",
+  "type": "weapon",
+  "_id": "k2zuUztW4MiQb8vY",
+  "img": "systems/deltagreen/assets/icons/artillery.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Тяжёлая буксируемая или самоходная артиллерия (стр. 98). Один осколочно-фугасный снаряд разрушает капитальное здание; корректируемый снаряд M982 Excalibur бьёт с точностью до 4 метров.</p>",
+    "skill": "artillery",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "24 км",
+    "damage": "",
+    "armorPiercing": 20,
+    "lethality": 50,
+    "killRadius": "50 м",
+    "ammo": "1",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2700,
+  "_key": "!items!k2zuUztW4MiQb8vY"
+}

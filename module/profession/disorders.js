@@ -1,5 +1,8 @@
-/** @typedef {typeof DISORDER_OPTIONS[number]["id"]} DisorderId */
+/** @typedef {typeof ALL_DISORDER_OPTIONS[number]["id"]} DisorderId */
 
+/**
+ * Unnatural disorders selectable during Damaged Veterans: "Things Man Was Not Meant to Know" (p. 38).
+ */
 export const DISORDER_OPTIONS = /** @type {const} */ ([
   {
     id: "amnesia",
@@ -36,9 +39,69 @@ export const DISORDER_OPTIONS = /** @type {const} */ ([
   },
 ]);
 
+/**
+ * Full canonical disorder catalog across Violence, Helplessness, Unnatural, and Permanent Insanity
+ * (Agent's Handbook pp. 70–73).
+ */
+export const ALL_DISORDER_OPTIONS = /** @type {const} */ ([
+  ...DISORDER_OPTIONS,
+  {
+    id: "addiction",
+    labelKey: "DG.Mental.DisorderCatalog.Addiction",
+  },
+  {
+    id: "intermittentExplosiveDisorder",
+    labelKey: "DG.Mental.DisorderCatalog.IntermittentExplosiveDisorder",
+  },
+  {
+    id: "ligyrophobia",
+    labelKey: "DG.Mental.DisorderCatalog.Ligyrophobia",
+  },
+  {
+    id: "ptsd",
+    labelKey: "DG.Mental.DisorderCatalog.PTSD",
+  },
+  {
+    id: "totemicCompulsion",
+    labelKey: "DG.Mental.DisorderCatalog.TotemicCompulsion",
+  },
+  {
+    id: "anxietyDisorder",
+    labelKey: "DG.Mental.DisorderCatalog.AnxietyDisorder",
+  },
+  {
+    id: "conversionDisorder",
+    labelKey: "DG.Mental.DisorderCatalog.ConversionDisorder",
+  },
+  {
+    id: "enclosureOrOpenSpacePhobia",
+    labelKey: "DG.Mental.DisorderCatalog.EnclosureOrOpenSpacePhobia",
+  },
+  {
+    id: "obsession",
+    labelKey: "DG.Mental.DisorderCatalog.Obsession",
+  },
+  {
+    id: "obsessiveCompulsiveDisorder",
+    labelKey: "DG.Mental.DisorderCatalog.ObsessiveCompulsiveDisorder",
+  },
+  {
+    id: "psychopathy",
+    labelKey: "DG.Mental.DisorderCatalog.Psychopathy",
+  },
+  {
+    id: "catatonia",
+    labelKey: "DG.Mental.DisorderCatalog.Catatonia",
+  },
+  {
+    id: "amentia",
+    labelKey: "DG.Mental.DisorderCatalog.Amentia",
+  },
+]);
+
 /** @type {Map<string, string>} */
 const LABEL_KEY_BY_ID = new Map(
-  DISORDER_OPTIONS.map((entry) => [entry.id, entry.labelKey]),
+  ALL_DISORDER_OPTIONS.map((entry) => [entry.id, entry.labelKey]),
 );
 
 /** Legacy English display strings from earlier builds. */
@@ -52,6 +115,16 @@ const LEGACY_LABEL_TO_ID = new Map([
   ["Megalomania", "megalomania"],
   ["Paranoia", "paranoia"],
   ["Sleep Disorder", "sleepDisorder"],
+  ["Addiction", "addiction"],
+  ["Intermittent Explosive Disorder", "intermittentExplosiveDisorder"],
+  ["Ligyrophobia", "ligyrophobia"],
+  ["PTSD", "ptsd"],
+  ["Totemic Compulsion", "totemicCompulsion"],
+  ["Anxiety Disorder", "anxietyDisorder"],
+  ["Conversion Disorder", "conversionDisorder"],
+  ["Enclosure/Open-Space Phobia", "enclosureOrOpenSpacePhobia"],
+  ["Obsession", "obsession"],
+  ["Obsessive-Compulsive Disorder", "obsessiveCompulsiveDisorder"],
 ]);
 
 /**

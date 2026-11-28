@@ -1,0 +1,40 @@
+{
+  "folder": "keBjLzj5mNXUPt5x",
+  "name": "Газовая граната CS (слезоточивый газ)",
+  "type": "weapon",
+  "_id": "PmbJw9lltzfiYu0r",
+  "img": "systems/deltagreen/assets/icons/tear-gas-grenade.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Образует плотное облако раздражающего аэрозоля CS радиусом 10 м. Цели без противогаза или ребризера получают штраф <strong>−40%</strong> ко всем проверкам из-за рези в глазах и удушливого кашля, пока находятся в облаке и ещё 15 минут после выхода (стр. 96).</p>",
+    "skill": "athletics",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "20 м",
+    "damage": "Слезоточивый газ (−40%)",
+    "armorPiercing": 0,
+    "lethality": 0,
+    "killRadius": "10 м",
+    "ammo": "1",
+    "expense": "Incidental",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300,
+  "_key": "!items!PmbJw9lltzfiYu0r"
+}

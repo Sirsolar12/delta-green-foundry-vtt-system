@@ -1,0 +1,31 @@
+{
+  "folder": "tz5S12JgZISUiM0x",
+  "name": "Легенда прикрытия и пакет документов («Чистая личность»)",
+  "type": "gear",
+  "_id": "k93euuf0z12kVNp9",
+  "img": "systems/deltagreen/assets/icons/envelope.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Поддельные или оперативные документы (водительские права штата, карта соцстрахования, кредитная карта, служебный бейдж). На уровне <em>Необычных</em> расходов выдерживают визуальную и базовую полицейскую проверку; на уровне <em>Крупных</em> расходов проведены по федеральным базам данных (стр. 85, 100).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1500,
+  "_key": "!items!k93euuf0z12kVNp9"
+}

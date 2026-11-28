@@ -9,21 +9,44 @@
         <li class="item flexrow item-header">
             <div class="item-image">
                 {{#if actor.system.settings.sorting.gearSortAlphabetical }}
-                    <a data-action="toggleItemSortMode" data-gear-type="gear">
+                    <a data-action="toggleItemSortMode"
+                       data-gear-type="gear"
+                       title="{{localize 'DG.Tooltip.SortAlphabetical'}}">
                         <i class="fa-solid fa-arrow-down-a-z"></i>
                     </a>
                 {{else}}
-                    <a data-action="toggleItemSortMode" data-gear-type="gear">
+                    <a data-action="toggleItemSortMode"
+                       data-gear-type="gear"
+                       title="{{localize 'DG.Tooltip.SortManual'}}">
                         <i class="fa-solid fa-arrow-down-short-wide"></i>
                     </a>
                 {{/if}}
             </div>
 
-            <div class="item-name items-list-name-col">{{localize 'DG.Gear.Name'}}</div>
+            <div class="item-name items-list-name-col">
+                {{localize 'DG.Gear.Name'}}
+                <a data-action="browsePack"
+                   data-pack-type="equipment"
+                   title="{{localize 'DG.Gear.SelectCompendium'}}">
+                    <i class="fas fa-search"></i>
+                </a>
+            </div>
 
             <span class="centered-item-property">{{localize 'DG.Gear.Equipped'}}</span>
 
             <div class="item-controls">
+                {{#if_eq actor.type 'agent'}}
+                    <a class="item-control action-pill"
+                       data-action="openStandardLoadout"
+                       title="{{localize 'DG.Loadouts.DialogHint'}}">
+                        <i class="fas fa-briefcase"></i> {{localize 'DG.Loadouts.ShortButton'}}
+                    </a>
+                    <a class="item-control action-pill"
+                       data-action="openRequisition"
+                       title="{{localize 'DG.Requisition.DialogHint'}}">
+                        <i class="fas fa-file-signature"></i> {{localize 'DG.Requisition.ShortButton'}}
+                    </a>
+                {{/if_eq}}
                 <a class="item-control action-pill"
                    data-action="itemAction"
                    data-action-type="create"

@@ -1,0 +1,53 @@
+{
+  "folder": "6BCrzooWwYw0dgn1",
+  "name": "ВМС США — Госпитальный корпус ВМС (Полевой медик)",
+  "type": "profession",
+  "_id": "Xj7xyKUtgfNwJGGz",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Военно-морские силы США / КМП США</p><p>Квалифицированные боевые медики флота, идущие в бой непосредственно в боевых порядках подразделений морской пехоты и спецназа.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Первая помощь, Медицина, Психотерапия, Хирургия.</p><p><strong>Служебное снаряжение и допуск:</strong> Полевая медицинская укладка экстренной травматологии и реанимации.</p><p><em>См. стр. 135 «Справочника агента».</em></p>",
+    "bonds": 2,
+    "automaticSkills": {
+      "humint": 40,
+      "athletics": 50,
+      "alertness": 50,
+      "bureaucracy": 40,
+      "survival": 50,
+      "medicine": 40,
+      "Science (Биология)": 40,
+      "firearms": 40,
+      "first_aid": 60,
+      "persuade": 50,
+      "pharmacy": 40
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 2,
+      "drive": 60,
+      "forensics": 40,
+      "navigate": 50,
+      "search": 60,
+      "psychotherapy": 50,
+      "Craft (Электрика)": 40
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2300,
+  "_key": "!items!Xj7xyKUtgfNwJGGz"
+}

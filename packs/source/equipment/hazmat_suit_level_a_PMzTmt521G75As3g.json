@@ -1,0 +1,31 @@
+{
+  "folder": "BulAuexW5MqNO9yK",
+  "name": "Изолирующий костюм био- и химзащиты (Уровень A / BSL-4)",
+  "type": "gear",
+  "_id": "PMzTmt521G75As3g",
+  "img": "systems/deltagreen/assets/icons/hazmat-suit.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Полностью герметичный защитный скафандр с замкнутым дыхательным аппаратом избыточного давления (запас воздуха 45–60 минут). Обеспечивает полную защиту от контакта с кислотами, токсичными парами, спорами и смертельными патогенами до тех пор, пока оболочка не пробита режущим или огнестрельным уроном (стр. 102, 130, 163).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3400,
+  "_key": "!items!PMzTmt521G75As3g"
+}

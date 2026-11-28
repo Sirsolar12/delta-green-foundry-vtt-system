@@ -1,0 +1,40 @@
+{
+  "folder": "94SYLiF1YYDPnGwQ",
+  "name": "Автоматическая пушка (25-мм M242 Bushmaster / 30-мм 2А42)",
+  "type": "weapon",
+  "_id": "KMg5VCDqPQr5hZho",
+  "img": "systems/deltagreen/assets/icons/autocannon.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Основное вооружение БМП M2 Bradley, БТР LAV-25 и ударных вертолётов AH-64 Apache (30-мм M230). Ведёт огонь бронебойно-подкалиберными и осколочно-фугасными снарядами (стр. 98).</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "2000 м",
+    "damage": "",
+    "armorPiercing": 15,
+    "lethality": 30,
+    "killRadius": "3 м",
+    "ammo": "200",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2600,
+  "_key": "!items!KMg5VCDqPQr5hZho"
+}

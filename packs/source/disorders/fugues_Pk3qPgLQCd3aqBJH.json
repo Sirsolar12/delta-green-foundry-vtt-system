@@ -1,0 +1,33 @@
+{
+  "folder": "GMJC8Np5lbU7ZYhL",
+  "name": "Утраченная мотивация (Фуги)",
+  "type": "motivation",
+  "_id": "Pk3qPgLQCd3aqBJH",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Фуги (диссоциативный ступор / блуждание)",
+    "description": "<p><strong>Источник:</strong> Сверхъестественное (стр. 72).</p><p>При сильном эмоциональном потрясении и провале проверки ОР агент впадает в безмолвный транс или бесцельно уходит прочь от происходящего, не реагируя на оклики, пока кризис не минует.</p>",
+    "disorder": "fugues",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1700,
+  "_key": "!items!Pk3qPgLQCd3aqBJH"
+}

@@ -1,0 +1,31 @@
+{
+  "folder": "KtZWiisHmVFxQuHC",
+  "name": "Комплект: «Стерильный» набор оперативника (CIA SAD / «Дельта Грин»)",
+  "type": "gear",
+  "_id": "kcPV3h7uT6aVF3FW",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Немаркированный комплект для нелегальных операций («Зелёный ящик» / SAD):</strong></p><ul><li>Оружие со спиленными или коммерческими номерами и глушителем;</li><li>Одноразовые предоплаченные телефоны («бёрнеры») и наличная валюта мелкими купюрами;</li><li>Комплект документов прикрытия (водительское удостоверение, банковские карты, пропуск);</li><li>Скрытый бронежилет, отмычки, перчатки без ворса и средства уничтожения биоследов / термитная шашка.</li></ul>",
+    "equipped": true,
+    "expense": "Major"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 400,
+  "_key": "!items!kcPV3h7uT6aVF3FW"
+}

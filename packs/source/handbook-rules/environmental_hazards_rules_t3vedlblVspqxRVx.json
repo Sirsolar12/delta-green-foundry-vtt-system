@@ -1,0 +1,61 @@
+{
+  "folder": null,
+  "name": "Правила: Падения, удушье, огонь, холод и радиация (стр. 61–62)",
+  "_id": "t3vedlblVspqxRVx",
+  "pages": [
+    {
+      "sort": 100000,
+      "name": "Правила: Падения, удушье, огонь, холод и радиация (стр. 61–62)",
+      "type": "text",
+      "_id": "Ln796NwuQbaXD9dW",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "\n      <ul>\n        <li><strong>Удушье, утопление и вакуум (стр. 61):</strong> без воздуха агент начинает задыхаться через <strong>ВЫН</strong> боевых ходов (при тяжёлой физической нагрузке или внезапном погружении без вдоха — через <strong>ВЫН÷2</strong> ходов). Затем каждый ход он проходит проверку <strong>ВЫН×5</strong> (каждый следующий ход со всё более тяжёлыми условиями или прямой потерей <strong>1d6 ОЗ в ход</strong> при провале) вплоть до потери сознания и смерти.</li>\n        <li><strong>Падение (стр. 61):</strong> короткое падение (2–3 м) наносит <strong>1d6 ОЗ</strong>; с высоты 4–6 м — <strong>2d6 ОЗ</strong>; с большей высоты используется бросок <strong>Смертельности</strong> (примерно <strong>10% за каждые 3 метра</strong> высоты свыше 3 м; успешная <strong>Атлетика</strong> может снизить эффективную высоту на 3 м).</li>\n        <li><strong>Огонь и кислота (стр. 61):</strong> слабый источник пламени (факел) наносит <strong>1d4 ОЗ</strong> в ход; горящая одежда или лужа топлива — <strong>1d6 или 1d10 ОЗ</strong> в ход; эпицентр пожара, термитная смесь или концентрированная кислота — бросок <strong>Смертельности 10%–20%</strong> каждый ход.</li>\n        <li><strong>Экстремальный холод и жара (стр. 62):</strong> без соответствующей экипировки агент регулярно проходит проверку <strong>ВЫН×5</strong> (навык <strong>Выживание</strong> позволяет подготовить укрытие и получить +20%), теряя <strong>1d4 / 1d6 ОЗ</strong> и получая штраф −20% от гипотермии или теплового удара.</li>\n        <li><strong>Радиация (стр. 62):</strong> острое облучение работает аналогично тяжёлой болезни со <strong>Смертельностью от 10% до 40%+</strong> и отсроченным проявлением острой лучевой болезни (потеря ОЗ и ВЫН через часы или сутки без средств переливания крови и спецтерапии).</li>\n      </ul>\n    "
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!journal.pages!t3vedlblVspqxRVx.Ln796NwuQbaXD9dW"
+    }
+  ],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300,
+  "_key": "!journal!t3vedlblVspqxRVx"
+}

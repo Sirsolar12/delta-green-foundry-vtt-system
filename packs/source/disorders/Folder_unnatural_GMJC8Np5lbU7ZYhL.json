@@ -1,0 +1,22 @@
+{
+  "name": "3. Расстройства вследствие Сверхъестественного",
+  "type": "Item",
+  "_id": "GMJC8Np5lbU7ZYhL",
+  "folder": null,
+  "sorting": "a",
+  "sort": 300,
+  "color": "#4b2c4e",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!folders!GMJC8Np5lbU7ZYhL"
+}

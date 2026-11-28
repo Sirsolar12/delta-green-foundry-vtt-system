@@ -1,0 +1,31 @@
+{
+  "folder": "01zdrrlh3hxgj0nX",
+  "name": "Детектор жучков и нелинейный локатор",
+  "type": "gear",
+  "_id": "5pZ6utR4wP2ceQje",
+  "img": "systems/deltagreen/assets/icons/bug-detector.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Обнаруживает активные радиопередатчики, скрытые Wi-Fi/GSM-камеры, GPS-маячки, а в режиме нелинейного локатора — даже выключенную полупроводниковую электронику и SIM-карты в стенах и мебели (бонус <strong>+20% к Поиску</strong> при проверке помещения на прослушку, стр. 101).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2200,
+  "_key": "!items!5pZ6utR4wP2ceQje"
+}

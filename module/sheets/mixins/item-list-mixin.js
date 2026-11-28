@@ -1,4 +1,12 @@
 import { showDgDialog } from "../../applications/dg-dialog.js";
+import {
+  parseKillRadiusMeters,
+  placeBlastMeasuredTemplate,
+} from "../../combat/blast-template.js";
+import {
+  adjustWeaponAmmo,
+  reloadWeaponAmmo,
+} from "../../combat/weapon-ammo.js";
 
 /** @param {typeof foundry.applications.api.ApplicationV2} Base */
 export default function ItemListMixin(Base) {
@@ -192,10 +200,16 @@ export default function ItemListMixin(Base) {
         });
         return;
       }
+      if (packType === "profession") {
+        this._browseProfessionPack().catch((error) => {
+          console.error(error);
+        });
+        return;
+      }
 
       game.packs
         .find((k) => k.collection === `deltagreen.${packType}`)
-        .render(true);
+        ?.render(true);
     }
 
     async _browseWeaponPack() {
@@ -212,7 +226,7 @@ export default function ItemListMixin(Base) {
             callback: () =>
               game.packs
                 .find((k) => k.collection === "deltagreen.firearms")
-                .render(true),
+                ?.render(true),
           },
           {
             action: "melee",
@@ -221,7 +235,47 @@ export default function ItemListMixin(Base) {
             callback: () =>
               game.packs
                 .find((k) => k.collection === "deltagreen.hand-to-hand-weapons")
-                .render(true),
+                ?.render(true),
+          },
+          {
+            action: "heavy",
+            label: game.i18n.localize("DG.Gear.WeaponTypes.HeavyAndExplosives"),
+            icon: '<i class="fas fa-bomb"></i>',
+            callback: () =>
+              game.packs
+                .find((k) => k.collection === "deltagreen.heavy-weapons")
+                ?.render(true),
+          },
+        ],
+      });
+    }
+
+    async _browseProfessionPack() {
+      await showDgDialog({
+        modifier: "browse-profession-pack",
+        window: {
+          title: game.i18n.localize("DG.Profession.SelectCompendium"),
+        },
+        buttons: [
+          {
+            action: "baseProfessions",
+            label: game.i18n.localize("DG.Profession.PackTypes.Base"),
+            icon: '<i class="fas fa-user-tie"></i>',
+            callback: () =>
+              game.packs
+                .find((k) => k.collection === "deltagreen.professions")
+                ?.render(true),
+          },
+          {
+            action: "federalAgencies",
+            label: game.i18n.localize(
+              "DG.Profession.PackTypes.FederalAgencies",
+            ),
+            icon: '<i class="fas fa-landmark"></i>',
+            callback: () =>
+              game.packs
+                .find((k) => k.collection === "deltagreen.federal-agencies")
+                ?.render(true),
           },
         ],
       });
@@ -237,6 +291,54 @@ export default function ItemListMixin(Base) {
 
       const currentVal = foundry.utils.getProperty(targetDoc, prop);
       targetDoc.update({ [prop]: !currentVal });
+    }
+
+    static async _adjustWeaponAmmo(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ??
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      if (item?.type !== "weapon") return;
+      const delta = Number(target.dataset.delta) || 0;
+      await adjustWeaponAmmo(item, delta);
+    }
+
+    static async _reloadWeaponAmmo(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ??
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      if (item?.type !== "weapon") return;
+      const reloaded = await reloadWeaponAmmo(item);
+      if (reloaded) {
+        ui.notifications.info(
+          game.i18n.format("DG.Combat.WeaponReloadedNotification", {
+            name: item.name,
+            ammo: `${reloaded.current}/${reloaded.max}`,
+          }),
+        );
+      }
+    }
+
+    static async _placeWeaponBlastTemplate(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ??
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      const radiusMeters =
+        Number(target.dataset.radius) ||
+        parseKillRadiusMeters(item?.system?.killRadius);
+      if (!radiusMeters) return;
+      await placeBlastMeasuredTemplate({
+        radiusMeters,
+        weaponName: item?.name ?? "",
+      });
     }
   };
 }

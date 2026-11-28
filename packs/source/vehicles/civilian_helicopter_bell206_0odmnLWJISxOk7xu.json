@@ -1,0 +1,90 @@
+{
+  "folder": "H9U3WoDX0vhCYjQq",
+  "name": "Лёгкий гражданский / полицейский вертолёт (Bell 206 / MD 500)",
+  "type": "vehicle",
+  "_id": "0odmnLWJISxOk7xu",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "description": "<p>Манёвренный газотурбинный вертолёт ФБР, пограничной службы или санитарной авиации, часто оснащённый гиростабилизированным тепловизором FLIR и прожектором (навык <strong>Пилотирование (Вертолёт)</strong>, стр. 99).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>32%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "Лёгкий вертолёт наблюдения и переброски (4–5 мест)",
+    "health": {
+      "value": 30,
+      "min": 0,
+      "max": 30
+    },
+    "speed": "Очень быстрая",
+    "expense": "Extreme",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Лёгкий гражданский / полицейский вертолёт (Bell 206 / MD 500)",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 2,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "6wp55viCHXFAkaWR",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!0odmnLWJISxOk7xu.6wp55viCHXFAkaWR"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1200,
+  "_key": "!actors!0odmnLWJISxOk7xu"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "5. Военная артиллерия и авиабомбы",
+  "type": "Item",
+  "_id": "94SYLiF1YYDPnGwQ",
+  "folder": null,
+  "sorting": "a",
+  "sort": 500,
+  "color": "#4b2c4e",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!folders!94SYLiF1YYDPnGwQ"
+}

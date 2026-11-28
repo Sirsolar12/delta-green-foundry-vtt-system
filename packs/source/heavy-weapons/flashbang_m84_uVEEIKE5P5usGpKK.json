@@ -1,0 +1,40 @@
+{
+  "folder": "keBjLzj5mNXUPt5x",
+  "name": "Светошумовая граната (M84)",
+  "type": "weapon",
+  "_id": "uVEEIKE5P5usGpKK",
+  "img": "systems/deltagreen/assets/icons/flash-bang-grenade.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Ослепительная вспышка (1,5 млн кандел) и звуковой удар (170 дБ). Все цели в радиусе поражения проходят проверку <strong>ВЫН×5</strong> (с штрафом −20%, если граната сработала в закрытом помещении; беруши и защитные очки нивелируют штраф) или оказываются <strong>оглушены</strong> на 1d6 ходов (стр. 96–97).</p>",
+    "skill": "athletics",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "20 м",
+    "damage": "Оглушение",
+    "armorPiercing": 0,
+    "lethality": 0,
+    "killRadius": "10 м (5 м в помещении)",
+    "ammo": "1",
+    "expense": "Incidental",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 200,
+  "_key": "!items!uVEEIKE5P5usGpKK"
+}

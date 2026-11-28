@@ -77,9 +77,43 @@ const DGSheetMixin = (Base) => {
       // Double-click resize handle to reset sheet to original size.
       html
         .querySelector(".window-resize-handle")
-        .addEventListener("dblclick", () => {
+        ?.addEventListener("dblclick", () => {
           this.resetPosition();
         });
+
+      // Bind Foundry HTMLSecret reveal/hide buttons for GM users (#470).
+      const HTMLSecretClass = foundry.applications?.ux?.HTMLSecret;
+      if (game.user?.isGM && HTMLSecretClass) {
+        html
+          .querySelectorAll("prose-mirror[name]")
+          .forEach((editorHostElement) => {
+            const fieldName = editorHostElement.getAttribute("name");
+            if (!fieldName) return;
+            const secret = new HTMLSecretClass({
+              parentSelector: `prose-mirror[name="${CSS.escape(fieldName)}"]`,
+              callbacks: {
+                content: () =>
+                  foundry.utils.getProperty(this.document, fieldName) ?? "",
+                update: (_target, content) =>
+                  this.document.update({ [fieldName]: content }),
+              },
+            });
+            secret.bind(html);
+          });
+      }
+    }
+
+    /** @inheritdoc */
+    async close(options = {}) {
+      // Ensure unblurred inputs (e.g. customSkillTarget on weapon sheets, #475) persist when closing via window [X].
+      if (this.isEditable && this.element?.tagName === "FORM") {
+        try {
+          await this.submit({ operation: { render: false } });
+        } catch {
+          // Ignore validation errors when closing
+        }
+      }
+      return super.close(options);
     }
 
     /**

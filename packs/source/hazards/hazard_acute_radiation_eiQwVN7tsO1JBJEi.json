@@ -1,0 +1,40 @@
+{
+  "folder": "9iwQ1sXITH2Crgdz",
+  "name": "Угроза среды: Ионизирующая радиация (Острая лучевая болезнь)",
+  "type": "weapon",
+  "_id": "eiQwVN7tsO1JBJEi",
+  "img": "systems/deltagreen/assets/icons/3d-printer.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Радиация (стр. 62):</strong> невидима без дозиметра. При получении опасной дозы запускает проверку <strong>Смертельности 20%</strong> (или выше вблизи открытого реактора/источника) с отсроченным разрушением костного мозга и потерей <strong>0/1d6 РАСС</strong> при осознании смертельного облучения.</p>",
+    "skill": "custom",
+    "skillModifier": 0,
+    "customSkillTarget": 100,
+    "range": "Зона излучения",
+    "damage": "1d10 ОЗ",
+    "armorPiercing": 20,
+    "lethality": 20,
+    "killRadius": "Источник гамма-излучения",
+    "ammo": "",
+    "expense": "NA",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1000,
+  "_key": "!items!eiQwVN7tsO1JBJEi"
+}

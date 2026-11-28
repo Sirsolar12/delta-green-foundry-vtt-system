@@ -1,0 +1,22 @@
+{
+  "name": "2. Взрывчатка, мины и СВУ",
+  "type": "Item",
+  "_id": "Ad8eNcYA00iL0T4K",
+  "folder": null,
+  "sorting": "a",
+  "sort": 200,
+  "color": "#5e3329",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!folders!Ad8eNcYA00iL0T4K"
+}

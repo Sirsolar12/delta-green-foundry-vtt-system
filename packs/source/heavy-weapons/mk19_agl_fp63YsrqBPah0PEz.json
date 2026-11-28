@@ -1,0 +1,40 @@
+{
+  "folder": "99ru7TVS0SBb6iZt",
+  "name": "Автоматический станковый гранатомёт (Mk 19, 40 мм / АГС-30)",
+  "type": "weapon",
+  "_id": "fp63YsrqBPah0PEz",
+  "img": "systems/deltagreen/assets/icons/autocannon.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Станковый или турельный автоматический гранатомёт с ленточным питанием, устанавливаемый на «Хамви», бронемашины и катера (стр. 98).</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "500 м",
+    "damage": "",
+    "armorPiercing": 5,
+    "lethality": 20,
+    "killRadius": "10 м",
+    "ammo": "32 / 48",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1500,
+  "_key": "!items!fp63YsrqBPah0PEz"
+}

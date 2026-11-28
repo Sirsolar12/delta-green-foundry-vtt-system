@@ -1,0 +1,51 @@
+{
+  "folder": "YBbObYCWyF7hGRNW",
+  "name": "Служба маршалов США (USMS) — Группа спецопераций (SOG)",
+  "type": "profession",
+  "_id": "ebghB3Yior3N3MeF",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Служба федеральных маршалов США (USMS)</p><p>Элитный тактический отряд федеральных маршалов постоянной боеготовности для силового захвата беглецов, охраны секретных объектов и кризисного реагирования.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Атлетика, Уклонение, Огнестрельное оружие, Рукопашный бой.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект спецназа.</p><p><em>См. стр. 124 «Справочника агента».</em></p>",
+    "bonds": 2,
+    "automaticSkills": {
+      "humint": 60,
+      "athletics": 40,
+      "alertness": 50,
+      "bureaucracy": 40,
+      "drive": 50,
+      "forensics": 30,
+      "criminology": 50,
+      "firearms": 50,
+      "search": 50,
+      "unarmed_combat": 60,
+      "stealth": 40,
+      "heavy_weapons": 50,
+      "persuade": 50,
+      "dodge": 40,
+      "law": 30
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1100,
+  "_key": "!items!ebghB3Yior3N3MeF"
+}

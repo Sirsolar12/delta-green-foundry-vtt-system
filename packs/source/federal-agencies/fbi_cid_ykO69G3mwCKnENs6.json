@@ -1,0 +1,55 @@
+{
+  "folder": "YBbObYCWyF7hGRNW",
+  "name": "ФБР — Центральный следственный отдел (CID)",
+  "type": "profession",
+  "_id": "ykO69G3mwCKnENs6",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Федеральное бюро расследований (FBI)</p><p>Отдел уголовных расследований отвечает за подавляющее большинство федеральных и межрегиональных уголовных дел ФБР: серийные убийства, похищения, организованную преступность и коррупцию.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Криминология, Криминалистика, Огнестрельное оружие, Юриспруденция.</p><p><strong>Служебное снаряжение и допуск:</strong> Стандартный комплект федерального агента (значок, удостоверение, средний пистолет, кевларовый жилет, наручники, рация, набор улик; карабин/дробовик в машине).</p><p><em>См. стр. 113 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "alertness": 50,
+      "bureaucracy": 40,
+      "criminology": 50,
+      "drive": 50,
+      "firearms": 50,
+      "forensics": 30,
+      "humint": 60,
+      "law": 30,
+      "persuade": 50,
+      "search": 50,
+      "unarmed_combat": 60
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 1,
+      "accounting": 60,
+      "computer_science": 50,
+      "pharmacy": 50,
+      "typed:ForeignLanguage:WLRNcA5n": 50
+    },
+    "optionSkillMeta": {
+      "typed:ForeignLanguage:WLRNcA5n": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 100,
+  "_key": "!items!ykO69G3mwCKnENs6"
+}

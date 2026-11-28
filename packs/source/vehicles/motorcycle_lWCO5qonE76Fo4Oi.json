@@ -1,0 +1,90 @@
+{
+  "folder": "cgUqfeDdpb3cMdf6",
+  "name": "Мотоцикл (дорожный / кроссовый)",
+  "type": "vehicle",
+  "_id": "lWCO5qonE76Fo4Oi",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "description": "<p>Гражданский или кроссовый мотоцикл (навык <strong>Вождение</strong>). Высокая проходимость в пробках и узких переулках, но водитель не получает никакой защиты укрытием от огня (стр. 95, 99).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>15%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "Высокая манёвренность, без защиты водителя",
+    "health": {
+      "value": 15,
+      "min": 0,
+      "max": 15
+    },
+    "speed": "Быстрая",
+    "expense": "Standard",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Мотоцикл (дорожный / кроссовый)",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 0,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "oRUTRYAxG2zy2OZs",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!lWCO5qonE76Fo4Oi.oRUTRYAxG2zy2OZs"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 100,
+  "_key": "!actors!lWCO5qonE76Fo4Oi"
+}

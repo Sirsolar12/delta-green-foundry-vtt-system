@@ -1,0 +1,40 @@
+{
+  "folder": "sAtxado7dTv4JjxZ",
+  "name": "Крупнокалиберный пулемёт (Browning M2HB .50 BMG / «Корд» 12,7 мм)",
+  "type": "weapon",
+  "_id": "bIin16oQHFlKueqm",
+  "img": "systems/deltagreen/assets/icons/machine-gun.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Тяжёлый станковый или турельный пулемёт калибра 12,7 мм (стр. 98: Дистанция 400 м, Смертельность 20%, ББ 5). Легко прошивает кирпичные стены, двигатели автомобилей и лёгкую бронетехнику.</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "400 м",
+    "damage": "2d10",
+    "armorPiercing": 5,
+    "lethality": 20,
+    "killRadius": "3 м",
+    "ammo": "100",
+    "expense": "Major",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2300,
+  "_key": "!items!bIin16oQHFlKueqm"
+}

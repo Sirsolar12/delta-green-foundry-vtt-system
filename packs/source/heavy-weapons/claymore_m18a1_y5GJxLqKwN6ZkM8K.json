@@ -1,0 +1,40 @@
+{
+  "folder": "Ad8eNcYA00iL0T4K",
+  "name": "Противопехотная мина направленного действия (M18A1 «Клеймор»)",
+  "type": "weapon",
+  "_id": "y5GJxLqKwN6ZkM8K",
+  "img": "systems/deltagreen/assets/icons/penetrator-mine.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Выбрасывает 700 стальных шариков в переднем секторе 60°. Приводится в действие проводной машинкой с пульта или растяжкой (навык <strong>Подрывное дело</strong> или <strong>Военная наука (Сухопутная)</strong>, стр. 97).</p>",
+    "skill": "demolitions",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "50 м (конус 60°)",
+    "damage": "",
+    "armorPiercing": 3,
+    "lethality": 25,
+    "killRadius": "20 м (в секторе)",
+    "ammo": "1",
+    "expense": "Unusual",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1000,
+  "_key": "!items!y5GJxLqKwN6ZkM8K"
+}

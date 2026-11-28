@@ -4,6 +4,7 @@ import { DGLethalityRoll } from "./classes/dg-lethality-roll.js";
 import { DGDamageRoll } from "./classes/dg-damage-roll.js";
 import { DGSanityDamageRoll } from "./classes/dg-sanity-damage-roll.js";
 import appendMeleeDamageBonus from "./melee-damage.js";
+import { captureCurrentTargets } from "../combat/targeting.js";
 
 export {
   DGRoll,
@@ -34,6 +35,9 @@ export function createDGRollFromDataset(
     token = null,
   } = {},
 ) {
+  const isCombatRoll = ["weapon", "damage", "lethality"].includes(
+    dataset.rolltype,
+  );
   const rollOptions = {
     rollType: dataset.rolltype,
     key: dataset.key,
@@ -41,6 +45,7 @@ export function createDGRollFromDataset(
     specialTrainingName: dataset?.name || null,
     item,
     token,
+    targets: isCombatRoll ? captureCurrentTargets() : [],
   };
 
   let roll = new Roll("1d100", {});

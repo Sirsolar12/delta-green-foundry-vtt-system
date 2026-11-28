@@ -1,0 +1,22 @@
+{
+  "name": "4. Пулемёты (GPMG и крупнокалиберные)",
+  "type": "Item",
+  "_id": "sAtxado7dTv4JjxZ",
+  "folder": null,
+  "sorting": "a",
+  "sort": 400,
+  "color": "#2d4352",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!folders!sAtxado7dTv4JjxZ"
+}

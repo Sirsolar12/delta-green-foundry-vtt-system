@@ -1,0 +1,40 @@
+{
+  "folder": "O5tpTxfMSMv4vvtd",
+  "name": "Яд: Смертельный нейротоксин змеи / паука / морского обитателя",
+  "type": "weapon",
+  "_id": "5Mo1KovGHUuYAOkH",
+  "img": "systems/deltagreen/assets/icons/fangs.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Природный яд (стр. 60):</strong> <strong>Скорость:</strong> 1d6 минут. <strong>Смертельность: 15%</strong>; проверка <strong>ВЫН×5</strong> (специфическая сыворотка-антивенин даёт +40%).</p>",
+    "skill": "custom",
+    "skillModifier": 0,
+    "customSkillTarget": 100,
+    "range": "Укус",
+    "damage": "",
+    "armorPiercing": 10,
+    "lethality": 15,
+    "killRadius": "Скорость: 1d6 минут",
+    "ammo": "",
+    "expense": "NA",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 500,
+  "_key": "!items!5Mo1KovGHUuYAOkH"
+}

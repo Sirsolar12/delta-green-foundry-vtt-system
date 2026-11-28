@@ -1,0 +1,22 @@
+{
+  "name": "1. Расстройства вследствие Насилия",
+  "type": "Item",
+  "_id": "rye6ril2h9sjMxHv",
+  "folder": null,
+  "sorting": "a",
+  "sort": 100,
+  "color": "#5e3329",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!folders!rye6ril2h9sjMxHv"
+}

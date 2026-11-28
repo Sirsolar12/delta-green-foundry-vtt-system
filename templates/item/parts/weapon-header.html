@@ -49,25 +49,25 @@
 
     {{#if_eq item.system.skill 'custom'}}
       <span class="resource-label">{{localize 'DG.ItemWindow.Weapons.CustomSkillTarget'}}:</span>
-      <input type="text" name="system.customSkillTarget" value="{{item.system.customSkillTarget}}" data-dtype="Number"/>
+      <input type="number" name="system.customSkillTarget" value="{{item.system.customSkillTarget}}" min="0" max="100" step="1"/>
       <span class="weapon-sheet-stats-pad" aria-hidden="true"></span>
       <span class="weapon-sheet-stats-pad" aria-hidden="true"></span>
     {{/if_eq}}
 
     <span class="resource-label">{{localize 'DG.ItemWindow.Weapons.ArmorPiercing'}}:</span>
-    <input type="text" name="system.armorPiercing" value="{{item.system.armorPiercing}}" data-dtype="Number"/>
+    <input type="number" name="system.armorPiercing" value="{{item.system.armorPiercing}}" step="1"/>
 
     <span class="resource-label">{{localize 'DG.ItemWindow.Weapons.KillRadius'}}:</span>
     <input type="text" name="system.killRadius" value="{{item.system.killRadius}}" data-dtype="String"/>
 
     <span class="resource-label">{{localize 'DG.ItemWindow.Weapons.SkillModifier'}}:</span>
-    <input type="text" name="system.skillModifier" value="{{item.system.skillModifier}}" data-dtype="Number"/>
+    <input type="number" name="system.skillModifier" value="{{item.system.skillModifier}}" step="1"/>
 
     <span class="resource-label">{{localize 'DG.ItemWindow.Weapons.Damage'}}:</span>
     <input type="text" name="system.damage" value="{{item.system.damage}}" data-dtype="String"/>
 
     <span class="resource-label">{{localize 'DG.ItemWindow.Weapons.Lethality'}} %:</span>
-    <input type="text" name="system.lethality" value="{{item.system.lethality}}" data-dtype="Number"
+    <input type="number" name="system.lethality" value="{{item.system.lethality}}" min="0" max="100" step="1"
       title="{{localize 'DG.ItemWindow.Weapons.LethalityTooltip'}}"
     />
 

@@ -1,0 +1,40 @@
+{
+  "folder": "keBjLzj5mNXUPt5x",
+  "name": "Дымовая граната (M18 / AN-M8)",
+  "type": "weapon",
+  "_id": "mfzej7qY2N66f2Si",
+  "img": "systems/deltagreen/assets/icons/stick-grenade.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Создаёт густую цветную или белую маскирующую дымовую завесу радиусом 10–15 м в течение 60–90 секунд, перекрывая прямую видимость и накладывая штраф −20% / −40% на стрельбу сквозь дым (стр. 97).</p>",
+    "skill": "athletics",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "20 м",
+    "damage": "Дымовая завеса",
+    "armorPiercing": 0,
+    "lethality": 0,
+    "killRadius": "10 м",
+    "ammo": "1",
+    "expense": "Incidental",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 400,
+  "_key": "!items!mfzej7qY2N66f2Si"
+}

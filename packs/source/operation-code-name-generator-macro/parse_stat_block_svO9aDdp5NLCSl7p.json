@@ -1,0 +1,27 @@
+{
+  "name": "Импорт статблока NPC / Сверхъестественного",
+  "type": "script",
+  "author": "961R6wJiqwnS0zD3",
+  "img": "icons/svg/skull.svg",
+  "scope": "global",
+  "command": "await game.deltagreen.ParseDeltaGreenStatBlock();",
+  "folder": null,
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.3",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_id": "svO9aDdp5NLCSl7p",
+  "_key": "!macros!svO9aDdp5NLCSl7p"
+}

@@ -1,0 +1,31 @@
+{
+  "folder": "tz5S12JgZISUiM0x",
+  "name": "Спутниковый телефон / терминал (Iridium / BGAN)",
+  "type": "gear",
+  "_id": "f5XDLNXBLg5eDBup",
+  "img": "systems/deltagreen/assets/icons/satellite-phone.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Обеспечивает голосовую связь и передачу данных в любой точке планеты вне покрытия сотовых сетей (океан, тайга, горы, пустыня) при наличии открытого неба. Внимание: факт выхода в эфир и координаты терминала могут быть запеленгованы АНБ или иностранной радиоразведкой (стр. 100).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1000,
+  "_key": "!items!f5XDLNXBLg5eDBup"
+}
