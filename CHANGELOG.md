@@ -1,5 +1,15 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.4 - 2026-11-28
+
+### **Bug Fixes & Foundry VTT v14 Modernization:**
+
+- **Fixed missing translations / raw `DG.*` technical keys across sheets & dialogs (`lang/ru.json`, `lang/en.json`):** Flattened nested `"DG": { ... }` objects that previously clobbered 579 flat `"DG.*"` translation keys during `foundry.utils.expandObject()`, resolved the `"DG.Gear.Expense"` string-vs-object path collision (`templates/dialog/requisition-gear.hbs`), localized remaining Handler tool chat strings, and achieved 100% 841-key parity between `ru.json` and `en.json`.
+- **Fixed premature `game.i18n.localize()` calls inside `Hooks.once("init")` (`module/settings.js`):** Registered settings and setting menus with localization keys rather than pre-localizing before `i18nInit`.
+- **Migrated legacy Foundry v9 compendium schemas to Foundry v14 (`packs/source/*`):** Migrated 33 `armor`, `firearms`, and `hand-to-hand-weapons` items from legacy `data`/`permission` to `system`/`ownership` (fixing empty `system.skill` / `"DG.Skills."` on default weapons including _Безоружная атака_), migrated 5 Operation Codename `RollTable` documents + macro to Foundry v14 `TableResult` (`type: "text"`, `name`), and normalized non-dice weapon `system.damage` strings.
+- **Upgraded Active Effects & Blast Templates to Foundry v14 APIs (`module/combat/conditions.js`, `module/combat/blast-template.js`, `module/deltagreen.js`):** Updated Token HUD status effects and exhaustion/stimulant effects to Foundry v14 `ActiveEffect` V2 `system.changes` (`type: "add"`, `phase: "final"`), replaced removed `MeasuredTemplate` placement with Foundry v14 Scene `Region` (`canvas.regions.placeRegion` / `RegionDocument` circle shapes), and replaced deprecated `Actors.registerSheet`/`Items.registerSheet` with `DocumentSheetConfig.registerSheet`.
+- Added automated Jest regression suite (`test/v14-localization-and-packs.test.js`) simulating Foundry `expandObject` across all 12 `lang/*.json` files, template localization coverage, and Foundry v14 compendium schema validation.
+
 ## Version 2.1.0-ru.3 - 2026-11-28
 
 ### **Features:**

@@ -50,7 +50,8 @@ export function collectRollTargetContributions(actor, rollTargetFieldKey) {
 
   for (const effect of actor.appliedEffects ?? []) {
     if (isRollTargetEffectActive(effect)) {
-      const change = (effect.changes ?? []).find(
+      const effectChanges = effect.system?.changes ?? effect.changes ?? [];
+      const change = effectChanges.find(
         (entry) => entry.key === rollTargetFieldKey && entry.type === "add",
       );
       if (change) {

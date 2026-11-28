@@ -1,26 +1,26 @@
 {
   "_id": "7TSuCYbhLeHIRpod",
   "name": "Лёгкий пистолет",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/walther-ppk.svg",
+  "effects": [],
+  "_key": "!items!7TSuCYbhLeHIRpod",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Ёмкость барабана револьвера: 6. Примеры (.22 LR, .32 ACP, .380 ACP, .38 Special): S&amp;W Model 36 Chief’s Special, Walther PPK, ПСМ.</p>",
     "skill": "firearms",
     "range": "10 м",
     "damage": "1D8",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "",
     "ammo": "20",
-    "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/walther-ppk.svg",
-  "effects": [],
-  "_key": "!items!7TSuCYbhLeHIRpod"
+    "expense": "Standard",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

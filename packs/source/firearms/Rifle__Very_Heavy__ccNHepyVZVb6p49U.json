@@ -1,26 +1,26 @@
 {
   "name": "Винтовка (крупнокалиберная)",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/fn-fal.svg",
+  "_id": "ccNHepyVZVb6p49U",
+  "effects": [],
+  "_key": "!items!ccNHepyVZVb6p49U",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Крупнокалиберная снайперская винтовка — показатель Смертельности (20%) действует уже при одиночном выстреле. Примеры (.408 CheyTac, .50 BMG): Barrett Model 82A1, CheyTac M200.</p>",
     "skill": "firearms",
     "range": "250 м",
     "damage": "2D10",
     "armorPiercing": 5,
     "lethality": 20,
-    "isLethal": true,
     "killRadius": "Н/Д",
     "ammo": "",
-    "expense": "Major"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/fn-fal.svg",
-  "_id": "ccNHepyVZVb6p49U",
-  "effects": [],
-  "_key": "!items!ccNHepyVZVb6p49U"
+    "expense": "Major",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

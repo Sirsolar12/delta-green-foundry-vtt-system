@@ -5,8 +5,7 @@
   "results": [
     {
       "_id": "3vFJaAHyKrureAH7",
-      "type": 0,
-      "text": "Альфа",
+      "type": "text",
       "weight": 1,
       "range": [
         1,
@@ -15,14 +14,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 1,
-      "rangeH": 1,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.3vFJaAHyKrureAH7"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.3vFJaAHyKrureAH7",
+      "name": "Альфа",
+      "description": ""
     },
     {
       "_id": "LHDjvLcHKKArwXHV",
-      "type": 0,
-      "text": "Яблоко",
+      "type": "text",
       "weight": 1,
       "range": [
         2,
@@ -31,14 +29,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 2,
-      "rangeH": 2,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.LHDjvLcHKKArwXHV"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.LHDjvLcHKKArwXHV",
+      "name": "Яблоко",
+      "description": ""
     },
     {
       "_id": "RhVSr9sXXWkKZsPS",
-      "type": 0,
-      "text": "Бейкер",
+      "type": "text",
       "weight": 1,
       "range": [
         3,
@@ -47,14 +44,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 3,
-      "rangeH": 3,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.RhVSr9sXXWkKZsPS"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.RhVSr9sXXWkKZsPS",
+      "name": "Бейкер",
+      "description": ""
     },
     {
       "_id": "EDkdDQMhoiIbifqq",
-      "type": 0,
-      "text": "Браво",
+      "type": "text",
       "weight": 1,
       "range": [
         4,
@@ -63,14 +59,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 4,
-      "rangeH": 4,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.EDkdDQMhoiIbifqq"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.EDkdDQMhoiIbifqq",
+      "name": "Браво",
+      "description": ""
     },
     {
       "_id": "ys6PlfT6lxFv1tQR",
-      "type": 0,
-      "text": "Чарли",
+      "type": "text",
       "weight": 1,
       "range": [
         5,
@@ -79,14 +74,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 5,
-      "rangeH": 5,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.ys6PlfT6lxFv1tQR"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.ys6PlfT6lxFv1tQR",
+      "name": "Чарли",
+      "description": ""
     },
     {
       "_id": "1Ldo4EEmWB6os3Ab",
-      "type": 0,
-      "text": "Дельта",
+      "type": "text",
       "weight": 1,
       "range": [
         6,
@@ -95,14 +89,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 6,
-      "rangeH": 6,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.1Ldo4EEmWB6os3Ab"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.1Ldo4EEmWB6os3Ab",
+      "name": "Дельта",
+      "description": ""
     },
     {
       "_id": "76EE4y0lT74oyhQr",
-      "type": 0,
-      "text": "Дог",
+      "type": "text",
       "weight": 1,
       "range": [
         7,
@@ -111,14 +104,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 7,
-      "rangeH": 7,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.76EE4y0lT74oyhQr"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.76EE4y0lT74oyhQr",
+      "name": "Дог",
+      "description": ""
     },
     {
       "_id": "Ofe2mQxCfySOL3Uv",
-      "type": 0,
-      "text": "Эхо",
+      "type": "text",
       "weight": 1,
       "range": [
         8,
@@ -127,14 +119,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 8,
-      "rangeH": 8,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.Ofe2mQxCfySOL3Uv"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.Ofe2mQxCfySOL3Uv",
+      "name": "Эхо",
+      "description": ""
     },
     {
       "_id": "mNqlFIylC4ouykEs",
-      "type": 0,
-      "text": "Фокстрот",
+      "type": "text",
       "weight": 1,
       "range": [
         9,
@@ -143,14 +134,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 9,
-      "rangeH": 9,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.mNqlFIylC4ouykEs"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.mNqlFIylC4ouykEs",
+      "name": "Фокстрот",
+      "description": ""
     },
     {
       "_id": "m74VHL3GepGwx8v1",
-      "type": 0,
-      "text": "Фредди",
+      "type": "text",
       "weight": 1,
       "range": [
         10,
@@ -159,14 +149,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 10,
-      "rangeH": 10,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.m74VHL3GepGwx8v1"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.m74VHL3GepGwx8v1",
+      "name": "Фредди",
+      "description": ""
     },
     {
       "_id": "YIAwGxOrtTopiCg9",
-      "type": 0,
-      "text": "Гольф",
+      "type": "text",
       "weight": 1,
       "range": [
         11,
@@ -175,14 +164,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 11,
-      "rangeH": 11,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.YIAwGxOrtTopiCg9"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.YIAwGxOrtTopiCg9",
+      "name": "Гольф",
+      "description": ""
     },
     {
       "_id": "ImlFOYRfeel93IJW",
-      "type": 0,
-      "text": "Джордж",
+      "type": "text",
       "weight": 1,
       "range": [
         12,
@@ -191,14 +179,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 12,
-      "rangeH": 12,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.ImlFOYRfeel93IJW"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.ImlFOYRfeel93IJW",
+      "name": "Джордж",
+      "description": ""
     },
     {
       "_id": "TAnfBwEHV7scfDJE",
-      "type": 0,
-      "text": "Хауи",
+      "type": "text",
       "weight": 1,
       "range": [
         13,
@@ -207,14 +194,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 13,
-      "rangeH": 13,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.TAnfBwEHV7scfDJE"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.TAnfBwEHV7scfDJE",
+      "name": "Хауи",
+      "description": ""
     },
     {
       "_id": "rh5BbAhqDWkhsN9t",
-      "type": 0,
-      "text": "Отель",
+      "type": "text",
       "weight": 1,
       "range": [
         14,
@@ -223,14 +209,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 14,
-      "rangeH": 14,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.rh5BbAhqDWkhsN9t"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.rh5BbAhqDWkhsN9t",
+      "name": "Отель",
+      "description": ""
     },
     {
       "_id": "9afg0mnxhj2N0Azx",
-      "type": 0,
-      "text": "Индия",
+      "type": "text",
       "weight": 1,
       "range": [
         15,
@@ -239,14 +224,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 15,
-      "rangeH": 15,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.9afg0mnxhj2N0Azx"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.9afg0mnxhj2N0Azx",
+      "name": "Индия",
+      "description": ""
     },
     {
       "_id": "eZVp26gEGgirZMII",
-      "type": 0,
-      "text": "Джульетта",
+      "type": "text",
       "weight": 1,
       "range": [
         16,
@@ -255,14 +239,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 16,
-      "rangeH": 16,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.eZVp26gEGgirZMII"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.eZVp26gEGgirZMII",
+      "name": "Джульетта",
+      "description": ""
     },
     {
       "_id": "7I0TTB2eFpLhMNos",
-      "type": 0,
-      "text": "Кило",
+      "type": "text",
       "weight": 1,
       "range": [
         17,
@@ -271,14 +254,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 17,
-      "rangeH": 17,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.7I0TTB2eFpLhMNos"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.7I0TTB2eFpLhMNos",
+      "name": "Кило",
+      "description": ""
     },
     {
       "_id": "jPovWr3DGuifUBTy",
-      "type": 0,
-      "text": "Лима",
+      "type": "text",
       "weight": 1,
       "range": [
         18,
@@ -287,14 +269,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 18,
-      "rangeH": 18,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.jPovWr3DGuifUBTy"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.jPovWr3DGuifUBTy",
+      "name": "Лима",
+      "description": ""
     },
     {
       "_id": "AiMTYQv0FjirNLNy",
-      "type": 0,
-      "text": "Метро",
+      "type": "text",
       "weight": 1,
       "range": [
         19,
@@ -303,14 +284,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 19,
-      "rangeH": 19,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.AiMTYQv0FjirNLNy"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.AiMTYQv0FjirNLNy",
+      "name": "Метро",
+      "description": ""
     },
     {
       "_id": "6gtitLBTExGbK6OO",
-      "type": 0,
-      "text": "Мать",
+      "type": "text",
       "weight": 1,
       "range": [
         20,
@@ -319,14 +299,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 20,
-      "rangeH": 20,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.6gtitLBTExGbK6OO"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.6gtitLBTExGbK6OO",
+      "name": "Мать",
+      "description": ""
     },
     {
       "_id": "E6jC9RX9ce6xyM9g",
-      "type": 0,
-      "text": "Ноябрь",
+      "type": "text",
       "weight": 1,
       "range": [
         21,
@@ -335,14 +314,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 21,
-      "rangeH": 21,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.E6jC9RX9ce6xyM9g"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.E6jC9RX9ce6xyM9g",
+      "name": "Ноябрь",
+      "description": ""
     },
     {
       "_id": "JLN8ikoDXTN6euXY",
-      "type": 0,
-      "text": "Орех",
+      "type": "text",
       "weight": 1,
       "range": [
         22,
@@ -351,14 +329,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 22,
-      "rangeH": 22,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.JLN8ikoDXTN6euXY"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.JLN8ikoDXTN6euXY",
+      "name": "Орех",
+      "description": ""
     },
     {
       "_id": "rCZ0a91Z6Ephn7TC",
-      "type": 0,
-      "text": "Гобой",
+      "type": "text",
       "weight": 1,
       "range": [
         23,
@@ -367,14 +344,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 23,
-      "rangeH": 23,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.rCZ0a91Z6Ephn7TC"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.rCZ0a91Z6Ephn7TC",
+      "name": "Гобой",
+      "description": ""
     },
     {
       "_id": "GCQzuYircPTtnl9D",
-      "type": 0,
-      "text": "Оскар",
+      "type": "text",
       "weight": 1,
       "range": [
         24,
@@ -383,14 +359,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 24,
-      "rangeH": 24,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.GCQzuYircPTtnl9D"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.GCQzuYircPTtnl9D",
+      "name": "Оскар",
+      "description": ""
     },
     {
       "_id": "9VEEO7JeKIEYOUvX",
-      "type": 0,
-      "text": "Папа",
+      "type": "text",
       "weight": 1,
       "range": [
         25,
@@ -399,14 +374,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 25,
-      "rangeH": 25,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.9VEEO7JeKIEYOUvX"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.9VEEO7JeKIEYOUvX",
+      "name": "Папа",
+      "description": ""
     },
     {
       "_id": "IHIlCrPP8TvczKyM",
-      "type": 0,
-      "text": "Квебек",
+      "type": "text",
       "weight": 1,
       "range": [
         26,
@@ -415,14 +389,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 26,
-      "rangeH": 26,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.IHIlCrPP8TvczKyM"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.IHIlCrPP8TvczKyM",
+      "name": "Квебек",
+      "description": ""
     },
     {
       "_id": "LwqxF4sGH33PGbRT",
-      "type": 0,
-      "text": "Королева",
+      "type": "text",
       "weight": 1,
       "range": [
         27,
@@ -431,14 +404,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 27,
-      "rangeH": 27,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.LwqxF4sGH33PGbRT"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.LwqxF4sGH33PGbRT",
+      "name": "Королева",
+      "description": ""
     },
     {
       "_id": "cmDVYkjpUNBE5suc",
-      "type": 0,
-      "text": "Ромео",
+      "type": "text",
       "weight": 1,
       "range": [
         28,
@@ -447,14 +419,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 28,
-      "rangeH": 28,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.cmDVYkjpUNBE5suc"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.cmDVYkjpUNBE5suc",
+      "name": "Ромео",
+      "description": ""
     },
     {
       "_id": "6OgLHBEZbCKz2QxC",
-      "type": 0,
-      "text": "Сьерра",
+      "type": "text",
       "weight": 1,
       "range": [
         29,
@@ -463,14 +434,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 29,
-      "rangeH": 29,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.6OgLHBEZbCKz2QxC"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.6OgLHBEZbCKz2QxC",
+      "name": "Сьерра",
+      "description": ""
     },
     {
       "_id": "VQp0awvtO1bMDrSa",
-      "type": 0,
-      "text": "Сахар",
+      "type": "text",
       "weight": 1,
       "range": [
         30,
@@ -479,14 +449,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 30,
-      "rangeH": 30,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.VQp0awvtO1bMDrSa"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.VQp0awvtO1bMDrSa",
+      "name": "Сахар",
+      "description": ""
     },
     {
       "_id": "sAGg6E2vskHBbDHG",
-      "type": 0,
-      "text": "Танго",
+      "type": "text",
       "weight": 1,
       "range": [
         31,
@@ -495,14 +464,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 31,
-      "rangeH": 31,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.sAGg6E2vskHBbDHG"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.sAGg6E2vskHBbDHG",
+      "name": "Танго",
+      "description": ""
     },
     {
       "_id": "9TraznxEDZB4pW3q",
-      "type": 0,
-      "text": "Томми",
+      "type": "text",
       "weight": 1,
       "range": [
         32,
@@ -511,14 +479,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 32,
-      "rangeH": 32,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.9TraznxEDZB4pW3q"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.9TraznxEDZB4pW3q",
+      "name": "Томми",
+      "description": ""
     },
     {
       "_id": "TvNfEpw8le8zrkUI",
-      "type": 0,
-      "text": "Дядя",
+      "type": "text",
       "weight": 1,
       "range": [
         33,
@@ -527,14 +494,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 33,
-      "rangeH": 33,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.TvNfEpw8le8zrkUI"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.TvNfEpw8le8zrkUI",
+      "name": "Дядя",
+      "description": ""
     },
     {
       "_id": "voGPtulIRkPJ906c",
-      "type": 0,
-      "text": "Союз",
+      "type": "text",
       "weight": 1,
       "range": [
         34,
@@ -543,14 +509,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 34,
-      "rangeH": 34,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.voGPtulIRkPJ906c"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.voGPtulIRkPJ906c",
+      "name": "Союз",
+      "description": ""
     },
     {
       "_id": "NjAd8cg4NpoPxqhy",
-      "type": 0,
-      "text": "Виктор",
+      "type": "text",
       "weight": 1,
       "range": [
         35,
@@ -559,14 +524,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 35,
-      "rangeH": 35,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.NjAd8cg4NpoPxqhy"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.NjAd8cg4NpoPxqhy",
+      "name": "Виктор",
+      "description": ""
     },
     {
       "_id": "W9Sz99LNQEdOxFEA",
-      "type": 0,
-      "text": "Виски",
+      "type": "text",
       "weight": 1,
       "range": [
         36,
@@ -575,14 +539,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 36,
-      "rangeH": 36,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.W9Sz99LNQEdOxFEA"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.W9Sz99LNQEdOxFEA",
+      "name": "Виски",
+      "description": ""
     },
     {
       "_id": "SaPGJVWMu447DZxd",
-      "type": 0,
-      "text": "Рентген",
+      "type": "text",
       "weight": 1,
       "range": [
         37,
@@ -591,14 +554,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 37,
-      "rangeH": 37,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.SaPGJVWMu447DZxd"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.SaPGJVWMu447DZxd",
+      "name": "Рентген",
+      "description": ""
     },
     {
       "_id": "2Ui3ZXYK3cL1uAmq",
-      "type": 0,
-      "text": "Янки",
+      "type": "text",
       "weight": 1,
       "range": [
         38,
@@ -607,14 +569,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 38,
-      "rangeH": 38,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.2Ui3ZXYK3cL1uAmq"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.2Ui3ZXYK3cL1uAmq",
+      "name": "Янки",
+      "description": ""
     },
     {
       "_id": "b6rHAPoHlSBdtsfo",
-      "type": 0,
-      "text": "Зебра",
+      "type": "text",
       "weight": 1,
       "range": [
         39,
@@ -623,14 +584,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 39,
-      "rangeH": 39,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.b6rHAPoHlSBdtsfo"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.b6rHAPoHlSBdtsfo",
+      "name": "Зебра",
+      "description": ""
     },
     {
       "_id": "UTAXD44NS9k44rNL",
-      "type": 0,
-      "text": "Зулу",
+      "type": "text",
       "weight": 1,
       "range": [
         40,
@@ -639,14 +599,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 40,
-      "rangeH": 40,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.UTAXD44NS9k44rNL"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.UTAXD44NS9k44rNL",
+      "name": "Зулу",
+      "description": ""
     },
     {
       "_id": "B4jXVQtCIc6WqRG2",
-      "type": 0,
-      "text": "Один",
+      "type": "text",
       "weight": 1,
       "range": [
         41,
@@ -655,14 +614,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 41,
-      "rangeH": 41,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.B4jXVQtCIc6WqRG2"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.B4jXVQtCIc6WqRG2",
+      "name": "Один",
+      "description": ""
     },
     {
       "_id": "qS757pTbp0JVSm7Y",
-      "type": 0,
-      "text": "Два",
+      "type": "text",
       "weight": 1,
       "range": [
         42,
@@ -671,14 +629,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 42,
-      "rangeH": 42,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.qS757pTbp0JVSm7Y"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.qS757pTbp0JVSm7Y",
+      "name": "Два",
+      "description": ""
     },
     {
       "_id": "eC1klsqxwVJcCpVS",
-      "type": 0,
-      "text": "Три",
+      "type": "text",
       "weight": 1,
       "range": [
         43,
@@ -687,14 +644,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 43,
-      "rangeH": 43,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.eC1klsqxwVJcCpVS"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.eC1klsqxwVJcCpVS",
+      "name": "Три",
+      "description": ""
     },
     {
       "_id": "dbgV84ytfNTp6i83",
-      "type": 0,
-      "text": "Четыре",
+      "type": "text",
       "weight": 1,
       "range": [
         44,
@@ -703,14 +659,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 44,
-      "rangeH": 44,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.dbgV84ytfNTp6i83"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.dbgV84ytfNTp6i83",
+      "name": "Четыре",
+      "description": ""
     },
     {
       "_id": "2RiFQtRtJOtvrJuB",
-      "type": 0,
-      "text": "Пять",
+      "type": "text",
       "weight": 1,
       "range": [
         45,
@@ -719,14 +674,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 45,
-      "rangeH": 45,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.2RiFQtRtJOtvrJuB"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.2RiFQtRtJOtvrJuB",
+      "name": "Пять",
+      "description": ""
     },
     {
       "_id": "vZKnDETazh4Y8b9B",
-      "type": 0,
-      "text": "Шесть",
+      "type": "text",
       "weight": 1,
       "range": [
         46,
@@ -735,14 +689,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 46,
-      "rangeH": 46,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.vZKnDETazh4Y8b9B"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.vZKnDETazh4Y8b9B",
+      "name": "Шесть",
+      "description": ""
     },
     {
       "_id": "U2PEOD5y4E61f9R5",
-      "type": 0,
-      "text": "Семь",
+      "type": "text",
       "weight": 1,
       "range": [
         47,
@@ -751,14 +704,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 47,
-      "rangeH": 47,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.U2PEOD5y4E61f9R5"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.U2PEOD5y4E61f9R5",
+      "name": "Семь",
+      "description": ""
     },
     {
       "_id": "PV9gDPg89caXlGyV",
-      "type": 0,
-      "text": "Восемь",
+      "type": "text",
       "weight": 1,
       "range": [
         48,
@@ -767,14 +719,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 48,
-      "rangeH": 48,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.PV9gDPg89caXlGyV"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.PV9gDPg89caXlGyV",
+      "name": "Восемь",
+      "description": ""
     },
     {
       "_id": "IA2d522bvieWhs3K",
-      "type": 0,
-      "text": "Девять",
+      "type": "text",
       "weight": 1,
       "range": [
         49,
@@ -783,14 +734,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 49,
-      "rangeH": 49,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.IA2d522bvieWhs3K"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.IA2d522bvieWhs3K",
+      "name": "Девять",
+      "description": ""
     },
     {
       "_id": "9UXv587kRQ5eqmqX",
-      "type": 0,
-      "text": "Ноль",
+      "type": "text",
       "weight": 1,
       "range": [
         50,
@@ -799,9 +749,9 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 50,
-      "rangeH": 50,
-      "_key": "!tables.results!hHTKKvSi4BJzBw25.9UXv587kRQ5eqmqX"
+      "_key": "!tables.results!hHTKKvSi4BJzBw25.9UXv587kRQ5eqmqX",
+      "name": "Ноль",
+      "description": ""
     }
   ],
   "formula": "1d50",
@@ -809,10 +759,6 @@
   "displayRoll": true,
   "folder": null,
   "sort": 0,
-  "permission": {
-    "default": 0,
-    "HQMGHY3GfipU1eSK": 3
-  },
   "flags": {
     "exportSource": {
       "world": "dgtest",
@@ -825,5 +771,8 @@
     }
   },
   "_id": "hHTKKvSi4BJzBw25",
-  "_key": "!tables!hHTKKvSi4BJzBw25"
+  "_key": "!tables!hHTKKvSi4BJzBw25",
+  "ownership": {
+    "default": 0
+  }
 }

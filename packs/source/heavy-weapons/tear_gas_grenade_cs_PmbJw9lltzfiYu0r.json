@@ -11,7 +11,7 @@
     "skillModifier": 0,
     "customSkillTarget": 50,
     "range": "20 м",
-    "damage": "Слезоточивый газ (−40%)",
+    "damage": "",
     "armorPiercing": 0,
     "lethality": 0,
     "killRadius": "10 м",

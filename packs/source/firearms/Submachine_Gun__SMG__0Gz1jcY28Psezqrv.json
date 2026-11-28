@@ -1,26 +1,26 @@
 {
   "_id": "0Gz1jcY28Psezqrv",
   "name": "Пистолет-пулемёт (ПП)",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/spectre-m4.svg",
+  "effects": [],
+  "_key": "!items!0Gz1jcY28Psezqrv",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p><strong>ОГРАНИЧЕННЫЙ ОБОРОТ ПРИ НАЛИЧИИ АВТОМАТИЧЕСКОГО ОГНЯ.</strong> При стрельбе очередями используйте показатель Смертельности (10%).</p>\n<p>Примеры (5,7×28 мм, 9×19 мм, .45 ACP): B&amp;T MP9, FN P90, H&amp;K MP5, IMI Uzi, KRISS Vector, MAC-Ingram M10.</p>",
     "skill": "firearms",
     "range": "50 м",
     "damage": "1D10",
     "armorPiercing": 0,
     "lethality": 10,
-    "isLethal": false,
     "killRadius": "",
     "ammo": "",
-    "expense": "Unusual"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/spectre-m4.svg",
-  "effects": [],
-  "_key": "!items!0Gz1jcY28Psezqrv"
+    "expense": "Unusual",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

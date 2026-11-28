@@ -1,26 +1,26 @@
 {
   "_id": "0gCwBTqSAbG9J20Y",
   "name": "Топорик",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/hatchet.svg",
+  "effects": [],
+  "_key": "!items!0gCwBTqSAbG9J20Y",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "",
     "skill": "melee_weapons",
     "range": "0 м",
     "damage": "1D4",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "Н/Д",
     "ammo": "",
-    "expense": "Incidental"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/hatchet.svg",
-  "effects": [],
-  "_key": "!items!0gCwBTqSAbG9J20Y"
+    "expense": "Incidental",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

@@ -1,20 +1,18 @@
 {
   "_id": "oYJsYalfaNchDt34",
   "name": "Костюм сапёра",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "armor",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/space-suit.svg",
+  "effects": [],
+  "_key": "!items!oYJsYalfaNchDt34",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Уже включает защитный шлем. Скрытое ношение невозможно. См. стр. 58, 99 «Справочника агента».</p>",
     "protection": 10,
     "equipped": true,
     "expense": "Extreme"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/space-suit.svg",
-  "effects": [],
-  "_key": "!items!oYJsYalfaNchDt34"
+  }
 }

@@ -1,26 +1,26 @@
 {
   "_id": "TumiVMIYL7uCGrJW",
   "name": "Кастет",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/brass-knuckles.svg",
+  "effects": [],
+  "_key": "!items!TumiVMIYL7uCGrJW",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Или тяжёлые ботинки со стальным носком.</p>",
     "skill": "unarmed_combat",
     "range": "0 м",
     "damage": "1D4",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "Н/Д",
     "ammo": "",
-    "expense": "Incidental"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/brass-knuckles.svg",
-  "effects": [],
-  "_key": "!items!TumiVMIYL7uCGrJW"
+    "expense": "Incidental",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

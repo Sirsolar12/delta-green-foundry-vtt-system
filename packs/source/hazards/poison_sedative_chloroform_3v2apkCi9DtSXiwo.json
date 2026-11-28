@@ -11,7 +11,7 @@
     "skillModifier": 0,
     "customSkillTarget": 50,
     "range": "Шприц / аэрозоль",
-    "damage": "1d6 (или потеря сознания)",
+    "damage": "1D6",
     "armorPiercing": 10,
     "lethality": 10,
     "killRadius": "Скорость: 1–3 хода",

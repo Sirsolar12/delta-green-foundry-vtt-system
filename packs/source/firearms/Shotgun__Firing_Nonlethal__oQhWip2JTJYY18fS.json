@@ -1,26 +1,26 @@
 {
   "_id": "oQhWip2JTJYY18fS",
   "name": "Дробовик (нелетальный боеприпас)",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/sawed-off-shotgun.svg",
+  "effects": [],
+  "_key": "!items!oQhWip2JTJYY18fS",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Резиновая картечь или травматическая пуля: при попадании цель оглушена (помимо получения урона 1D6).</p>",
     "skill": "firearms",
     "range": "10 м",
     "damage": "1D6",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "",
     "ammo": "20",
-    "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/sawed-off-shotgun.svg",
-  "effects": [],
-  "_key": "!items!oQhWip2JTJYY18fS"
+    "expense": "Standard",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

@@ -1,13 +1,20 @@
 import { describe, expect, jest, test } from "@jest/globals";
-import { parseKillRadiusMeters } from "../../module/combat/blast-template.js";
-import { buildDGStatusEffects } from "../../module/combat/conditions.js";
+import {
+  buildBlastRegionData,
+  parseKillRadiusMeters,
+  placeBlastMeasuredTemplate,
+} from "../../module/combat/blast-template.js";
+import {
+  buildDGStatusEffects,
+  registerDGStatusEffects,
+} from "../../module/combat/conditions.js";
 import {
   adjustWeaponAmmo,
   parseWeaponAmmoState,
   reloadWeaponAmmo,
 } from "../../module/combat/weapon-ammo.js";
 
-describe("Phase 2 Weapon Ammo, Blast Radius Parsing, and Status Effects", () => {
+describe("Phase 2 Weapon Ammo, Foundry v14 Blast Regions, and Status Effects", () => {
   test("parseWeaponAmmoState parses initial and flagged magazine states", async () => {
     const melee = { system: { ammo: "" }, flags: {} };
     expect(parseWeaponAmmoState(melee).hasAmmo).toBe(false);
@@ -51,18 +58,133 @@ describe("Phase 2 Weapon Ammo, Blast Radius Parsing, and Status Effects", () => 
     expect(parseKillRadiusMeters("")).toBeNull();
   });
 
-  test("buildDGStatusEffects provides mechanical ActiveEffect modifiers", () => {
-    const effects = buildDGStatusEffects(2);
+  test("buildDGStatusEffects uses Foundry v14 ActiveEffect V2 system.changes with string type and final phase", () => {
+    const effects = buildDGStatusEffects();
     const pinned = effects.find((e) => e.id === "dg-pinned");
     const sedatives = effects.find((e) => e.id === "dg-sedatives");
-    expect(pinned.changes).toEqual([
-      { key: "system.rollTarget.allSkills", mode: 2, value: -20 },
-      { key: "system.rollTarget.statistics", mode: 2, value: -20 },
+
+    expect(pinned.hud).toBe(true);
+    expect(pinned.statuses).toEqual(["dg-pinned"]);
+    expect(pinned.system.changes).toEqual([
+      {
+        key: "system.rollTarget.allSkills",
+        type: "add",
+        value: "-20",
+        phase: "final",
+      },
+      {
+        key: "system.rollTarget.statistics",
+        type: "add",
+        value: "-20",
+        phase: "final",
+      },
     ]);
-    expect(sedatives.changes).toEqual([
-      { key: "system.rollTarget.sanity", mode: 2, value: 20 },
-      { key: "system.rollTarget.allSkills", mode: 2, value: -20 },
-      { key: "system.rollTarget.statistics", mode: 2, value: -20 },
+
+    expect(sedatives.system.changes).toEqual([
+      {
+        key: "system.rollTarget.sanity",
+        type: "add",
+        value: "20",
+        phase: "final",
+      },
+      {
+        key: "system.rollTarget.allSkills",
+        type: "add",
+        value: "-20",
+        phase: "final",
+      },
+      {
+        key: "system.rollTarget.statistics",
+        type: "add",
+        value: "-20",
+        phase: "final",
+      },
     ]);
+
+    // Verify registerDGStatusEffects supports both Array and Record CONFIG.statusEffects
+    const prevConfig = global.CONFIG;
+    try {
+      global.CONFIG = { statusEffects: [{ id: "dead" }] };
+      registerDGStatusEffects();
+      expect(
+        global.CONFIG.statusEffects.some((e) => e.id === "dg-pinned"),
+      ).toBe(true);
+
+      global.CONFIG = { statusEffects: { dead: { id: "dead" } } };
+      registerDGStatusEffects();
+      expect(global.CONFIG.statusEffects["dg-aiming"]).toBeDefined();
+    } finally {
+      global.CONFIG = prevConfig;
+    }
+  });
+
+  test("buildBlastRegionData and placeBlastMeasuredTemplate create Foundry v14 Region documents", async () => {
+    const regionData = buildBlastRegionData({
+      radiusMeters: 10,
+      weaponName: "M67",
+      x: 400,
+      y: 600,
+      distancePixels: 50,
+      levelId: "lvl1",
+      userId: "usr1",
+    });
+
+    expect(regionData.shapes).toEqual([
+      { type: "circle", x: 400, y: 600, radius: 500, gridBased: true },
+    ]);
+    expect(regionData.levels).toEqual(["lvl1"]);
+
+    const createEmbeddedDocuments = jest.fn(async (_type, docs) => docs);
+    const placeRegion = jest.fn(async (doc) => doc);
+
+    const prevCanvas = global.canvas;
+    const prevGame = global.game;
+    const prevUi = global.ui;
+    try {
+      global.ui = { notifications: { info: jest.fn(), warn: jest.fn() } };
+      global.game = {
+        user: { id: "usr1", targets: new Set() },
+        i18n: {
+          localize: (k) => k,
+          format: (k) => k,
+        },
+      };
+      global.canvas = {
+        ready: true,
+        level: { id: "lvl1" },
+        dimensions: { distancePixels: 100 },
+        stage: { pivot: { x: 250, y: 350 } },
+        regions: { placeRegion },
+        scene: { createEmbeddedDocuments },
+      };
+
+      // Interactive placement when no target is selected
+      await placeBlastMeasuredTemplate({ radiusMeters: 15, weaponName: "M67" });
+      expect(placeRegion).toHaveBeenCalledTimes(1);
+      expect(placeRegion.mock.calls[0][0].shapes[0].radius).toBe(1500);
+
+      // Direct creation centered on target when a token is targeted
+      global.game.user.targets = new Set([{ center: { x: 800, y: 900 } }]);
+      await placeBlastMeasuredTemplate({ radiusMeters: 10, weaponName: "M67" });
+      expect(createEmbeddedDocuments).toHaveBeenCalledWith(
+        "Region",
+        expect.arrayContaining([
+          expect.objectContaining({
+            shapes: [
+              expect.objectContaining({
+                type: "circle",
+                x: 800,
+                y: 900,
+                radius: 1000,
+              }),
+            ],
+          }),
+        ]),
+      );
+    } finally {
+      global.canvas = prevCanvas;
+      global.game = prevGame;
+      global.ui = prevUi;
+    }
   });
 });

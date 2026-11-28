@@ -581,66 +581,40 @@
   "DG.Macros.InvalidItem": "В макросе указан некорректный предмет.",
   "DG.Macros.WeaponsOnly": "Макросы бросков предметов поддерживают только оружие и атаки.",
   "Cancel": "Отмена",
-  "DG": {
-    "Settings": {
-      "autoDexInitiative": {
-        "name": "Автоинициатива по ЛОВ",
-        "hint": "Автоматически выставлять инициативу участников боя равной их эффективной ЛОВ без броска кубиков (стр. 50 «Справочника агента»)."
-      },
-      "hideUnnaturalFromPlayers": {
-        "name": "Скрывать процент «Сверхъестественного» от игроков",
-        "hint": "Скрывает точное числовое значение навыка «Сверхъестественное» от игроков на листе агента и в чате (Куратор по-прежнему видит точный процент)."
-      },
-      "customPauseIcon": {
-        "name": "Стилизованная надпись паузы «Дельта Грин»",
-        "hint": "Заменять стандартный текст паузы Foundry VTT и отключать вращение иконки во время паузы операции."
-      }
-    },
-    "Skills": {
-      "HiddenUnnaturalTooltip": "Точное значение «Сверхъестественного» скрыто Куратором."
-    },
-    "Tooltip": {
-      "SortAlphabetical": "Сортировка по алфавиту (нажмите для ручного порядка)",
-      "SortManual": "Ручной порядок (нажмите для сортировки по алфавиту)"
-    },
-    "Gear": {
-      "WeaponTypes": {
-        "HeavyAndExplosives": "Тяжёлое оружие и спецсредства"
-      }
-    },
-    "Profession": {
-      "BrowseCompendiumsTooltip": "Открыть компендиумы профессий и федеральных агентств",
-      "SelectCompendium": "Выберите компендиум профессий",
-      "PackTypes": {
-        "Base": "Базовые профессии",
-        "FederalAgencies": "Федеральные агентства США"
-      }
-    },
-    "CV": {
-      "CycleAliasTooltip": "Переключить оперативный псевдоним / легенду на токене агента",
-      "ActiveAliasBadgeTooltip": "Текущее имя прикрытия на токене агента",
-      "AliasesEmptyHint": "Оперативные псевдонимы ещё не заданы — добавьте их во вкладке «Личное дело».",
-      "AliasSwitchedNotification": "Имя токена переключено: {name}",
-      "AliasesSectionHeader": "ОПЕРАТИВНЫЕ ПСЕВДОНИМЫ И ПРИКРЫТИЯ",
-      "AliasInputPlaceholder": "Например: Агент Чарли / Спецагент Миллер (ФБР)",
-      "AddAliasButton": "Добавить",
-      "ResetAliasButton": "Настоящее имя",
-      "ResetAliasTooltip": "Вернуть настоящее имя агента на все активные токены",
-      "ActivateAliasTooltip": "Применить этот псевдоним к токену агента"
-    },
-    "Combat": {
-      "CritMultiplierTag": "КРИТ ×2",
-      "TargetsLabel": "Цели",
-      "ApplyDamageToTarget": "Применить урон цели",
-      "ApplyDamageToSelected": "Применить к выбранным токенам",
-      "ApplyDamageToSelectedTooltip": "Применить урон к выделенным или взятым в прицел токенам на сцене (с учётом их Брони и Бронебойности оружия)",
-      "NoTargetSelectedWarning": "Цель не выбрана: возьмите токен в прицел (клавиша T) или выделите токен на сцене.",
-      "CannotApplyDamagePermission": "Недостаточно прав для изменения ОЗ цели «{name}» — попросите Куратора применить урон.",
-      "DamageAppliedTitle": "Применение урона",
-      "AppliedDamageLine": "<b>{name}</b>: −{damage} ОЗ (броня: {armor}) → ОЗ: <b>{hp}/{maxHp}</b>",
-      "AppliedLethalKillLine": "<b>{name}</b>: <b>СМЕРТЕЛЬНОЕ ПОРАЖЕНИЕ</b> → ОЗ: <b>{hp}/{maxHp}</b>"
-    }
-  },
+  "DG.Settings.autoDexInitiative.name": "Автоинициатива по ЛОВ",
+  "DG.Settings.autoDexInitiative.hint": "Автоматически выставлять инициативу участников боя равной их эффективной ЛОВ без броска кубиков (стр. 50 «Справочника агента»).",
+  "DG.Settings.hideUnnaturalFromPlayers.name": "Скрывать процент «Сверхъестественного» от игроков",
+  "DG.Settings.hideUnnaturalFromPlayers.hint": "Скрывает точное числовое значение навыка «Сверхъестественное» от игроков на листе агента и в чате (Куратор по-прежнему видит точный процент).",
+  "DG.Settings.customPauseIcon.name": "Стилизованная надпись паузы «Дельта Грин»",
+  "DG.Settings.customPauseIcon.hint": "Заменять стандартный текст паузы Foundry VTT и отключать вращение иконки во время паузы операции.",
+  "DG.Skills.HiddenUnnaturalTooltip": "Точное значение «Сверхъестественного» скрыто Куратором.",
+  "DG.Tooltip.SortAlphabetical": "Сортировка по алфавиту (нажмите для ручного порядка)",
+  "DG.Tooltip.SortManual": "Ручной порядок (нажмите для сортировки по алфавиту)",
+  "DG.Gear.WeaponTypes.HeavyAndExplosives": "Тяжёлое оружие и спецсредства",
+  "DG.Profession.BrowseCompendiumsTooltip": "Открыть компендиумы профессий и федеральных агентств",
+  "DG.Profession.SelectCompendium": "Выберите компендиум профессий",
+  "DG.Profession.PackTypes.Base": "Базовые профессии",
+  "DG.Profession.PackTypes.FederalAgencies": "Федеральные агентства США",
+  "DG.CV.CycleAliasTooltip": "Переключить оперативный псевдоним / легенду на токене агента",
+  "DG.CV.ActiveAliasBadgeTooltip": "Текущее имя прикрытия на токене агента",
+  "DG.CV.AliasesEmptyHint": "Оперативные псевдонимы ещё не заданы — добавьте их во вкладке «Личное дело».",
+  "DG.CV.AliasSwitchedNotification": "Имя токена переключено: {name}",
+  "DG.CV.AliasesSectionHeader": "ОПЕРАТИВНЫЕ ПСЕВДОНИМЫ И ПРИКРЫТИЯ",
+  "DG.CV.AliasInputPlaceholder": "Например: Агент Чарли / Спецагент Миллер (ФБР)",
+  "DG.CV.AddAliasButton": "Добавить",
+  "DG.CV.ResetAliasButton": "Настоящее имя",
+  "DG.CV.ResetAliasTooltip": "Вернуть настоящее имя агента на все активные токены",
+  "DG.CV.ActivateAliasTooltip": "Применить этот псевдоним к токену агента",
+  "DG.Combat.CritMultiplierTag": "КРИТ ×2",
+  "DG.Combat.TargetsLabel": "Цели",
+  "DG.Combat.ApplyDamageToTarget": "Применить урон цели",
+  "DG.Combat.ApplyDamageToSelected": "Применить к выбранным токенам",
+  "DG.Combat.ApplyDamageToSelectedTooltip": "Применить урон к выделенным или взятым в прицел токенам на сцене (с учётом их Брони и Бронебойности оружия)",
+  "DG.Combat.NoTargetSelectedWarning": "Цель не выбрана: возьмите токен в прицел (клавиша T) или выделите токен на сцене.",
+  "DG.Combat.CannotApplyDamagePermission": "Недостаточно прав для изменения ОЗ цели «{name}» — попросите Куратора применить урон.",
+  "DG.Combat.DamageAppliedTitle": "Применение урона",
+  "DG.Combat.AppliedDamageLine": "<b>{name}</b>: −{damage} ОЗ (броня: {armor}) → ОЗ: <b>{hp}/{maxHp}</b>",
+  "DG.Combat.AppliedLethalKillLine": "<b>{name}</b>: <b>СМЕРТЕЛЬНОЕ ПОРАЖЕНИЕ</b> → ОЗ: <b>{hp}/{maxHp}</b>",
   "DG.Settings.trackWeaponAmmo.name": "Автоматический расход патронов",
   "DG.Settings.trackWeaponAmmo.hint": "Уменьшать счётчик боеприпасов оружия на 1 при каждом броске атаки с бланка и предупреждать, если магазин пуст.",
   "DG.Conditions.Pinned": "Подавлен огнём (−20%)",
@@ -807,7 +781,6 @@
   "DG.Requisition.Chat.BlackMarketSuccess": "Канал чёрного рынка сработал ({roll} ≤ {target}%): «<b>{item}</b>» найден без официального следа.",
   "DG.Requisition.Chat.BlackMarketFailure": "Сделка на чёрном рынке сорвалась ({roll} > {target}%): «<b>{item}</b>» достать не удалось.",
   "DG.Requisition.Chat.StingAlert": "ВНИМАНИЕ КУРАТОРУ: Критический провал на чёрном рынке — наводка информатора или подставная закупка спецслужб!",
-  "DG.Gear.Expense": "Категория расходов",
   "DG.Loadouts.ShortButton": "Комплект",
   "DG.Loadouts.DialogTitle": "Стандартные комплекты снаряжения (стр. 84)",
   "DG.Loadouts.DialogHint": "Добавляет на бланк агента типовой полевой набор оружия, брони и спецсредств из системных компендиумов («Справочник агента», стр. 84).",
@@ -860,5 +833,11 @@
   "DG.HandlerTools.CoverLegendTitle": "Сгенерированная легенда прикрытия и «Зелёный ящик»",
   "DG.Attributes.Cancel": "Отмена",
   "DG.Physical.Exhausted": "Истощён",
-  "DG.ModifySkillRollDialogue.Modifier": "Модификатор"
+  "DG.ModifySkillRollDialogue.Modifier": "Модификатор",
+  "DG.Generic.Cancel": "Отмена",
+  "DG.HandlerTools.StatusColumn": "Статус",
+  "DG.HandlerTools.CoverAliasLabel": "Оперативный псевдоним",
+  "DG.HandlerTools.CoverAgencyLabel": "Легенда прикрытия",
+  "DG.HandlerTools.CoverBadgeLabel": "Номер удостоверения",
+  "DG.HandlerTools.CoverGreenBoxLabel": "Тайник «Зелёный ящик»"
 }

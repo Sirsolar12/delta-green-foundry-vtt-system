@@ -1,26 +1,26 @@
 {
   "name": "Гаррота (удавка)",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/wire-coil.svg",
+  "_id": "PkhlVFDhDUGqLdCW",
+  "effects": [],
+  "_key": "!items!PkhlVFDhDUGqLdCW",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Действует только при внезапной атаке. При успехе цель обездвижена, не может издать ни звука и получает 1D6 урона каждый раунд, пока не вырвется или не погибнет. Кевларовой удавкой можно перепилить пластиковые стяжки-наручники.</p>",
     "skill": "unarmed_combat",
     "range": "0 м",
     "damage": "1D6",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "Н/Д",
     "ammo": "",
-    "expense": "Incidental"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/wire-coil.svg",
-  "_id": "PkhlVFDhDUGqLdCW",
-  "effects": [],
-  "_key": "!items!PkhlVFDhDUGqLdCW"
+    "expense": "Incidental",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

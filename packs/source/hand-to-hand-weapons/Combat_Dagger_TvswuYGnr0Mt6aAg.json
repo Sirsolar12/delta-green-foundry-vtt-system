@@ -1,26 +1,26 @@
 {
   "_id": "TvswuYGnr0Mt6aAg",
   "name": "Боевой кинжал",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/bowie-knife.svg",
+  "effects": [],
+  "_key": "!items!TvswuYGnr0Mt6aAg",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Боевой или охотничий нож с фиксированным клинком.</p>",
     "skill": "melee_weapons",
     "range": "0 м",
     "damage": "1D6",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "",
     "ammo": "",
-    "expense": "Incidental"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/bowie-knife.svg",
-  "effects": [],
-  "_key": "!items!TvswuYGnr0Mt6aAg"
+    "expense": "Incidental",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

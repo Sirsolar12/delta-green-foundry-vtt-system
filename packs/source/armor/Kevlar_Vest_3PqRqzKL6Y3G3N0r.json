@@ -1,20 +1,18 @@
 {
   "_id": "3PqRqzKL6Y3G3N0r",
   "name": "Кевларовый жилет",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "armor",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/kevlar.svg",
+  "effects": [],
+  "_key": "!items!3PqRqzKL6Y3G3N0r",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Если надет под верхней одеждой, заметить его можно только при успешной проверке Бдительности.</p>",
     "protection": 3,
     "equipped": true,
     "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/kevlar.svg",
-  "effects": [],
-  "_key": "!items!3PqRqzKL6Y3G3N0r"
+  }
 }

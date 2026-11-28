@@ -1,26 +1,26 @@
 {
   "_id": "c7Vl2gFQ9Tz8uQbM",
   "name": "Полицейская дубинка",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/telescopic-baton.svg",
+  "effects": [],
+  "_key": "!items!c7Vl2gFQ9Tz8uQbM",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "",
     "skill": "melee_weapons",
     "range": "0 м",
     "damage": "1D6",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "Н/Д",
     "ammo": "",
-    "expense": "Incidental"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/telescopic-baton.svg",
-  "effects": [],
-  "_key": "!items!c7Vl2gFQ9Tz8uQbM"
+    "expense": "Incidental",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

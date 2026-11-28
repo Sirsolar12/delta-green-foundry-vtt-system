@@ -5,8 +5,7 @@
   "results": [
     {
       "_id": "7bp41ypZCyCogOoi",
-      "type": 0,
-      "text": "Цвет-Существительное",
+      "type": "text",
       "weight": 1,
       "range": [
         1,
@@ -15,14 +14,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 1,
-      "rangeH": 1,
-      "_key": "!tables.results!i2KHsJlagC3QpcsW.7bp41ypZCyCogOoi"
+      "_key": "!tables.results!i2KHsJlagC3QpcsW.7bp41ypZCyCogOoi",
+      "name": "Цвет-Существительное",
+      "description": ""
     },
     {
       "_id": "auwFajeXKOl1m9sh",
-      "type": 0,
-      "text": "Прилагательное-Существительное",
+      "type": "text",
       "weight": 1,
       "range": [
         2,
@@ -31,14 +29,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 2,
-      "rangeH": 2,
-      "_key": "!tables.results!i2KHsJlagC3QpcsW.auwFajeXKOl1m9sh"
+      "_key": "!tables.results!i2KHsJlagC3QpcsW.auwFajeXKOl1m9sh",
+      "name": "Прилагательное-Существительное",
+      "description": ""
     },
     {
       "_id": "3zVRob6yNeI0G8tC",
-      "type": 0,
-      "text": "Существительное-Существительное",
+      "type": "text",
       "weight": 1,
       "range": [
         3,
@@ -47,14 +44,13 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 3,
-      "rangeH": 3,
-      "_key": "!tables.results!i2KHsJlagC3QpcsW.3zVRob6yNeI0G8tC"
+      "_key": "!tables.results!i2KHsJlagC3QpcsW.3zVRob6yNeI0G8tC",
+      "name": "Существительное-Существительное",
+      "description": ""
     },
     {
       "_id": "EBFNFa4EPBvFa1IQ",
-      "type": 0,
-      "text": "Фонетика-Существительное",
+      "type": "text",
       "weight": 1,
       "range": [
         4,
@@ -63,9 +59,9 @@
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
-      "rangeL": 4,
-      "rangeH": 4,
-      "_key": "!tables.results!i2KHsJlagC3QpcsW.EBFNFa4EPBvFa1IQ"
+      "_key": "!tables.results!i2KHsJlagC3QpcsW.EBFNFa4EPBvFa1IQ",
+      "name": "Фонетика-Существительное",
+      "description": ""
     }
   ],
   "formula": "1d4",
@@ -73,10 +69,6 @@
   "displayRoll": true,
   "folder": null,
   "sort": 0,
-  "permission": {
-    "default": 0,
-    "HQMGHY3GfipU1eSK": 3
-  },
   "flags": {
     "exportSource": {
       "world": "dgtest",
@@ -89,5 +81,8 @@
     }
   },
   "_id": "i2KHsJlagC3QpcsW",
-  "_key": "!tables!i2KHsJlagC3QpcsW"
+  "_key": "!tables!i2KHsJlagC3QpcsW",
+  "ownership": {
+    "default": 0
+  }
 }

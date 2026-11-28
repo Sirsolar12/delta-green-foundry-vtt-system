@@ -11,7 +11,7 @@
     "skillModifier": 0,
     "customSkillTarget": 50,
     "range": "4 м",
-    "damage": "Оглушение (ВЫН×5 −20%)",
+    "damage": "",
     "armorPiercing": 0,
     "lethality": 0,
     "killRadius": "Н/Д",
