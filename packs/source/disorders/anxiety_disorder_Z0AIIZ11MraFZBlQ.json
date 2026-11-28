@@ -1,0 +1,33 @@
+{
+  "folder": "d5stHQeh9BiC4GL8",
+  "name": "Утраченная мотивация (Тревожное расстройство)",
+  "type": "motivation",
+  "_id": "Z0AIIZ11MraFZBlQ",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Тревожное расстройство (панические атаки)",
+    "description": "<p><strong>Источник:</strong> Беспомощность (стр. 71).</p><p>Приступы неконтролируемой тревоги, удушья, тахикардии и жестоких панических атак. Во время <strong>Обострения</strong> все проверки навыков проходят со штрафом <strong>−20%</strong>.</p>",
+    "disorder": "anxietyDisorder",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 900,
+  "_key": "!items!Z0AIIZ11MraFZBlQ"
+}

@@ -64,6 +64,14 @@
                     {{localize 'DG.Messages.RollLethality'}}: {{displayLethality}}%{{#if isCriticalAttack}} ({{localize 'DG.Combat.CritMultiplierTag'}}){{/if}}
                 </button>
             {{/if}}
+            {{#if blastRadiusMeters }}
+                <button type="button"
+                        data-action="place-blast-template"
+                        data-radius="{{blastRadiusMeters}}"
+                        data-weapon-name="{{item.name}}">
+                    <i class="fas fa-explosion"></i> {{localize 'DG.Combat.PlaceBlastTemplate'}} ({{blastRadiusMeters}} м)
+                </button>
+            {{/if}}
         </div>
     {{/if}}
 </div>

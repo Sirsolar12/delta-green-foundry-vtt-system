@@ -25,6 +25,8 @@ packs/heavy-weapons
 packs/heavy-weapons*
 packs/vehicles
 packs/vehicles*
+packs/disorders
+packs/disorders*
 deltagreen.lock
 
 # Ignore npm modules

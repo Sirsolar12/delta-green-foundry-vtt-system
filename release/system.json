@@ -15,7 +15,7 @@
       "discord": "jalensailin"
     }
   ],
-  "version": "2.1.0-ru.1",
+  "version": "2.1.0-ru.2",
   "compatibility": {
     "minimum": "14",
     "verified": "14",
@@ -116,6 +116,7 @@
         "handbook-rules",
         "professions",
         "federal-agencies",
+        "disorders",
         "agent-pregens",
         "operation-code-name-generator-tables"
       ],
@@ -245,6 +246,18 @@
       "label": "Федеральные агентства США",
       "system": "deltagreen",
       "path": "packs/federal-agencies",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "disorders",
+      "label": "Психические расстройства",
+      "system": "deltagreen",
+      "path": "packs/disorders",
       "type": "Item",
       "flags": {},
       "ownership": {

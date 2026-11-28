@@ -1,5 +1,15 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.2 - 2026-11-28
+
+### **Features:**
+
+- Added **Психические расстройства (`deltagreen.disorders`)** compendium with all 19 canonical _Agent's Handbook_ disorders across 4 folders (Violence, Helplessness, Unnatural, Permanent Insanity 0 SAN) + expanded `ALL_DISORDER_OPTIONS` registry and 2 new reference journals in `deltagreen.handbook-rules` (Sanity/Adaptation/Projection & Home Scenes/Therapy).
+- Added interactive **Sanity Loss, Adaptation & Bond Projection** workflow (`applySanityLossToAgent`, `showApplySanityLossDialog`) on `DGSanityDamageRoll` chat cards and Agent sheets (tracks Violence/Helplessness incidents, resets on Temporary Insanity ≥ 5 SAN or Breaking Point, rolls permanent `-1d6 CHA & Bonds` / `-1d6 POW` adaptation cost, and automates `1d4` WP Bond Projection).
+- Added **Repress Insanity / Acute Episode** (`showRepressInsanityDialog`) and interactive **Between-Missions Home Scene («Этап „Дом“»)** Personal Pursuits dialog (`showHomePursuitDialog`) covering all 8 canonical pursuits from _Agent's Handbook_ pp. 76–80.
+- Added **Weapon Magazine / Ammo Counter & 1-Click Reload** (`trackWeaponAmmo` automation setting, `- X/Y + ↻` controls on weapon rows) and **1-Click Blast Radius (`killRadius`) MeasuredTemplate** placement from weapon rows and chat cards.
+- Registered 8 canonical Delta Green combat & psychological **Token HUD Status Effects** (`Pinned -20%`, `Aiming +20%`, `Stunned`, `Acute Episode -20%`, `Sedatives +20% SAN / -20% Skills`, `Temporary Insanity: Flee / Struggle / Submit`) backed by `system.rollTarget.*` ActiveEffect modifiers.
+
 ## Version 2.1.0-ru.1 - 2026-11-28
 
 ### **Features:**

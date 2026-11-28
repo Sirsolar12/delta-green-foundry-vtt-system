@@ -1,10 +1,49 @@
 /* eslint-disable import/prefer-default-export */
+import { placeBlastMeasuredTemplate } from "../combat/blast-template.js";
 import { applyDamagePayloadToTargets } from "../combat/targeting.js";
+import { showApplySanityLossDialog } from "../sanity/sanity-automation.js";
 
 export async function handleInlineActions(btnWithAction, messageId) {
   const action = btnWithAction.dataset?.action;
   const message = game.messages.get(messageId);
   if (!message) return;
+
+  if (action === "place-blast-template") {
+    await placeBlastMeasuredTemplate({
+      radiusMeters: Number(btnWithAction.dataset.radius) || 0,
+      weaponName: btnWithAction.dataset.weaponName || "",
+    });
+    return;
+  }
+
+  if (action === "apply-san-loss") {
+    let targetActor = null;
+    if (btnWithAction.dataset.actorUuid) {
+      targetActor = await foundry.utils.fromUuid(
+        btnWithAction.dataset.actorUuid,
+      );
+    }
+    if (!targetActor || targetActor.type !== "agent") {
+      targetActor =
+        message.speakerActor?.type === "agent"
+          ? message.speakerActor
+          : canvas?.tokens?.controlled?.find((t) => t.actor?.type === "agent")
+              ?.actor ??
+            (game.user?.character?.type === "agent"
+              ? game.user.character
+              : null);
+    }
+    if (!targetActor) {
+      ui.notifications.warn(
+        game.i18n.localize("DG.Mental.NoAgentForSanLossWarning"),
+      );
+      return;
+    }
+    await showApplySanityLossDialog(targetActor, {
+      sanLoss: Number(btnWithAction.dataset.sanLoss) || 0,
+    });
+    return;
+  }
 
   if (
     action === "apply-damage-to-target" ||

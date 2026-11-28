@@ -1089,4 +1089,68 @@
       opacity: 1;
     }
   }
+
+  .dg-left-bar-mental-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      font-size: 0.76rem;
+      padding: 3px 6px;
+    }
+  }
+
+  .dg-adaptation-roll-btn {
+    margin-left: 4px;
+    opacity: 0.8;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .dg-disorder-cured-tag {
+    font-size: 0.78rem;
+    font-style: italic;
+    opacity: 0.8;
+    margin-left: 4px;
+  }
+}
+
+.dg-weapon-ammo-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  padding: 0 4px;
+
+  .dg-weapon-ammo-step,
+  .dg-weapon-ammo-reload {
+    padding: 0 3px;
+    opacity: 0.75;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .dg-weapon-ammo-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+
+    &.is-empty {
+      color: #b71c1c;
+    }
+  }
 }

@@ -1,4 +1,12 @@
 import { showDgDialog } from "../../applications/dg-dialog.js";
+import {
+  parseKillRadiusMeters,
+  placeBlastMeasuredTemplate,
+} from "../../combat/blast-template.js";
+import {
+  adjustWeaponAmmo,
+  reloadWeaponAmmo,
+} from "../../combat/weapon-ammo.js";
 
 /** @param {typeof foundry.applications.api.ApplicationV2} Base */
 export default function ItemListMixin(Base) {
@@ -283,6 +291,54 @@ export default function ItemListMixin(Base) {
 
       const currentVal = foundry.utils.getProperty(targetDoc, prop);
       targetDoc.update({ [prop]: !currentVal });
+    }
+
+    static async _adjustWeaponAmmo(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ??
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      if (item?.type !== "weapon") return;
+      const delta = Number(target.dataset.delta) || 0;
+      await adjustWeaponAmmo(item, delta);
+    }
+
+    static async _reloadWeaponAmmo(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ??
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      if (item?.type !== "weapon") return;
+      const reloaded = await reloadWeaponAmmo(item);
+      if (reloaded) {
+        ui.notifications.info(
+          game.i18n.format("DG.Combat.WeaponReloadedNotification", {
+            name: item.name,
+            ammo: `${reloaded.current}/${reloaded.max}`,
+          }),
+        );
+      }
+    }
+
+    static async _placeWeaponBlastTemplate(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ??
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      const radiusMeters =
+        Number(target.dataset.radius) ||
+        parseKillRadiusMeters(item?.system?.killRadius);
+      if (!radiusMeters) return;
+      await placeBlastMeasuredTemplate({
+        radiusMeters,
+        weaponName: item?.name ?? "",
+      });
     }
   };
 }

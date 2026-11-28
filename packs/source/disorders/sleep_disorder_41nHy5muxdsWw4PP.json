@@ -1,0 +1,33 @@
+{
+  "folder": "rye6ril2h9sjMxHv",
+  "name": "Утраченная мотивация (Расстройство сна)",
+  "type": "motivation",
+  "_id": "41nHy5muxdsWw4PP",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Расстройство сна",
+    "description": "<p><strong>Источник:</strong> Насилие или Сверхъестественное (стр. 71–72).</p><p>Каждый раз, когда агент пытается уснуть, он проходит проверку <strong>ОР</strong>. При провале его будят кошмары и паника: он не способен отдохнуть и не восстанавливает Очки Воли в течение 24 часов, рискуя быстро впасть в <strong>Истощение</strong> (стр. 47).</p>",
+    "disorder": "sleepDisorder",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 700,
+  "_key": "!items!41nHy5muxdsWw4PP"
+}

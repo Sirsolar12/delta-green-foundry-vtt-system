@@ -1,0 +1,33 @@
+{
+  "folder": "rye6ril2h9sjMxHv",
+  "name": "Утраченная мотивация (Зависимость)",
+  "type": "motivation",
+  "_id": "ry7zcnCaL3VkoG73",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Зависимость (алкоголь, седативные, опиоиды)",
+    "description": "<p><strong>Источник:</strong> Насилие или Беспомощность (стр. 70 «Справочника агента»).</p><p>Непреодолимая потребность в веществе или деструктивной привычке ради притупления травмы. Если агент в течение 24 часов не удовлетворяет зависимость, он получает штраф <strong>−20% ко всем проверкам</strong>, пока не сорвётся. При провале проверки ОР на триггер агент идёт на безрассудные шаги ради дозы или выпивки.</p>",
+    "disorder": "addiction",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 100,
+  "_key": "!items!ry7zcnCaL3VkoG73"
+}

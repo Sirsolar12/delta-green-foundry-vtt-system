@@ -1,0 +1,40 @@
+<div class="dg-dialog dg-dialog--apply-sanity-loss">
+  <div class="dg-dialog__field form-group">
+    <label class="dg-dialog__field-label" for="dg-san-loss-input">
+      {{localize "DG.Mental.SanLossAmountLabel"}}
+    </label>
+    <input id="dg-san-loss-input"
+           type="number"
+           name="sanLoss"
+           value="{{sanLoss}}"
+           min="0"
+           max="99"
+           data-dtype="Number" />
+  </div>
+
+  <div class="dg-dialog__field form-group">
+    <label class="dg-dialog__field-label" for="dg-san-source-select">
+      {{localize "DG.Mental.SanLossSourceLabel"}}
+    </label>
+    <select id="dg-san-source-select" name="source">
+      {{#each sources as |s|}}
+        <option value="{{s.id}}" {{#if_eq s.id ../source}}selected{{/if_eq}}>{{s.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  {{#if canProject}}
+    <div class="dg-dialog__field form-group">
+      <label class="dg-dialog__field-label" for="dg-san-bond-select">
+        {{localize "DG.Mental.ProjectOntoBondLabel"}}
+      </label>
+      <select id="dg-san-bond-select" name="bondId">
+        <option value="">{{localize "DG.Mental.DoNotProject"}}</option>
+        {{#each bonds as |b|}}
+          <option value="{{b.id}}">{{b.name}} ({{b.score}})</option>
+        {{/each}}
+      </select>
+    </div>
+    <p class="dg-dialog__hint">{{localize "DG.Mental.ProjectOntoBondHint"}}</p>
+  {{/if}}
+</div>

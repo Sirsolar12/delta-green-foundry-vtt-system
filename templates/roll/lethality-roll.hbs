@@ -56,5 +56,14 @@
             title="{{localize 'DG.Combat.ApplyDamageToSelectedTooltip'}}">
       <i class="fas fa-bullseye"></i> {{localize 'DG.Combat.ApplyDamageToSelected'}}
     </button>
+    {{#if blastRadiusMeters}}
+      <button type="button"
+              class="dg-damage-apply-actions__override"
+              data-action="place-blast-template"
+              data-radius="{{blastRadiusMeters}}"
+              data-weapon-name="{{weaponName}}">
+        <i class="fas fa-explosion"></i> {{localize 'DG.Combat.PlaceBlastTemplate'}} ({{blastRadiusMeters}} м)
+      </button>
+    {{/if}}
   </div>
 </div>

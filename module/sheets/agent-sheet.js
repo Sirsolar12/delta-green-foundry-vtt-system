@@ -28,6 +28,12 @@ import {
   getNextAgentAliasState,
   normalizeAliasList,
 } from "../actor/token-alias.js";
+import { showHomePursuitDialog } from "../sanity/home-pursuits.js";
+import {
+  applyPermanentAdaptationCost,
+  showApplySanityLossDialog,
+  showRepressInsanityDialog,
+} from "../sanity/sanity-automation.js";
 
 const { renderTemplate } = foundry.applications.handlebars;
 
@@ -68,6 +74,10 @@ export default class DGAgentSheet extends AgentSheetBase {
       addAgentAlias: DGAgentSheet._addAgentAlias,
       activateAgentAlias: DGAgentSheet._activateAgentAlias,
       removeAgentAlias: DGAgentSheet._removeAgentAlias,
+      openApplySanityLoss: DGAgentSheet._openApplySanityLoss,
+      repressInsanity: DGAgentSheet._repressInsanity,
+      completeAdaptation: DGAgentSheet._completeAdaptation,
+      openHomePursuit: DGAgentSheet._openHomePursuit,
     },
   });
 
@@ -425,6 +435,28 @@ export default class DGAgentSheet extends AgentSheetBase {
     if (this.actor.system.biography?.activeAlias === aliasToRemove) {
       await applyAgentAliasToTokens(this.actor, "");
     }
+  }
+
+  static async _openApplySanityLoss(event) {
+    event.preventDefault();
+    await showApplySanityLossDialog(this.actor);
+  }
+
+  static async _repressInsanity(event) {
+    event.preventDefault();
+    await showRepressInsanityDialog(this.actor);
+  }
+
+  static async _completeAdaptation(event, target) {
+    event.preventDefault();
+    const { source } = target.dataset;
+    if (source !== "violence" && source !== "helplessness") return;
+    await applyPermanentAdaptationCost(this.actor, source);
+  }
+
+  static async _openHomePursuit(event) {
+    event.preventDefault();
+    await showHomePursuitDialog(this.actor);
   }
 
   /**

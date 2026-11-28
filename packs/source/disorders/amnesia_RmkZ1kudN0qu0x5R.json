@@ -1,0 +1,33 @@
+{
+  "folder": "GMJC8Np5lbU7ZYhL",
+  "name": "Утраченная мотивация (Амнезия)",
+  "type": "motivation",
+  "_id": "RmkZ1kudN0qu0x5R",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Амнезия",
+    "description": "<p><strong>Источник:</strong> Сверхъестественное (стр. 72).</p><p>Защитная блокировка памяти: разум отказывается удерживать пережитый контакт с непостижимым. При <strong>Обострении</strong> агент теряет память о текущем эпизоде или выпадает из времени, обнаруживая себя часы спустя в незнакомом месте без понимания, что он только что совершил.</p>",
+    "disorder": "amnesia",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1500,
+  "_key": "!items!RmkZ1kudN0qu0x5R"
+}

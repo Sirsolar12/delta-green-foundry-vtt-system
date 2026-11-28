@@ -1,0 +1,33 @@
+{
+  "folder": "d5stHQeh9BiC4GL8",
+  "name": "Утраченная мотивация (Клаустрофобия / Агорафобия)",
+  "type": "motivation",
+  "_id": "gxyiUfEOhaTGBb3L",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Клаустрофобия / Агорафобия (фобия пространства)",
+    "description": "<p><strong>Источник:</strong> Беспомощность (стр. 72).</p><p>Боязнь замкнутых (лифты, туннели, подвалы, камеры) или открытых неконтролируемых пространств. При столкновении с триггером и провале ОР агент испытывает приступ паники по типу <strong>«Беги» или «Сражайся»</strong>.</p>",
+    "disorder": "enclosureOrOpenSpacePhobia",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1200,
+  "_key": "!items!gxyiUfEOhaTGBb3L"
+}

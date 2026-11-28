@@ -53,6 +53,7 @@ import {
   applyCombatantAutoDexInitiative,
   createDGCombatClass,
 } from "./combat/dg-combat.js";
+import { registerDGStatusEffects } from "./combat/conditions.js";
 
 const { Actors, Items } = foundry.documents.collections;
 const { DocumentSheetConfig } = foundry.applications.apps;
@@ -78,6 +79,7 @@ Hooks.once("init", async () => {
   });
 
   CONFIG.ActiveEffect.documentClass = DGActiveEffect;
+  registerDGStatusEffects();
   CONFIG.ActiveEffect.dataModels.base = DGActiveEffectTypeDataModel;
 
   DocumentSheetConfig.registerSheet(

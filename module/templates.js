@@ -12,5 +12,8 @@ export default async function preloadHandlebarsTemplates() {
     "systems/deltagreen/templates/active-effect/change-row.html",
     "systems/deltagreen/templates/actor/partials/ae-backed-input.html",
     "systems/deltagreen/templates/sidebar/settings-about.html",
+    "systems/deltagreen/templates/dialog/apply-sanity-loss.hbs",
+    "systems/deltagreen/templates/dialog/repress-insanity.hbs",
+    "systems/deltagreen/templates/dialog/home-pursuit.hbs",
   ]);
 }

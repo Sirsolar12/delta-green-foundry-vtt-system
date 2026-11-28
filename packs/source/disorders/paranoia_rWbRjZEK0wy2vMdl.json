@@ -1,0 +1,33 @@
+{
+  "folder": "rye6ril2h9sjMxHv",
+  "name": "Утраченная мотивация (Паранойя)",
+  "type": "motivation",
+  "_id": "rWbRjZEK0wy2vMdl",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Паранойя",
+    "description": "<p><strong>Источник:</strong> Насилие или Сверхъестественное (стр. 71–72).</p><p>Убеждённость в повсеместном заговоре, слежке и предательстве даже со стороны ближайших напарников по ячейке. При <strong>Обострении</strong> агент не способен доверять союзникам, принимать помощь (включая Первую помощь и Психотерапию) и видит в каждой случайности враждебный умысел (штраф −20% на социальное взаимодействие и командную работу).</p>",
+    "disorder": "paranoia",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 500,
+  "_key": "!items!rWbRjZEK0wy2vMdl"
+}

@@ -33,6 +33,9 @@ export default class DGActorSheet extends ComposedActorSheetBase {
       toggle: this._toggleGeneric,
       toggleItemSortMode: this._toggleItemSortMode,
       browsePack: this._browsePack,
+      adjustWeaponAmmo: this._adjustWeaponAmmo,
+      reloadWeaponAmmo: this._reloadWeaponAmmo,
+      placeWeaponBlastTemplate: this._placeWeaponBlastTemplate,
     },
   });
 

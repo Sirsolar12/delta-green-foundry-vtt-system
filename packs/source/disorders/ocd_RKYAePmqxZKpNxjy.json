@@ -1,0 +1,33 @@
+{
+  "folder": "d5stHQeh9BiC4GL8",
+  "name": "Утраченная мотивация (ОКР)",
+  "type": "motivation",
+  "_id": "RKYAePmqxZKpNxjy",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Обсессивно-компульсивное расстройство (ОКР)",
+    "description": "<p><strong>Источник:</strong> Беспомощность (стр. 72).</p><p>Попытка удержать иллюзию контроля через жёсткие ритуалы порядка, счёта, проверки замков или стерильности. Нарушение ритуала вызывает острую тревогу и штраф <strong>−20% ко всем проверкам</strong>, пока порядок не восстановлен.</p>",
+    "disorder": "obsessiveCompulsiveDisorder",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1400,
+  "_key": "!items!RKYAePmqxZKpNxjy"
+}

@@ -1,0 +1,33 @@
+{
+  "folder": "KECg0y7pmRSopDcX",
+  "name": "Полный распад личности (0 ОР)",
+  "type": "motivation",
+  "_id": "fNzMDUqUTCG5prwu",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Постоянное безумие (0 ОР): Психопатия / Кататония / Аменция",
+    "description": "<p><strong>Источник:</strong> Падение Рассудка до 0 ОР (стр. 73).</p><p>Агент навсегда утрачивает связь с человечностью и переходит под контроль Куратора в одной из трёх форм: <strong>Кататония</strong> (полный разрыв с реальностью), <strong>Аменция / Бред</strong> (жизнь внутри несокрушимых галлюцинаций) или <strong>Функциональная психопатия</strong> (ледяная имитация нормальности при полном отсутствии эмпатии).</p>",
+    "disorder": "psychopathy",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1900,
+  "_key": "!items!fNzMDUqUTCG5prwu"
+}

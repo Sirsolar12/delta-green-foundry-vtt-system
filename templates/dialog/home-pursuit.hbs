@@ -1,0 +1,58 @@
+<div class="dg-dialog dg-dialog--home-pursuit">
+  <p class="dg-dialog__hint">{{localize "DG.Home.DialogHint"}}</p>
+
+  <div class="dg-dialog__field form-group">
+    <label class="dg-dialog__field-label" for="dg-home-pursuit-select">
+      {{localize "DG.Home.SelectPursuitLabel"}}
+    </label>
+    <select id="dg-home-pursuit-select" name="pursuit">
+      {{#each pursuits as |p|}}
+        <option value="{{p.id}}">{{p.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  {{#if bonds.length}}
+    <div class="dg-dialog__field form-group">
+      <label class="dg-dialog__field-label" for="dg-home-bond-select">
+        {{localize "DG.Home.SelectBondLabel"}}
+      </label>
+      <select id="dg-home-bond-select" name="bondId">
+        {{#each bonds as |b|}}
+          <option value="{{b.id}}">{{b.name}} ({{b.score}})</option>
+        {{/each}}
+      </select>
+    </div>
+  {{/if}}
+
+  <div class="dg-dialog__field form-group">
+    <label class="dg-dialog__field-label" for="dg-home-improve-select">
+      {{localize "DG.Home.ImproveTargetLabel"}}
+    </label>
+    <select id="dg-home-improve-select" name="improveTarget">
+      {{#each improveTargets as |t|}}
+        <option value="{{t.id}}">{{t.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="dg-dialog__field form-group">
+    <label class="dg-dialog__field-label" for="dg-home-new-bond-name">
+      {{localize "DG.Home.NewBondNameLabel"}}
+    </label>
+    <input id="dg-home-new-bond-name"
+           type="text"
+           name="newBondName"
+           placeholder="{{localize 'DG.Home.NewBondNamePlaceholder'}}" />
+  </div>
+
+  <div class="dg-dialog__field form-group">
+    <label class="dg-dialog__field-label" for="dg-home-new-bond-rel">
+      {{localize "DG.Bonds.Relationship"}}
+    </label>
+    <input id="dg-home-new-bond-rel"
+           type="text"
+           name="newBondRelationship"
+           placeholder="{{localize 'DG.Home.NewBondRelationshipPlaceholder'}}" />
+  </div>
+</div>

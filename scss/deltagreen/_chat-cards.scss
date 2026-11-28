@@ -285,3 +285,22 @@
   font-size: 0.82rem;
   line-height: 1.35;
 }
+
+.dg-sanity-alert {
+  margin: 4px 0;
+  padding: 4px 8px;
+  border-left: 3px solid #7a1c1c;
+  background: rgba(139, 30, 30, 0.1);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.dg-sanity-alert--bp {
+  border-left-color: #8a5a00;
+  background: rgba(180, 120, 0, 0.12);
+}
+
+.dg-sanity-alert--zero {
+  border-left-color: #4a0000;
+  background: rgba(90, 0, 0, 0.18);
+}

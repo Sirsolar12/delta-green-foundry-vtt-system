@@ -1,0 +1,22 @@
+{
+  "name": "4. Постоянное безумие (0 ОР)",
+  "type": "Item",
+  "_id": "KECg0y7pmRSopDcX",
+  "folder": null,
+  "sorting": "a",
+  "sort": 400,
+  "color": "#2a2a2a",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!folders!KECg0y7pmRSopDcX"
+}

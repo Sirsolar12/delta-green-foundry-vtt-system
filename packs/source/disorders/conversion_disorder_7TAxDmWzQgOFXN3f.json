@@ -1,0 +1,33 @@
+{
+  "folder": "d5stHQeh9BiC4GL8",
+  "name": "Утраченная мотивация (Конверсионное расстройство)",
+  "type": "motivation",
+  "_id": "7TAxDmWzQgOFXN3f",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Конверсионное расстройство (психогенная слепота / глухота / паралич)",
+    "description": "<p><strong>Источник:</strong> Беспомощность (стр. 71).</p><p>Выберите проявление: психогенная слепота, глухота, немота или паралич конечности. Каждый раз при провале проверки ОР в стрессовой ситуации симптом поражает агента до тех пор, пока источник стресса не исчезнет или не сработает Психотерапия.</p>",
+    "disorder": "conversionDisorder",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1000,
+  "_key": "!items!7TAxDmWzQgOFXN3f"
+}

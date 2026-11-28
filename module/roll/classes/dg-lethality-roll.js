@@ -1,5 +1,6 @@
 /** @internal Import roll subclasses only from ../roll.js. */
 /* eslint-disable import/prefer-default-export */
+import { parseKillRadiusMeters } from "../../combat/blast-template.js";
 import {
   captureCurrentTargets,
   computeLethalityOutcome,
@@ -78,6 +79,10 @@ export class DGLethalityRoll extends DGPercentileRoll {
       };
     });
 
+    const blastRadiusMeters = parseKillRadiusMeters(
+      this.item?.system?.killRadius,
+    );
+
     const html = await renderTemplate(
       "systems/deltagreen/templates/roll/lethality-roll.hbs",
       {
@@ -89,6 +94,8 @@ export class DGLethalityRoll extends DGPercentileRoll {
         nonLethalTotal: nonLethalDamage.total,
         isCriticalAttack: this.isCriticalAttack,
         damageLabel: game.i18n.localize("DG.Roll.Damage"),
+        weaponName: this.item?.name ?? "",
+        blastRadiusMeters,
         targetPreviews,
         hasTargets: targetPreviews.length > 0,
       },

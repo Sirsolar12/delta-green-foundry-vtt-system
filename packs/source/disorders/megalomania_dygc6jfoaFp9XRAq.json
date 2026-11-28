@@ -1,0 +1,33 @@
+{
+  "folder": "GMJC8Np5lbU7ZYhL",
+  "name": "Утраченная мотивация (Мания величия)",
+  "type": "motivation",
+  "_id": "dygc6jfoaFp9XRAq",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "Мания величия",
+    "description": "<p><strong>Источник:</strong> Сверхъестественное (стр. 72).</p><p>Пережив столкновение с запредельным, агент убеждается в собственной избранности или стоянии по ту сторону человеческой морали. Во время <strong>Обострения</strong> автоматически проваливаются проверки <strong>ХАР×5, Бюрократии, Маскировки, Убеждения и Психотерапии</strong>, поскольку любое возражение вызывает яростное высокомерие.</p>",
+    "disorder": "megalomania",
+    "crossedOut": true,
+    "disorderCured": false,
+    "acuteEpisode": false
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.2",
+    "createdTime": 1785001000000,
+    "modifiedTime": 1785001000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1800,
+  "_key": "!items!dygc6jfoaFp9XRAq"
+}

@@ -221,6 +221,10 @@ class AutomationSettings extends SettingForm {
         default: true,
         type: Boolean,
       },
+      trackWeaponAmmo: {
+        default: true,
+        type: Boolean,
+      },
     };
   }
 }

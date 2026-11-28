@@ -12,6 +12,7 @@ import {
 } from "../../active-effect/runtime/derived.js";
 import { formatProfessionSkillLabel } from "../../profession/index.js";
 import { buildRollTargetDisplayHtml } from "../../utils/roll-target-tooltip.js";
+import { parseKillRadiusMeters } from "../../combat/blast-template.js";
 import { captureCurrentTargets } from "../../combat/targeting.js";
 import { DGRoll } from "./dg-roll.js";
 
@@ -190,6 +191,10 @@ export class DGPercentileRoll extends DGRoll {
       ? Math.min(100, baseLethality * 2)
       : baseLethality;
     const targets = this.type === "weapon" ? this.targets ?? [] : [];
+    const blastRadiusMeters =
+      this.type === "weapon"
+        ? parseKillRadiusMeters(this.item?.system?.killRadius)
+        : null;
 
     const html = await renderTemplate(
       "systems/deltagreen/templates/roll/percentile-roll.hbs",
@@ -202,6 +207,7 @@ export class DGPercentileRoll extends DGRoll {
         successfulAttack,
         isCriticalAttack,
         displayLethality,
+        blastRadiusMeters,
         targets,
         hasTargets: targets.length > 0,
         failureMark,
