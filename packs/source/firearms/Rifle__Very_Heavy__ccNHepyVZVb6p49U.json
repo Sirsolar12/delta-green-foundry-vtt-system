@@ -1,5 +1,5 @@
 {
-  "name": "Rifle (Very Heavy)",
+  "name": "Винтовка (крупнокалиберная)",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -7,14 +7,14 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "<p>Use lethality rating (10%) if firing bursts.&nbsp; Heavier rounds inflict 1D12+1 damage.</p>",
+    "description": "<p>Крупнокалиберная снайперская винтовка — показатель Смертельности (20%) действует уже при одиночном выстреле. Примеры (.408 CheyTac, .50 BMG): Barrett Model 82A1, CheyTac M200.</p>",
     "skill": "firearms",
-    "range": "250M",
+    "range": "250 м",
     "damage": "2D10",
     "armorPiercing": 5,
     "lethality": 20,
     "isLethal": true,
-    "killRadius": "N/A",
+    "killRadius": "Н/Д",
     "ammo": "",
     "expense": "Major"
   },

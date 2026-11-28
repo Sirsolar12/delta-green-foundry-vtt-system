@@ -66,6 +66,24 @@ Designed by USWDS, Dan Williams, Pablo Impallari, Rodrigo Fuenzalida
 License: Open Font License.
 <https://github.com/uswds/public-sans>
 
+### TT2020 FONT (Cyrillic & Multilingual Vintage Typewriter)
+
+Designed by Fredrick R. Brennan (ctrlcctrlv)
+License: SIL Open Font License 1.1
+<https://github.com/ctrlcctrlv/TT2020>
+
+### IBM PLEX SANS FONT (Cyrillic & Multilingual Agency Grotesque)
+
+Designed by Mike Abbink and Bold Monday
+License: SIL Open Font License 1.1
+<https://github.com/IBM/plex>
+
+### ANONYMOUS PRO FONT (Cyrillic & Multilingual Monospace)
+
+Designed by Mark Simonson
+License: SIL Open Font License 1.1
+<https://www.marksimonson.com/fonts/view/anonymous-pro>
+
 ## Game Icons
 
 ICONS - <https://game-icons.net/>

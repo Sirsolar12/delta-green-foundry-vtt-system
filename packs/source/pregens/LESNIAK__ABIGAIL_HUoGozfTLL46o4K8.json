@@ -4,7 +4,7 @@
   "img": "icons/svg/mystery-man.svg",
   "items": [
     {
-      "name": "New Bond",
+      "name": "Новая связь",
       "type": "bond",
       "img": "icons/svg/mystery-man.svg",
       "effects": [],
@@ -12,7 +12,7 @@
       "sort": 0,
       "flags": {},
       "system": {
-        "name": "New Bond",
+        "name": "Новая связь",
         "description": "",
         "score": 11,
         "relationship": "",
@@ -33,7 +33,7 @@
       "_key": "!actors.items!HUoGozfTLL46o4K8.bOsgwGIHQP932Sqn"
     },
     {
-      "name": "New Bond",
+      "name": "Новая связь",
       "type": "bond",
       "img": "icons/svg/mystery-man.svg",
       "effects": [],
@@ -41,7 +41,7 @@
       "sort": 0,
       "flags": {},
       "system": {
-        "name": "New Bond",
+        "name": "Новая связь",
         "description": "",
         "score": 11,
         "relationship": "",
@@ -62,24 +62,24 @@
       "_key": "!actors.items!HUoGozfTLL46o4K8.EHievZcmFKSwepg9"
     },
     {
-      "name": "Unarmed Attack",
+      "name": "Безоружная атака",
       "type": "weapon",
       "img": "systems/deltagreen/assets/icons/punch.svg",
       "effects": [],
       "folder": null,
       "sort": 0,
       "system": {
-        "name": "Unarmed Attack",
+        "name": "Безоружная атака",
         "description": "",
         "skill": "unarmed_combat",
         "skillModifier": 0,
         "customSkillTarget": 50,
-        "range": "0M",
+        "range": "0 м",
         "damage": "1D4-1",
         "armorPiercing": 0,
         "lethality": 0,
         "isLethal": false,
-        "killRadius": "N/A",
+        "killRadius": "Н/Д",
         "ammo": "",
         "expense": "NA",
         "equipped": true
@@ -120,7 +120,7 @@
       },
       "con": {
         "value": 13,
-        "distinguishing_feature": "Fit",
+        "distinguishing_feature": "Подтянутая",
         "x5": 65
       },
       "dex": {
@@ -135,7 +135,7 @@
       },
       "pow": {
         "value": 13,
-        "distinguishing_feature": "Brave",
+        "distinguishing_feature": "Храбрая",
         "x5": 65
       },
       "cha": {
@@ -146,223 +146,223 @@
     },
     "skills": {
       "accounting": {
-        "label": "Accounting",
+        "label": "Бухгалтерия",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "alertness": {
-        "label": "Alertness",
+        "label": "Бдительность",
         "proficiency": 50,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "anthropology": {
-        "label": "Anthropology",
+        "label": "Антропология",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "archeology": {
-        "label": "Archeology",
+        "label": "Археология",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "artillery": {
-        "label": "Artillery",
+        "label": "Артиллерия",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "athletics": {
-        "label": "Athletics",
+        "label": "Атлетика",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "bureaucracy": {
-        "label": "Bureaucracy",
+        "label": "Бюрократия",
         "proficiency": 40,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "computer_science": {
-        "label": "Computer Science",
+        "label": "Информатика",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "criminology": {
-        "label": "Criminology",
+        "label": "Криминология",
         "proficiency": 50,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "demolitions": {
-        "label": "Demolitions",
+        "label": "Подрывное дело",
         "proficiency": 20,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "disguise": {
-        "label": "Disguise",
+        "label": "Маскировка",
         "proficiency": 50,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "dodge": {
-        "label": "Dodge",
+        "label": "Уклонение",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "drive": {
-        "label": "Drive",
+        "label": "Вождение",
         "proficiency": 40,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "firearms": {
-        "label": "Firearms",
+        "label": "Огнестрельное оружие",
         "proficiency": 40,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "first_aid": {
-        "label": "First Aid",
+        "label": "Первая помощь",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "forensics": {
-        "label": "Forensics",
+        "label": "Криминалистика",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "heavy_machiner": {
-        "label": "Heavy Machinery",
+        "label": "Тяжёлая техника",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "heavy_weapons": {
-        "label": "Heavy Weapons",
+        "label": "Тяжёлое оружие",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "history": {
-        "label": "History",
+        "label": "История",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "humint": {
-        "label": "HUMINT",
+        "label": "Агентурная разведка",
         "proficiency": 80,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "law": {
-        "label": "Law",
+        "label": "Юриспруденция",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "medicine": {
-        "label": "Medicine",
+        "label": "Медицина",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "melee_weapons": {
-        "label": "Melee Weapons",
+        "label": "Оружие ближнего боя",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "navigate": {
-        "label": "Navigate",
+        "label": "Навигация",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "occult": {
-        "label": "Occult",
+        "label": "Оккультизм",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "persuade": {
-        "label": "Persuade",
+        "label": "Убеждение",
         "proficiency": 20,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "pharmacy": {
-        "label": "Pharmacy",
+        "label": "Фармацевтика",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "psychotherapy": {
-        "label": "Psychotherapy",
+        "label": "Психотерапия",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "ride": {
-        "label": "Ride",
+        "label": "Верховая езда",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "search": {
-        "label": "Search",
+        "label": "Поиск",
         "proficiency": 20,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "sigint": {
-        "label": "SIGINT",
+        "label": "Радиоэлектронная разведка",
         "proficiency": 40,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "stealth": {
-        "label": "Stealth",
+        "label": "Скрытность",
         "proficiency": 70,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "surgery": {
-        "label": "Surgery",
+        "label": "Хирургия",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "survival": {
-        "label": "Survival",
+        "label": "Выживание",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "swim": {
-        "label": "Swim",
+        "label": "Плавание",
         "proficiency": 20,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "unarmed_combat": {
-        "label": "Unarmed Combat",
+        "label": "Рукопашный бой",
         "proficiency": 70,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "unnatural": {
-        "label": "Unnatural",
+        "label": "Сверхъестественное",
         "proficiency": 0,
         "cannotBeImprovedByFailure": true
       }
@@ -370,13 +370,13 @@
     "typedSkills": {
       "tskill_01": {
         "label": "???",
-        "group": "Foreign Language",
+        "group": "ForeignLanguage",
         "proficiency": 50,
         "failure": false
       },
       "tskill_02": {
         "label": "???",
-        "group": "Foreign Language",
+        "group": "ForeignLanguage",
         "proficiency": 40,
         "failure": false
       },
@@ -409,16 +409,16 @@
       "max": 99
     },
     "physical": {
-      "description": "(Physical description of agent)",
+      "description": "(Физическое описание агента)",
       "wounds": "",
       "firstAidAttempted": false
     },
     "biography": {
-      "profession": "Intelligence Case Officer",
+      "profession": "Офицер разведки",
       "employer": "",
-      "nationality": "(U.S.A.) Cedar River, MI",
-      "sex": "F",
-      "age": "45    (AUG 12)",
+      "nationality": "(США) Cedar River, MI",
+      "sex": "Ж",
+      "age": "45 (12 авг.)",
       "education": ""
     },
     "corruption": {

@@ -1,11 +1,11 @@
 {
   "folder": null,
-  "name": "Criminal",
+  "name": "Уголовник",
   "type": "profession",
   "_id": "tZ4CqlBHXhBOtZUm",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 23 of the Agent's Handbook.</p>",
+    "description": "<p>Запреты порождают обширную теневую экономику. Этот типаж подходит как закалённым боевикам, так и профессиональным грабителям, взломщикам, контрабандистам и вымогателям.</p><p><strong>Рекомендуемые характеристики:</strong> СИЛ, ЛОВ.<br><em>См. стр. 23 «Справочника агента».</em></p>",
     "bonds": 4,
     "automaticSkills": {
       "alertness": 50,
@@ -23,7 +23,7 @@
     "automaticSkillMeta": {},
     "optionSkills": {
       "optionPicks": 2,
-      "Craft (Locksmithing)": 40,
+      "Craft (Слесарное дело)": 40,
       "demolitions": 40,
       "disguise": 50,
       "typed:ForeignLanguage:HsAiTuog": 40,

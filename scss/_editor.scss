@@ -1,7 +1,8 @@
 /* TinyMCE iframe (legacy); theme is not available inside the iframe — keep Special Elite. */
 .tox .tox-editor-container,
 .tox .tox-edit-area {
-  font-family: "SpecialElite", sans-serif !important;
+  font-family: "SpecialElite", "AnonymousPro", monospace !important;
+  font-variant-ligatures: contextual;
 }
 
 .cowboy-style {
@@ -11,7 +12,8 @@
   .editor-host .tox,
   .editor-host .tox-tinymce,
   .editor-host .tox .tox-edit-area {
-    font-family: "SpecialElite", sans-serif !important;
+    font-family: "SpecialElite", "AnonymousPro", monospace !important;
+    font-variant-ligatures: contextual;
   }
 }
 

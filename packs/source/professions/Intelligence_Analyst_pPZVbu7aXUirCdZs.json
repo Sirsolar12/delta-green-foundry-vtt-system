@@ -1,11 +1,11 @@
 {
   "folder": null,
-  "name": "Intelligence Analyst",
+  "name": "Аналитик разведки",
   "type": "profession",
   "_id": "pPZVbu7aXUirCdZs",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 24 of the Agent's Handbook.</p>",
+    "description": "<p>В ФБР, АНБ и ЦРУ одни добывают сведения, а другие выясняют, что они значат. Вы сводите воедино разрозненные факты из прессы, агентурных донесений и радиоперехватов — крайне опасное занятие в мире «Дельта Грин».</p><p><strong>Рекомендуемые характеристики:</strong> ИНТ.<br><em>См. стр. 24 «Справочника агента».</em></p>",
     "bonds": 3,
     "automaticSkills": {
       "anthropology": 40,

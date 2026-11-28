@@ -103,6 +103,24 @@ export function parseProfessionSkillKey(key) {
       label: match[2].trim(),
     };
   }
+
+  const genericMatch = key.match(/^([^(]+)\(([^)]+)\)\s*$/);
+  if (genericMatch && typeof game !== "undefined" && game.i18n) {
+    const rawGroup = genericMatch[1].trim().toLocaleLowerCase(game.i18n.lang);
+    for (const [groupKey, i18nKey] of Object.entries(TYPED_GROUP_I18N)) {
+      const localized = game.i18n
+        .localize(i18nKey)
+        .trim()
+        .toLocaleLowerCase(game.i18n.lang);
+      if (localized && localized === rawGroup) {
+        return {
+          kind: "typed",
+          group: groupKey,
+          label: genericMatch[2].trim(),
+        };
+      }
+    }
+  }
   return null;
 }
 

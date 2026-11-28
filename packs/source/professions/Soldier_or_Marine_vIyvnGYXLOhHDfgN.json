@@ -1,11 +1,11 @@
 {
   "folder": null,
-  "name": "Soldier or Marine",
+  "name": "Солдат или морской пехотинец",
   "type": "profession",
   "_id": "vIyvnGYXLOhHDfgN",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 26 of the Agent's Handbook.</p>",
+    "description": "<p>Государствам всегда нужны пехота и твёрдые руки с винтовками. Там, где рушится мирный порядок и начинается война, из тени выползает Сверхъестественное — недаром сама «Дельта Грин» зародилась в военной среде.</p><p><strong>Рекомендуемые характеристики:</strong> СИЛ, ТЕЛ.<br><em>См. стр. 26 «Справочника агента».</em></p>",
     "bonds": 4,
     "automaticSkills": {
       "alertness": 50,
@@ -14,7 +14,7 @@
       "drive": 40,
       "firearms": 40,
       "first_aid": 40,
-      "Military Science (Land)": 40,
+      "Military Science (Сухопутная)": 40,
       "navigate": 40,
       "persuade": 30,
       "unarmed_combat": 50

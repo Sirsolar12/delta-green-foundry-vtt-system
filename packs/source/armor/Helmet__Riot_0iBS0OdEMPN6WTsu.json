@@ -1,6 +1,6 @@
 {
   "_id": "0iBS0OdEMPN6WTsu",
-  "name": "Helmet, Riot",
+  "name": "Противоударный шлем",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,7 +8,7 @@
   "type": "armor",
   "data": {
     "name": "",
-    "description": "<p>Adds its Armor Rating to any other armor.&nbsp; Effective only against melee weapons, thrown weapons, and unarmed attacks.&nbsp; Cannot be concealed.</p>",
+    "description": "<p>Прибавляет свой показатель защиты к любой другой броне. Защищает только от холодного, метательного оружия и безоружных атак. Скрытое ношение невозможно.</p>",
     "protection": 1,
     "equipped": true,
     "expense": "Standard"

@@ -1,6 +1,6 @@
 {
   "_id": "qEM7Gz7raecORkj0",
-  "name": "Baseball Bat",
+  "name": "Бейсбольная бита",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -10,12 +10,12 @@
     "name": "",
     "description": "",
     "skill": "melee_weapons",
-    "range": "0M",
+    "range": "0 м",
     "damage": "1D8",
     "armorPiercing": 0,
     "lethality": 0,
     "isLethal": false,
-    "killRadius": "N/A",
+    "killRadius": "Н/Д",
     "ammo": "",
     "expense": "Incidental"
   },

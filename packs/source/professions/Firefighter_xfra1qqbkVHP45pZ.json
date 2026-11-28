@@ -1,17 +1,17 @@
 {
   "folder": null,
-  "name": "Firefighter",
+  "name": "Пожарный",
   "type": "profession",
   "_id": "xfra1qqbkVHP45pZ",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 23 of the Agent's Handbook.</p>",
+    "description": "<p>Ваша служба — это череда ухода за снаряжением, мгновенной готовности к тревоге и разбора пепелищ, когда дым рассеется. Если вы попали в поле зрения «Дельта Грин», вы столкнулись с чем-то куда страшнее обычного пожара.</p><p><strong>Рекомендуемые характеристики:</strong> СИЛ, ЛОВ, ТЕЛ.<br><em>См. стр. 23 «Справочника агента».</em></p>",
     "bonds": 3,
     "automaticSkills": {
       "alertness": 50,
       "athletics": 60,
-      "Craft (Electrician)": 40,
-      "Craft (Mechanic)": 40,
+      "Craft (Электрика)": 40,
+      "Craft (Механика)": 40,
       "demolitions": 50,
       "drive": 50,
       "first_aid": 50,

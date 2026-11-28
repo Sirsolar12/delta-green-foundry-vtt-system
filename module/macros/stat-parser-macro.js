@@ -390,19 +390,24 @@ async function RegexParseNpcStatBlock(inputStr, actorType) {
 }
 
 async function GetUserInput() {
+  const actorTypeLabel = game.i18n.localize("DG.StatParser.ActorType");
+  const npcLabel = game.i18n.localize("TYPES.Actor.npc");
+  const unnaturalLabel = game.i18n.localize("TYPES.Actor.unnatural");
+  const agentLabel = game.i18n.localize("TYPES.Actor.agent");
+  const inputLabel = game.i18n.localize("DG.StatParser.InputLabel");
   const content = `<form>
             <div class="form-group">
-                <label>Output Actor Type: </label>
+                <label>${actorTypeLabel} </label>
                 <div class="form-fields">
                     <select name="actor-type">
-                        <option value="npc" selected>NPC</option>
-                        <option value="unnatural">Unnatural</option>
-                        <option value="agent">Agent</option>
+                        <option value="npc" selected>${npcLabel}</option>
+                        <option value="unnatural">${unnaturalLabel}</option>
+                        <option value="agent">${agentLabel}</option>
                     </select>
                 </div>
             </div>
             <br>
-            <label>Stat Block Text (English Only): </label>
+            <label>${inputLabel} </label>
             <div class="form-group">
                 <div class="form-fields">
                     <textarea class="stat-block-input" name="parse-input"></textarea>
@@ -413,10 +418,10 @@ async function GetUserInput() {
   await showDgDialog({
     modifier: "stat-parser",
     content,
-    window: { title: "Stat Block Parser" },
+    window: { title: game.i18n.localize("DG.StatParser.Title") },
     buttons: [
       {
-        label: "PARSE",
+        label: game.i18n.localize("DG.StatParser.ParseButton"),
         action: "roll",
         default: true,
         callback: (_event, _button, dialog) => {

@@ -1,6 +1,6 @@
 {
   "_id": "xb73X4SjsbuYs4D7",
-  "name": "Medium Pistol",
+  "name": "Средний пистолет",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,9 +8,9 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "<p>Revolver capacity: 6. Examples: 9×19 mm, .40 S&amp;W, .45 ACP: Beretta Mod 92FS (M9), Colt M1911A1, Glock 17, Glock 22.</p>",
+    "description": "<p>Ёмкость барабана револьвера: 6. Примеры (9×19 мм, .40 S&amp;W, .45 ACP): Beretta 92FS (M9), Colt M1911A1, Glock 17, Glock 22, SIG Sauer P226.</p>",
     "skill": "firearms",
-    "range": "15M",
+    "range": "15 м",
     "damage": "1D10",
     "armorPiercing": 0,
     "lethality": 0,

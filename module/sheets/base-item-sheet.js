@@ -176,7 +176,7 @@ export default class DGItemSheet extends ItemSheetBase {
   /** @override */
   static DEFAULT_OPTIONS = /** @type {const} */ ({
     classes: ["item"],
-    position: { width: 520, height: 600 },
+    position: { width: 580, height: 600 },
     actions: {
       roll: DGItemSheet._onRoll,
       toggleTomeRevealed: DGItemSheet._toggleTomeRevealed,

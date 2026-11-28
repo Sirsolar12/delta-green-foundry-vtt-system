@@ -68,8 +68,7 @@ export default function registerHandlebarsHelpers() {
     try {
       if (skill === "dex") {
         label = game.i18n.localize("DG.Attributes.dex");
-      }
-      if (skill === "DG.Skills.custom") {
+      } else if (skill === "DG.Skills.custom" || skill === "custom") {
         label = game.i18n.localize("DG.ItemWindow.Custom");
       } else {
         label = game.i18n.localize(`DG.Skills.${skill}`);

@@ -1,6 +1,6 @@
 {
   "_id": "oQhWip2JTJYY18fS",
-  "name": "Shotgun (Firing Nonlethal)",
+  "name": "Дробовик (нелетальный боеприпас)",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,9 +8,9 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "<p>Target stunned on a hit (along with damage).</p>",
+    "description": "<p>Резиновая картечь или травматическая пуля: при попадании цель оглушена (помимо получения урона 1D6).</p>",
     "skill": "firearms",
-    "range": "10M",
+    "range": "10 м",
     "damage": "1D6",
     "armorPiercing": 0,
     "lethality": 0,

@@ -1,6 +1,6 @@
 {
   "_id": "42sHG2tugOGgtFLK",
-  "name": "Rifle (Light)",
+  "name": "Винтовка / карабин (лёгкая)",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,14 +8,14 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "<p>Use lethality rating (10%) if firing bursts.&nbsp; Heavier rounds inflict 1D12+1 damage.</p>",
+    "description": "<p><strong>ОГРАНИЧЕННЫЙ ОБОРОТ ПРИ НАЛИЧИИ АВТОМАТИЧЕСКОГО ОГНЯ.</strong> При стрельбе очередями используйте показатель Смертельности (10%). Примеры (5,56 мм НАТО, 5,45×39 мм, 7,62×39 мм): AR-15 / M4, АК-74, АКМ, Steyr AUG.</p>",
     "skill": "firearms",
-    "range": "100M",
+    "range": "100 м",
     "damage": "1D12",
     "armorPiercing": 3,
     "lethality": 10,
     "isLethal": false,
-    "killRadius": "N/A",
+    "killRadius": "Н/Д",
     "ammo": "",
     "expense": "Standard"
   },

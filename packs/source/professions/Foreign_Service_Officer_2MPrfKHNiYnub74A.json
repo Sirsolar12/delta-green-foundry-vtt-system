@@ -1,11 +1,11 @@
 {
   "folder": null,
-  "name": "Foreign Service Officer",
+  "name": "Сотрудник дипломатической службы",
   "type": "profession",
   "_id": "2MPrfKHNiYnub74A",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 23 of the Agent's Handbook.</p>",
+    "description": "<p>Вы работаете в зарубежных представительствах Госдепартамента США или смежных ведомств, путешествуете по разным странам и выстраиваете контакты с самыми разными людьми — порой натыкаясь на экзотические и смертоносные тайны.</p><p><strong>Рекомендуемые характеристики:</strong> ИНТ, ХАР.<br><em>См. стр. 23 «Справочника агента».</em></p>",
     "bonds": 3,
     "automaticSkills": {
       "accounting": 40,

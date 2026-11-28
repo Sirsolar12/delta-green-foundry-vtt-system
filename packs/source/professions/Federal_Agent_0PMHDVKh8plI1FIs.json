@@ -1,11 +1,11 @@
 {
   "folder": null,
-  "name": "Federal Agent",
+  "name": "Федеральный агент",
   "type": "profession",
   "_id": "0PMHDVKh8plI1FIs",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 21 of the Agent's Handbook.</p>",
+    "description": "<p>Многие оперативники «Дельта Грин» служат в федеральных правоохранительных органах — прежде всего в ФБР, DEA, ICE или Службе маршалов США. Федеральные агенты сочетают следственную подготовку, правовые полномочия и психологическую устойчивость.</p><p><strong>Рекомендуемые характеристики:</strong> ТЕЛ, ВОЛ, ХАР.<br><em>См. стр. 21 и 104 «Справочника агента».</em></p>",
     "bonds": 3,
     "automaticSkills": {
       "alertness": 50,

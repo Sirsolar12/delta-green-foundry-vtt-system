@@ -1,6 +1,6 @@
 {
   "_id": "OsW9m877sce0LdsO",
-  "name": "Knife",
+  "name": "Нож",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,9 +8,9 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "",
+    "description": "<p>Складной, кухонный или карманный нож.</p>",
     "skill": "melee_weapons",
-    "range": "10M",
+    "range": "0 м",
     "damage": "1D4",
     "armorPiercing": 0,
     "lethality": 0,

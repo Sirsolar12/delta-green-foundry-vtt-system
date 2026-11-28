@@ -1,6 +1,6 @@
 {
   "_id": "5JoNQn7l3KiOAHlE",
-  "name": "Rifle (Heavy)",
+  "name": "Винтовка (тяжёлая)",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,14 +8,14 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "<p>Use Lethality rating (10%) if firing bursts.&nbsp;</p>\n<p><strong>RESTRICTED IF CAPABLE OF FULLY AUTOMATIC FIRE.</strong> Use the Lethality rating if firing bursts. Examples: 7.62 mm NATO, 7.62x54mm, .30-06:</p>\n<p>H&amp;K G3, FN FAL, Izhmash SVD, M1 Garand, Remington Model 700 (M24).</p>",
+    "description": "<p><strong>ОГРАНИЧЕННЫЙ ОБОРОТ ПРИ НАЛИЧИИ АВТОМАТИЧЕСКОГО ОГНЯ.</strong> При стрельбе очередями используйте показатель Смертельности (10%). Примеры (7,62 мм НАТО, 7,62×54 мм R, .30-06): H&amp;K G3, FN FAL, СВД, M1 Garand, Remington Model 700 (M24).</p>",
     "skill": "firearms",
-    "range": "100M",
+    "range": "150 м",
     "damage": "1D12+2",
     "armorPiercing": 3,
     "lethality": 10,
     "isLethal": false,
-    "killRadius": "N/A",
+    "killRadius": "Н/Д",
     "ammo": "",
     "expense": "Unusual"
   },

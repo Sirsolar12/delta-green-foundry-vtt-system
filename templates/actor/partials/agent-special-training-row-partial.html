@@ -18,13 +18,13 @@
                data-action-type="edit"
                data-id="{{block.id}}"
                {{#unless (eq @root.skillTooltipDisplay "never") }}
-               title="Edit Training"
+               title="{{localize 'DG.SpecialTraining.Dialog.EditSpecialTraining'}}"
                {{/unless }}><i class="fas fa-edit"></i></a>
             <a class="item-control"
                data-action="specialTrainingAction"
                data-action-type="delete"
                {{#unless (eq @root.skillTooltipDisplay "never") }}
-               title="Delete Training"
+               title="{{localize 'DG.SpecialTraining.Dialog.DeleteSpecialTraining'}}"
                {{/unless }}
                data-id="{{block.id}}"><i class="fas fa-trash"></i></a>
         </div>

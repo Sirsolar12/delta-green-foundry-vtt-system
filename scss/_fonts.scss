@@ -1,39 +1,118 @@
-@import url("https://fonts.googleapis.com/css2?family=Martel:wght@400;800&family=Roboto:wght@300;400;500&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Didact+Gothic");
+@import url("https://fonts.googleapis.com/css2?family=Didact+Gothic&family=PT+Serif:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap");
 
+/* Clean mechanical Cyrillic + Latin typewriter */
 @font-face {
   font-family: "atwriter";
-  src: url("../assets/font/another-typewriter/atwriter.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/tt2020/TT2020Base-Regular.woff2") format("woff2");
+}
+
+/* Compact technical Cyrillic + Latin monospace (also fallback for SpecialElite symbols) */
+@font-face {
+  font-family: "AnonymousPro";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Regular.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "AnonymousPro";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Bold.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "AnonymousPro";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Italic.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "AnonymousPro";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-BoldItalic.woff2")
+    format("woff2");
 }
 
 @font-face {
   font-family: TypeWriterCondensed;
-  src: url("../assets/font/typewriter-condensed/typewcond_regular.otf")
-    format("opentype");
-}
-
-@font-face {
-  font-family: TypeWriterCondensed;
-  font-weight: bold;
-  src: url("../assets/font/typewriter-condensed/typewcond_bold.otf")
-    format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Regular.woff2")
+    format("woff2");
 }
 
 @font-face {
   font-family: TypeWriterCondensed;
   font-weight: 600;
-  src: url("../assets/font/typewriter-condensed/typewcond_demi.otf")
-    format("opentype");
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Bold.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: TypeWriterCondensed;
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Bold.woff2")
+    format("woff2");
+}
+
+/* Cowboy theme: vintage ink-ribbon Cyrillic + Latin typewriter (TT2020 Style E / B) */
+@font-face {
+  font-family: "SpecialElite";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/tt2020/TT2020StyleE-Regular.woff2") format("woff2");
 }
 
 @font-face {
   font-family: "SpecialElite";
-  src: url("../assets/font/special_elite/SpecialElite-Regular.ttf")
-    format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../assets/font/tt2020/TT2020StyleE-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "SpecialElite";
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/tt2020/TT2020StyleB-Regular.woff2") format("woff2");
+}
+
+/* Program & Outlaw themes: clinical agency grotesque with full Cyrillic & true italic (IBM Plex Sans) */
+@font-face {
+  font-family: "PublicSans";
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/ibm-plex-sans/IBMPlexSans-Variable.woff2")
+    format("woff2");
 }
 
 @font-face {
   font-family: "PublicSans";
-  src: url("../assets/font/public-sans/PublicSans-VariableFont_wght.ttf")
-    format("truetype");
+  font-weight: 100 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../assets/font/ibm-plex-sans/IBMPlexSans-Italic-Variable.woff2")
+    format("woff2");
 }
