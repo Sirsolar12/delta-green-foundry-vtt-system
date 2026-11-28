@@ -1,20 +1,18 @@
 {
   "_id": "W9gc014kriVkUpxq",
   "name": "Усиленный кевларовый жилет",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "armor",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+  "effects": [],
+  "_key": "!items!W9gc014kriVkUpxq",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Типичен для сотрудников полиции. Если надет под верхней одеждой, для его обнаружения требуется проверка Бдительности с бонусом +20%.</p>",
     "protection": 4,
     "equipped": true,
     "expense": "Unusual"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
-  "effects": [],
-  "_key": "!items!W9gc014kriVkUpxq"
+  }
 }

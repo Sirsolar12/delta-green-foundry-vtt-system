@@ -1,20 +1,18 @@
 {
   "_id": "h8KAJDpLe03y2qWK",
   "name": "Кевларовый шлем",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "armor",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/helmet.svg",
+  "effects": [],
+  "_key": "!items!h8KAJDpLe03y2qWK",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Прибавляет свой показатель защиты (+1) к любой другой броне. Скрытое ношение невозможно.</p>",
     "protection": 1,
     "equipped": true,
     "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/helmet.svg",
-  "effects": [],
-  "_key": "!items!h8KAJDpLe03y2qWK"
+  }
 }

@@ -164,7 +164,7 @@ export async function postCellStatusSummary() {
           <th>${game.i18n.localize("DG.Attributes.HP")}</th>
           <th>${game.i18n.localize("DG.Attributes.WP")}</th>
           <th>${game.i18n.localize("DG.Attributes.SAN")}</th>
-          <th>Статус</th>
+          <th>${game.i18n.localize("DG.HandlerTools.StatusColumn")}</th>
         </tr>
       </thead>
       <tbody>${rows.join("")}</tbody>
@@ -361,8 +361,12 @@ export async function openChaseResolutionDialog() {
             content: `<h3>${game.i18n.localize(
               "DG.HandlerTools.ChaseDialogTitle",
             )}</h3>
-            <p><b>Агент / Преследователь:</b> ${rollA.total} / ${targetA}%<br/>
-            <b>Оппонент / Беглец:</b> ${rollB.total} / ${targetB}%</p>
+            <p><b>${game.i18n.localize("DG.HandlerTools.SideALabel")}:</b> ${
+              rollA.total
+            } / ${targetA}%<br/>
+            <b>${game.i18n.localize("DG.HandlerTools.SideBLabel")}:</b> ${
+              rollB.total
+            } / ${targetB}%</p>
             <p><b>${summary}</b></p>`,
           });
         },
@@ -383,10 +387,18 @@ export async function generateCoverLegendChat() {
   await ChatMessage.create({
     content: `<h3>${game.i18n.localize("DG.HandlerTools.CoverLegendTitle")}</h3>
       <ul>
-        <li><b>Оперативный псевдоним:</b> ${generated.fullName}</li>
-        <li><b>Легенда прикрытия:</b> ${generated.agencyCover}</li>
-        <li><b>Номер удостоверения:</b> <code>${generated.badgeId}</code></li>
-        <li><b>Тайник «Зелёный ящик»:</b> ${generated.greenBox}</li>
+        <li><b>${game.i18n.localize("DG.HandlerTools.CoverAliasLabel")}:</b> ${
+          generated.fullName
+        }</li>
+        <li><b>${game.i18n.localize("DG.HandlerTools.CoverAgencyLabel")}:</b> ${
+          generated.agencyCover
+        }</li>
+        <li><b>${game.i18n.localize(
+          "DG.HandlerTools.CoverBadgeLabel",
+        )}:</b> <code>${generated.badgeId}</code></li>
+        <li><b>${game.i18n.localize(
+          "DG.HandlerTools.CoverGreenBoxLabel",
+        )}:</b> ${generated.greenBox}</li>
       </ul>`,
     whisper,
   });

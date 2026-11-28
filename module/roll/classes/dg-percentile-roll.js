@@ -56,8 +56,8 @@ export class DGPercentileRoll extends DGRoll {
         this.localizedKey = `${this.specialTrainingName} - (${this.localizedKey})`;
         break;
       case "weapon":
-        // If this weapon uses a custom target for rolls, we set that explicitly.
-        if (this.key === "custom") {
+        // If this weapon uses a custom or unset target for rolls, fall back to customSkillTarget.
+        if (this.key === "custom" || !this.key) {
           this.target = this.item.system.customSkillTarget;
           this.localizedKey = game.i18n.localize("DG.ItemWindow.Custom");
         }

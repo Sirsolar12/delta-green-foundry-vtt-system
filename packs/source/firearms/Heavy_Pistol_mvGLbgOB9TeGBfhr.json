@@ -1,26 +1,26 @@
 {
   "_id": "mvGLbgOB9TeGBfhr",
   "name": "Тяжёлый пистолет",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/desert-eagle.svg",
+  "effects": [],
+  "_key": "!items!mvGLbgOB9TeGBfhr",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Ёмкость барабана револьвера: 6 (магазин обычно на 8 патронов). Примеры (10×25 мм Auto, .357 Magnum, .44 Magnum, .50 AE): Colt Delta Elite, Glock 20, S&amp;W Model 13, Desert Eagle.</p>",
     "skill": "firearms",
     "range": "20 м",
     "damage": "1D12",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "",
     "ammo": "20",
-    "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/desert-eagle.svg",
-  "effects": [],
-  "_key": "!items!mvGLbgOB9TeGBfhr"
+    "expense": "Standard",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

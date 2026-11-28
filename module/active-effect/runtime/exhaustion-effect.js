@@ -91,7 +91,7 @@ async function syncExhaustionEffectInner(actor) {
 
   if (effect) {
     if (effectMatchesState(effect, penalty, suppressExhaustion)) return;
-    await effect.update({ changes, disabled });
+    await effect.update({ "system.changes": changes, disabled });
     return;
   }
 
@@ -102,7 +102,7 @@ async function syncExhaustionEffectInner(actor) {
       img: "systems/deltagreen/assets/icons/magic-shield.svg",
       transfer: false,
       disabled,
-      changes,
+      system: { changes },
       flags: { [DG.ID]: { exhaustion: true } },
     },
     { parent: actor },

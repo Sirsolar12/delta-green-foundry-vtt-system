@@ -1,26 +1,26 @@
 {
   "name": "Примкнутый штык",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/bayonet.svg",
+  "_id": "ZawdvRsFTJyB1SvW",
+  "effects": [],
+  "_key": "!items!ZawdvRsFTJyB1SvW",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "",
     "skill": "melee_weapons",
     "range": "0 м",
     "damage": "1D8",
     "armorPiercing": 3,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "Н/Д",
     "ammo": "",
-    "expense": "Incidental"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/bayonet.svg",
-  "_id": "ZawdvRsFTJyB1SvW",
-  "effects": [],
-  "_key": "!items!ZawdvRsFTJyB1SvW"
+    "expense": "Incidental",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

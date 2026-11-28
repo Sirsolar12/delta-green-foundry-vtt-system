@@ -1,26 +1,26 @@
 {
   "_id": "DUJXpTwNqHJCqv6E",
   "name": "Двуручный меч",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/two-handed-sword.svg",
+  "effects": [],
+  "_key": "!items!DUJXpTwNqHJCqv6E",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Требуется спецподготовка.</p>",
     "skill": "melee_weapons",
     "range": "0 м",
     "damage": "1D12",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "",
     "ammo": "",
-    "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/two-handed-sword.svg",
-  "effects": [],
-  "_key": "!items!DUJXpTwNqHJCqv6E"
+    "expense": "Standard",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

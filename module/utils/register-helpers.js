@@ -1,7 +1,44 @@
+import DG from "../config/index.js";
 import { parseKillRadiusMeters } from "../combat/blast-template.js";
 import { parseWeaponAmmoState } from "../combat/weapon-ammo.js";
 import { getDisorderLabel } from "../profession/disorders.js";
 import DGUtils from "./utility-functions.js";
+
+/**
+ * Localize a weapon's `system.skill` key safely across stats, skills, custom, and empty values.
+ *
+ * @param {string} skill
+ * @returns {string}
+ */
+export function resolveWeaponSkillLabel(skill) {
+  const normalized = String(skill ?? "").trim();
+  if (
+    !normalized ||
+    normalized === "custom" ||
+    normalized === "DG.Skills.custom"
+  ) {
+    return game.i18n.localize("DG.ItemWindow.Custom");
+  }
+  if (DG.statistics.includes(normalized)) {
+    return `${game.i18n.localize(`DG.Attributes.${normalized}`)}×5`;
+  }
+  return game.i18n.localize(`DG.Skills.${normalized}`);
+}
+
+/**
+ * Check whether a weapon's `damage` string is a non-zero rollable dice/numeric formula.
+ *
+ * @param {string|number|null|undefined} damage
+ * @returns {boolean}
+ */
+export function isRollableWeaponDamage(damage) {
+  const trimmed = String(damage ?? "").trim();
+  if (!trimmed || trimmed === "0") return false;
+  if (typeof Roll !== "undefined" && typeof Roll.validate === "function") {
+    return Roll.validate(trimmed);
+  }
+  return /^[0-9dD+\-*/()\s]+$/.test(trimmed);
+}
 
 export default function registerHandlebarsHelpers() {
   // Add Handlebars helpers
@@ -65,21 +102,12 @@ export default function registerHandlebarsHelpers() {
   });
 
   Handlebars.registerHelper("localizeWeaponSkill", (skill) => {
-    let label = skill;
-
     try {
-      if (skill === "dex") {
-        label = game.i18n.localize("DG.Attributes.dex");
-      } else if (skill === "DG.Skills.custom" || skill === "custom") {
-        label = game.i18n.localize("DG.ItemWindow.Custom");
-      } else {
-        label = game.i18n.localize(`DG.Skills.${skill}`);
-      }
+      return resolveWeaponSkillLabel(skill);
     } catch (error) {
       console.log(error);
+      return skill ?? "";
     }
-
-    return label;
   });
 
   Handlebars.registerHelper("keepSanityPrivate", () => {
@@ -141,8 +169,7 @@ export default function registerHandlebarsHelpers() {
   });
 
   Handlebars.registerHelper("hasWeaponDamage", (damage) => {
-    const trimmed = String(damage ?? "").trim();
-    return trimmed !== "" && trimmed !== "0";
+    return isRollableWeaponDamage(damage);
   });
 
   Handlebars.registerHelper("hasWeaponLethality", (lethality) => {
@@ -153,8 +180,7 @@ export default function registerHandlebarsHelpers() {
   Handlebars.registerHelper("hasWeaponDamageAndLethality", (item) => {
     const damage = item?.system?.damage;
     const lethality = item?.system?.lethality;
-    const trimmed = String(damage ?? "").trim();
-    const hasDamage = trimmed !== "" && trimmed !== "0";
+    const hasDamage = isRollableWeaponDamage(damage);
     const hasLethality =
       Number.isFinite(Number(lethality)) && Number(lethality) > 0;
     return hasDamage && hasLethality;

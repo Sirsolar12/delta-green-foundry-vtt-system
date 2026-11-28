@@ -1,26 +1,26 @@
 {
   "_id": "42sHG2tugOGgtFLK",
   "name": "Винтовка / карабин (лёгкая)",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/ak47.svg",
+  "effects": [],
+  "_key": "!items!42sHG2tugOGgtFLK",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p><strong>ОГРАНИЧЕННЫЙ ОБОРОТ ПРИ НАЛИЧИИ АВТОМАТИЧЕСКОГО ОГНЯ.</strong> При стрельбе очередями используйте показатель Смертельности (10%). Примеры (5,56 мм НАТО, 5,45×39 мм, 7,62×39 мм): AR-15 / M4, АК-74, АКМ, Steyr AUG.</p>",
     "skill": "firearms",
     "range": "100 м",
     "damage": "1D12",
     "armorPiercing": 3,
     "lethality": 10,
-    "isLethal": false,
     "killRadius": "Н/Д",
     "ammo": "",
-    "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/ak47.svg",
-  "effects": [],
-  "_key": "!items!42sHG2tugOGgtFLK"
+    "expense": "Standard",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

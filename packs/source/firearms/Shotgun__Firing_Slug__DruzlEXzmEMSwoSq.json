@@ -1,26 +1,26 @@
 {
   "_id": "DruzlEXzmEMSwoSq",
   "name": "Дробовик (пуля)",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/sawed-off-shotgun.svg",
+  "effects": [],
+  "_key": "!items!DruzlEXzmEMSwoSq",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Стрельба калиберной пулей (2D8 урона до 50 м, 2D6 до 75 м). Примеры (12-й калибр): Mossberg Model 500, Remington Model 870, Ruger Red Label (двустволка: 2 патрона).</p>",
     "skill": "firearms",
     "range": "75 м",
     "damage": "2D6",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "",
     "ammo": "20",
-    "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/sawed-off-shotgun.svg",
-  "effects": [],
-  "_key": "!items!DruzlEXzmEMSwoSq"
+    "expense": "Standard",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

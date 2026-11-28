@@ -1,20 +1,18 @@
 {
   "_id": "Yc0n7fZZJaDKW7J1",
   "name": "Тактический бронежилет",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "armor",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+  "effects": [],
+  "_key": "!items!Yc0n7fZZJaDKW7J1",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Армейский бронежилет или жилет спецподразделений с бронепластинами. Скрытое ношение невозможно.</p>",
     "protection": 5,
     "equipped": true,
     "expense": "Unusual"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
-  "effects": [],
-  "_key": "!items!Yc0n7fZZJaDKW7J1"
+  }
 }

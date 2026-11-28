@@ -1,26 +1,26 @@
 {
   "_id": "Zh1TVVNUFBxfxAOc",
   "name": "Дробовик (дробь)",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/sawed-off-shotgun.svg",
+  "effects": [],
+  "_key": "!items!Zh1TVVNUFBxfxAOc",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Бонус +20% к попаданию на всех дистанциях; броня цели против дроби удваивается. Полный урон (2D8) до 20 м; 1D8 от 21 до 50 м; 1D4 свыше 50 м.</p>\n<p>Примеры (12-й калибр): Mossberg Model 500, Remington Model 870, Ruger Red Label (двустволка: 2 патрона).</p>",
     "skill": "firearms",
     "range": "50 м",
     "damage": "2d10",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "",
     "ammo": "20",
-    "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/sawed-off-shotgun.svg",
-  "effects": [],
-  "_key": "!items!Zh1TVVNUFBxfxAOc"
+    "expense": "Standard",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

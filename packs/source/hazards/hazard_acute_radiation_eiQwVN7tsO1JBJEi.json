@@ -11,7 +11,7 @@
     "skillModifier": 0,
     "customSkillTarget": 100,
     "range": "Зона излучения",
-    "damage": "1d10 ОЗ",
+    "damage": "1D10",
     "armorPiercing": 20,
     "lethality": 20,
     "killRadius": "Источник гамма-излучения",

@@ -61,7 +61,6 @@ import {
 } from "./combat/dg-combat.js";
 import { registerDGStatusEffects } from "./combat/conditions.js";
 
-const { Actors, Items } = foundry.documents.collections;
 const { DocumentSheetConfig } = foundry.applications.apps;
 
 Hooks.once("init", async () => {
@@ -138,9 +137,21 @@ Hooks.once("init", async () => {
   CONFIG.Actor.documentClass = DeltaGreenActor;
   CONFIG.Item.documentClass = DeltaGreenItem;
 
-  // Unregister core sheets.
-  Actors.unregisterSheet("core", foundry.appv1.sheets.ActorSheet);
-  Items.unregisterSheet("core", foundry.appv1.sheets.ItemSheet);
+  // Unregister core v1 sheets if present, then register ApplicationV2 sheets.
+  if (foundry.appv1?.sheets?.ActorSheet) {
+    DocumentSheetConfig.unregisterSheet(
+      Actor,
+      "core",
+      foundry.appv1.sheets.ActorSheet,
+    );
+  }
+  if (foundry.appv1?.sheets?.ItemSheet) {
+    DocumentSheetConfig.unregisterSheet(
+      Item,
+      "core",
+      foundry.appv1.sheets.ItemSheet,
+    );
+  }
 
   // Register all actor sheets.
   const sheetClassMap = {
@@ -150,7 +161,7 @@ Hooks.once("init", async () => {
     vehicle: DGVehicleSheet,
   };
   Object.entries(sheetClassMap).forEach(([actorType, SheetClass]) => {
-    Actors.registerSheet(DG.ID, SheetClass, {
+    DocumentSheetConfig.registerSheet(Actor, DG.ID, SheetClass, {
       makeDefault: true,
       themes: null,
       label: `DG.Sheet.class.${actorType}`,
@@ -159,7 +170,7 @@ Hooks.once("init", async () => {
   });
 
   // Register item sheet.
-  Items.registerSheet(DG.ID, DGItemSheet, {
+  DocumentSheetConfig.registerSheet(Item, DG.ID, DGItemSheet, {
     makeDefault: true,
     label: "DG.Sheet.class.item",
     themes: null,
@@ -338,7 +349,9 @@ Hooks.on("renderGamePause", function (_, html, options) {
   try {
     if (!game.settings.get(DG.ID, "customPauseIcon")) return;
 
-    const gamePausedOverrideText = game.i18n.translations.DG.MissionPaused;
+    const gamePausedOverrideText = game.i18n.has("DG.MissionPaused")
+      ? game.i18n.localize("DG.MissionPaused")
+      : undefined;
 
     if (typeof gamePausedOverrideText === "undefined") {
       return;

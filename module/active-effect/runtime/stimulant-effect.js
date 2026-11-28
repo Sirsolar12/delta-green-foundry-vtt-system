@@ -68,7 +68,7 @@ function buildStimulantEffectData(hours) {
       value: hours,
       units: "hours",
     },
-    changes: [],
+    system: { changes: [] },
     flags: { [DG.ID]: { stimulant: true } },
   };
 }
@@ -93,7 +93,7 @@ export async function applyStimulantEffect(actor, newHours) {
     await existing.update({
       start: data.start,
       duration: data.duration,
-      changes: data.changes,
+      "system.changes": data.system.changes,
       disabled: false,
     });
     return hours;

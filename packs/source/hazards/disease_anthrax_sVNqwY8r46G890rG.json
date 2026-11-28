@@ -11,7 +11,7 @@
     "skillModifier": 0,
     "customSkillTarget": 100,
     "range": "Вдыхание спор",
-    "damage": "2d6 ОЗ / сутки",
+    "damage": "2D6",
     "armorPiercing": 20,
     "lethality": 25,
     "killRadius": "Инкубация: 1–5 суток",

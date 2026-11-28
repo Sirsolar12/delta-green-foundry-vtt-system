@@ -35,8 +35,78 @@ export function parseKillRadiusMeters(killRadius) {
 }
 
 /**
- * Place a circular MeasuredTemplate on the active Foundry scene for a weapon's Kill Radius.
- * Centers on the first targeted token if present, otherwise on the center of the current canvas view.
+ * Build Foundry v14 circular blast Region document data for a weapon's Kill Radius.
+ *
+ * @param {object} params
+ * @param {number} params.radiusMeters
+ * @param {string} params.weaponName
+ * @param {number} params.x
+ * @param {number} params.y
+ * @param {number} params.distancePixels
+ * @param {string|null} [params.levelId]
+ * @param {string|null} [params.userId]
+ * @returns {object}
+ */
+export function buildBlastRegionData({
+  radiusMeters,
+  weaponName,
+  x,
+  y,
+  distancePixels,
+  levelId = null,
+  userId = null,
+}) {
+  const radiusPx = radiusMeters * distancePixels;
+  const visibility =
+    typeof CONST !== "undefined" &&
+    CONST.REGION_VISIBILITY?.ALWAYS !== undefined
+      ? CONST.REGION_VISIBILITY.ALWAYS
+      : 2;
+  const ownerLevel =
+    typeof CONST !== "undefined" &&
+    CONST.DOCUMENT_OWNERSHIP_LEVELS?.OWNER !== undefined
+      ? CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER
+      : 3;
+
+  const regionData = {
+    name: `${weaponName} (${radiusMeters}m)`,
+    color: "#8b3a2b",
+    shapes: [
+      {
+        type: "circle",
+        x,
+        y,
+        radius: radiusPx,
+        gridBased: true,
+      },
+    ],
+    restriction: { enabled: false },
+    highlightMode: "coverage",
+    displayMeasurements: true,
+    visibility,
+    flags: {
+      deltagreen: {
+        weaponName,
+        killRadiusMeters: radiusMeters,
+      },
+    },
+  };
+
+  if (levelId) {
+    regionData.levels = [levelId];
+  }
+  if (userId) {
+    regionData.ownership = { [userId]: ownerLevel };
+  }
+
+  return regionData;
+}
+
+/**
+ * Place a circular blast Region on the active Foundry v14 scene for a weapon's Kill Radius.
+ * Centers automatically on the first targeted token when one is targeted; otherwise uses
+ * interactive cursor placement (`canvas.regions.placeRegion`) when available, falling back
+ * to programmatic `Region` document creation at the current canvas view center.
  *
  * @param {object} params
  * @param {number} params.radiusMeters
@@ -57,45 +127,54 @@ export async function placeBlastMeasuredTemplate({
     return null;
   }
 
+  const resolvedName =
+    weaponName || game?.i18n?.localize?.("DG.Gear.Weapons") || "Blast";
+  const distancePixels =
+    canvas.dimensions?.distancePixels ??
+    (canvas.dimensions?.size ?? 100) / (canvas.dimensions?.distance ?? 1);
+
   let x = canvas.stage?.pivot?.x ?? 1000;
   let y = canvas.stage?.pivot?.y ?? 1000;
 
   const firstTarget = game?.user?.targets
     ? Array.from(game.user.targets)[0]
     : null;
-  if (firstTarget?.center) {
+  const hasTargetCenter = Boolean(firstTarget?.center);
+  if (hasTargetCenter) {
     x = firstTarget.center.x;
     y = firstTarget.center.y;
   }
 
-  const templateData = {
-    t: "circle",
-    user: game.user.id,
+  const regionData = buildBlastRegionData({
+    radiusMeters: radius,
+    weaponName: resolvedName,
     x,
     y,
-    direction: 0,
-    distance: radius,
-    borderColor: "#556b2f",
-    fillColor: "#8b3a2b",
-    flags: {
-      deltagreen: {
-        weaponName,
-        killRadiusMeters: radius,
-      },
-    },
-  };
+    distancePixels,
+    levelId: canvas.level?.id ?? null,
+    userId: game?.user?.id ?? null,
+  });
 
-  const created = await canvas.scene.createEmbeddedDocuments(
-    "MeasuredTemplate",
-    [templateData],
-  );
-  if (created?.[0]) {
+  let createdRegion = null;
+  if (!hasTargetCenter && typeof canvas.regions?.placeRegion === "function") {
+    createdRegion = await canvas.regions.placeRegion(regionData, {
+      create: true,
+      attachToToken: false,
+    });
+  } else {
+    const created = await canvas.scene.createEmbeddedDocuments("Region", [
+      regionData,
+    ]);
+    createdRegion = created?.[0] ?? null;
+  }
+
+  if (createdRegion) {
     ui?.notifications?.info(
       game.i18n.format("DG.Combat.BlastTemplatePlaced", {
-        name: weaponName || game.i18n.localize("DG.Gear.Weapons"),
+        name: resolvedName,
         radius,
       }),
     );
   }
-  return created?.[0] ?? null;
+  return createdRegion;
 }

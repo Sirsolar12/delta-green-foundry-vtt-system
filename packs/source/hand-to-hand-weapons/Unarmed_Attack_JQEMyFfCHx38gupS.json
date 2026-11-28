@@ -1,26 +1,26 @@
 {
   "name": "Безоружная атака",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "weapon",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/punch.svg",
+  "_id": "JQEMyFfCHx38gupS",
+  "effects": [],
+  "_key": "!items!JQEMyFfCHx38gupS",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Удары руками, ногами, захваты и удушение.</p>",
     "skill": "unarmed_combat",
     "range": "0 м",
     "damage": "1D4-1",
     "armorPiercing": 0,
     "lethality": 0,
-    "isLethal": false,
     "killRadius": "Н/Д",
     "ammo": "",
-    "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/punch.svg",
-  "_id": "JQEMyFfCHx38gupS",
-  "effects": [],
-  "_key": "!items!JQEMyFfCHx38gupS"
+    "expense": "Standard",
+    "equipped": true,
+    "skillModifier": 0,
+    "customSkillTarget": 50
+  }
 }

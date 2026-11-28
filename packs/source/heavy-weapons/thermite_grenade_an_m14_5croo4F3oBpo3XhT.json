@@ -11,7 +11,7 @@
     "skillModifier": 0,
     "customSkillTarget": 50,
     "range": "20 м",
-    "damage": "2d6 (огонь)",
+    "damage": "2D6",
     "armorPiercing": 10,
     "lethality": 10,
     "killRadius": "2 м",

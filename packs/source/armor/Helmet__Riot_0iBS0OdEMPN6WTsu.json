@@ -1,20 +1,18 @@
 {
   "_id": "0iBS0OdEMPN6WTsu",
   "name": "Противоударный шлем",
-  "permission": {
-    "default": 0,
-    "bugxCCxa4GzlYx2g": 3
-  },
   "type": "armor",
-  "data": {
-    "name": "",
+  "flags": {},
+  "img": "systems/deltagreen/assets/icons/helmet.svg",
+  "effects": [],
+  "_key": "!items!0iBS0OdEMPN6WTsu",
+  "ownership": {
+    "default": 0
+  },
+  "system": {
     "description": "<p>Прибавляет свой показатель защиты к любой другой броне. Защищает только от холодного, метательного оружия и безоружных атак. Скрытое ношение невозможно.</p>",
     "protection": 1,
     "equipped": true,
     "expense": "Standard"
-  },
-  "flags": {},
-  "img": "systems/deltagreen/assets/icons/helmet.svg",
-  "effects": [],
-  "_key": "!items!0iBS0OdEMPN6WTsu"
+  }
 }

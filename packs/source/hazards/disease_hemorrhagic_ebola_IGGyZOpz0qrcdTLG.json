@@ -11,7 +11,7 @@
     "skillModifier": 0,
     "customSkillTarget": 100,
     "range": "Контакт с биожидкостями",
-    "damage": "2d6 ОЗ / сутки",
+    "damage": "2D6",
     "armorPiercing": 20,
     "lethality": 30,
     "killRadius": "Инкубация: 2–10 суток",
