@@ -216,8 +216,8 @@
       }
     }
   ],
-  "manifest": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/arena/521f50fc-delta-green-foundry-vtt-system/release/system.json",
-  "download": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/arena/521f50fc-delta-green-foundry-vtt-system/release/deltagreen.zip",
+  "manifest": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/master/release/system.json",
+  "download": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/master/release/deltagreen.zip",
   "grid": {
     "distance": 1,
     "units": "m"
