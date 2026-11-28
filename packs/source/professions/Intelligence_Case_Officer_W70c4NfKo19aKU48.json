@@ -1,11 +1,11 @@
 {
   "folder": null,
-  "name": "Intelligence Case Officer",
+  "name": "Офицер разведки",
   "type": "profession",
   "_id": "W70c4NfKo19aKU48",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 24 of the Agent's Handbook.</p>",
+    "description": "<p>Вы вербуете зарубежную агентуру («активы»), ведёте её и поддерживаете в рабочем состоянии, рассматривая каждого человека как потенциальную угрозу, лжеца или инструмент. Теперь вы сами стали активом «Дельта Грин».</p><p><strong>Рекомендуемые характеристики:</strong> ИНТ, ВОЛ, ХАР.<br><em>См. стр. 24 «Справочника агента».</em></p>",
     "bonds": 2,
     "automaticSkills": {
       "alertness": 50,

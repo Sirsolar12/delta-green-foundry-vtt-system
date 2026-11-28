@@ -1,6 +1,6 @@
 {
   "_id": "W9gc014kriVkUpxq",
-  "name": "Reinforced Kevlar Vest",
+  "name": "Усиленный кевларовый жилет",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,7 +8,7 @@
   "type": "armor",
   "data": {
     "name": "",
-    "description": "<p>If worn below outer garments, noticing it requires an Alertness test at +20%.</p>",
+    "description": "<p>Типичен для сотрудников полиции. Если надет под верхней одеждой, для его обнаружения требуется проверка Бдительности с бонусом +20%.</p>",
     "protection": 4,
     "equipped": true,
     "expense": "Unusual"

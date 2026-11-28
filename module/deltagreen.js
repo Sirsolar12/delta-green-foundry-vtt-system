@@ -280,7 +280,7 @@ Hooks.on("renderActorDirectory", (app, element) => {
   const icon = document.createElement("i");
   icon.classList.add("fas", "fa-file-import");
   button.appendChild(icon);
-  button.append("Delta Green Stat Block Parser");
+  button.append(game.i18n.localize("DG.StatParser.Button"));
 
   footer.appendChild(button);
   button.addEventListener("click", () => {

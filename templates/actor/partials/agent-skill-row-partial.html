@@ -35,7 +35,7 @@
                        data-action-type="edit"
                        data-typedskill="{{skill.key}}"
                        {{#unless (eq @root.skillTooltipDisplay "never") }}
-                       title="Edit Skill"
+                       title="{{localize 'DG.Skills.EditSkill'}}"
                        {{/unless }}>
                         <i class="fas fa-edit"></i>
                     </a>
@@ -44,7 +44,7 @@
                        data-action-type="delete"
                        data-typedskill="{{skill.key}}"
                        {{#unless (eq @root.skillTooltipDisplay "never") }}
-                       title="Delete Skill"
+                       title="{{localize 'DG.Skills.DeleteSkill'}}"
                        {{/unless }}>
                         <i class="fas fa-trash"></i>
                     </a>

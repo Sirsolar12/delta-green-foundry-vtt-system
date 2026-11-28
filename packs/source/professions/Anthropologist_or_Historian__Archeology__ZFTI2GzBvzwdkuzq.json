@@ -1,10 +1,10 @@
 {
   "folder": null,
-  "name": "Anthropologist or Historian (Archeology)",
+  "name": "Антрополог или историк (Археология)",
   "type": "profession",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 20 of the Agent's Handbook.</p>",
+    "description": "<p>Вы изучаете человечество через материальные следы ушедших эпох, древние руины, артефакты и исторические хроники, сопоставляя мифы с находками в полевых раскопках.</p><p><strong>Рекомендуемые характеристики:</strong> ИНТ.<br><em>См. стр. 20 «Справочника агента».</em></p>",
     "bonds": 4,
     "automaticSkills": {
       "bureaucracy": 40,

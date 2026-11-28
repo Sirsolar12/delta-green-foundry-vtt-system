@@ -1,6 +1,6 @@
 {
   "_id": "TvswuYGnr0Mt6aAg",
-  "name": "Combat Dagger",
+  "name": "Боевой кинжал",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,9 +8,9 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "",
+    "description": "<p>Боевой или охотничий нож с фиксированным клинком.</p>",
     "skill": "melee_weapons",
-    "range": "10M",
+    "range": "0 м",
     "damage": "1D6",
     "armorPiercing": 0,
     "lethality": 0,

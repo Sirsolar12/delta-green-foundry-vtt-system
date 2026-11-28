@@ -1,6 +1,6 @@
 {
   "_id": "oYJsYalfaNchDt34",
-  "name": "Bomb Suit",
+  "name": "Костюм сапёра",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,7 +8,7 @@
   "type": "armor",
   "data": {
     "name": "",
-    "description": "<p>Already includes a helmet.&nbsp; Cannot be concealed.</p>",
+    "description": "<p>Уже включает защитный шлем. Скрытое ношение невозможно. См. стр. 58, 99 «Справочника агента».</p>",
     "protection": 10,
     "equipped": true,
     "expense": "Extreme"

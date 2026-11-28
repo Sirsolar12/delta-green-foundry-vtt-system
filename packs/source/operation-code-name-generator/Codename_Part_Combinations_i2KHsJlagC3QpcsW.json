@@ -1,14 +1,17 @@
 {
-  "name": "Codename Part Combinations",
+  "name": "Схемы кодовых названий",
   "img": "icons/svg/d20-grey.svg",
-  "description": "Determine what roll tables to use to build a random code name.",
+  "description": "Определяет комбинацию таблиц для генерации кодового названия операции.",
   "results": [
     {
       "_id": "7bp41ypZCyCogOoi",
       "type": 0,
-      "text": "Color-Noun",
+      "text": "Цвет-Существительное",
       "weight": 1,
-      "range": [1, 1],
+      "range": [
+        1,
+        1
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -19,9 +22,12 @@
     {
       "_id": "auwFajeXKOl1m9sh",
       "type": 0,
-      "text": "Adjective-Noun",
+      "text": "Прилагательное-Существительное",
       "weight": 1,
-      "range": [2, 2],
+      "range": [
+        2,
+        2
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -32,9 +38,12 @@
     {
       "_id": "3zVRob6yNeI0G8tC",
       "type": 0,
-      "text": "Noun-Noun",
+      "text": "Существительное-Существительное",
       "weight": 1,
-      "range": [3, 3],
+      "range": [
+        3,
+        3
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -45,9 +54,12 @@
     {
       "_id": "EBFNFa4EPBvFa1IQ",
       "type": 0,
-      "text": "Phonetic-Noun",
+      "text": "Фонетика-Существительное",
       "weight": 1,
-      "range": [4, 4],
+      "range": [
+        4,
+        4
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",

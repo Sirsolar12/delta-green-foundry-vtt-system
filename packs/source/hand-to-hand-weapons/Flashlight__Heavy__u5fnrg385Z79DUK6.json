@@ -1,6 +1,6 @@
 {
   "_id": "u5fnrg385Z79DUK6",
-  "name": "Flashlight (Heavy)",
+  "name": "Тяжёлый фонарь",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -10,12 +10,12 @@
     "name": "",
     "description": "",
     "skill": "unarmed_combat",
-    "range": "0M",
+    "range": "0 м",
     "damage": "1D4",
     "armorPiercing": 0,
     "lethality": 0,
     "isLethal": false,
-    "killRadius": "N/A",
+    "killRadius": "Н/Д",
     "ammo": "",
     "expense": "Incidental"
   },

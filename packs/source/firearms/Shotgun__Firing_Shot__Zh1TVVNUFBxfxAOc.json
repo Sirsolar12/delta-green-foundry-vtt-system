@@ -1,6 +1,6 @@
 {
   "_id": "Zh1TVVNUFBxfxAOc",
-  "name": "Shotgun (Firing Shot)",
+  "name": "Дробовик (дробь)",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,9 +8,9 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "<p>Full damage up to 20 m; 2D6 from 21 to 50 m; 1D6 beyond beyond 50 m.</p>\n<p>Examples (12-gauge): Mossberg Model 500, Remington Model 870, Ruger Red Label. Double-barrel capacity: 2.</p>",
+    "description": "<p>Бонус +20% к попаданию на всех дистанциях; броня цели против дроби удваивается. Полный урон (2D8) до 20 м; 1D8 от 21 до 50 м; 1D4 свыше 50 м.</p>\n<p>Примеры (12-й калибр): Mossberg Model 500, Remington Model 870, Ruger Red Label (двустволка: 2 патрона).</p>",
     "skill": "firearms",
-    "range": "50M",
+    "range": "50 м",
     "damage": "2d10",
     "armorPiercing": 0,
     "lethality": 0,

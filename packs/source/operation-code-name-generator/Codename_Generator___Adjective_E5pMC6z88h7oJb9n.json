@@ -1,14 +1,17 @@
 {
-  "name": "Codename Generator - Adjective",
+  "name": "Генератор кодовых названий — Прилагательное",
   "img": "icons/svg/d20-grey.svg",
-  "description": "Generate part of an operation codename, getting an adjective to use for it.",
+  "description": "Случайное прилагательное для кодового названия операции.",
   "results": [
     {
       "_id": "3vFJaAHyKrureAH7",
       "type": 0,
-      "text": "Able",
+      "text": "Умелый",
       "weight": 1,
-      "range": [1, 1],
+      "range": [
+        1,
+        1
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -19,9 +22,12 @@
     {
       "_id": "LHDjvLcHKKArwXHV",
       "type": 0,
-      "text": "Acid",
+      "text": "Едкий",
       "weight": 1,
-      "range": [2, 2],
+      "range": [
+        2,
+        2
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -32,9 +38,12 @@
     {
       "_id": "RhVSr9sXXWkKZsPS",
       "type": 0,
-      "text": "Active",
+      "text": "Активный",
       "weight": 1,
-      "range": [3, 3],
+      "range": [
+        3,
+        3
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -45,9 +54,12 @@
     {
       "_id": "EDkdDQMhoiIbifqq",
       "type": 0,
-      "text": "Assured",
+      "text": "Верный",
       "weight": 1,
-      "range": [4, 4],
+      "range": [
+        4,
+        4
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -58,9 +70,12 @@
     {
       "_id": "ys6PlfT6lxFv1tQR",
       "type": 0,
-      "text": "Aztec",
+      "text": "Ацтекский",
       "weight": 1,
-      "range": [5, 5],
+      "range": [
+        5,
+        5
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -71,9 +86,12 @@
     {
       "_id": "1Ldo4EEmWB6os3Ab",
       "type": 0,
-      "text": "Big",
+      "text": "Большой",
       "weight": 1,
-      "range": [6, 6],
+      "range": [
+        6,
+        6
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -84,9 +102,12 @@
     {
       "_id": "76EE4y0lT74oyhQr",
       "type": 0,
-      "text": "Bumpy",
+      "text": "Ухабистый",
       "weight": 1,
-      "range": [7, 7],
+      "range": [
+        7,
+        7
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -97,9 +118,12 @@
     {
       "_id": "Ofe2mQxCfySOL3Uv",
       "type": 0,
-      "text": "Burnt",
+      "text": "Выжженный",
       "weight": 1,
-      "range": [8, 8],
+      "range": [
+        8,
+        8
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -110,9 +134,12 @@
     {
       "_id": "mNqlFIylC4ouykEs",
       "type": 0,
-      "text": "Calm",
+      "text": "Тихий",
       "weight": 1,
-      "range": [9, 9],
+      "range": [
+        9,
+        9
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -123,9 +150,12 @@
     {
       "_id": "m74VHL3GepGwx8v1",
       "type": 0,
-      "text": "Celestial",
+      "text": "Небесный",
       "weight": 1,
-      "range": [10, 10],
+      "range": [
+        10,
+        10
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -136,9 +166,12 @@
     {
       "_id": "YIAwGxOrtTopiCg9",
       "type": 0,
-      "text": "Cold",
+      "text": "Холодный",
       "weight": 1,
-      "range": [11, 11],
+      "range": [
+        11,
+        11
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -149,9 +182,12 @@
     {
       "_id": "ImlFOYRfeel93IJW",
       "type": 0,
-      "text": "Constant",
+      "text": "Неизменный",
       "weight": 1,
-      "range": [12, 12],
+      "range": [
+        12,
+        12
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -162,9 +198,12 @@
     {
       "_id": "TAnfBwEHV7scfDJE",
       "type": 0,
-      "text": "Cryptic",
+      "text": "Тайный",
       "weight": 1,
-      "range": [13, 13],
+      "range": [
+        13,
+        13
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -175,9 +214,12 @@
     {
       "_id": "rh5BbAhqDWkhsN9t",
       "type": 0,
-      "text": "Crystal",
+      "text": "Хрустальный",
       "weight": 1,
-      "range": [14, 14],
+      "range": [
+        14,
+        14
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -188,9 +230,12 @@
     {
       "_id": "9afg0mnxhj2N0Azx",
       "type": 0,
-      "text": "Dark",
+      "text": "Тёмный",
       "weight": 1,
-      "range": [15, 15],
+      "range": [
+        15,
+        15
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -201,9 +246,12 @@
     {
       "_id": "eZVp26gEGgirZMII",
       "type": 0,
-      "text": "Dawn",
+      "text": "Рассветный",
       "weight": 1,
-      "range": [16, 16],
+      "range": [
+        16,
+        16
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -214,9 +262,12 @@
     {
       "_id": "7I0TTB2eFpLhMNos",
       "type": 0,
-      "text": "Deep",
+      "text": "Глубокий",
       "weight": 1,
-      "range": [17, 17],
+      "range": [
+        17,
+        17
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -227,9 +278,12 @@
     {
       "_id": "jPovWr3DGuifUBTy",
       "type": 0,
-      "text": "Driving",
+      "text": "Ведущий",
       "weight": 1,
-      "range": [18, 18],
+      "range": [
+        18,
+        18
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -240,9 +294,12 @@
     {
       "_id": "AiMTYQv0FjirNLNy",
       "type": 0,
-      "text": "Empty",
+      "text": "Пустой",
       "weight": 1,
-      "range": [19, 19],
+      "range": [
+        19,
+        19
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -253,9 +310,12 @@
     {
       "_id": "6gtitLBTExGbK6OO",
       "type": 0,
-      "text": "Enduring",
+      "text": "Стойкий",
       "weight": 1,
-      "range": [20, 20],
+      "range": [
+        20,
+        20
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -266,9 +326,12 @@
     {
       "_id": "E6jC9RX9ce6xyM9g",
       "type": 0,
-      "text": "Flexible",
+      "text": "Гибкий",
       "weight": 1,
-      "range": [21, 21],
+      "range": [
+        21,
+        21
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -279,9 +342,12 @@
     {
       "_id": "JLN8ikoDXTN6euXY",
       "type": 0,
-      "text": "Frequent",
+      "text": "Частый",
       "weight": 1,
-      "range": [22, 22],
+      "range": [
+        22,
+        22
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -292,9 +358,12 @@
     {
       "_id": "rCZ0a91Z6Ephn7TC",
       "type": 0,
-      "text": "Fluid",
+      "text": "Текучий",
       "weight": 1,
-      "range": [23, 23],
+      "range": [
+        23,
+        23
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -305,9 +374,12 @@
     {
       "_id": "GCQzuYircPTtnl9D",
       "type": 0,
-      "text": "Frozen",
+      "text": "Ледяной",
       "weight": 1,
-      "range": [24, 24],
+      "range": [
+        24,
+        24
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -318,9 +390,12 @@
     {
       "_id": "9VEEO7JeKIEYOUvX",
       "type": 0,
-      "text": "Gallant",
+      "text": "Доблестный",
       "weight": 1,
-      "range": [25, 25],
+      "range": [
+        25,
+        25
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -331,9 +406,12 @@
     {
       "_id": "IHIlCrPP8TvczKyM",
       "type": 0,
-      "text": "Glass",
+      "text": "Стеклянный",
       "weight": 1,
-      "range": [26, 26],
+      "range": [
+        26,
+        26
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -344,9 +422,12 @@
     {
       "_id": "LwqxF4sGH33PGbRT",
       "type": 0,
-      "text": "Have",
+      "text": "Особый",
       "weight": 1,
-      "range": [27, 27],
+      "range": [
+        27,
+        27
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -357,9 +438,12 @@
     {
       "_id": "cmDVYkjpUNBE5suc",
       "type": 0,
-      "text": "Hidden",
+      "text": "Скрытый",
       "weight": 1,
-      "range": [28, 28],
+      "range": [
+        28,
+        28
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -370,9 +454,12 @@
     {
       "_id": "6OgLHBEZbCKz2QxC",
       "type": 0,
-      "text": "High",
+      "text": "Высокий",
       "weight": 1,
-      "range": [29, 29],
+      "range": [
+        29,
+        29
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -383,9 +470,12 @@
     {
       "_id": "VQp0awvtO1bMDrSa",
       "type": 0,
-      "text": "Hot",
+      "text": "Горячий",
       "weight": 1,
-      "range": [30, 30],
+      "range": [
+        30,
+        30
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -396,9 +486,12 @@
     {
       "_id": "sAGg6E2vskHBbDHG",
       "type": 0,
-      "text": "Infinite",
+      "text": "Бесконечный",
       "weight": 1,
-      "range": [31, 31],
+      "range": [
+        31,
+        31
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -409,9 +502,12 @@
     {
       "_id": "9TraznxEDZB4pW3q",
       "type": 0,
-      "text": "Instant",
+      "text": "Мгновенный",
       "weight": 1,
-      "range": [32, 32],
+      "range": [
+        32,
+        32
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -422,9 +518,12 @@
     {
       "_id": "TvNfEpw8le8zrkUI",
       "type": 0,
-      "text": "Jagged",
+      "text": "Зубчатый",
       "weight": 1,
-      "range": [33, 33],
+      "range": [
+        33,
+        33
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -435,9 +534,12 @@
     {
       "_id": "voGPtulIRkPJ906c",
       "type": 0,
-      "text": "Jolly",
+      "text": "Лихой",
       "weight": 1,
-      "range": [34, 34],
+      "range": [
+        34,
+        34
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -448,9 +550,12 @@
     {
       "_id": "NjAd8cg4NpoPxqhy",
       "type": 0,
-      "text": "Juniper",
+      "text": "Можжевеловый",
       "weight": 1,
-      "range": [35, 35],
+      "range": [
+        35,
+        35
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -461,9 +566,12 @@
     {
       "_id": "W9Sz99LNQEdOxFEA",
       "type": 0,
-      "text": "Keen",
+      "text": "Острый",
       "weight": 1,
-      "range": [36, 36],
+      "range": [
+        36,
+        36
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -474,9 +582,12 @@
     {
       "_id": "SaPGJVWMu447DZxd",
       "type": 0,
-      "text": "Lazy",
+      "text": "Сонный",
       "weight": 1,
-      "range": [37, 37],
+      "range": [
+        37,
+        37
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -487,9 +598,12 @@
     {
       "_id": "pupoeqiXYlQMkitF",
       "type": 0,
-      "text": "Lost",
+      "text": "Потерянный",
       "weight": 1,
-      "range": [38, 38],
+      "range": [
+        38,
+        38
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -500,9 +614,12 @@
     {
       "_id": "9wHtVIn1QhNXAvxQ",
       "type": 0,
-      "text": "Middle",
+      "text": "Средний",
       "weight": 1,
-      "range": [39, 39],
+      "range": [
+        39,
+        39
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -513,9 +630,12 @@
     {
       "_id": "yj40oCqzpyINMHpC",
       "type": 0,
-      "text": "Neon",
+      "text": "Неоновый",
       "weight": 1,
-      "range": [40, 40],
+      "range": [
+        40,
+        40
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -526,9 +646,12 @@
     {
       "_id": "GqJ2rRw7hoNFi6KU",
       "type": 0,
-      "text": "Noble",
+      "text": "Благородный",
       "weight": 1,
-      "range": [41, 41],
+      "range": [
+        41,
+        41
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -539,9 +662,12 @@
     {
       "_id": "rUlTfslZyb5AULFn",
       "type": 0,
-      "text": "Orient",
+      "text": "Восточный",
       "weight": 1,
-      "range": [42, 42],
+      "range": [
+        42,
+        42
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -552,9 +678,12 @@
     {
       "_id": "T3RSQoWHaZrZW8zG",
       "type": 0,
-      "text": "Pacific",
+      "text": "Тихоокеанский",
       "weight": 1,
-      "range": [43, 43],
+      "range": [
+        43,
+        43
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -565,9 +694,12 @@
     {
       "_id": "Q4G8pgGIDcpbCHfk",
       "type": 0,
-      "text": "Patient",
+      "text": "Терпеливый",
       "weight": 1,
-      "range": [44, 44],
+      "range": [
+        44,
+        44
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -578,9 +710,12 @@
     {
       "_id": "21Yhu19obQIXoIN8",
       "type": 0,
-      "text": "Quick",
+      "text": "Быстрый",
       "weight": 1,
-      "range": [45, 45],
+      "range": [
+        45,
+        45
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -591,9 +726,12 @@
     {
       "_id": "gI6GjNkonRkWfyui",
       "type": 0,
-      "text": "Prime",
+      "text": "Первый",
       "weight": 1,
-      "range": [46, 46],
+      "range": [
+        46,
+        46
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -604,9 +742,12 @@
     {
       "_id": "0EsAAKLYqur2Jbtf",
       "type": 0,
-      "text": "Silent",
+      "text": "Безмолвный",
       "weight": 1,
-      "range": [47, 47],
+      "range": [
+        47,
+        47
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -617,9 +758,12 @@
     {
       "_id": "Yv3qbQv2V8neEGEO",
       "type": 0,
-      "text": "Swift",
+      "text": "Стремительный",
       "weight": 1,
-      "range": [48, 48],
+      "range": [
+        48,
+        48
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -630,9 +774,12 @@
     {
       "_id": "w2PqOP24oTyDxc4W",
       "type": 0,
-      "text": "Upper",
+      "text": "Верхний",
       "weight": 1,
-      "range": [49, 49],
+      "range": [
+        49,
+        49
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",
@@ -643,9 +790,12 @@
     {
       "_id": "r0vIeQ0pspNAReg1",
       "type": 0,
-      "text": "Wild",
+      "text": "Дикий",
       "weight": 1,
-      "range": [50, 50],
+      "range": [
+        50,
+        50
+      ],
       "drawn": false,
       "flags": {},
       "img": "icons/svg/d20-black.svg",

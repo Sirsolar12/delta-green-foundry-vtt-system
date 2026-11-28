@@ -1,20 +1,20 @@
 {
   "folder": null,
-  "name": "Pilot or Sailor",
+  "name": "Пилот или матрос",
   "type": "profession",
   "_id": "P9duX0jjrm9wXyH5",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 25 of the Agent's Handbook.</p>",
+    "description": "<p>За штурвалом воздушного или морского судна — гражданского или военного — либо за пультом ударного беспилотника вы отвечаете за жизни экипажа, пассажиров и сохранность машины в любой нештатной ситуации.</p><p><strong>Рекомендуемые характеристики:</strong> ЛОВ, ИНТ.<br><em>См. стр. 25 «Справочника агента».</em></p>",
     "bonds": 3,
     "automaticSkills": {
       "alertness": 60,
       "bureaucracy": 30,
-      "Craft (Electrician)": 40,
-      "Craft (Mechanic)": 40,
+      "Craft (Электрика)": 40,
+      "Craft (Механика)": 40,
       "navigate": 50,
       "typed:Pilot:tgOhrg2a": 60,
-      "Science (Meteorology)": 40,
+      "Science (Метеорология)": 40,
       "swim": 40
     },
     "automaticSkillMeta": {

@@ -20,14 +20,14 @@ export async function createDeltaGreenMacro(data, slot) {
   }
 
   if (!data.uuid.includes("Actor.") && !data.uuid.includes("Token.")) {
-    ui.notifications.warn("You can only create macro buttons for owned Items");
+    ui.notifications.warn(game.i18n.localize("DG.Macros.OwnedItemsOnly"));
     return;
   }
 
   const item = await fromUuid(data.uuid);
 
   if (item === null || typeof item === "undefined") {
-    ui.notifications.warn("Bad item passed to macro hotbar.");
+    ui.notifications.warn(game.i18n.localize("DG.Macros.BadItem"));
     return;
   }
 
@@ -67,7 +67,9 @@ export async function rollItemMacro(itemId) {
   if (!actor) actor = game.actors.get(speaker.actor);
 
   if (!actor)
-    return ui.notifications.warn("Must have an Actor selected first.");
+    return ui.notifications.warn(
+      game.i18n.localize("DG.Macros.SelectActorFirst"),
+    );
 
   let item = actor ? actor.items.find((i) => i._id === itemId) : null;
 
@@ -78,7 +80,7 @@ export async function rollItemMacro(itemId) {
 
   if (!item)
     return ui.notifications.warn(
-      `Your controlled Actor does not have an item named ${itemId}`,
+      game.i18n.format("DG.Macros.NoItemNamed", { name: itemId }),
     );
 
   // Trigger the item roll
@@ -94,7 +96,9 @@ export function rollItemSkillCheckMacro(itemId) {
   if (!actor) actor = game.actors.get(speaker.actor);
 
   if (!actor)
-    return ui.notifications.warn("Must have an Actor selected first.");
+    return ui.notifications.warn(
+      game.i18n.localize("DG.Macros.SelectActorFirst"),
+    );
 
   let item = actor ? actor.items.find((i) => i._id === itemId) : null;
 
@@ -105,7 +109,7 @@ export function rollItemSkillCheckMacro(itemId) {
 
   if (!item)
     return ui.notifications.warn(
-      `Your controlled Actor does not have an item '${item.name}'`,
+      game.i18n.format("DG.Macros.NoItemId", { id: itemId }),
     );
 
   const skillName = item.system.skill.toString();
@@ -125,11 +129,14 @@ export function rollSkillMacro(skillName) {
   if (!actor) actor = game.actors.get(speaker.actor);
 
   if (!actor)
-    return ui.notifications.warn("Must have an Actor selected first.");
+    return ui.notifications.warn(
+      game.i18n.localize("DG.Macros.SelectActorFirst"),
+    );
 
   const skill = actor.system.skills[skillName];
 
-  if (!skill) return ui.notifications.warn("Bad skill name passed to macro.");
+  if (!skill)
+    return ui.notifications.warn(game.i18n.localize("DG.Macros.BadSkill"));
 
   const token = getTokenFromChatSpeaker(speaker);
   const roll = new DGRolls.DGPercentileRoll(
@@ -156,16 +163,14 @@ export async function rollSkillTestAndDamageForOwnedItem(
     item = await fromUuid(itemUuId);
 
     if (item == null) {
-      return ui.notifications.warn("Invalid item targeted in macro.");
+      return ui.notifications.warn(game.i18n.localize("DG.Macros.InvalidItem"));
     }
 
     if (item.type !== "weapon") {
-      return ui.notifications.warn(
-        "Can only roll weapons/attacks as item macros.",
-      );
+      return ui.notifications.warn(game.i18n.localize("DG.Macros.WeaponsOnly"));
     }
   } catch {
-    return ui.notifications.warn("Invalid item targeted in macro.");
+    return ui.notifications.warn(game.i18n.localize("DG.Macros.InvalidItem"));
   }
 
   const speaker = ChatMessage.getSpeaker();

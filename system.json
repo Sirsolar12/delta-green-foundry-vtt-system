@@ -1,8 +1,8 @@
 {
   "id": "deltagreen",
-  "title": "Delta Green: The Role-Playing Game",
-  "description": "Fan-made Foundry VTT system for Delta Green: The Role-Playing Game. Based on the rules in the Agent's Handbook (https://www.drivethrurpg.com/product/181674/Delta-Green-Agents-Handbook) [*NOT* Call of Cthulu]. Made with the permission of but neither affiliated with nor endorsed by Arc Dream Publishing or the Delta Green Partnership.",
-  "url": "https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system",
+  "title": "Дельта Грин: Ролевая игра (Delta Green)",
+  "description": "Система для Foundry VTT по настольной ролевой игре «Дельта Грин» (Delta Green: The Role-Playing Game) на основе правил «Справочника агента» от Arc Dream Publishing [отдельная система, НЕ Call of Cthulhu]. Включает полный русский перевод интерфейса и компендиумов.",
+  "url": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system",
   "license": "LICENSE.txt",
   "background": "systems/deltagreen/assets/img/burned_delta_green_logo_on_form_splash_page.webp",
   "authors": [
@@ -34,6 +34,12 @@
     "css/damage-modify.css"
   ],
   "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json",
+      "flags": {}
+    },
     {
       "lang": "en",
       "name": "English",
@@ -103,7 +109,7 @@
   ],
   "packFolders": [
     {
-      "name": "Delta Green",
+      "name": "Дельта Грин",
       "sorting": "a",
       "color": "#556b2f",
       "packs": [
@@ -116,7 +122,7 @@
       ],
       "folders": [
         {
-          "name": "System macros",
+          "name": "Системные макросы",
           "sorting": "a",
           "color": "#67b1e0",
           "packs": ["operation-code-name-generator-macro"]
@@ -127,7 +133,7 @@
   "packs": [
     {
       "name": "firearms",
-      "label": "Firearms",
+      "label": "Огнестрельное оружие",
       "system": "deltagreen",
       "path": "packs/firearms",
       "type": "Item",
@@ -139,7 +145,7 @@
     },
     {
       "name": "armor",
-      "label": "Armor",
+      "label": "Броня",
       "system": "deltagreen",
       "path": "packs/armor",
       "type": "Item",
@@ -151,7 +157,7 @@
     },
     {
       "name": "hand-to-hand-weapons",
-      "label": "Hand-to-Hand Weapons",
+      "label": "Оружие ближнего боя",
       "system": "deltagreen",
       "path": "packs/hand-to-hand-weapons",
       "type": "Item",
@@ -163,7 +169,7 @@
     },
     {
       "name": "professions",
-      "label": "Professions",
+      "label": "Профессии",
       "system": "deltagreen",
       "path": "packs/professions",
       "type": "Item",
@@ -175,7 +181,7 @@
     },
     {
       "name": "agent-pregens",
-      "label": "Agent Pregens",
+      "label": "Готовые агенты",
       "system": "deltagreen",
       "path": "packs/pregens",
       "type": "Actor",
@@ -187,7 +193,7 @@
     },
     {
       "name": "operation-code-name-generator-tables",
-      "label": "Operation Code Name Generator Tables",
+      "label": "Таблицы кодовых названий операций",
       "system": "deltagreen",
       "path": "packs/operation-code-name-generator",
       "type": "RollTable",
@@ -199,7 +205,7 @@
     },
     {
       "name": "operation-code-name-generator-macro",
-      "label": "Operation Code Name Generator Macro",
+      "label": "Генератор кодовых названий операций",
       "system": "deltagreen",
       "path": "packs/operation-code-name-generator-macro",
       "type": "Macro",
@@ -210,8 +216,8 @@
       }
     }
   ],
-  "manifest": "https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/releases/latest/download/system.json",
-  "download": "https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/releases/latest/download/deltagreen.zip",
+  "manifest": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/releases/latest/download/system.json",
+  "download": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/releases/latest/download/deltagreen.zip",
   "grid": {
     "distance": 1,
     "units": "m"

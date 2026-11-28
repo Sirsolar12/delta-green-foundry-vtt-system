@@ -1,6 +1,6 @@
 {
   "_id": "n0e4gZfCWsfwHcQH",
-  "name": "Club",
+  "name": "Дубинка",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -10,12 +10,12 @@
     "name": "",
     "description": "",
     "skill": "melee_weapons",
-    "range": "10M",
+    "range": "0 м",
     "damage": "1D6",
     "armorPiercing": 0,
     "lethality": 0,
     "isLethal": false,
-    "killRadius": "N/A",
+    "killRadius": "Н/Д",
     "ammo": "",
     "expense": "Incidental"
   },

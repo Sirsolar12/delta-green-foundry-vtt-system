@@ -1,11 +1,11 @@
 {
   "folder": null,
-  "name": "Anthropologist or Historian (Anthropology)",
+  "name": "Антрополог или историк (Антропология)",
   "type": "profession",
   "_id": "md5gUq3lBj9CkZLR",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 20 of the Agent's Handbook.</p>",
+    "description": "<p>Вы изучаете человечество и закономерности, проявляющиеся со временем в разных странах, культурах и языковых группах — будь то кабинетный анализ данных, экспедиции в джунгли или консультирование в зоне боевых действий.</p><p><strong>Рекомендуемые характеристики:</strong> ИНТ.<br><em>См. стр. 20 «Справочника агента».</em></p>",
     "bonds": 4,
     "automaticSkills": {
       "anthropology": 50,

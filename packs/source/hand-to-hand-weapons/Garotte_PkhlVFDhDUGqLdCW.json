@@ -1,5 +1,5 @@
 {
-  "name": "Garotte",
+  "name": "Гаррота (удавка)",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -7,14 +7,14 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "<p>Works only from surprise. If it succeeds, the target is pinned and cannot make a sound, and the garrote does 1D6 damage per round until the target escapes or dies. A garotte made from Kevlar can cut through flexible cuffs.</p>",
+    "description": "<p>Действует только при внезапной атаке. При успехе цель обездвижена, не может издать ни звука и получает 1D6 урона каждый раунд, пока не вырвется или не погибнет. Кевларовой удавкой можно перепилить пластиковые стяжки-наручники.</p>",
     "skill": "unarmed_combat",
-    "range": "0M",
+    "range": "0 м",
     "damage": "1D6",
     "armorPiercing": 0,
     "lethality": 0,
     "isLethal": false,
-    "killRadius": "N/A",
+    "killRadius": "Н/Д",
     "ammo": "",
     "expense": "Incidental"
   },

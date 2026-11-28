@@ -1,11 +1,11 @@
 {
   "folder": null,
-  "name": "Scientist",
+  "name": "Учёный",
   "type": "profession",
   "_id": "lp0CQ0AJm89yX5x6",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 22 of the Agent's Handbook.</p>",
+    "description": "<p>Вы раздвигаете границы человеческого познания в биологии, физике, химии или смежных науках — пока не убеждаетесь на собственном опыте, что некоторые гипотезы проверять смертельно опасно.</p><p><strong>Рекомендуемые характеристики:</strong> ИНТ.<br><em>См. стр. 22 «Справочника агента».</em></p>",
     "bonds": 4,
     "automaticSkills": {
       "bureaucracy": 40,

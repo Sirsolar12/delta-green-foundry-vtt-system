@@ -98,11 +98,16 @@ export default class DeltaGreenActor extends Actor {
   async AddUnarmedAttackItemIfMissing() {
     try {
       let alreadyAdded = false;
+      const localizedUnarmedName = game.i18n.localize("DG.Gear.UnarmedAttack");
 
       for (const item of this.items) {
         const flag = await item.getFlag("deltagreen", "SystemName");
 
-        if (flag === "unarmed-attack" || item.name === "Unarmed Attack") {
+        if (
+          flag === "unarmed-attack" ||
+          item.name === "Unarmed Attack" ||
+          item.name === localizedUnarmedName
+        ) {
           alreadyAdded = true;
           break;
         }
@@ -121,7 +126,11 @@ export default class DeltaGreenActor extends Actor {
       for (const idx of itemIndex) {
         const _temp = await handToHandPack.getDocument(idx._id);
 
-        if (_temp.name === "Unarmed Attack") {
+        if (
+          _temp._id === "JQEMyFfCHx38gupS" ||
+          _temp.name === "Unarmed Attack" ||
+          _temp.name === localizedUnarmedName
+        ) {
           toAdd.push(_temp);
         }
       }
@@ -130,10 +139,7 @@ export default class DeltaGreenActor extends Actor {
 
       for (const item of newItems) {
         await item.setFlag("deltagreen", "AutoAdded", true);
-
-        if (item.name === "Unarmed Attack") {
-          await item.setFlag("deltagreen", "SystemName", "unarmed-attack");
-        }
+        await item.setFlag("deltagreen", "SystemName", "unarmed-attack");
       }
     } catch (ex) {
       console.log("Error adding unarmed strike item to Actor.");
@@ -156,7 +162,7 @@ export default class DeltaGreenActor extends Actor {
 
         const armor = await Item.create({
           type: "armor",
-          name: "Vehicle Frame",
+          name: game.i18n.localize("DG.VehicleSheet.DefaultArmorName"),
         });
 
         // this is the current default, but set it anyways in case it gets changed later.

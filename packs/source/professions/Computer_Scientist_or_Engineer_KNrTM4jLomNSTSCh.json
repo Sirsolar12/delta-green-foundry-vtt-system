@@ -1,18 +1,18 @@
 {
   "folder": null,
-  "name": "Computer Scientist or Engineer",
+  "name": "Программист или инженер",
   "type": "profession",
   "_id": "KNrTM4jLomNSTSCh",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 21 of the Agent's Handbook.</p>",
+    "description": "<p>Компьютеры и техника составляют основу современной цивилизации. Вы мастер работы с данными или механизмами на государственной службе или в частном секторе — а пересечение высоких технологий со Сверхъестественным делает эту работу одной из самых опасных на планете.</p><p><strong>Рекомендуемые характеристики:</strong> ИНТ.<br><em>См. стр. 21 «Справочника агента».</em></p>",
     "bonds": 3,
     "automaticSkills": {
       "computer_science": 60,
-      "Craft (Electrician)": 30,
-      "Craft (Mechanic)": 30,
-      "Craft (Microelectronics)": 40,
-      "Science (Mathematics)": 40,
+      "Craft (Электрика)": 30,
+      "Craft (Механика)": 30,
+      "Craft (Микроэлектроника)": 40,
+      "Science (Математика)": 40,
       "sigint": 40
     },
     "automaticSkillMeta": {},

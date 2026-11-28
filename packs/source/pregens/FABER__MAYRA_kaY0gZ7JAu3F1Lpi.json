@@ -4,7 +4,7 @@
   "img": "icons/svg/mystery-man.svg",
   "items": [
     {
-      "name": "New Bond",
+      "name": "Новая связь",
       "type": "bond",
       "img": "icons/svg/mystery-man.svg",
       "effects": [],
@@ -12,7 +12,7 @@
       "sort": 0,
       "flags": {},
       "system": {
-        "name": "New Bond",
+        "name": "Новая связь",
         "description": "",
         "score": 14,
         "relationship": "",
@@ -33,7 +33,7 @@
       "_key": "!actors.items!kaY0gZ7JAu3F1Lpi.32ejKzOliZlJFwZK"
     },
     {
-      "name": "New Bond",
+      "name": "Новая связь",
       "type": "bond",
       "img": "icons/svg/mystery-man.svg",
       "effects": [],
@@ -41,7 +41,7 @@
       "sort": 0,
       "flags": {},
       "system": {
-        "name": "New Bond",
+        "name": "Новая связь",
         "description": "",
         "score": 14,
         "relationship": "",
@@ -62,7 +62,7 @@
       "_key": "!actors.items!kaY0gZ7JAu3F1Lpi.nuPtkHG0DdKbBT6a"
     },
     {
-      "name": "New Bond",
+      "name": "Новая связь",
       "type": "bond",
       "img": "icons/svg/mystery-man.svg",
       "effects": [],
@@ -70,7 +70,7 @@
       "sort": 0,
       "flags": {},
       "system": {
-        "name": "New Bond",
+        "name": "Новая связь",
         "description": "",
         "score": 14,
         "relationship": "",
@@ -91,7 +91,7 @@
       "_key": "!actors.items!kaY0gZ7JAu3F1Lpi.XtEKh95Q6k3EZDJP"
     },
     {
-      "name": "New Bond",
+      "name": "Новая связь",
       "type": "bond",
       "img": "icons/svg/mystery-man.svg",
       "effects": [],
@@ -99,7 +99,7 @@
       "sort": 0,
       "flags": {},
       "system": {
-        "name": "New Bond",
+        "name": "Новая связь",
         "description": "",
         "score": 14,
         "relationship": "",
@@ -120,24 +120,24 @@
       "_key": "!actors.items!kaY0gZ7JAu3F1Lpi.4SurgO6s8XupYvMj"
     },
     {
-      "name": "Unarmed Attack",
+      "name": "Безоружная атака",
       "type": "weapon",
       "img": "systems/deltagreen/assets/icons/punch.svg",
       "effects": [],
       "folder": null,
       "sort": 0,
       "system": {
-        "name": "Unarmed Attack",
+        "name": "Безоружная атака",
         "description": "",
         "skill": "unarmed_combat",
         "skillModifier": 0,
         "customSkillTarget": 50,
-        "range": "0M",
+        "range": "0 м",
         "damage": "1D4-1",
         "armorPiercing": 0,
         "lethality": 0,
         "isLethal": false,
-        "killRadius": "N/A",
+        "killRadius": "Н/Д",
         "ammo": "",
         "expense": "NA",
         "equipped": true
@@ -173,7 +173,7 @@
     "statistics": {
       "str": {
         "value": 14,
-        "distinguishing_feature": "Muscular",
+        "distinguishing_feature": "Мускулистая",
         "x5": 70
       },
       "con": {
@@ -188,239 +188,239 @@
       },
       "int": {
         "value": 7,
-        "distinguishing_feature": "Obtuse",
+        "distinguishing_feature": "Недалёкая",
         "x5": 35
       },
       "pow": {
         "value": 13,
-        "distinguishing_feature": "Forbearing",
+        "distinguishing_feature": "Выдержанная",
         "x5": 65
       },
       "cha": {
         "value": 14,
-        "distinguishing_feature": "Approachable",
+        "distinguishing_feature": "Располагающая к себе",
         "x5": 70
       }
     },
     "skills": {
       "accounting": {
-        "label": "Accounting",
+        "label": "Бухгалтерия",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "alertness": {
-        "label": "Alertness",
+        "label": "Бдительность",
         "proficiency": 50,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "anthropology": {
-        "label": "Anthropology",
+        "label": "Антропология",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "archeology": {
-        "label": "Archeology",
+        "label": "Археология",
         "proficiency": 20,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "artillery": {
-        "label": "Artillery",
+        "label": "Артиллерия",
         "proficiency": 40,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "athletics": {
-        "label": "Athletics",
+        "label": "Атлетика",
         "proficiency": 50,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "bureaucracy": {
-        "label": "Bureaucracy",
+        "label": "Бюрократия",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "computer_science": {
-        "label": "Computer Science",
+        "label": "Информатика",
         "proficiency": 20,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "criminology": {
-        "label": "Criminology",
+        "label": "Криминология",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "demolitions": {
-        "label": "Demolitions",
+        "label": "Подрывное дело",
         "proficiency": 60,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "disguise": {
-        "label": "Disguise",
+        "label": "Маскировка",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "dodge": {
-        "label": "Dodge",
+        "label": "Уклонение",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "drive": {
-        "label": "Drive",
+        "label": "Вождение",
         "proficiency": 40,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "firearms": {
-        "label": "Firearms",
+        "label": "Огнестрельное оружие",
         "proficiency": 40,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "first_aid": {
-        "label": "First Aid",
+        "label": "Первая помощь",
         "proficiency": 40,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "forensics": {
-        "label": "Forensics",
+        "label": "Криминалистика",
         "proficiency": 20,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "heavy_machiner": {
-        "label": "Heavy Machinery",
+        "label": "Тяжёлая техника",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "heavy_weapons": {
-        "label": "Heavy Weapons",
+        "label": "Тяжёлое оружие",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "history": {
-        "label": "History",
+        "label": "История",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "humint": {
-        "label": "HUMINT",
+        "label": "Агентурная разведка",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "law": {
-        "label": "Law",
+        "label": "Юриспруденция",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "medicine": {
-        "label": "Medicine",
+        "label": "Медицина",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "melee_weapons": {
-        "label": "Melee Weapons",
+        "label": "Оружие ближнего боя",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "navigate": {
-        "label": "Navigate",
+        "label": "Навигация",
         "proficiency": 40,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "occult": {
-        "label": "Occult",
+        "label": "Оккультизм",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "persuade": {
-        "label": "Persuade",
+        "label": "Убеждение",
         "proficiency": 30,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "pharmacy": {
-        "label": "Pharmacy",
+        "label": "Фармацевтика",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "psychotherapy": {
-        "label": "Psychotherapy",
+        "label": "Психотерапия",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "ride": {
-        "label": "Ride",
+        "label": "Верховая езда",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "search": {
-        "label": "Search",
+        "label": "Поиск",
         "proficiency": 60,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "sigint": {
-        "label": "SIGINT",
+        "label": "Радиоэлектронная разведка",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "stealth": {
-        "label": "Stealth",
+        "label": "Скрытность",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "surgery": {
-        "label": "Surgery",
+        "label": "Хирургия",
         "proficiency": 0,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "survival": {
-        "label": "Survival",
+        "label": "Выживание",
         "proficiency": 10,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "swim": {
-        "label": "Swim",
+        "label": "Плавание",
         "proficiency": 20,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "unarmed_combat": {
-        "label": "Unarmed Combat",
+        "label": "Рукопашный бой",
         "proficiency": 70,
         "failure": false,
         "cannotBeImprovedByFailure": false
       },
       "unnatural": {
-        "label": "Unnatural",
+        "label": "Сверхъестественное",
         "proficiency": 0,
         "cannotBeImprovedByFailure": true
       }
@@ -433,8 +433,8 @@
         "failure": false
       },
       "tskill_02": {
-        "label": "Land",
-        "group": "Military Science",
+        "label": "Сухопутная",
+        "group": "MilitaryScience",
         "proficiency": 60,
         "failure": false
       }
@@ -461,16 +461,16 @@
       "max": 99
     },
     "physical": {
-      "description": "(Physical description of agent)",
+      "description": "(Физическое описание агента)",
       "wounds": "",
       "firstAidAttempted": false
     },
     "biography": {
-      "profession": "Soldier",
+      "profession": "Солдат",
       "employer": "",
-      "nationality": "(U.S.A.) Leaburg, OR",
-      "sex": "F",
-      "age": "42    (MAR 19)",
+      "nationality": "(США) Leaburg, OR",
+      "sex": "Ж",
+      "age": "42 (19 марта)",
       "education": ""
     },
     "corruption": {

@@ -1,6 +1,6 @@
 {
   "_id": "7TSuCYbhLeHIRpod",
-  "name": "Light Pistol",
+  "name": "Лёгкий пистолет",
   "permission": {
     "default": 0,
     "bugxCCxa4GzlYx2g": 3
@@ -8,9 +8,9 @@
   "type": "weapon",
   "data": {
     "name": "",
-    "description": "<p>Revolver capacity: 6. Examples: .22 LR, .32 ACP, .380 ACP, .38 Special: S&amp;W Model 36 Chief’s Special, Walther PPK.</p>",
+    "description": "<p>Ёмкость барабана револьвера: 6. Примеры (.22 LR, .32 ACP, .380 ACP, .38 Special): S&amp;W Model 36 Chief’s Special, Walther PPK, ПСМ.</p>",
     "skill": "firearms",
-    "range": "10M",
+    "range": "10 м",
     "damage": "1D8",
     "armorPiercing": 0,
     "lethality": 0,

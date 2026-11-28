@@ -1,11 +1,11 @@
 {
   "folder": null,
-  "name": "Physician",
+  "name": "Врач",
   "type": "profession",
   "_id": "dNu3mt3wTQ00TMsK",
   "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
   "system": {
-    "description": "<p>See Page 22 of the Agent's Handbook.</p>",
+    "description": "<p>Врачи нередко первыми замечают следы вторжения Сверхъестественного и оказываются незаменимыми исследователями его разрушительного воздействия на человеческий организм и психику.</p><p><strong>Рекомендуемые характеристики:</strong> ИНТ, ВОЛ, ЛОВ.<br><em>См. стр. 22 «Справочника агента».</em></p>",
     "bonds": 3,
     "automaticSkills": {
       "bureaucracy": 50,
@@ -13,7 +13,7 @@
       "medicine": 60,
       "persuade": 40,
       "pharmacy": 50,
-      "Science (Biology)": 60,
+      "Science (Биология)": 60,
       "search": 40
     },
     "automaticSkillMeta": {},
