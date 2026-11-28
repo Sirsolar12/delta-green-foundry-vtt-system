@@ -792,8 +792,8 @@
     grid-template-columns:
       24px minmax(0, 1fr)
       minmax(0, calc(4.25rem + var(--weapons-col-damage-trail)))
-      minmax(0, 3.5rem)
-      86px;
+      minmax(0, 5.75rem)
+      96px;
     align-items: center;
     column-gap: 10px;
   }
@@ -874,8 +874,8 @@
   }
 
   .tab.gear .items-list .weapons-col-armor-piercing {
-    flex: 0 0 3.5rem;
-    max-width: 3.5rem;
+    flex: 0 0 5.75rem;
+    max-width: 5.75rem;
   }
 
   .tab.gear .items-list .weapons-col-damage,
