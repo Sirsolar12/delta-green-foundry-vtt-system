@@ -1,0 +1,271 @@
+{
+  "id": "deltagreen",
+  "title": "Дельта Грин: Ролевая игра (Delta Green)",
+  "description": "Система для Foundry VTT по настольной ролевой игре «Дельта Грин» (Delta Green: The Role-Playing Game) на основе правил «Справочника агента» от Arc Dream Publishing [отдельная система, НЕ Call of Cthulhu]. Включает полный русский перевод интерфейса и компендиумов.",
+  "url": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system",
+  "license": "LICENSE.txt",
+  "background": "systems/deltagreen/assets/img/burned_delta_green_logo_on_form_splash_page.webp",
+  "authors": [
+    {
+      "name": "TheLastScrub",
+      "discord": "TheLastScrub"
+    },
+    {
+      "name": "jalensailin",
+      "discord": "jalensailin"
+    }
+  ],
+  "version": "1.3.1-ru.1",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
+  },
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "html", "json"],
+      "paths": ["css", "templates", "lang"]
+    }
+  },
+  "esmodules": ["module/deltagreen.js"],
+  "styles": [
+    "css/deltagreen.css",
+    "css/dg-dialog.css",
+    "css/damage-modify.css"
+  ],
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json",
+      "flags": {}
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json",
+      "flags": {}
+    },
+    {
+      "lang": "ja",
+      "name": "日本語",
+      "path": "lang/ja.json",
+      "flags": {}
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json",
+      "flags": {}
+    },
+    {
+      "lang": "ca",
+      "name": "Català",
+      "path": "lang/ca.json",
+      "flags": {}
+    },
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json",
+      "flags": {}
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json",
+      "flags": {}
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json",
+      "flags": {}
+    },
+    {
+      "lang": "sv",
+      "name": "Svenska",
+      "path": "lang/sv.json",
+      "flags": {}
+    },
+    {
+      "lang": "cn",
+      "name": "中文",
+      "path": "lang/cn.json",
+      "flags": {}
+    },
+    {
+      "lang": "pl",
+      "name": "polski",
+      "path": "lang/pl.json",
+      "flags": {}
+    },
+    {
+      "lang": "uk",
+      "name": "Українська",
+      "path": "lang/uk.json",
+      "flags": {}
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Дельта Грин",
+      "sorting": "a",
+      "color": "#556b2f",
+      "packs": [
+        "firearms",
+        "armor",
+        "hand-to-hand-weapons",
+        "professions",
+        "agent-pregens",
+        "operation-code-name-generator-tables"
+      ],
+      "folders": [
+        {
+          "name": "Системные макросы",
+          "sorting": "a",
+          "color": "#67b1e0",
+          "packs": ["operation-code-name-generator-macro"]
+        }
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "name": "firearms",
+      "label": "Огнестрельное оружие",
+      "system": "deltagreen",
+      "path": "packs/firearms",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "armor",
+      "label": "Броня",
+      "system": "deltagreen",
+      "path": "packs/armor",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "hand-to-hand-weapons",
+      "label": "Оружие ближнего боя",
+      "system": "deltagreen",
+      "path": "packs/hand-to-hand-weapons",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "professions",
+      "label": "Профессии",
+      "system": "deltagreen",
+      "path": "packs/professions",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "agent-pregens",
+      "label": "Готовые агенты",
+      "system": "deltagreen",
+      "path": "packs/pregens",
+      "type": "Actor",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "operation-code-name-generator-tables",
+      "label": "Таблицы кодовых названий операций",
+      "system": "deltagreen",
+      "path": "packs/operation-code-name-generator",
+      "type": "RollTable",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "operation-code-name-generator-macro",
+      "label": "Генератор кодовых названий операций",
+      "system": "deltagreen",
+      "path": "packs/operation-code-name-generator-macro",
+      "type": "Macro",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "manifest": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/arena/521f50fc-delta-green-foundry-vtt-system/release/system.json",
+  "download": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/arena/521f50fc-delta-green-foundry-vtt-system/release/deltagreen.zip",
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "health",
+  "secondaryTokenAttribute": "wp",
+  "documentTypes": {
+    "Actor": {
+      "agent": {
+        "htmlFields": ["physical.description"]
+      },
+      "unnatural": {
+        "htmlFields": ["notes"]
+      },
+      "npc": {
+        "htmlFields": ["notes"]
+      },
+      "vehicle": {
+        "htmlFields": ["description"]
+      }
+    },
+    "Item": {
+      "weapon": {
+        "htmlFields": ["description"]
+      },
+      "armor": {
+        "htmlFields": ["description"]
+      },
+      "motivation": {
+        "htmlFields": ["description"]
+      },
+      "bond": {
+        "htmlFields": ["description"]
+      },
+      "gear": {
+        "htmlFields": ["description"]
+      },
+      "tome": {
+        "htmlFields": ["description", "handlerNotes"],
+        "gmOnlyFields": ["handlerNotes"]
+      },
+      "ritual": {
+        "htmlFields": ["description", "handlerNotes"],
+        "gmOnlyFields": ["handlerNotes"]
+      },
+      "profession": {
+        "htmlFields": ["description"]
+      }
+    }
+  }
+}
