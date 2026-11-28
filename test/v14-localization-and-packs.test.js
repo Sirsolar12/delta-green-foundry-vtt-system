@@ -5,6 +5,7 @@ import {
   isRollableWeaponDamage,
   resolveWeaponSkillLabel,
 } from "../module/utils/register-helpers.js";
+import { buildBrokenCompendiumItemRepair } from "../module/utils/world-migration.js";
 
 function walkFiles(dir, exts) {
   const out = [];
@@ -196,5 +197,51 @@ describe("Foundry v14 Localization Integrity & Compendium Schema Audit", () => {
     } finally {
       global.game = prevGame;
     }
+  });
+
+  test("buildBrokenCompendiumItemRepair restores system data for pre-v2.1.0-ru.4 imported weapons and armor", () => {
+    const lookup = {
+      byUuid: new Map([
+        [
+          "Compendium.deltagreen.hand-to-hand-weapons.Item.JQEMyFfCHx38gupS",
+          { skill: "unarmed_combat", damage: "1D4-1", range: "0 м" },
+        ],
+      ]),
+      byTypeAndName: new Map([
+        [
+          "armor:Кевларовый жилет",
+          { protection: 3, description: "<p>Бронежилет.</p>" },
+        ],
+      ]),
+    };
+
+    const brokenUnarmed = {
+      type: "weapon",
+      name: "Безоружная атака",
+      system: { skill: "", damage: "1D8" },
+      _stats: {
+        compendiumSource:
+          "Compendium.deltagreen.hand-to-hand-weapons.Item.JQEMyFfCHx38gupS",
+      },
+    };
+    expect(buildBrokenCompendiumItemRepair(brokenUnarmed, lookup)).toEqual({
+      system: { skill: "unarmed_combat", damage: "1D4-1", range: "0 м" },
+    });
+
+    const healthyWeapon = {
+      type: "weapon",
+      name: "Тяжёлый пистолет",
+      system: { skill: "firearms", damage: "1D12" },
+    };
+    expect(buildBrokenCompendiumItemRepair(healthyWeapon, lookup)).toBeNull();
+
+    const brokenArmor = {
+      type: "armor",
+      name: "Кевларовый жилет",
+      system: { protection: 3, description: "" },
+    };
+    expect(buildBrokenCompendiumItemRepair(brokenArmor, lookup)).toEqual({
+      system: { protection: 3, description: "<p>Бронежилет.</p>" },
+    });
   });
 });
