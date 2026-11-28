@@ -1,8 +1,24 @@
 /* eslint-disable import/prefer-default-export */
+import { applyDamagePayloadToTargets } from "../combat/targeting.js";
 
 export async function handleInlineActions(btnWithAction, messageId) {
   const action = btnWithAction.dataset?.action;
   const message = game.messages.get(messageId);
+  if (!message) return;
+
+  if (
+    action === "apply-damage-to-target" ||
+    action === "apply-damage-to-selected"
+  ) {
+    const payload = message.getFlag("deltagreen", "damagePayload");
+    if (!payload) return;
+    await applyDamagePayloadToTargets(payload, {
+      useSelectedOverride: action === "apply-damage-to-selected",
+      attacker: message.speakerActor ?? null,
+    });
+    return;
+  }
+
   const actor = message?.speakerActor;
   if (!actor) return;
 

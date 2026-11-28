@@ -1,0 +1,61 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "ЦРУ — Группа политических акций (SAD/PAG)",
+  "type": "profession",
+  "_id": "1GdY9oEdoxSCnZMl",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Центральное разведывательное управление (CIA SAD)</p><p>Подразделение скрытого политического влияния, информационно-психологических операций, «чёрной» пропаганды и компрометации антиамериканских структур за рубежом.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бюрократия, Криминология, Убеждение, Радиоэлектронная разведка.</p><p><strong>Служебное снаряжение и допуск:</strong> Оперативные фонды прикрытия, защищённая связь и доступ к закрытым досье ЦРУ.</p><p><em>См. стр. 152 «Справочника агента».</em></p>",
+    "bonds": 1,
+    "automaticSkills": {
+      "humint": 50,
+      "anthropology": 40,
+      "athletics": 40,
+      "accounting": 40,
+      "bureaucracy": 60,
+      "history": 40,
+      "disguise": 40,
+      "firearms": 40,
+      "unarmed_combat": 60,
+      "stealth": 50,
+      "persuade": 50,
+      "law": 40,
+      "typed:ForeignLanguage:7GWmoHcw": 50,
+      "typed:ForeignLanguage:KtC6L788": 50,
+      "typed:ForeignLanguage:PElfO5us": 40
+    },
+    "automaticSkillMeta": {
+      "typed:ForeignLanguage:7GWmoHcw": {
+        "chooseOne": true
+      },
+      "typed:ForeignLanguage:KtC6L788": {
+        "chooseOne": true
+      },
+      "typed:ForeignLanguage:PElfO5us": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3500,
+  "_key": "!items!1GdY9oEdoxSCnZMl"
+}

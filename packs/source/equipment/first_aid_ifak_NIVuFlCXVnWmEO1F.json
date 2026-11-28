@@ -1,0 +1,31 @@
+{
+  "folder": "BulAuexW5MqNO9yK",
+  "name": "Тактическая аптечка первой помощи (IFAK / травмоукладка)",
+  "type": "gear",
+  "_id": "NIVuFlCXVnWmEO1F",
+  "img": "systems/deltagreen/assets/icons/first-aid-kit.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Кровоостанавливающие турникеты CAT, гемостатические бинты, окклюзионные пластыри при проникающих ранениях груди, декомпрессионная игла и обезболивающее. Даёт бонус <strong>+20% к проверке Первой помощи</strong> (до 4 применений, стр. 102).</p>",
+    "equipped": true,
+    "expense": "Incidental"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3100,
+  "_key": "!items!NIVuFlCXVnWmEO1F"
+}

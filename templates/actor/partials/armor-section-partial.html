@@ -7,11 +7,15 @@
 
             <div class="item-image">
                 {{#if actor.system.settings.sorting.armorSortAlphabetical }}
-                    <a data-action="toggleItemSortMode" data-gear-type="armor">
+                    <a data-action="toggleItemSortMode"
+                       data-gear-type="armor"
+                       title="{{localize 'DG.Tooltip.SortAlphabetical'}}">
                         <i class="fa-solid fa-arrow-down-a-z"></i>
                     </a>
                 {{else}}
-                    <a data-action="toggleItemSortMode" data-gear-type="armor">
+                    <a data-action="toggleItemSortMode"
+                       data-gear-type="armor"
+                       title="{{localize 'DG.Tooltip.SortManual'}}">
                         <i class="fa-solid fa-arrow-down-short-wide"></i>
                     </a>
                 {{/if}}

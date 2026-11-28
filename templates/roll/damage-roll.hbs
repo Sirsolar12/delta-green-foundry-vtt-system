@@ -1,4 +1,19 @@
 <div class="dice-roll" data-action="expandRoll">
+  {{#if hasTargets}}
+    <div class="dg-target-strip">
+      <span class="dg-target-strip__label"><i class="fas fa-crosshairs"></i> {{localize 'DG.Combat.TargetsLabel'}}:</span>
+      {{#each targetPreviews as |t|}}
+        <span class="dg-target-chip">
+          <span class="dg-target-chip__name">{{t.name}}</span>
+          <span class="dg-target-chip__net">→ −{{t.netDamage}} {{localize 'DG.Attributes.HP'}}</span>
+          {{#if t.effectiveArmor}}
+            <span class="dg-target-chip__armor">({{localize 'DG.Gear.Armor'}} {{t.effectiveArmor}})</span>
+          {{/if}}
+        </span>
+      {{/each}}
+    </div>
+  {{/if}}
+
   <div class="dice-result">
     <div class="dice-formula">{{formula}}</div>
     <div class="dice-tooltip">
@@ -17,5 +32,19 @@
       </div>
     </div>
     <h4 class="dice-total">{{total}}</h4>
+  </div>
+
+  <div class="dg-damage-apply-actions">
+    {{#if hasTargets}}
+      <button type="button" data-action="apply-damage-to-target">
+        <i class="fas fa-heart-broken"></i> {{localize 'DG.Combat.ApplyDamageToTarget'}}
+      </button>
+    {{/if}}
+    <button type="button"
+            class="dg-damage-apply-actions__override"
+            data-action="apply-damage-to-selected"
+            title="{{localize 'DG.Combat.ApplyDamageToSelectedTooltip'}}">
+      <i class="fas fa-bullseye"></i> {{localize 'DG.Combat.ApplyDamageToSelected'}}
+    </button>
   </div>
 </div>

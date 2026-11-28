@@ -1,0 +1,51 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "CDC — Офицерский корпус службы здравоохранения (PHSCC)",
+  "type": "profession",
+  "_id": "aqIHRWpkyydj4cxQ",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Служба общественного здравоохранения США / CDC</p><p>Военизированная медицинская служба в форме и званиях флота; сотни её врачей и учёных входят в группы быстрого развёртывания CDC со временем готовности до 12 часов.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Первая помощь, Фармацевтика, Психотерапия, Хирургия.</p><p><strong>Служебное снаряжение и допуск:</strong> Портативное медицинское и лабораторное оборудование, защитные скафандры и СИЗ.</p><p><em>См. стр. 160 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "bureaucracy": 50,
+      "first_aid": 60,
+      "medicine": 60,
+      "persuade": 40,
+      "pharmacy": 50,
+      "Science (Биология)": 60,
+      "search": 40
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 2,
+      "psychotherapy": 60,
+      "surgery": 50,
+      "survival": 50,
+      "typed:Science:ezpDNMGN": 50
+    },
+    "optionSkillMeta": {
+      "typed:Science:ezpDNMGN": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 4000,
+  "_key": "!items!aqIHRWpkyydj4cxQ"
+}

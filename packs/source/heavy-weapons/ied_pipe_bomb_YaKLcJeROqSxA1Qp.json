@@ -1,0 +1,40 @@
+{
+  "folder": "Ad8eNcYA00iL0T4K",
+  "name": "Самодельное взрывное устройство (трубчатая бомба)",
+  "type": "weapon",
+  "_id": "YaKLcJeROqSxA1Qp",
+  "img": "systems/deltagreen/assets/icons/ied.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Небольшое кустарное СВУ в стальной трубе с поражающими элементами. Провал с критической ошибкой при сборке или установке приводит к нештатному срабатыванию (стр. 97).</p>",
+    "skill": "demolitions",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "15 м / таймер",
+    "damage": "",
+    "armorPiercing": 0,
+    "lethality": 15,
+    "killRadius": "5 м",
+    "ammo": "1",
+    "expense": "Incidental",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1100,
+  "_key": "!items!YaKLcJeROqSxA1Qp"
+}

@@ -1,0 +1,47 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "EPA — Отдел уголовных расследований и экоэкспертизы (CID / OCEFT)",
+  "type": "profession",
+  "_id": "k2jwWDEKsFD373QS",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Агентство по охране окружающей среды США (EPA)</p><p>Вооружённые федеральные спецагенты EPA с правом ареста и обыска: расследуют незаконные захоронения токсичных отходов, химические выбросы и тайные промышленные объекты.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бюрократия, Криминология, Криминалистика, Наука (Биология, Химия или Экология).</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект федерального агента, лом, ребризер, костюм химзащиты, газоанализаторы и оборудование отбора проб.</p><p><em>См. стр. 163 «Справочника агента».</em></p>",
+    "bonds": 4,
+    "automaticSkills": {
+      "humint": 50,
+      "alertness": 50,
+      "bureaucracy": 40,
+      "drive": 40,
+      "forensics": 40,
+      "criminology": 50,
+      "Science (Химия)": 40,
+      "firearms": 40,
+      "search": 50,
+      "persuade": 50,
+      "law": 30
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 4100,
+  "_key": "!items!k2jwWDEKsFD373QS"
+}

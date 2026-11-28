@@ -1,0 +1,31 @@
+{
+  "folder": "dAqrpxRWaYx4GZ3X",
+  "name": "Ударопрочный тактический фонарь (1000+ люмен)",
+  "type": "gear",
+  "_id": "7mgA8Ftt3OF3AOrK",
+  "img": "systems/deltagreen/assets/icons/flashlight.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Ручной или подствольный светодиодный фонарь с режимом ослепляющего стробоскопа (стр. 102).</p>",
+    "equipped": true,
+    "expense": "Incidental"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3000,
+  "_key": "!items!7mgA8Ftt3OF3AOrK"
+}

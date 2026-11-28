@@ -1,0 +1,40 @@
+{
+  "folder": "99ru7TVS0SBb6iZt",
+  "name": "Ранцевый струйный огнемёт (M2A1 / M9 / ЛПО-50)",
+  "type": "weapon",
+  "_id": "4HJH1muY2hRyQu7H",
+  "img": "systems/deltagreen/assets/icons/flamethrower.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Выбрасывает струю загущённой огнесмеси (напалма), игнорирующую обычные укрытия и поджигающую всё горючее в радиусе поражения; выжившие цели продолжают получать 1d10 урона от огня в ход, пока пламя не сбито (стр. 98).</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "25 м",
+    "damage": "",
+    "armorPiercing": 0,
+    "lethality": 15,
+    "killRadius": "3 м (конус пламени)",
+    "ammo": "6",
+    "expense": "Unusual",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2000,
+  "_key": "!items!4HJH1muY2hRyQu7H"
+}

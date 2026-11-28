@@ -6,11 +6,23 @@
              data-edit="img"
              data-tooltip="{{actor.name}}" />
         <div class="header-name-fields">
-            <input class="fill-remaining-space"
-                   name="name"
-                   type="text"
-                   value="{{actor.name}}"
-                   data-tooltip="{{localize 'DG.AgentNameFieldTooltip' }}" />
+            <div class="agent-name-row">
+                <input class="fill-remaining-space"
+                       name="name"
+                       type="text"
+                       value="{{actor.name}}"
+                       data-tooltip="{{localize 'DG.AgentNameFieldTooltip' }}" />
+                <a class="alias-cycle-btn {{#if activeAlias}}alias-cycle-btn--active{{/if}}"
+                   data-action="cycleTokenAlias"
+                   title="{{localize 'DG.CV.CycleAliasTooltip'}}">
+                    <i class="fas fa-user-secret"></i>
+                </a>
+            </div>
+            {{#if activeAlias}}
+                <div class="active-alias-badge" title="{{localize 'DG.CV.ActiveAliasBadgeTooltip'}}">
+                    <i class="fas fa-id-badge"></i> {{activeAlias}}
+                </div>
+            {{/if}}
             {{> "systems/deltagreen/templates/actor/partials/profession-subname.html" }}
         </div>
     </div>

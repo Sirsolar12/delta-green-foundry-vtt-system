@@ -1,0 +1,55 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "ЦРУ — Группа спецопераций (SAD/SOG)",
+  "type": "profession",
+  "_id": "65rWYIP2MuGIhZGM",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Центральное разведывательное управление (CIA SAD)</p><p>Военизированное крыло Отдела специальной деятельности ЦРУ для самых засекреченных силовых акций, диверсий, захватов и негласных операций без государственной атрибуции.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бдительность, Огнестрельное оружие, Скрытность, Выживание.</p><p><strong>Служебное снаряжение и допуск:</strong> Немаркированный комплект спецназа («стерильное» оружие и снаряжение), доступ к засекреченной разведсводке ЦРУ.</p><p><em>См. стр. 152 «Справочника агента».</em></p>",
+    "bonds": 1,
+    "automaticSkills": {
+      "humint": 30,
+      "athletics": 50,
+      "alertness": 60,
+      "Military Science (Сухопутная)": 50,
+      "survival": 50,
+      "navigate": 50,
+      "firearms": 60,
+      "swim": 40,
+      "demolitions": 40,
+      "unarmed_combat": 60,
+      "stealth": 50,
+      "heavy_weapons": 50,
+      "persuade": 40,
+      "melee_weapons": 50,
+      "typed:ForeignLanguage:3wNwPvuA": 40
+    },
+    "automaticSkillMeta": {
+      "typed:ForeignLanguage:3wNwPvuA": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3400,
+  "_key": "!items!65rWYIP2MuGIhZGM"
+}

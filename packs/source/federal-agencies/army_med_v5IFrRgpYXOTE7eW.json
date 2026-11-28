@@ -1,0 +1,51 @@
+{
+  "folder": "6BCrzooWwYw0dgn1",
+  "name": "Армия США — Армейский медицинский корпус",
+  "type": "profession",
+  "_id": "v5IFrRgpYXOTE7eW",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Армия США</p><p>Военные врачи и полевые хирурги, прикомандированные к боевым и экспедиционным частям для экстренной реанимации и полевой медицины.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Атлетика, Первая помощь, Медицина, Хирургия.</p><p><strong>Служебное снаряжение и допуск:</strong> Передвижной хирургический и диагностический медицинский комплекс.</p><p><em>См. стр. 131 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "bureaucracy": 50,
+      "first_aid": 60,
+      "medicine": 60,
+      "persuade": 40,
+      "pharmacy": 50,
+      "Science (Биология)": 60,
+      "search": 40
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 2,
+      "forensics": 50,
+      "psychotherapy": 60,
+      "surgery": 50,
+      "typed:Science:jFVZkP8v": 50
+    },
+    "optionSkillMeta": {
+      "typed:Science:jFVZkP8v": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1600,
+  "_key": "!items!v5IFrRgpYXOTE7eW"
+}

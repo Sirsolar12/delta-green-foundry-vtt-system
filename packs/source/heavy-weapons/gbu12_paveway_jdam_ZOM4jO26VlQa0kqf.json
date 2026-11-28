@@ -1,0 +1,40 @@
+{
+  "folder": "94SYLiF1YYDPnGwQ",
+  "name": "Управляемая авиабомба (GBU-12 Paveway II / Mk 82 JDAM, 227 кг)",
+  "type": "weapon",
+  "_id": "ZOM4jO26VlQa0kqf",
+  "img": "systems/deltagreen/assets/icons/general-purpose-bomb.svg",
+  "system": {
+    "name": "",
+    "description": "<p>500-фунтовая корректируемая авиабомба со спутниковым (JDAM) или лазерным наведением, применяемая для гарантированного уничтожения подземных укрытий и заражённых объектов («протокол зачистки», стр. 98).</p>",
+    "skill": "artillery",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "Авиаудар",
+    "damage": "",
+    "armorPiercing": 25,
+    "lethality": 70,
+    "killRadius": "75 м",
+    "ammo": "1",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2900,
+  "_key": "!items!ZOM4jO26VlQa0kqf"
+}

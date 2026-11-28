@@ -1,0 +1,31 @@
+{
+  "folder": "01zdrrlh3hxgj0nX",
+  "name": "Тактический глушитель (ПБС)",
+  "type": "gear",
+  "_id": "eK5QMOzAHY2KKd6c",
+  "img": "systems/deltagreen/assets/icons/suppressor.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Гасит дульную вспышку и снижает звук выстрела пистолета или карабина (с дозвуковым боеприпасом — до щелчка затвора). На дистанции свыше 20–30 м проверка <strong>Бдительности</strong> на определение направления выстрела проходит со штрафом <strong>−20% / −40%</strong>. В США требует регистрации ATF или нелегального приобретения (стр. 101).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1800,
+  "_key": "!items!eK5QMOzAHY2KKd6c"
+}

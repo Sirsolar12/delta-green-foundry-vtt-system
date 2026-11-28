@@ -1,0 +1,31 @@
+{
+  "folder": "dAqrpxRWaYx4GZ3X",
+  "name": "Штурмовой инструмент взлома («Хулиган» и мини-таран)",
+  "type": "gear",
+  "_id": "yIVjId38XJYUFLzT",
+  "img": "systems/deltagreen/assets/icons/forcible-entry-tool.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Кованый лом-гвоздодёр Halligan, болторез и ручной таран спецназа: даёт бонус <strong>+20% к проверкам СИЛ×5</strong> при выбивании дверей, срыве навесных замков, решёток и люков, но производит сильный шум (стр. 102).</p>",
+    "equipped": true,
+    "expense": "Standard"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2700,
+  "_key": "!items!yIVjId38XJYUFLzT"
+}

@@ -1,0 +1,40 @@
+{
+  "folder": "keBjLzj5mNXUPt5x",
+  "name": "Дистанционный электрошокер (Taser X26 / X2)",
+  "type": "weapon",
+  "_id": "4qygZvnzCnvbXob9",
+  "img": "systems/deltagreen/assets/icons/electroshock.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Выстреливает два электрода на проводах до 4–7 метров; контактный электрошокер требует проверки <strong>ЛВК×5</strong> вплотную. Цель проходит проверку <strong>ВЫН×5 со штрафом −20%</strong> или оказывается парализована (оглушена) на 1d6 ходов (стр. 96).</p>",
+    "skill": "firearms",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "4 м",
+    "damage": "Оглушение (ВЫН×5 −20%)",
+    "armorPiercing": 0,
+    "lethality": 0,
+    "killRadius": "Н/Д",
+    "ammo": "2",
+    "expense": "Standard",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 700,
+  "_key": "!items!4qygZvnzCnvbXob9"
+}

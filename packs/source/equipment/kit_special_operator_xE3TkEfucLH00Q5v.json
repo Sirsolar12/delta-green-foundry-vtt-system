@@ -1,0 +1,31 @@
+{
+  "folder": "KtZWiisHmVFxQuHC",
+  "name": "Комплект: Военный спецназ / Спецоператор SOCOM (стр. 86)",
+  "type": "gear",
+  "_id": "xE3TkEfucLH00Q5v",
+  "img": "systems/deltagreen/assets/icons/camping-gear.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Экспедиционный боевой комплект сил специальных операций (стр. 86):</strong></p><ul><li>Штурмовой карабин со съёмным глушителем, оптикой ACOG/коллиматором и ИК-целеуказателем AN/PEQ;</li><li>Пистолет, боевой нож, осколочные (×2) и дымовые гранаты;</li><li>Бронежилет-плитоносец, баллистический шлем с бинокулярным ПНВ;</li><li>Защищённая спутниковая/УКВ радиостанция, военный GPS-навигатор;</li><li>Индивидуальная травматологическая укладка IFAK, рацион MRE, фильтр для воды и трёхдневный штурмовой ранец.</li></ul>",
+    "equipped": true,
+    "expense": "Major"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300,
+  "_key": "!items!xE3TkEfucLH00Q5v"
+}

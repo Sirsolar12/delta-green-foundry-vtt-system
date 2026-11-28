@@ -1,0 +1,40 @@
+{
+  "folder": "sAtxado7dTv4JjxZ",
+  "name": "Единый пулемёт (FN MAG / M240B / ПКМ, 7,62×51 / 7,62×54R)",
+  "type": "weapon",
+  "_id": "1mjsk6avHmbqPUCj",
+  "img": "systems/deltagreen/assets/icons/machine-gun.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Штатный единый пулемёт пехоты и бронетехники (сохранённая строка таблицы на стр. 98 «Справочника агента»: Дистанция 300 м, Смертельность 10%, ББ 5, лента на 100–200 патронов).</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "300 м",
+    "damage": "1d12+2",
+    "armorPiercing": 5,
+    "lethality": 10,
+    "killRadius": "3 м (очередь)",
+    "ammo": "100",
+    "expense": "Major",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2200,
+  "_key": "!items!1mjsk6avHmbqPUCj"
+}

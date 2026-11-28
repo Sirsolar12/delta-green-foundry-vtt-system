@@ -1,5 +1,21 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.1 - 2026-11-28
+
+### **Features:**
+
+- Added 6 new Russian compendia based on the _Agent's Handbook_: **Федеральные агентства США** (42 agency/SOCOM department professions), **Тяжёлое вооружение и взрывчатка** (30 items), **Снаряжение, спецтехника и комплекты** (37 items & standard loadouts), **Транспортные средства и техника** (15 vehicles & UAVs), **Яды, болезни и факторы риска** (10 rollable hazards), and **Памятки правил («Справочник агента»)** (5 quick-reference rule journals).
+- [#461](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/461) - Deterministic DEX-based combat initiative (`autoDexInitiative` world setting).
+- [#446](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/446) & [#447](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/447) - Critical attack `2x` Damage / `2x` Lethality propagation, target snapshotting, RAW Armor/Armor Piercing & Vehicle ("Huge" target) Lethality calculation, and chat card **Apply Damage** / **Apply to Selected** buttons.
+- [#238](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/238) - Added **Hide Unnatural Skill Value** (`hideUnnaturalFromPlayers`) Handler setting across sheets, tooltips, roll dialogs, and chat cards.
+- [#164](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/164) - Operational cover aliases (`aliases`, `activeAlias`) on Agent sheets with 1-click header token synchronization.
+- [#457](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/457) & [#435](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/435) - Added `customPauseIcon` setting and item sort mode tooltips.
+
+### **Bug Fixes:**
+
+- [#475](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/475) - Flush pending form edits when closing item/actor sheets so unsaved weapon stat edits are never lost.
+- [#470](https://github.com/deltagreen-foundryvtt/delta-green-foundry-vtt-system/issues/470) - Restrict `@Secret` blocks in rich-text editors to the Handler (GM) and bind `HTMLSecret` reveal/hide actions.
+
 ## Unreleased
 
 ### **Bug Fixes:**

@@ -1,0 +1,52 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "CDC — Центр чрезвычайных операций и эпидразведки (EOC / EIS)",
+  "type": "profession",
+  "_id": "zWzkt90LuOMCphFg",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Центры по контролю и профилактике заболеваний США (CDC)</p><p>Специалисты экстренного реагирования CDC, вылетающие в течение нескольких часов в очаги неизвестных эпидемий, биологического заражения и аномальных вспышек по всей стране и миру.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бухгалтерия, Бюрократия, Убеждение, Наука (Микробиология / Эпидемиология).</p><p><strong>Служебное снаряжение и допуск:</strong> Полевая диагностическая лаборатория, СИЗ и защитные костюмы, полномочия на организацию медицинского карантина.</p><p><em>См. стр. 160 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "bureaucracy": 50,
+      "first_aid": 60,
+      "medicine": 60,
+      "persuade": 40,
+      "pharmacy": 50,
+      "Science (Биология)": 60,
+      "search": 40,
+      "Science (Эпидемиология)": 50
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 2,
+      "accounting": 50,
+      "forensics": 50,
+      "law": 40,
+      "typed:Science:hhy4CXD3": 50
+    },
+    "optionSkillMeta": {
+      "typed:Science:hhy4CXD3": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3900,
+  "_key": "!items!zWzkt90LuOMCphFg"
+}

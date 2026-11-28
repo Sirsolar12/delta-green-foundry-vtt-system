@@ -1,0 +1,31 @@
+{
+  "folder": "01zdrrlh3hxgj0nX",
+  "name": "Коллиматорный / оптический прицел и ИК-ЛЦУ (EOTech / ACOG / AN-PEQ)",
+  "type": "gear",
+  "_id": "t1gO16E07z0FyoBh",
+  "img": "systems/deltagreen/assets/icons/acog.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Тактический прицельный комплекс: позволяет получать бонус <strong>+20% за прицеливание</strong> на повышенной дистанции или вести быструю прицельную стрельбу в сумерках и через ПНВ (стр. 55, 101).</p>",
+    "equipped": true,
+    "expense": "Standard"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1900,
+  "_key": "!items!t1gO16E07z0FyoBh"
+}

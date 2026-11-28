@@ -44,6 +44,15 @@ export function buildSkillTooltip(
 
   if (context === "dialog") return tooltip;
 
+  const hideUnnatural =
+    ref.kind === "fixed" &&
+    ref.key === "unnatural" &&
+    !game.user?.isGM &&
+    Boolean(game.settings?.get("deltagreen", "hideUnnaturalFromPlayers"));
+  if (hideUnnatural) {
+    return tooltip;
+  }
+
   if (ref.kind === "fixed" && !proficiency) {
     tooltip = tooltip.concat(
       "<br><br>",

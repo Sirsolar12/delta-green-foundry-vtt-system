@@ -49,6 +49,10 @@ import {
   pruneAllAgentsExpiredStimulants,
   pruneExpiredStimulantEffects,
 } from "./active-effect/runtime/stimulant-effect.js";
+import {
+  applyCombatantAutoDexInitiative,
+  createDGCombatClass,
+} from "./combat/dg-combat.js";
 
 const { Actors, Items } = foundry.documents.collections;
 const { DocumentSheetConfig } = foundry.applications.apps;
@@ -98,13 +102,13 @@ Hooks.once("init", async () => {
   };
 
   /**
-   * Set an initiative formula for the system
-   * @type {String}
+   * Set an initiative formula and custom Combat document for the system
    */
   CONFIG.Combat.initiative = {
     formula: "@statistics.dex.value",
     decimals: 0,
   };
+  CONFIG.Combat.documentClass = createDGCombatClass(Combat);
 
   // Register custom dice rolls
   [
@@ -312,10 +316,16 @@ Hooks.on("createActor", async (actor, options, userId) => {
   }
 });
 
+Hooks.on("preCreateCombatant", (combatant, data) => {
+  applyCombatantAutoDexInitiative(combatant, data);
+});
+
 Hooks.on("renderGamePause", function (_, html, options) {
   if (options.cssClass !== "paused") return;
 
   try {
+    if (!game.settings.get(DG.ID, "customPauseIcon")) return;
+
     const gamePausedOverrideText = game.i18n.translations.DG.MissionPaused;
 
     if (typeof gamePausedOverrideText === "undefined") {
@@ -336,6 +346,14 @@ function addEventListenerToChatMessage(element) {
 
     const { messageId } = message?.dataset || {};
     if (btnWithAction && messageId) {
+      if (
+        btnWithAction.dataset.action === "roll-damage" ||
+        btnWithAction.dataset.action === "roll-lethality"
+      ) {
+        event.stopPropagation();
+        return;
+      }
+      event.stopPropagation();
       handleInlineActions(btnWithAction, messageId);
     }
   });

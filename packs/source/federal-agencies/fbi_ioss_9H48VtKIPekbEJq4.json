@@ -1,0 +1,54 @@
+{
+  "folder": "YBbObYCWyF7hGRNW",
+  "name": "ФБР — Отдел разведки и поддержки операций (IOSS / BAU / ViCAP)",
+  "type": "profession",
+  "_id": "9H48VtKIPekbEJq4",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Федеральное бюро расследований (FBI)</p><p>Оказывает экспертную поддержку самым громким, странным и засекреченным расследованиям Бюро; включает знаменитые группы поведенческого анализа (BAU) и базу насильственных преступлений ViCAP.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Информатика, Агентурная разведка, Психотерапия, Наука.</p><p><strong>Служебное снаряжение и допуск:</strong> Обширная криминалистическая библиотека, прямой доступ к базам ViCAP, IAFIS и аналитическому ПО ФБР.</p><p><em>См. стр. 113 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "anthropology": 40,
+      "bureaucracy": 50,
+      "computer_science": 40,
+      "criminology": 40,
+      "history": 40,
+      "humint": 50,
+      "sigint": 40,
+      "forensics": 40,
+      "psychotherapy": 50,
+      "typed:ForeignLanguage:YEvypT6T": 50,
+      "typed:Science:aMk12t6x": 50
+    },
+    "automaticSkillMeta": {
+      "typed:ForeignLanguage:YEvypT6T": {
+        "chooseOne": true
+      },
+      "typed:Science:aMk12t6x": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300,
+  "_key": "!items!9H48VtKIPekbEJq4"
+}

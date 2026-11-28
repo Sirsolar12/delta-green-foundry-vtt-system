@@ -7,9 +7,17 @@
        data-item-id="{{professionItem.id}}"
        title="{{localize 'DG.AgentSheet.RenameProfession.Tooltip'}}" />
 {{else}}
-<input class="fill-remaining-space"
-       name="system.biography.profession"
-       type="text"
-       value="{{actor.system.biography.profession}}"
-       placeholder="{{subnameInfoPlaceholder}}" />
+<div class="profession-subname-row">
+    <input class="fill-remaining-space"
+           name="system.biography.profession"
+           type="text"
+           value="{{actor.system.biography.profession}}"
+           placeholder="{{subnameInfoPlaceholder}}" />
+    <a class="profession-browse-btn"
+       data-action="browsePack"
+       data-pack-type="profession"
+       title="{{localize 'DG.Profession.BrowseCompendiumsTooltip'}}">
+        <i class="fas fa-briefcase"></i>
+    </a>
+</div>
 {{/if}}

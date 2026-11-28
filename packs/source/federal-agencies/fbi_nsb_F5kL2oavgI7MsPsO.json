@@ -1,0 +1,54 @@
+{
+  "folder": "YBbObYCWyF7hGRNW",
+  "name": "ФБР — Управление национальной безопасности (NSB)",
+  "type": "profession",
+  "_id": "F5kL2oavgI7MsPsO",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Федеральное бюро расследований (FBI)</p><p>Контрразведывательное и антитеррористическое крыло ФБР. Имеет приоритетный доступ к секретным ордерам FISA, прослушке и объединённым антитеррористическим группам (JTTF).</p><p><strong>Рекомендуемые бонусные навыки:</strong> Информатика, Иностранный язык, Агентурная разведка, Радиоэлектронная разведка.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект федерального агента, защищённый ноутбук, ПО анализа данных, химический анализатор и уловитель запахов.</p><p><em>См. стр. 113 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "alertness": 50,
+      "bureaucracy": 40,
+      "criminology": 50,
+      "drive": 50,
+      "firearms": 50,
+      "forensics": 30,
+      "humint": 60,
+      "law": 30,
+      "persuade": 50,
+      "search": 50,
+      "unarmed_combat": 60
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 1,
+      "computer_science": 50,
+      "sigint": 50,
+      "typed:ForeignLanguage:BGngfb4R": 50
+    },
+    "optionSkillMeta": {
+      "typed:ForeignLanguage:BGngfb4R": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 200,
+  "_key": "!items!F5kL2oavgI7MsPsO"
+}

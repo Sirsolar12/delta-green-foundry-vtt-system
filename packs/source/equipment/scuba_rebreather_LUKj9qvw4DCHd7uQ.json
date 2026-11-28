@@ -1,0 +1,31 @@
+{
+  "folder": "BulAuexW5MqNO9yK",
+  "name": "Замкнутый дыхательный аппарат / Ребризер",
+  "type": "gear",
+  "_id": "LUKj9qvw4DCHd7uQ",
+  "img": "systems/deltagreen/assets/icons/scuba-gear.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Дыхательный аппарат замкнутого цикла (Dräger LAR): поглощает углекислый газ и не выпускает пузырьков воздуха на поверхность, позволяя боевым пловцам и спасателям EPA/EOD работать под водой или в непригодной для дыхания шахте до 3–4 часов (стр. 102, 145, 163).</p>",
+    "equipped": true,
+    "expense": "Unusual"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3600,
+  "_key": "!items!LUKj9qvw4DCHd7uQ"
+}

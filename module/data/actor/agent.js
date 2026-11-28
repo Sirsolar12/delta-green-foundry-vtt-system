@@ -10,7 +10,7 @@ import {
   removeLegacyRitualSkill,
 } from "../derived/actor-derived.js";
 
-const { SchemaField, NumberField, StringField, BooleanField } =
+const { SchemaField, NumberField, StringField, BooleanField, ArrayField } =
   foundry.data.fields;
 
 export default class AgentData extends CharacterData {
@@ -63,6 +63,8 @@ export default class AgentData extends CharacterData {
         sex: new StringField({ initial: "" }),
         age: new StringField({ initial: "" }),
         education: new StringField({ initial: "" }),
+        aliases: new ArrayField(new StringField()),
+        activeAlias: new StringField({ initial: "" }),
       }),
       corruption: new SchemaField({
         value: new NumberField({ initial: 0 }),

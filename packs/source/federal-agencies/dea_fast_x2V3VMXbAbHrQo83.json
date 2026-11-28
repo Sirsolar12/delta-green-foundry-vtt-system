@@ -1,0 +1,56 @@
+{
+  "folder": "YBbObYCWyF7hGRNW",
+  "name": "УБН (DEA) — Группа зарубежной поддержки (FAST)",
+  "type": "profession",
+  "_id": "x2V3VMXbAbHrQo83",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Управление по борьбе с наркотиками (DEA)</p><p>Военизированные группы быстрого развёртывания УБН, обученные ведению специальных операций против наркотерроризма в Латинской Америке, Юго-Восточной Азии и на Ближнем Востоке.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Атлетика, Огнестрельное оружие, Криминалистика, Поиск.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект спецназа, экспедиционное снаряжение и средства защищённой спутниковой связи.</p><p><em>См. стр. 117 «Справочника агента».</em></p>",
+    "bonds": 2,
+    "automaticSkills": {
+      "humint": 40,
+      "alertness": 50,
+      "bureaucracy": 40,
+      "Military Science (Сухопутная)": 30,
+      "drive": 40,
+      "survival": 30,
+      "forensics": 30,
+      "criminology": 50,
+      "firearms": 50,
+      "search": 50,
+      "unarmed_combat": 60,
+      "heavy_weapons": 30,
+      "persuade": 40,
+      "pharmacy": 30,
+      "law": 30,
+      "typed:ForeignLanguage:NnqNnrbL": 30
+    },
+    "automaticSkillMeta": {
+      "typed:ForeignLanguage:NnqNnrbL": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 600,
+  "_key": "!items!x2V3VMXbAbHrQo83"
+}

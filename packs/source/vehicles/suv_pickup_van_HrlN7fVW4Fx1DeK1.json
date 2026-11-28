@@ -1,0 +1,90 @@
+{
+  "folder": "cgUqfeDdpb3cMdf6",
+  "name": "Внедорожник / Пикап / Фургон наблюдения (Chevy Suburban / Ford Econoline)",
+  "type": "vehicle",
+  "_id": "HrlN7fVW4Fx1DeK1",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "description": "<p>Тяжёлый полноприводный внедорожник федеральных служб (ФБР, USMS, DEA) или глухой коммерческий фургон для скрытого наблюдения и перевозки спецснаряжения ячейки (стр. 99).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>33%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "Повышенная вместимость и проходимость (6–8 мест)",
+    "health": {
+      "value": 30,
+      "min": 0,
+      "max": 30
+    },
+    "speed": "Средняя",
+    "expense": "Major",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Внедорожник / Пикап / Фургон наблюдения (Chevy Suburban / Ford Econoline)",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 3,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "DVGS2joinCPjF7ox",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!HrlN7fVW4Fx1DeK1.DVGS2joinCPjF7ox"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300,
+  "_key": "!actors!HrlN7fVW4Fx1DeK1"
+}

@@ -1,0 +1,49 @@
+{
+  "folder": "6BCrzooWwYw0dgn1",
+  "name": "КМП США — Разведывательная рота морской пехоты (FORECON)",
+  "type": "profession",
+  "_id": "WCoSVQAoYMMgDiNg",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Корпус морской пехоты США (USMC)</p><p>Подразделение глубинной разведки морской пехоты: скрытная высадка с моря и воздуха, наблюдение в тылу противника, наведение ударов и абордажные рейды.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Вождение, Огнестрельное оружие, Радиоэлектронная разведка, Выживание.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект спецназа, дробовик Mossberg 500, оружейный ЛЦУ и дальнобойный тепловизор.</p><p><em>См. стр. 138 «Справочника агента».</em></p>",
+    "bonds": 1,
+    "automaticSkills": {
+      "athletics": 60,
+      "alertness": 60,
+      "Military Science (Сухопутная)": 60,
+      "survival": 60,
+      "navigate": 60,
+      "firearms": 60,
+      "melee_weapons": 50,
+      "swim": 50,
+      "demolitions": 40,
+      "unarmed_combat": 60,
+      "stealth": 60,
+      "heavy_weapons": 50,
+      "dodge": 50
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2400,
+  "_key": "!items!WCoSVQAoYMMgDiNg"
+}

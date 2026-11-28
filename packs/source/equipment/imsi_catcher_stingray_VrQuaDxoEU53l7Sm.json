@@ -1,0 +1,31 @@
+{
+  "folder": "tz5S12JgZISUiM0x",
+  "name": "Ложная базовая станция сотовой связи («Стингрей» / IMSI-catcher)",
+  "type": "gear",
+  "_id": "VrQuaDxoEU53l7Sm",
+  "img": "systems/deltagreen/assets/icons/imsi-catcher.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Спецкомплекс радиоэлектронной разведки (ФБР, DEA SOD, АНБ, ЦРУ), имитирующий сотовую вышку: перехватывает идентификаторы всех телефонов в радиусе 500–1000 м, определяет местоположение абонента с точностью до квартиры и перехватывает метаданные и незашифрованный трафик при проверке <strong>Радиоэлектронной разведки</strong> (стр. 100).</p>",
+    "equipped": true,
+    "expense": "Major"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1400,
+  "_key": "!items!VrQuaDxoEU53l7Sm"
+}

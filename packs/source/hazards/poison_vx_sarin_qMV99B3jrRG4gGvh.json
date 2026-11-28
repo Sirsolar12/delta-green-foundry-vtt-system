@@ -1,0 +1,40 @@
+{
+  "folder": "O5tpTxfMSMv4vvtd",
+  "name": "БОВ: Нервно-паралитический газ (Зарин / VX / «Новичок»)",
+  "type": "weapon",
+  "_id": "qMV99B3jrRG4gGvh",
+  "img": "systems/deltagreen/assets/icons/tear-gas-grenade.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Боевое отравляющее вещество (стр. 60):</strong> вызывает судороги, миоз и паралич дыхательной мускулатуры за считанные секунды. <strong>Смертельность: 40%</strong> (требуется полный костюм химзащиты для VX или противогаз для паров зарина; немедленный автоинъектор атропина с пралидоксимом даёт +20% к проверке <strong>ВЫН×5</strong>).</p>",
+    "skill": "custom",
+    "skillModifier": 0,
+    "customSkillTarget": 100,
+    "range": "Аэрозоль / контакт с кожей",
+    "damage": "",
+    "armorPiercing": 20,
+    "lethality": 40,
+    "killRadius": "Скорость: 1 ход",
+    "ammo": "",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300,
+  "_key": "!items!qMV99B3jrRG4gGvh"
+}

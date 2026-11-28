@@ -1,0 +1,40 @@
+{
+  "folder": "99ru7TVS0SBb6iZt",
+  "name": "Ручной противотанковый гранатомёт (РПГ-7)",
+  "type": "weapon",
+  "_id": "SpMWWwVOfnB5yocy",
+  "img": "systems/deltagreen/assets/icons/rocket.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Многоразовый надкалиберный гранатомёт, повсеместно встречающийся в зонах конфликтов по всему миру; применяет кумулятивные, тандемные и термобарические выстрелы (стр. 98).</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "200 м",
+    "damage": "",
+    "armorPiercing": 15,
+    "lethality": 30,
+    "killRadius": "5 м",
+    "ammo": "1",
+    "expense": "Major",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1700,
+  "_key": "!items!SpMWWwVOfnB5yocy"
+}

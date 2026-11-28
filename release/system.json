@@ -15,7 +15,7 @@
       "discord": "jalensailin"
     }
   ],
-  "version": "1.3.1-ru.2",
+  "version": "2.1.0-ru.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14",
@@ -113,14 +113,27 @@
       "sorting": "a",
       "color": "#556b2f",
       "packs": [
-        "firearms",
-        "armor",
-        "hand-to-hand-weapons",
+        "handbook-rules",
         "professions",
+        "federal-agencies",
         "agent-pregens",
         "operation-code-name-generator-tables"
       ],
       "folders": [
+        {
+          "name": "Арсенал, снаряжение и техника",
+          "sorting": "a",
+          "color": "#3d5229",
+          "packs": [
+            "firearms",
+            "hand-to-hand-weapons",
+            "heavy-weapons",
+            "armor",
+            "equipment",
+            "vehicles",
+            "hazards"
+          ]
+        },
         {
           "name": "Системные макросы",
           "sorting": "a",
@@ -168,11 +181,83 @@
       }
     },
     {
+      "name": "heavy-weapons",
+      "label": "Тяжёлое вооружение и взрывчатка",
+      "system": "deltagreen",
+      "path": "packs/heavy-weapons",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipment",
+      "label": "Снаряжение, спецтехника и комплекты",
+      "system": "deltagreen",
+      "path": "packs/equipment",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "vehicles",
+      "label": "Транспортные средства и техника",
+      "system": "deltagreen",
+      "path": "packs/vehicles",
+      "type": "Actor",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "hazards",
+      "label": "Яды, болезни и факторы риска",
+      "system": "deltagreen",
+      "path": "packs/hazards",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
       "name": "professions",
       "label": "Профессии",
       "system": "deltagreen",
       "path": "packs/professions",
       "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "federal-agencies",
+      "label": "Федеральные агентства США",
+      "system": "deltagreen",
+      "path": "packs/federal-agencies",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "handbook-rules",
+      "label": "Памятки правил («Справочник агента»)",
+      "system": "deltagreen",
+      "path": "packs/handbook-rules",
+      "type": "JournalEntry",
       "flags": {},
       "ownership": {
         "PLAYER": "OBSERVER",
@@ -216,8 +301,8 @@
       }
     }
   ],
-  "manifest": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/master/release/system.json",
-  "download": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/master/release/deltagreen.zip",
+  "manifest": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/arena/1632ca09-delta-green-foundry-vtt-system/release/system.json",
+  "download": "https://github.com/Sirsolar12/delta-green-foundry-vtt-system/raw/arena/1632ca09-delta-green-foundry-vtt-system/release/deltagreen.zip",
   "grid": {
     "distance": 1,
     "units": "m"

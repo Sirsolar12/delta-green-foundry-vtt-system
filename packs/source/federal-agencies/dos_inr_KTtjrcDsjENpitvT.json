@@ -1,0 +1,56 @@
+{
+  "folder": "aTLpSNmuro6DFxwZ",
+  "name": "Госдепартамент — Бюро разведки и исследований (INR)",
+  "type": "profession",
+  "_id": "KTtjrcDsjENpitvT",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Государственный департамент США (DOS)</p><p>Компактная, но авторитетная разведывательная служба Госдепа, объединяющая дипломатические депеши со всего мира с закрытыми данными ЦРУ и АНБ.</p><p><strong>Рекомендуемые бонусные навыки:</strong> История, Агентурная разведка, Убеждение, Радиоэлектронная разведка.</p><p><strong>Служебное снаряжение и допуск:</strong> Дипломатический паспорт, ноутбук и спутниковый телефон, доступ к секретным базам разведсообщества.</p><p><em>См. стр. 156 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "accounting": 40,
+      "anthropology": 40,
+      "bureaucracy": 60,
+      "history": 40,
+      "humint": 50,
+      "law": 40,
+      "persuade": 50,
+      "typed:ForeignLanguage:y65Llj3f": 50,
+      "typed:ForeignLanguage:R5qMhWTg": 50,
+      "typed:ForeignLanguage:FuVi9S4D": 40
+    },
+    "automaticSkillMeta": {
+      "typed:ForeignLanguage:y65Llj3f": {
+        "chooseOne": true
+      },
+      "typed:ForeignLanguage:R5qMhWTg": {
+        "chooseOne": true
+      },
+      "typed:ForeignLanguage:FuVi9S4D": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3800,
+  "_key": "!items!KTtjrcDsjENpitvT"
+}

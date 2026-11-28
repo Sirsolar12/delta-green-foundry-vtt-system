@@ -1,0 +1,31 @@
+{
+  "folder": "BulAuexW5MqNO9yK",
+  "name": "Дозиметр-радиометр и многокомпонентный газоанализатор",
+  "type": "gear",
+  "_id": "yO7krzvUpSm9TckD",
+  "img": "systems/deltagreen/assets/icons/3d-printer.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Карманный прибор радиационного и химического контроля: подаёт звуковой и вибросигнал при превышении фона гамма-/бета-излучения, нехватке кислорода, утечке угарного газа, сероводорода или летучих токсинов (стр. 61–62, 163).</p>",
+    "equipped": true,
+    "expense": "Standard"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3700,
+  "_key": "!items!yO7krzvUpSm9TckD"
+}

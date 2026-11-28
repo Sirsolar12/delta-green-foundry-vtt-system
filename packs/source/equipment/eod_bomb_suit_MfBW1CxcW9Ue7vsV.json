@@ -1,0 +1,31 @@
+{
+  "folder": "BulAuexW5MqNO9yK",
+  "name": "Тяжёлый защитный костюм сапёра (EOD-9, Броня 10 от взрывов)",
+  "type": "gear",
+  "_id": "MfBW1CxcW9Ue7vsV",
+  "img": "systems/deltagreen/assets/icons/bomb-suit.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Многослойный кевларово-керамический скафандр разминирования с забралом весом более 35 кг: даёт <strong>Броню 10</strong> против осколков и взрывной волны (и Броню 6 от пуль), но из-за крайней громоздкости накладывает штраф <strong>−20% ко всем физическим проверкам и перемещению</strong> (стр. 58, 96, 135).</p>",
+    "equipped": true,
+    "expense": "Major"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3500,
+  "_key": "!items!MfBW1CxcW9Ue7vsV"
+}

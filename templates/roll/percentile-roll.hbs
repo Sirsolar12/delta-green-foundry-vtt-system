@@ -1,4 +1,18 @@
 <div class="dice-roll" data-action="expandRoll">
+    {{#if hasTargets}}
+        <div class="dg-target-strip">
+            <span class="dg-target-strip__label"><i class="fas fa-crosshairs"></i> {{localize 'DG.Combat.TargetsLabel'}}:</span>
+            {{#each targets as |t|}}
+                <span class="dg-target-chip">
+                    <span class="dg-target-chip__name">{{t.name}}</span>
+                    {{#if t.armor}}
+                        <span class="dg-target-chip__armor" title="{{localize 'DG.Gear.ArmorRating'}}">({{t.armor}} <i class="fas fa-shield-alt"></i>)</span>
+                    {{/if}}
+                </span>
+            {{/each}}
+        </div>
+    {{/if}}
+
     <div class="dice-result">
         <div style="{{styleOverride}}" class="dice-formula">{{resultString}}</div>
         <div class="dice-tooltip">
@@ -34,16 +48,22 @@
     {{#if successfulAttack }}
         <div class="dg-result-actions">
             {{#if (hasWeaponDamage item.system.damage) }}
-                <button data-item-id={{item.uuid}} data-action="roll-damage">
-                    {{localize 'DG.Messages.RollDamage'}} {{ item.system.damage }}
+                <button type="button"
+                        data-item-id="{{item.uuid}}"
+                        data-critical="{{#if isCriticalAttack}}true{{else}}false{{/if}}"
+                        data-action="roll-damage">
+                    {{localize 'DG.Messages.RollDamage'}}:
+                    {{#if isCriticalAttack}}2×({{item.system.damage}}){{else}}{{item.system.damage}}{{/if}}
                 </button>
             {{/if}}
             {{#if (hasWeaponLethality item.system.lethality) }}
-                <button data-item-id={{item.uuid}} data-action="roll-lethality">
-                    {{localize 'DG.Messages.RollLethality'}} {{ item.system.lethality }}%
+                <button type="button"
+                        data-item-id="{{item.uuid}}"
+                        data-critical="{{#if isCriticalAttack}}true{{else}}false{{/if}}"
+                        data-action="roll-lethality">
+                    {{localize 'DG.Messages.RollLethality'}}: {{displayLethality}}%{{#if isCriticalAttack}} ({{localize 'DG.Combat.CritMultiplierTag'}}){{/if}}
                 </button>
             {{/if}}
         </div>
     {{/if}}
-
 </div>

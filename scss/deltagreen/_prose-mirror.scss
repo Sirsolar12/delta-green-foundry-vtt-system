@@ -152,3 +152,24 @@
   margin: 0;
   line-height: 1;
 }
+
+/* Secret dossier blocks (#470) */
+.deltagreen section.secret {
+  display: block;
+  margin: 0.5rem 0;
+  padding: 0.45rem 0.65rem;
+  border-left: 3px solid #7a1c1c;
+  background: rgba(122, 28, 28, 0.08);
+  border-radius: 2px;
+}
+
+.deltagreen section.secret.revealed {
+  border-left-color: #2f6b3a;
+  background: rgba(47, 107, 58, 0.08);
+}
+
+.deltagreen section.secret button.reveal {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+}

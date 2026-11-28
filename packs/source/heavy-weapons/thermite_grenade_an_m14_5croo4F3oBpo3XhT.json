@@ -1,0 +1,40 @@
+{
+  "folder": "keBjLzj5mNXUPt5x",
+  "name": "Зажигательная термитная граната (AN-M14 TH3)",
+  "type": "weapon",
+  "_id": "5croo4F3oBpo3XhT",
+  "img": "systems/deltagreen/assets/icons/grenade.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Горит при температуре свыше 2200 °C в течение 40 секунд, прожигая стальные замки, блоки двигателей, жёсткие диски, сейфы и казённики орудий. Может гореть под водой (стр. 97).</p>",
+    "skill": "athletics",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "20 м",
+    "damage": "2d6 (огонь)",
+    "armorPiercing": 10,
+    "lethality": 10,
+    "killRadius": "2 м",
+    "ammo": "1",
+    "expense": "Unusual",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 500,
+  "_key": "!items!5croo4F3oBpo3XhT"
+}

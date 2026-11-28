@@ -1,0 +1,40 @@
+{
+  "folder": "Ad8eNcYA00iL0T4K",
+  "name": "Крупный фугас / автомобильное СВУ (155-мм снаряд)",
+  "type": "weapon",
+  "_id": "vyIZXHcRJD3T2eah",
+  "img": "systems/deltagreen/assets/icons/ied.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Мощный дорожный фугас на базе артиллерийского снаряда или заминированного автомобиля, способный уничтожить бронеавтомобиль (стр. 97).</p>",
+    "skill": "demolitions",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "Радиоподрыв / нажимной",
+    "damage": "",
+    "armorPiercing": 15,
+    "lethality": 45,
+    "killRadius": "30 м",
+    "ammo": "1",
+    "expense": "Major",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1200,
+  "_key": "!items!vyIZXHcRJD3T2eah"
+}

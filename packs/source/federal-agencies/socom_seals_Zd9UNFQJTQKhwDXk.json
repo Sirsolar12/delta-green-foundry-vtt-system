@@ -1,0 +1,49 @@
+{
+  "folder": "01vANS2YH1AEZvXc",
+  "name": "SOCOM — Боевые пловцы ВМС США (SEALs / DEVGRU)",
+  "type": "profession",
+  "_id": "Zd9UNFQJTQKhwDXk",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Командование специальных операций ВМС США (NSWC / JSOC)</p><p>Морские, воздушные и наземные диверсионно-штурмовые группы флота (включая DEVGRU / SEAL Team Six), выполняющие самые рискованные ударные и контртеррористические миссии.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Огнестрельное оружие, Оружие ближнего боя, Рукопашный бой, Скрытность.</p><p><strong>Служебное снаряжение и допуск:</strong> Герметичный комплект спецназа, замкнутый дыхательный аппарат (ребризер) и водолазное снаряжение.</p><p><em>См. стр. 145 «Справочника агента».</em></p>",
+    "bonds": 1,
+    "automaticSkills": {
+      "athletics": 60,
+      "alertness": 50,
+      "Military Science (Сухопутная)": 60,
+      "survival": 50,
+      "navigate": 50,
+      "firearms": 60,
+      "melee_weapons": 50,
+      "Pilot (Катер)": 40,
+      "swim": 60,
+      "demolitions": 40,
+      "unarmed_combat": 60,
+      "stealth": 50,
+      "heavy_weapons": 50
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 3000,
+  "_key": "!items!Zd9UNFQJTQKhwDXk"
+}

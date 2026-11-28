@@ -1,0 +1,40 @@
+{
+  "folder": "9iwQ1sXITH2Crgdz",
+  "name": "Угроза среды: Падение с большой высоты (9 метров)",
+  "type": "weapon",
+  "_id": "a8cGIoPStubFkdEu",
+  "img": "systems/deltagreen/assets/icons/bullet-impacts.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Падение (стр. 61):</strong> бросок Смертельности <strong>20%</strong> (базовая оценка: +10% за каждые 3 м высоты свыше первых 3 м; успешная проверка <strong>Атлетики</strong> смягчает приземление, снижая Смертельность на 10%). Бронежилеты от падения не защищают.</p>",
+    "skill": "custom",
+    "skillModifier": 0,
+    "customSkillTarget": 100,
+    "range": "Падение",
+    "damage": "",
+    "armorPiercing": 20,
+    "lethality": 20,
+    "killRadius": "1 цель",
+    "ammo": "",
+    "expense": "NA",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 800,
+  "_key": "!items!a8cGIoPStubFkdEu"
+}

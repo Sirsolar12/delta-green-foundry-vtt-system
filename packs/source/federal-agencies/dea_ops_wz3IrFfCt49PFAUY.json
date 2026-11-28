@@ -1,0 +1,55 @@
+{
+  "folder": "YBbObYCWyF7hGRNW",
+  "name": "УБН (DEA) — Оперативный отдел",
+  "type": "profession",
+  "_id": "wz3IrFfCt49PFAUY",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Управление по борьбе с наркотиками (DEA)</p><p>Полевые спецагенты УБН ведут агентурную разработку картелей, внедрение под прикрытием, контрольные закупки и силовые задержания как внутри США, так и за рубежом.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Криминология, Фармацевтика, Наука (Химия), Поиск.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект федерального агента, полевые экспресс-тесты на наркотики и токсины.</p><p><em>См. стр. 117 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "alertness": 50,
+      "bureaucracy": 40,
+      "criminology": 50,
+      "drive": 50,
+      "firearms": 50,
+      "forensics": 30,
+      "humint": 60,
+      "law": 30,
+      "persuade": 50,
+      "search": 50,
+      "unarmed_combat": 60
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 1,
+      "pharmacy": 50,
+      "accounting": 60,
+      "Science (Химия)": 50,
+      "typed:ForeignLanguage:J6xMqSlc": 50
+    },
+    "optionSkillMeta": {
+      "typed:ForeignLanguage:J6xMqSlc": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 500,
+  "_key": "!items!wz3IrFfCt49PFAUY"
+}

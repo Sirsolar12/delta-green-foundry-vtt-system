@@ -192,10 +192,16 @@ export default function ItemListMixin(Base) {
         });
         return;
       }
+      if (packType === "profession") {
+        this._browseProfessionPack().catch((error) => {
+          console.error(error);
+        });
+        return;
+      }
 
       game.packs
         .find((k) => k.collection === `deltagreen.${packType}`)
-        .render(true);
+        ?.render(true);
     }
 
     async _browseWeaponPack() {
@@ -212,7 +218,7 @@ export default function ItemListMixin(Base) {
             callback: () =>
               game.packs
                 .find((k) => k.collection === "deltagreen.firearms")
-                .render(true),
+                ?.render(true),
           },
           {
             action: "melee",
@@ -221,7 +227,47 @@ export default function ItemListMixin(Base) {
             callback: () =>
               game.packs
                 .find((k) => k.collection === "deltagreen.hand-to-hand-weapons")
-                .render(true),
+                ?.render(true),
+          },
+          {
+            action: "heavy",
+            label: game.i18n.localize("DG.Gear.WeaponTypes.HeavyAndExplosives"),
+            icon: '<i class="fas fa-bomb"></i>',
+            callback: () =>
+              game.packs
+                .find((k) => k.collection === "deltagreen.heavy-weapons")
+                ?.render(true),
+          },
+        ],
+      });
+    }
+
+    async _browseProfessionPack() {
+      await showDgDialog({
+        modifier: "browse-profession-pack",
+        window: {
+          title: game.i18n.localize("DG.Profession.SelectCompendium"),
+        },
+        buttons: [
+          {
+            action: "baseProfessions",
+            label: game.i18n.localize("DG.Profession.PackTypes.Base"),
+            icon: '<i class="fas fa-user-tie"></i>',
+            callback: () =>
+              game.packs
+                .find((k) => k.collection === "deltagreen.professions")
+                ?.render(true),
+          },
+          {
+            action: "federalAgencies",
+            label: game.i18n.localize(
+              "DG.Profession.PackTypes.FederalAgencies",
+            ),
+            icon: '<i class="fas fa-landmark"></i>',
+            callback: () =>
+              game.packs
+                .find((k) => k.collection === "deltagreen.federal-agencies")
+                ?.render(true),
           },
         ],
       });

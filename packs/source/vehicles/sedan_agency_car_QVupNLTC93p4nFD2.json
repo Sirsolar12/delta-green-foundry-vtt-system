@@ -1,0 +1,90 @@
+{
+  "folder": "cgUqfeDdpb3cMdf6",
+  "name": "Легковой автомобиль / Служебный седан (Ford Taurus / Dodge Charger)",
+  "type": "vehicle",
+  "_id": "QVupNLTC93p4nFD2",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "description": "<p>Типичный неприметный седан федерального ведомства или взятый напрокат гражданский автомобиль (аренда на несколько дней — <em>Повседневный</em> или <em>Стандартный</em> расход). Кузов даёт частичное укрытие, а блок двигателя — надёжную защиту (стр. 58, 95, 99).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>28%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "Штатный автомобиль оперативников (4–5 мест)",
+    "health": {
+      "value": 25,
+      "min": 0,
+      "max": 25
+    },
+    "speed": "Средняя / Быстрая",
+    "expense": "Major",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Легковой автомобиль / Служебный седан (Ford Taurus / Dodge Charger)",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 3,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "nqNnZfa44MjW4CHu",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!QVupNLTC93p4nFD2.nqNnZfa44MjW4CHu"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 200,
+  "_key": "!actors!QVupNLTC93p4nFD2"
+}

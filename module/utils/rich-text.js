@@ -23,6 +23,7 @@ export async function prepareProseMirrorInput(
   const enriched =
     await foundry.applications.ux.TextEditor.implementation.enrichHTML(value, {
       async: true,
+      secrets: Boolean(game.user?.isGM),
       rollData: document.getRollData?.() ?? {},
       relativeTo: document,
     });

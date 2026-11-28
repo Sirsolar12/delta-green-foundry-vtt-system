@@ -209,3 +209,79 @@
 .dg-chat-card__body .roll-stats-chat-table .roll-stats-chat-value {
   min-width: 2rem;
 }
+
+/* Viewer-role visibility helpers (#238) */
+.dg-chat-card.dg-viewer-is-player .dg-gm-only {
+  display: none !important;
+}
+
+.dg-chat-card.dg-viewer-is-gm .dg-player-only {
+  display: none !important;
+}
+
+/* Combat targeting & critical badges (#446, #447) */
+.dg-crit-tag {
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.dg-target-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 3px 6px;
+  margin-bottom: 5px;
+  font-size: 0.76rem;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 3px;
+}
+
+.dg-target-strip__label {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.dg-target-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.dg-target-chip__name {
+  font-weight: 600;
+}
+
+.dg-target-chip__net {
+  font-weight: 700;
+  color: #8b1e1e;
+}
+
+.dg-target-chip__lethal {
+  font-weight: 700;
+  color: #b71c1c;
+}
+
+.dg-damage-apply-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+
+  button {
+    font-size: 0.8rem;
+    padding: 3px 6px;
+  }
+}
+
+.dg-applied-damage-list {
+  margin: 4px 6px;
+  padding-left: 16px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}

@@ -1,0 +1,31 @@
+{
+  "folder": "01zdrrlh3hxgj0nX",
+  "name": "Магнитный GPS-маячок скрытого слежения",
+  "type": "gear",
+  "_id": "7AqPzYo6DuwmJxxS",
+  "img": "systems/deltagreen/assets/icons/gps-tracking.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Водонепроницаемый трекер на неодимовом магните для установки под днище автомобиля за 3 секунды (проверка <strong>Скрытности</strong>). Передаёт маршрут в реальном времени или накапливает лог до двух недель автономной работы (стр. 101).</p>",
+    "equipped": true,
+    "expense": "Standard"
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2300,
+  "_key": "!items!7AqPzYo6DuwmJxxS"
+}

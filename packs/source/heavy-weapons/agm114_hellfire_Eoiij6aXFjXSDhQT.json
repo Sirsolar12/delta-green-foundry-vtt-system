@@ -1,0 +1,40 @@
+{
+  "folder": "94SYLiF1YYDPnGwQ",
+  "name": "Управляемая ракета «воздух-поверхность» (AGM-114 Hellfire)",
+  "type": "weapon",
+  "_id": "Eoiij6aXFjXSDhQT",
+  "img": "systems/deltagreen/assets/icons/rocket.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Штатное высокоточное оружие БПЛА MQ-9 Reaper и вертолётов спецназа с лазерным полуактивным наведением (стр. 98, 133).</p>",
+    "skill": "artillery",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "8000 м",
+    "damage": "",
+    "armorPiercing": 25,
+    "lethality": 55,
+    "killRadius": "15 м",
+    "ammo": "1",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2800,
+  "_key": "!items!Eoiij6aXFjXSDhQT"
+}

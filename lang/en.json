@@ -579,5 +579,65 @@
   "DG.Macros.NoItemId": "Your controlled Actor does not have an item '{id}'",
   "DG.Macros.BadSkill": "Bad skill name passed to macro.",
   "DG.Macros.InvalidItem": "Invalid item targeted in macro.",
-  "DG.Macros.WeaponsOnly": "Can only roll weapons/attacks as item macros."
+  "DG.Macros.WeaponsOnly": "Can only roll weapons/attacks as item macros.",
+  "DG": {
+    "Settings": {
+      "autoDexInitiative": {
+        "name": "Automatic DEX Initiative",
+        "hint": "Automatically assign combatants' effective DEX score as their combat initiative without rolling dice (Agent's Handbook, p. 50)."
+      },
+      "hideUnnaturalFromPlayers": {
+        "name": "Hide Unnatural Percentage from Players",
+        "hint": "Mask the numeric Unnatural skill percentage on Agent sheets and chat cards for players while keeping it visible to the Handler."
+      },
+      "customPauseIcon": {
+        "name": "Delta Green Custom Pause Display",
+        "hint": "Override the default Foundry VTT pause caption and stop icon rotation while the mission is paused."
+      }
+    },
+    "Skills": {
+      "HiddenUnnaturalTooltip": "Exact Unnatural skill percentage is hidden by the Handler."
+    },
+    "Tooltip": {
+      "SortAlphabetical": "Sorted alphabetically (click for manual order)",
+      "SortManual": "Manual sort order (click for alphabetical sort)"
+    },
+    "Gear": {
+      "WeaponTypes": {
+        "HeavyAndExplosives": "Heavy Weapons & Ordnance"
+      }
+    },
+    "Profession": {
+      "BrowseCompendiumsTooltip": "Browse Profession & Federal Agency Compendiums",
+      "SelectCompendium": "Select Profession Compendium",
+      "PackTypes": {
+        "Base": "Base Professions",
+        "FederalAgencies": "U.S. Federal Agencies"
+      }
+    },
+    "CV": {
+      "CycleAliasTooltip": "Cycle operational alias / cover identity on this Agent's token",
+      "ActiveAliasBadgeTooltip": "Active operational alias displayed on token",
+      "AliasesEmptyHint": "No operational aliases configured yet — add them on the Personal tab.",
+      "AliasSwitchedNotification": "Token alias switched to: {name}",
+      "AliasesSectionHeader": "OPERATIONAL ALIASES & COVER IDENTITIES",
+      "AliasInputPlaceholder": "e.g. Agent Charlie / SA Miller (FBI)",
+      "AddAliasButton": "Add",
+      "ResetAliasButton": "Real Name",
+      "ResetAliasTooltip": "Restore the Agent's real name on all active tokens",
+      "ActivateAliasTooltip": "Apply this operational alias to the Agent's token"
+    },
+    "Combat": {
+      "CritMultiplierTag": "CRIT ×2",
+      "TargetsLabel": "Targets",
+      "ApplyDamageToTarget": "Apply Damage to Target",
+      "ApplyDamageToSelected": "Apply to Selected Tokens",
+      "ApplyDamageToSelectedTooltip": "Apply damage to currently targeted or selected canvas tokens (accounting for Armor and Armor Piercing)",
+      "NoTargetSelectedWarning": "No target selected: target a token (T) or select a token on the canvas.",
+      "CannotApplyDamagePermission": "Insufficient permission to modify HP of '{name}' — ask the Handler to apply damage.",
+      "DamageAppliedTitle": "Damage Applied",
+      "AppliedDamageLine": "<b>{name}</b>: −{damage} HP (Armor: {armor}) → HP: <b>{hp}/{maxHp}</b>",
+      "AppliedLethalKillLine": "<b>{name}</b>: <b>LETHAL HIT</b> → HP: <b>{hp}/{maxHp}</b>"
+    }
+  }
 }

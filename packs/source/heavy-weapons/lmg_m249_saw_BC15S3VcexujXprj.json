@@ -1,0 +1,40 @@
+{
+  "folder": "sAtxado7dTv4JjxZ",
+  "name": "Ручной пулемёт (M249 SAW / FN Minimi, 5,56×45 мм)",
+  "type": "weapon",
+  "_id": "BC15S3VcexujXprj",
+  "img": "systems/deltagreen/assets/icons/machine-gun.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Лёгкий пулемёт отделения с ленточным или магазинным питанием. При стрельбе длинной очередью использует показатель <strong>Смертельности 10%</strong> и создаёт подавление в радиусе поражения (стр. 56, 98).</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "200 м",
+    "damage": "1d12",
+    "armorPiercing": 3,
+    "lethality": 10,
+    "killRadius": "1–3 м (очередь)",
+    "ammo": "100 / 200",
+    "expense": "Major",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2100,
+  "_key": "!items!BC15S3VcexujXprj"
+}

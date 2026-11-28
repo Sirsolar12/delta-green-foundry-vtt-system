@@ -1,0 +1,59 @@
+{
+  "folder": "6BCrzooWwYw0dgn1",
+  "name": "Армия США — НИИ инфекционных заболеваний (USAMRIID)",
+  "type": "profession",
+  "_id": "1rZGjdXIM85zCel0",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Министерство Армии США (Форт-Детрик)</p><p>Ведущий военный институт биологической защиты США: исследует смертоносные патогены и биооружие в лабораториях максимального уровня защиты BSL-4 в тесном контакте с ФБР и CDC.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бюрократия, Военная наука, Фармацевтика, Наука (Биология).</p><p><strong>Служебное снаряжение и допуск:</strong> Скафандры биозащиты высшего уровня, мобильное диагностическое лабораторное оборудование и специализированная база по патогенам.</p><p><em>См. стр. 130 «Справочника агента».</em></p>",
+    "bonds": 4,
+    "automaticSkills": {
+      "bureaucracy": 40,
+      "computer_science": 40,
+      "Science (Биология)": 60,
+      "Science (Микробиология)": 50,
+      "medicine": 50,
+      "typed:Science:6nwaITJW": 50
+    },
+    "automaticSkillMeta": {
+      "typed:Science:6nwaITJW": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 3,
+      "accounting": 50,
+      "forensics": 40,
+      "law": 40,
+      "pharmacy": 40,
+      "typed:Craft:OiR17b41": 40,
+      "typed:ForeignLanguage:g91wLRR3": 40
+    },
+    "optionSkillMeta": {
+      "typed:Craft:OiR17b41": {
+        "chooseOne": true
+      },
+      "typed:ForeignLanguage:g91wLRR3": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1200,
+  "_key": "!items!1rZGjdXIM85zCel0"
+}

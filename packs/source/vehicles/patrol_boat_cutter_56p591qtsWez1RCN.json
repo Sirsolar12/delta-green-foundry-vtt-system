@@ -1,0 +1,130 @@
+{
+  "folder": "slAZCczKtpYR2I0z",
+  "name": "Сторожевой / патрульный катер Береговой охраны",
+  "type": "vehicle",
+  "_id": "56p591qtsWez1RCN",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "description": "<p>Вооружённый катер перехвата Береговой охраны или ВМС США (навык <strong>Пилотирование (Корабль / Катер)</strong>, стр. 99).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>65%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "Морской патрульный катер с радиолокатором и пулемётной турелью",
+    "health": {
+      "value": 60,
+      "min": 0,
+      "max": 60
+    },
+    "speed": "Быстрая",
+    "expense": "Extreme",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Сторожевой / патрульный катер Береговой охраны",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 5,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "3Ghync1VZnaHtKRQ",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!56p591qtsWez1RCN.3Ghync1VZnaHtKRQ"
+    },
+    {
+      "name": "Носовой пулемёт M240B / M2HB",
+      "type": "weapon",
+      "img": "systems/deltagreen/assets/icons/machine-gun.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 1,
+      "flags": {},
+      "system": {
+        "name": "",
+        "description": "<p>Палубная турельная установка.</p>",
+        "skill": "heavy_weapons",
+        "skillModifier": 0,
+        "customSkillTarget": 50,
+        "range": "400 м",
+        "damage": "2d10",
+        "armorPiercing": 5,
+        "lethality": 20,
+        "killRadius": "3 м",
+        "ammo": "100",
+        "expense": "NA",
+        "equipped": true
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "CU6axpn8PsC4fAV3",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!56p591qtsWez1RCN.CU6axpn8PsC4fAV3"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1100,
+  "_key": "!actors!56p591qtsWez1RCN"
+}

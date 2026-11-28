@@ -65,12 +65,17 @@
             {{localizeWithFallback (concat "DG.Skills." skill.key) skill.label }}
         </label>
 
-        <input class="percentile-skill-input {{skill.rollTargetDisplayClass}}"
-               type="text"
-               name="system.skills.{{skill.key}}.proficiency"
-               value="{{skill.proficiency}}"
-               data-dtype="Number"
-               {{disabled skill.isCalculatedValue}} />
+        {{#if (and @root.hideUnnatural (eq skill.key "unnatural")) }}
+            <span class="percentile-skill-input percentile-skill-masked"
+                  title="{{localize 'DG.Skills.HiddenUnnaturalTooltip'}}">??</span>
+        {{else}}
+            <input class="percentile-skill-input {{skill.rollTargetDisplayClass}}"
+                   type="text"
+                   name="system.skills.{{skill.key}}.proficiency"
+                   value="{{skill.proficiency}}"
+                   data-dtype="Number"
+                   {{disabled skill.isCalculatedValue}} />
+        {{/if}}
         <input class="checkbox-skill-input"
                type="checkbox"
                name="system.skills.{{skill.key}}.failure"

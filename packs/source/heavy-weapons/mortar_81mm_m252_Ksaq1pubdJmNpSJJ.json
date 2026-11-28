@@ -1,0 +1,40 @@
+{
+  "folder": "94SYLiF1YYDPnGwQ",
+  "name": "Средний миномёт (81-мм M252 / 82-мм 2Б14 «Поднос»)",
+  "type": "weapon",
+  "_id": "Ksaq1pubdJmNpSJJ",
+  "img": "systems/deltagreen/assets/icons/mortar.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Батальонное оружие навесного огня; стреляет осколочно-фугасными, дымовыми и осветительными минами по координатам корректировщика (навык <strong>Артиллерия</strong>, стр. 98).</p>",
+    "skill": "artillery",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "4500 м",
+    "damage": "",
+    "armorPiercing": 10,
+    "lethality": 30,
+    "killRadius": "25 м",
+    "ammo": "1",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2500,
+  "_key": "!items!Ksaq1pubdJmNpSJJ"
+}

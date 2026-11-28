@@ -1,0 +1,49 @@
+{
+  "folder": "6BCrzooWwYw0dgn1",
+  "name": "ВВС США — 432-я группа операторов БПЛА",
+  "type": "profession",
+  "_id": "CGEjvUN1GCwYBrqw",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Военно-воздушные силы США (база Крич, Невада)</p><p>Круглосуточно управляет разведывательно-ударными беспилотниками MQ-9 Reaper по всему земному шару, ведя многочасовое наблюдение и нанося высокоточные удары.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бдительность, Радиоэлектронная разведка, Пилотирование (Дрон), Ремесло (Электроника).</p><p><strong>Служебное снаряжение и допуск:</strong> Доступ к закрытым каналам спутниковой телеметрии, архивам аэрофотосъёмки и геопространственной разведки.</p><p><em>См. стр. 133 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "alertness": 60,
+      "bureaucracy": 30,
+      "Craft (Электроника)": 40,
+      "Craft (Механика)": 40,
+      "navigate": 50,
+      "Science (Метеорология)": 40,
+      "swim": 40,
+      "Pilot (Дрон)": 60,
+      "artillery": 40,
+      "sigint": 50
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 1,
+      "computer_science": 50,
+      "Military Science (Воздушная)": 50,
+      "search": 50
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 1800,
+  "_key": "!items!CGEjvUN1GCwYBrqw"
+}

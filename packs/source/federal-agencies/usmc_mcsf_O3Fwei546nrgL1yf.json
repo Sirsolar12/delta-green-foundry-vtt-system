@@ -1,0 +1,58 @@
+{
+  "folder": "6BCrzooWwYw0dgn1",
+  "name": "КМП США — Антитеррористический полк безопасности (FAST / RTT)",
+  "type": "profession",
+  "_id": "O3Fwei546nrgL1yf",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Корпус морской пехоты США (USMC)</p><p>Обеспечивает силовую охрану и экстренный перехват на особо важных объектах ВМС (базы атомных подлодок, хранилища ядерного оружия) и усиливает защиту посольств США в кризисных точках.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бдительность, Огнестрельное оружие, Оружие ближнего боя, Рукопашный бой.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект спецназа.</p><p><em>См. стр. 139 «Справочника агента».</em></p>",
+    "bonds": 3,
+    "automaticSkills": {
+      "athletics": 60,
+      "alertness": 60,
+      "bureaucracy": 30,
+      "Military Science (Сухопутная)": 40,
+      "drive": 40,
+      "survival": 30,
+      "navigate": 40,
+      "firearms": 60,
+      "first_aid": 30,
+      "unarmed_combat": 50,
+      "heavy_weapons": 40,
+      "persuade": 30
+    },
+    "automaticSkillMeta": {},
+    "optionSkills": {
+      "optionPicks": 2,
+      "swim": 60,
+      "demolitions": 40,
+      "search": 60,
+      "sigint": 40,
+      "heavy_machiner": 50,
+      "typed:ForeignLanguage:ARDzNbtK": 40
+    },
+    "optionSkillMeta": {
+      "typed:ForeignLanguage:ARDzNbtK": {
+        "chooseOne": true
+      }
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2500,
+  "_key": "!items!O3Fwei546nrgL1yf"
+}

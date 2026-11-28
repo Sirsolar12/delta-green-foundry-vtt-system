@@ -1,0 +1,54 @@
+{
+  "folder": "01vANS2YH1AEZvXc",
+  "name": "SOCOM — Служба разведподдержки (ISA / «Оранжевые»)",
+  "type": "profession",
+  "_id": "yYr4pwP7gQmfUjbg",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Объединённое командование спецопераций (JSOC)</p><p>Сверхсекретное подразделение оперативной агентурной и радиоэлектронной разведки JSOC, действующее под сменными кодовыми названиями для подготовки антитеррористических операций.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Скрытность, Радиоэлектронная разведка, Агентурная разведка, Иностранный язык.</p><p><strong>Служебное снаряжение и допуск:</strong> Комплект оперативника под гражданским прикрытием, портативные комплексы радиоперехвата и скрытого наблюдения.</p><p><em>См. стр. 144 «Справочника агента».</em></p>",
+    "bonds": 1,
+    "automaticSkills": {
+      "humint": 50,
+      "athletics": 60,
+      "alertness": 60,
+      "disguise": 40,
+      "firearms": 60,
+      "Military Science (Сухопутная)": 50,
+      "navigate": 50,
+      "persuade": 50,
+      "search": 50,
+      "sigint": 60,
+      "stealth": 60,
+      "survival": 50,
+      "unarmed_combat": 50,
+      "typed:ForeignLanguage:P6Cch7xL": 40
+    },
+    "automaticSkillMeta": {
+      "typed:ForeignLanguage:P6Cch7xL": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2900,
+  "_key": "!items!yYr4pwP7gQmfUjbg"
+}

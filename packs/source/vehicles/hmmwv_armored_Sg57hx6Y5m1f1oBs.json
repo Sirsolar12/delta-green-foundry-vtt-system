@@ -1,0 +1,130 @@
+{
+  "folder": "2iM64SmMQdaTLnAn",
+  "name": "Бронированный армейский «Хамви» (M1151 Up-Armored HMMWV)",
+  "type": "vehicle",
+  "_id": "Sg57hx6Y5m1f1oBs",
+  "img": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+  "system": {
+    "description": "<p>Штатный бронированный внедорожник Армии, КМП США и Национальной гвардии с турелью на крыше (стр. 99).</p><p><strong>Таран (стр. 95):</strong> Смертельность тарана <strong>46%</strong> (сумма максимальных ОЗ и Брони). Транспортное средство считается <em>Огромной</em> целью: при проверках Смертельности оно получает фиксированный урон ОЗ, равный показателю Смертельности атаки минус Броня корпуса.</p>",
+    "shortDescription": "Армейский тактический бронеавтомобиль с турелью",
+    "health": {
+      "value": 40,
+      "min": 0,
+      "max": 40
+    },
+    "speed": "Средняя",
+    "expense": "Extreme",
+    "passengers": []
+  },
+  "prototypeToken": {
+    "name": "Бронированный армейский «Хамви» (M1151 Up-Armored HMMWV)",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "systems/deltagreen/assets/icons/swap-bag-black-bg.svg"
+    },
+    "disposition": 0
+  },
+  "items": [
+    {
+      "name": "Броня корпуса",
+      "type": "armor",
+      "img": "systems/deltagreen/assets/icons/kevlar-vest.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "AutoAdded": true
+        }
+      },
+      "system": {
+        "name": "",
+        "description": "<p>Конструктивная защита корпуса транспортного средства (стр. 95, 99 «Справочника агента»).</p>",
+        "protection": 6,
+        "equipped": true,
+        "expense": "NA"
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "A1w24aF6Ai1DVFF2",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!Sg57hx6Y5m1f1oBs.A1w24aF6Ai1DVFF2"
+    },
+    {
+      "name": "Турельный пулемёт M2HB .50 BMG",
+      "type": "weapon",
+      "img": "systems/deltagreen/assets/icons/machine-gun.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 1,
+      "flags": {},
+      "system": {
+        "name": "",
+        "description": "<p>Крупнокалиберный пулемёт 12,7 мм на защищённой турели крыши.</p>",
+        "skill": "heavy_weapons",
+        "skillModifier": 0,
+        "customSkillTarget": 50,
+        "range": "400 м",
+        "damage": "2d10",
+        "armorPiercing": 5,
+        "lethality": 20,
+        "killRadius": "3 м",
+        "ammo": "100",
+        "expense": "NA",
+        "equipped": true
+      },
+      "ownership": {
+        "default": 0
+      },
+      "_id": "MqE7RCOFxvWx8a1l",
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.1",
+        "createdTime": 1785000000000,
+        "modifiedTime": 1785000000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!actors.items!Sg57hx6Y5m1f1oBs.MqE7RCOFxvWx8a1l"
+    }
+  ],
+  "effects": [],
+  "flags": {
+    "deltagreen": {
+      "DefaultVehicleArmorAdded": true
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 600,
+  "_key": "!actors!Sg57hx6Y5m1f1oBs"
+}

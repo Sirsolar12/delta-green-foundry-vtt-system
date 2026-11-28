@@ -1,0 +1,52 @@
+{
+  "folder": "6BCrzooWwYw0dgn1",
+  "name": "ВМС США — Группа обезвреживания боеприпасов (EOD)",
+  "type": "profession",
+  "_id": "f4Fy4q2gdeJjW5j2",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "description": "<p><strong>Ведомство:</strong> Военно-морские силы США (USN)</p><p>Элитные сапёры-водолазы ВМС США, обезвреживающие любые взрывные устройства — от морских мин и СВУ до химических, биологических и ядерных боеголовок; часто придаются группам спецназа.</p><p><strong>Рекомендуемые бонусные навыки:</strong> Бдительность, Атлетика, Ремесло (Электроника), Первая помощь.</p><p><strong>Служебное снаряжение и допуск:</strong> Инструменты разминирования, бронекостюм сапёра, легководолазное снаряжение, справочники по химии и взрывному делу.</p><p><em>См. стр. 135 «Справочника агента».</em></p>",
+    "bonds": 2,
+    "automaticSkills": {
+      "athletics": 40,
+      "alertness": 60,
+      "bureaucracy": 30,
+      "Military Science (Морская)": 50,
+      "navigate": 50,
+      "Science (Метеорология)": 40,
+      "swim": 60,
+      "demolitions": 60,
+      "search": 50,
+      "Craft (Механика)": 40,
+      "Craft (Электрика)": 40,
+      "typed:Pilot:6ouCHYU5": 40
+    },
+    "automaticSkillMeta": {
+      "typed:Pilot:6ouCHYU5": {
+        "chooseOne": true
+      }
+    },
+    "optionSkills": {
+      "optionPicks": 0
+    },
+    "optionSkillMeta": {}
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2200,
+  "_key": "!items!f4Fy4q2gdeJjW5j2"
+}

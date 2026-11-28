@@ -12,6 +12,7 @@ import {
 } from "../../active-effect/runtime/derived.js";
 import { formatProfessionSkillLabel } from "../../profession/index.js";
 import { buildRollTargetDisplayHtml } from "../../utils/roll-target-tooltip.js";
+import { captureCurrentTargets } from "../../combat/targeting.js";
 import { DGRoll } from "./dg-roll.js";
 
 const { renderTemplate } = foundry.applications.handlebars;
@@ -61,6 +62,9 @@ export class DGPercentileRoll extends DGRoll {
         }
         // Add a the weapon's internal modifier.
         this.modifier += this.item.system.skillModifier;
+        this.targets = options?.targets?.length
+          ? options.targets
+          : captureCurrentTargets();
         break;
       case "sanity":
         this.target = this.actor.system.sanity.value;
@@ -85,6 +89,10 @@ export class DGPercentileRoll extends DGRoll {
       "deltagreen",
       "keepSanityPrivate",
     );
+    const hideUnnaturalSetting = game.settings.get(
+      DG.ID,
+      "hideUnnaturalFromPlayers",
+    );
 
     let hideSanTarget = false;
     if (
@@ -92,6 +100,9 @@ export class DGPercentileRoll extends DGRoll {
       (this.type === "sanity" || this.key === "ritual") &&
       !game.user.isGM
     ) {
+      hideSanTarget = true;
+    }
+    if (hideUnnaturalSetting && this.key === "unnatural" && !game.user.isGM) {
       hideSanTarget = true;
     }
 
@@ -172,6 +183,14 @@ export class DGPercentileRoll extends DGRoll {
       !foundry.utils.getProperty(this.actor, `${this.skillPath}.failure`) &&
       game.settings.get(DG.ID, "skillFailure");
 
+    const successfulAttack = Boolean(this.isSuccess && this.type === "weapon");
+    const isCriticalAttack = Boolean(successfulAttack && this.isCritical);
+    const baseLethality = Number(this.item?.system?.lethality) || 0;
+    const displayLethality = isCriticalAttack
+      ? Math.min(100, baseLethality * 2)
+      : baseLethality;
+    const targets = this.type === "weapon" ? this.targets ?? [] : [];
+
     const html = await renderTemplate(
       "systems/deltagreen/templates/roll/percentile-roll.hbs",
       {
@@ -180,10 +199,24 @@ export class DGPercentileRoll extends DGRoll {
         formula: this.formula,
         total: this.total,
         item: this.item,
-        successfulAttack: this.isSuccess && this.type === "weapon",
+        successfulAttack,
+        isCriticalAttack,
+        displayLethality,
+        targets,
+        hasTargets: targets.length > 0,
         failureMark,
       },
     );
+
+    const extraFlags = {};
+    if (this.type === "weapon") {
+      extraFlags.attackContext = {
+        itemUuid: this.item?.uuid ?? null,
+        isCritical: isCriticalAttack,
+        targets,
+        armorPiercing: Number(this.item?.system?.armorPiercing) || 0,
+      };
+    }
 
     // TODO: add setting for it?
     if (failureMark) {
@@ -193,6 +226,7 @@ export class DGPercentileRoll extends DGRoll {
       const message = await this.toMessage({
         flags: {
           deltagreen: {
+            ...extraFlags,
             rollbacks: {
               [keyForUpdate]: false,
             },
@@ -214,7 +248,11 @@ export class DGPercentileRoll extends DGRoll {
       return message;
     }
 
-    return this.toMessage({ content: html, rollLabel });
+    return this.toMessage({
+      flags: Object.keys(extraFlags).length ? { deltagreen: extraFlags } : {},
+      content: html,
+      rollLabel,
+    });
   }
 
   /**
@@ -322,6 +360,15 @@ export class DGPercentileRoll extends DGRoll {
       finalTarget: this.effectiveTarget,
       allowOver99: this.target > 99 && this.type === "stat",
     });
+
+    const hideUnnatural =
+      this.key === "unnatural" &&
+      Boolean(game.settings?.get(DG.ID, "hideUnnaturalFromPlayers"));
+    if (hideUnnatural) {
+      return {
+        rollLabel: `${title}: <span class="dg-gm-only">${targetLine}</span><span class="dg-player-only">??%</span>`,
+      };
+    }
 
     return { rollLabel: `${title}: ${targetLine}` };
   }

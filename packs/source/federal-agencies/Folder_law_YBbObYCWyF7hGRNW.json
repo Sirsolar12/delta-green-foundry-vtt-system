@@ -1,0 +1,22 @@
+{
+  "name": "1. Правоохранительные органы",
+  "type": "Item",
+  "_id": "YBbObYCWyF7hGRNW",
+  "folder": null,
+  "sorting": "a",
+  "sort": 100,
+  "color": "#2b4c59",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!folders!YBbObYCWyF7hGRNW"
+}

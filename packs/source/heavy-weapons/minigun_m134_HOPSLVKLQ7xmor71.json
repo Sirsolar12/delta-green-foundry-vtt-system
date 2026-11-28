@@ -1,0 +1,40 @@
+{
+  "folder": "sAtxado7dTv4JjxZ",
+  "name": "Шестиствольный авиационный пулемёт (M134D Minigun, 7,62×51 мм)",
+  "type": "weapon",
+  "_id": "HOPSLVKLQ7xmor71",
+  "img": "systems/deltagreen/assets/icons/minigun.svg",
+  "system": {
+    "name": "",
+    "description": "<p>Скорострельный пулемёт системы Гатлинга с электроприводом (3000 выстр./мин), устанавливаемый в дверных проёмах вертолётов спецназа (MH-60, UH-1) и на речных катерах (стр. 98).</p>",
+    "skill": "heavy_weapons",
+    "skillModifier": 0,
+    "customSkillTarget": 50,
+    "range": "300 м",
+    "damage": "",
+    "armorPiercing": 5,
+    "lethality": 30,
+    "killRadius": "3 м",
+    "ammo": "1500 / 4000",
+    "expense": "Extreme",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 2400,
+  "_key": "!items!HOPSLVKLQ7xmor71"
+}

@@ -1,0 +1,40 @@
+{
+  "folder": "O5tpTxfMSMv4vvtd",
+  "name": "Яд: Цианистый калий / Синильная кислота (ампула самоликвидации)",
+  "type": "weapon",
+  "_id": "n66cc1R3dEVuEBiL",
+  "img": "systems/deltagreen/assets/icons/acid.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Яд (стр. 60):</strong> блокирует клеточное дыхание. <strong>Скорость:</strong> 1d6 боевых ходов. <strong>Смертельность: 30%</strong>. При провале Смертельности наносит 2d10 урона ОЗ, затем требует проверки <strong>ВЫН×5 (−20%)</strong> или повторяет удар. Антидот (гидроксокобаламин / нитрит-тиосульфатный набор) даёт +40% к ВЫН×5 при немедленном введении.</p>",
+    "skill": "custom",
+    "skillModifier": 0,
+    "customSkillTarget": 100,
+    "range": "Перорально / вдох",
+    "damage": "",
+    "armorPiercing": 20,
+    "lethality": 30,
+    "killRadius": "Скорость: 1d6 ходов",
+    "ammo": "",
+    "expense": "Unusual",
+    "equipped": true
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.1",
+    "createdTime": 1785000000000,
+    "modifiedTime": 1785000000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 100,
+  "_key": "!items!n66cc1R3dEVuEBiL"
+}
