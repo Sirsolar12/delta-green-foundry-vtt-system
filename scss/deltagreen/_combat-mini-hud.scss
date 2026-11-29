@@ -1,0 +1,322 @@
+/* Delta Green Compact Tactical Combat Mini-HUD & Hazard Zone Cards */
+
+#dg-combat-mini-hud,
+.dg-combat-mini-hud-app {
+  position: fixed;
+  left: 118px;
+  bottom: 84px;
+  z-index: var(--z-index-ui, 65);
+  width: min(500px, calc(100vw - 440px));
+  min-width: 310px;
+  pointer-events: auto;
+  font-family: "PublicSans", sans-serif;
+}
+
+.dg-mini-hud {
+  background: rgba(20, 24, 21, 0.94);
+  border: 1.5px solid #4a5a4d;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  color: #e8ece9;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+
+.dg-mini-hud__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  background: linear-gradient(90deg, #1d2820 0%, #263329 100%);
+  border-bottom: 1px solid rgba(130, 155, 134, 0.28);
+  cursor: grab;
+  user-select: none;
+}
+
+.dg-mini-hud.is-collapsed .dg-mini-hud__header {
+  border-bottom: none;
+}
+
+.dg-mini-hud__identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 175px;
+  padding: 2px 6px 2px 2px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #f2f5f3;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(163, 196, 168, 0.35);
+  }
+}
+
+.dg-mini-hud__portrait {
+  width: 26px;
+  height: 26px;
+  border-radius: 3px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex: 0 0 auto;
+}
+
+.dg-mini-hud__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dg-mini-hud__vitals {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.dg-mini-hud__vital {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  &.dg-mini-hud__vital--hp {
+    color: #a8e6b0;
+  }
+
+  &.dg-mini-hud__vital--wp {
+    color: #9ec9ff;
+  }
+
+  &.dg-mini-hud__vital--san {
+    color: #d9b8ff;
+  }
+
+  &.dg-mini-hud__vital--armor {
+    color: #ffe08a;
+  }
+
+  &.is-critical {
+    background: rgba(183, 28, 28, 0.38);
+    border-color: #ef5350;
+    color: #ffcdd2;
+  }
+}
+
+.dg-mini-hud__window-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dg-mini-hud__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  color: #dde5df;
+  cursor: pointer;
+  font-size: 0.75rem;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  &.dg-mini-hud__icon-btn--hazard {
+    color: #ffcc80;
+    border-color: rgba(255, 183, 77, 0.45);
+  }
+}
+
+.dg-mini-hud__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dg-mini-hud__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+  padding: 0 7px;
+  background: #27302a;
+  border: 1px solid #455449;
+  border-radius: 4px;
+  color: #e6ece7;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #334037;
+    border-color: #6b8471;
+  }
+
+  &.is-active-bonus {
+    background: #1e4628;
+    border-color: #66bb6a;
+    color: #e8f5e9;
+  }
+
+  &.is-active-penalty {
+    background: #542020;
+    border-color: #ef5350;
+    color: #ffebee;
+  }
+}
+
+.dg-mini-hud__weapons {
+  list-style: none;
+  margin: 0;
+  padding: 5px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 155px;
+  overflow-y: auto;
+}
+
+.dg-mini-hud__weapon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+.dg-mini-hud__weapon-attack {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 6px;
+  background: transparent;
+  border: none;
+  color: #f0f4f1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+
+  img {
+    width: 18px;
+    height: 18px;
+    border-radius: 2px;
+    flex: 0 0 auto;
+  }
+
+  &:hover {
+    color: #a5d6a7;
+  }
+}
+
+.dg-mini-hud__weapon-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+}
+
+.dg-mini-hud__dmg-btn,
+.dg-mini-hud__mini-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+  color: #e4ebe5;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  &.is-jammed {
+    background: rgba(198, 40, 40, 0.42);
+    border-color: #ef5350;
+    color: #ffcdd2;
+  }
+}
+
+.dg-mini-hud__ammo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #c8e6c9;
+
+  &.is-empty {
+    color: #ff8a80;
+  }
+}
+
+/* Environmental Hazard Prompt Chat Card */
+.dg-hazard-card {
+  border: 1.5px solid #bf360c;
+  border-radius: 4px;
+  background: rgba(191, 54, 12, 0.08);
+  padding: 7px 9px;
+  margin: 2px 0;
+}
+
+.dg-hazard-card__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #b71c1c;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+}
+
+.dg-hazard-card__trigger {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(183, 28, 28, 0.14);
+}
+
+.dg-hazard-card__subject {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+}
+
+.dg-hazard-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

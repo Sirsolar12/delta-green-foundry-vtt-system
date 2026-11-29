@@ -326,6 +326,18 @@ export default function registerSystemSettings() {
     default: false,
   });
 
+  game.settings.register("deltagreen", "enableCombatMiniHud", {
+    name: "DG.Settings.enableCombatMiniHud.name",
+    hint: "DG.Settings.enableCombatMiniHud.hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => {
+      game.deltagreen?.refreshCombatMiniHud?.();
+    },
+  });
+
   game.settings.register("deltagreen", "sortSkills", {
     name: "DG.Settings.sortskills.name",
     hint: "DG.Settings.sortskills.hint",

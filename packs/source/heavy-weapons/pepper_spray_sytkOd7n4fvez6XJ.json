@@ -19,7 +19,40 @@
     "expense": "Incidental",
     "equipped": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dgEffPepperOC001",
+      "name": "Перцовый аэрозоль в лицо (−20%)",
+      "img": "systems/deltagreen/assets/icons/pepper-spray-can.svg",
+      "description": "<p>Сильное жжение слизистых и слезотечение: штраф −20% ко всем проверкам навыков и характеристик на 1 час или до промывания глаз.</p>",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "hours"
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "flags": {},
+      "sort": 0,
+      "_key": "!items.effects!sytkOd7n4fvez6XJ.dgEffPepperOC001"
+    }
+  ],
   "flags": {},
   "_stats": {
     "coreVersion": "14.364",

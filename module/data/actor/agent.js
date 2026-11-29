@@ -43,11 +43,6 @@ export default class AgentData extends CharacterData {
           }),
         }),
       }),
-      rollTarget: new SchemaField({
-        allSkills: new NumberField({ initial: 0, integer: true }),
-        sanity: new NumberField({ initial: 0, integer: true }),
-        statistics: new NumberField({ initial: 0, integer: true }),
-      }),
       physical: new SchemaField({
         description: DGHTMLField(),
         wounds: new StringField({ initial: "" }),
@@ -73,14 +68,6 @@ export default class AgentData extends CharacterData {
         insight: new StringField({ initial: "" }),
       }),
     };
-  }
-
-  /** @inheritdoc */
-  prepareBaseData() {
-    // rollTarget is modified by add-type Active Effects each prepare cycle.
-    this.rollTarget.allSkills = 0;
-    this.rollTarget.sanity = 0;
-    this.rollTarget.statistics = 0;
   }
 
   /** @inheritdoc */

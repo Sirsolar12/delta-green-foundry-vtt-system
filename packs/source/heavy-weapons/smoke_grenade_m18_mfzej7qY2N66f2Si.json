@@ -19,7 +19,34 @@
     "expense": "Incidental",
     "equipped": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dgEffSmokeM18001",
+      "name": "Густая дымовая завеса (−20%)",
+      "img": "systems/deltagreen/assets/icons/stick-grenade.svg",
+      "description": "<p>Плотная маскирующая дымовая завеса ограничивает обзор (−20% к проверкам наблюдения и стрельбы).</p>",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "minutes"
+      },
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "flags": {},
+      "sort": 0,
+      "_key": "!items.effects!mfzej7qY2N66f2Si.dgEffSmokeM18001"
+    }
+  ],
   "flags": {},
   "_stats": {
     "coreVersion": "14.364",

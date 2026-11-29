@@ -155,6 +155,13 @@
                 </span>
 
                 <div class="item-controls">
+                    {{#if (dgHasWeaponEffects item)}}
+                        <a class="item-control"
+                           data-action="applyWeaponEffects"
+                           title="{{localize 'DG.Combat.ApplyWeaponEffects'}}: {{dgWeaponEffectsLabel item}}">
+                            <i class="fas fa-bolt"></i>
+                        </a>
+                    {{/if}}
                     {{#with (dgBlastRadiusMeters item.system.killRadius) as |blastRadius|}}
                         {{#if blastRadius}}
                             <a class="item-control"

@@ -1,0 +1,190 @@
+<section class="dg-mini-hud {{#if collapsed}}is-collapsed{{/if}}" aria-label="{{localize 'DG.MiniHud.Title'}}">
+  <header class="dg-mini-hud__header dg-mini-hud__drag-handle">
+    <button type="button"
+            class="dg-mini-hud__identity"
+            data-action="openSheet"
+            title="{{localize 'DG.MiniHud.OpenSheetTooltip'}}">
+      <img class="dg-mini-hud__portrait" src="{{actorImg}}" alt="{{actorName}}" width="28" height="28" />
+      <span class="dg-mini-hud__name">{{actorName}}</span>
+    </button>
+
+    <div class="dg-mini-hud__vitals">
+      <span class="dg-mini-hud__vital dg-mini-hud__vital--hp {{#if hpCritical}}is-critical{{/if}}"
+            title="{{localize 'DG.Attributes.HP'}}">
+        <i class="fas fa-heart-pulse" aria-hidden="true"></i> {{hp.value}}/{{hp.max}}
+      </span>
+      <span class="dg-mini-hud__vital dg-mini-hud__vital--wp"
+            title="{{localize 'DG.Attributes.WP'}}">
+        <i class="fas fa-bolt-lightning" aria-hidden="true"></i> {{wp.value}}/{{wp.max}}
+      </span>
+      {{#if hasSanity}}
+        <span class="dg-mini-hud__vital dg-mini-hud__vital--san {{#if breakingPointHit}}is-critical{{/if}}"
+              title="{{localize 'DG.Attributes.SAN'}}">
+          <i class="fas fa-brain" aria-hidden="true"></i> {{san.value}}
+        </span>
+      {{/if}}
+      {{#if armorRating}}
+        <span class="dg-mini-hud__vital dg-mini-hud__vital--armor"
+              title="{{localize 'DG.Gear.ArmorRating'}}">
+          <i class="fas fa-shield-halved" aria-hidden="true"></i> {{armorRating}}
+        </span>
+      {{/if}}
+    </div>
+
+    <div class="dg-mini-hud__window-btns">
+      {{#if isGM}}
+        <button type="button"
+                class="dg-mini-hud__icon-btn dg-mini-hud__icon-btn--hazard"
+                data-action="openHazardBuilder"
+                title="{{localize 'DG.HazardRegion.DialogTitle'}}">
+          <i class="fas fa-biohazard" aria-hidden="true"></i>
+        </button>
+      {{/if}}
+      <button type="button"
+              class="dg-mini-hud__icon-btn"
+              data-action="toggleCollapse"
+              title="{{localize 'DG.MiniHud.ToggleCollapse'}}">
+        <i class="fas {{#if collapsed}}fa-chevron-up{{else}}fa-chevron-down{{/if}}" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  {{#unless collapsed}}
+    <div class="dg-mini-hud__actions">
+      <button type="button"
+              class="dg-mini-hud__chip {{#if isAiming}}is-active-bonus{{/if}}"
+              data-action="toggleStatus"
+              data-status-id="dg-aiming"
+              title="{{localize 'DG.MiniHud.AimTooltip'}}">
+        <i class="fas fa-crosshairs" aria-hidden="true"></i> {{localize "DG.MiniHud.AimShort"}}
+      </button>
+      <button type="button"
+              class="dg-mini-hud__chip {{#if isPinned}}is-active-penalty{{/if}}"
+              data-action="toggleStatus"
+              data-status-id="dg-pinned"
+              title="{{localize 'DG.MiniHud.PinnedTooltip'}}">
+        <i class="fas fa-person-shelter" aria-hidden="true"></i> {{localize "DG.MiniHud.PinnedShort"}}
+      </button>
+      {{#if hasDodge}}
+        <button type="button"
+                class="dg-mini-hud__chip"
+                data-action="hudRoll"
+                data-rolltype="skill"
+                data-key="dodge"
+                title="{{localize 'DG.Skills.dodge'}} ({{dodgeTarget}}%)">
+          <i class="fas fa-person-running" aria-hidden="true"></i> {{localize "DG.Skills.dodge"}} {{dodgeTarget}}%
+        </button>
+      {{/if}}
+      {{#if hasUnarmed}}
+        <button type="button"
+                class="dg-mini-hud__chip"
+                data-action="hudRoll"
+                data-rolltype="skill"
+                data-key="unarmed_combat"
+                title="{{localize 'DG.Skills.unarmed_combat'}} ({{unarmedTarget}}%)">
+          <i class="fas fa-hand-fist" aria-hidden="true"></i> {{unarmedTarget}}%
+        </button>
+      {{/if}}
+      {{#if hasSanity}}
+        <button type="button"
+                class="dg-mini-hud__chip"
+                data-action="hudRoll"
+                data-rolltype="sanity"
+                data-key="sanity"
+                title="{{localize 'DG.Attributes.SAN'}}">
+          <i class="fas fa-brain" aria-hidden="true"></i> {{localize "DG.Attributes.SAN"}}
+        </button>
+      {{/if}}
+      <button type="button"
+              class="dg-mini-hud__chip"
+              data-action="hudRollLuck"
+              title="{{localize 'DG.RollLuck'}} (50%)">
+        <i class="fas fa-clover" aria-hidden="true"></i> {{localize "DG.Luck"}}
+      </button>
+    </div>
+
+    {{#if hasWeapons}}
+      <ul class="dg-mini-hud__weapons">
+        {{#each weapons as |w|}}
+          <li class="dg-mini-hud__weapon" data-item-id="{{w.id}}">
+            <button type="button"
+                    class="dg-mini-hud__weapon-attack"
+                    data-action="hudRoll"
+                    data-rolltype="weapon"
+                    data-iid="{{w.id}}"
+                    data-key="{{w.skillKey}}"
+                    title="{{w.name}}">
+              <img src="{{w.img}}" alt="" width="18" height="18" />
+              <span class="dg-mini-hud__weapon-name">{{w.name}}</span>
+              <i class="fas fa-dice-d20" aria-hidden="true"></i>
+            </button>
+
+            <button type="button"
+                    class="dg-mini-hud__mini-btn"
+                    data-action="hudOpenCalc"
+                    data-iid="{{w.id}}"
+                    data-key="{{w.skillKey}}"
+                    title="{{localize 'DG.Tactical.OpenCalculatorTooltip'}}">
+              <i class="fas fa-sliders" aria-hidden="true"></i>
+            </button>
+
+            {{#if w.damageRollType}}
+              <button type="button"
+                      class="dg-mini-hud__dmg-btn"
+                      data-action="hudRoll"
+                      data-rolltype="{{w.damageRollType}}"
+                      data-iid="{{w.id}}"
+                      title="{{localize 'DG.Gear.DamageOrLethality'}}">
+                {{w.damageDisplay}}
+              </button>
+            {{/if}}
+
+            {{#if w.hasAmmo}}
+              <span class="dg-mini-hud__ammo {{#if w.ammoEmpty}}is-empty{{/if}}">
+                {{w.ammoDisplay}}
+              </span>
+              <button type="button"
+                      class="dg-mini-hud__mini-btn"
+                      data-action="hudReloadAmmo"
+                      data-item-id="{{w.id}}"
+                      title="{{localize 'DG.Combat.ReloadWeapon'}}">
+                <i class="fas fa-rotate-right" aria-hidden="true"></i>
+              </button>
+            {{/if}}
+
+            {{#if w.isJammed}}
+              <button type="button"
+                      class="dg-mini-hud__mini-btn is-jammed"
+                      data-action="hudClearJam"
+                      data-item-id="{{w.id}}"
+                      title="{{localize 'DG.Combat.ClearJamTooltip'}}">
+                <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> {{localize "DG.Combat.JammedShort"}}
+              </button>
+            {{/if}}
+
+            {{#if w.blastRadius}}
+              <button type="button"
+                      class="dg-mini-hud__mini-btn"
+                      data-action="hudBlastTemplate"
+                      data-item-id="{{w.id}}"
+                      data-radius="{{w.blastRadius}}"
+                      title="{{localize 'DG.Combat.PlaceBlastTemplate'}} ({{w.blastRadius}} м)">
+                <i class="fas fa-explosion" aria-hidden="true"></i>
+              </button>
+            {{/if}}
+
+            {{#if w.hasWeaponEffects}}
+              <button type="button"
+                      class="dg-mini-hud__mini-btn"
+                      data-action="hudWeaponEffects"
+                      data-item-id="{{w.id}}"
+                      title="{{localize 'DG.Combat.ApplyWeaponEffects'}}: {{w.weaponEffectLabel}}">
+                <i class="fas fa-bolt" aria-hidden="true"></i>
+              </button>
+            {{/if}}
+          </li>
+        {{/each}}
+      </ul>
+    {{/if}}
+  {{/unless}}
+</section>
