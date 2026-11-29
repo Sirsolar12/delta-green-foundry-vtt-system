@@ -73,23 +73,38 @@ export function collectRollTargetContributions(actor, rollTargetFieldKey) {
  * @param {Actor|null} actor
  * @param {RollTargetFieldKey|null} rollTargetFieldKey
  * @param {number} [manualModifier]
+ * @param {Array<{ label: string, mod: number }>} [tacticalFactors]
  * @returns {Array<{ name: string, modifier: number }>}
  */
 function collectChatRollTargetContributions(
   actor,
   rollTargetFieldKey,
   manualModifier = 0,
+  tacticalFactors = [],
 ) {
   const contributions =
     actor && rollTargetFieldKey
       ? collectRollTargetContributions(actor, rollTargetFieldKey)
       : [];
 
+  let tacticalSum = 0;
+  for (const factor of tacticalFactors ?? []) {
+    const mod = Number(factor?.mod) || 0;
+    if (mod !== 0 && factor?.label) {
+      tacticalSum += mod;
+      contributions.push({
+        name: factor.label,
+        modifier: mod,
+      });
+    }
+  }
+
   const numericManual = Number(manualModifier) || 0;
-  if (numericManual) {
+  const residualManual = numericManual - tacticalSum;
+  if (residualManual) {
     contributions.push({
       name: game.i18n.localize("DG.Tooltip.RollTarget.RollModifier"),
-      modifier: numericManual,
+      modifier: residualManual,
     });
   }
 
@@ -198,12 +213,18 @@ export function buildChatRollTargetBreakdownTooltipHtml(
   actor,
   rollTargetFieldKey,
   base,
-  { manualModifier = 0, finalTarget = null, allowOver99 = false } = {},
+  {
+    manualModifier = 0,
+    tacticalFactors = [],
+    finalTarget = null,
+    allowOver99 = false,
+  } = {},
 ) {
   const contributions = collectChatRollTargetContributions(
     actor,
     rollTargetFieldKey,
     manualModifier,
+    tacticalFactors,
   );
 
   if (!contributions.length) return "";
@@ -256,6 +277,7 @@ export function buildRollTargetDisplayHtml({
   rollTargetFieldKey = null,
   base = 0,
   manualModifier = 0,
+  tacticalFactors = [],
   finalTarget = null,
   allowOver99 = false,
 } = {}) {
@@ -263,6 +285,7 @@ export function buildRollTargetDisplayHtml({
     actor,
     rollTargetFieldKey,
     manualModifier,
+    tacticalFactors,
   );
 
   if (!contributions.length) return targetValue;

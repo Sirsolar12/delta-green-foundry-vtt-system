@@ -1,11 +1,23 @@
 <div class="dice-roll" data-action="expandRoll">
+    {{#if hasTacticalBadges}}
+        <div class="dg-tactical-strip">
+            {{#each tacticalBadges as |badge|}}
+                <span class="dg-tactical-badge {{#if badge.isBonus}}is-bonus{{/if}} {{#if badge.isPenalty}}is-penalty{{/if}}">
+                    {{#if badge.ignoreArmor}}<i class="fas fa-crosshairs" aria-hidden="true"></i> {{/if}}{{badge.label}} ({{badge.formattedMod}})
+                </span>
+            {{/each}}
+        </div>
+    {{/if}}
+
     {{#if hasTargets}}
         <div class="dg-target-strip">
             <span class="dg-target-strip__label"><i class="fas fa-crosshairs"></i> {{localize 'DG.Combat.TargetsLabel'}}:</span>
             {{#each targets as |t|}}
                 <span class="dg-target-chip">
                     <span class="dg-target-chip__name">{{t.name}}</span>
-                    {{#if t.armor}}
+                    {{#if ../ignoreArmor}}
+                        <span class="dg-target-chip__bypass">[{{localize 'DG.Combat.BypassArmorTag'}}]</span>
+                    {{else if t.armor}}
                         <span class="dg-target-chip__armor" title="{{localize 'DG.Gear.ArmorRating'}}">({{t.armor}} <i class="fas fa-shield-alt"></i>)</span>
                     {{/if}}
                 </span>
@@ -51,17 +63,19 @@
                 <button type="button"
                         data-item-id="{{item.uuid}}"
                         data-critical="{{#if isCriticalAttack}}true{{else}}false{{/if}}"
+                        data-ignore-armor="{{#if ignoreArmor}}true{{else}}false{{/if}}"
                         data-action="roll-damage">
                     {{localize 'DG.Messages.RollDamage'}}:
-                    {{#if isCriticalAttack}}2×({{item.system.damage}}){{else}}{{item.system.damage}}{{/if}}
+                    {{#if isCriticalAttack}}2×({{item.system.damage}}){{else}}{{item.system.damage}}{{/if}}{{#if ignoreArmor}} ({{localize 'DG.Combat.BypassArmorTag'}}){{/if}}
                 </button>
             {{/if}}
             {{#if (hasWeaponLethality item.system.lethality) }}
                 <button type="button"
                         data-item-id="{{item.uuid}}"
                         data-critical="{{#if isCriticalAttack}}true{{else}}false{{/if}}"
+                        data-ignore-armor="{{#if ignoreArmor}}true{{else}}false{{/if}}"
                         data-action="roll-lethality">
-                    {{localize 'DG.Messages.RollLethality'}}: {{displayLethality}}%{{#if isCriticalAttack}} ({{localize 'DG.Combat.CritMultiplierTag'}}){{/if}}
+                    {{localize 'DG.Messages.RollLethality'}}: {{displayLethality}}%{{#if isCriticalAttack}} ({{localize 'DG.Combat.CritMultiplierTag'}}){{/if}}{{#if ignoreArmor}} ({{localize 'DG.Combat.BypassArmorTag'}}){{/if}}
                 </button>
             {{/if}}
             {{#if blastRadiusMeters }}

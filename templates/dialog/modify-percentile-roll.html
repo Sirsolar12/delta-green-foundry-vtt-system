@@ -3,10 +3,21 @@
         <label>{{localize "DG.ModifySkillRollDialogue.Test"}}</label>
         <span class="modify-roll-readonly">{{data.label}}</span>
     </div>
-    <div class="form-group">
+    <div class="form-group modify-roll-target-row">
         <label>{{localize "DG.ModifySkillRollDialogue.OriginalTarget"}}</label>
-        <span class="modify-roll-readonly {{data.targetDisplayClass}}">
-            {{#if data.hideTarget}}??{{else}}{{data.originalTarget}}%{{/if}}
+        <span class="modify-roll-readonly modify-roll-target-values {{data.targetDisplayClass}}">
+            {{#if data.hideTarget}}
+                ??
+            {{else}}
+                <span class="modify-roll-base-target">{{data.originalTarget}}%</span>
+                {{#if data.showLivePreview}}
+                    <span class="modify-roll-arrow" aria-hidden="true">→</span>
+                    <span class="modify-roll-effective-target" data-live-effective-target>{{data.initialEffectiveTarget}}%</span>
+                {{/if}}
+            {{/if}}
+            <span class="dg-bypass-armor-pill hidden" data-live-bypass-armor>
+                <i class="fas fa-crosshairs" aria-hidden="true"></i> {{localize "DG.Combat.BypassArmorTag"}}
+            </span>
         </span>
     </div>
     <div class="form-group">
@@ -16,23 +27,39 @@
         </select>
     </div>
 
-    <section class="modify-roll-section modify-roll-quick-section">
-        <h3 class="dg-dialog__heading">{{localize "DG.ModifySkillRollDialogue.QuickModifiersHeader"}}</h3>
-        <p class="modify-roll-hint">{{localize "DG.ModifySkillRollDialogue.QuickModifiersHint"}}</p>
-        <div class="modify-roll-quick-grid">
-            {{#each quickModifiers}}
-            <div class="modify-roll-quick-option">
-                <button type="submit" data-action="{{action}}" class="modify-roll-quick-btn">{{label}}</button>
-                <p class="modify-roll-quick-explanation">{{explanation}}</p>
-            </div>
+    {{#if tacticalChips.length}}
+    <section class="modify-roll-section modify-roll-tactical-section">
+        <h3 class="dg-dialog__heading">{{localize "DG.Tactical.CalculatorHeader"}}</h3>
+        <p class="modify-roll-hint">{{localize "DG.Tactical.CalculatorHint"}}</p>
+        <div class="dg-tactical-chips">
+            {{#each tacticalChips}}
+            <button type="button"
+                    class="dg-tactical-chip {{#if isBonus}}is-bonus{{/if}} {{#if isPenalty}}is-penalty{{/if}} {{#if lockedByEffect}}is-locked{{/if}}"
+                    data-chip-id="{{id}}"
+                    aria-pressed="false"
+                    {{#if lockedByEffect}}disabled{{/if}}
+                    title="{{tooltip}}">
+                <span class="dg-tactical-chip__label">{{label}}</span>
+                <span class="dg-tactical-chip__mod">{{formattedMod}}</span>
+                {{#if ignoreArmor}}
+                    <i class="fas fa-crosshairs dg-tactical-chip__bypass" aria-hidden="true"></i>
+                {{/if}}
+            </button>
             {{/each}}
         </div>
     </section>
+    {{/if}}
 
     <section class="modify-roll-section modify-roll-custom-section">
         <h3 class="dg-dialog__heading">{{localize "DG.ModifySkillRollDialogue.CustomModifierHeader"}}</h3>
         <p class="modify-roll-hint">{{localize "DG.ModifySkillRollDialogue.CustomModifierHint"}}</p>
         <div class="modify-roll-custom-row">
+            <button type="button"
+                    class="modify-roll-reset-btn"
+                    data-reset-modifier="true"
+                    title="{{localize 'DG.Tactical.ResetModifierTooltip'}}">
+                0%
+            </button>
             <input type="number"
                    name="targetModifier"
                    value="{{data.targetModifier}}"
@@ -44,5 +71,21 @@
                 {{localize "DG.Roll.Roll"}}
             </button>
         </div>
+    </section>
+
+    <section class="modify-roll-section modify-roll-quick-section">
+        <h3 class="dg-dialog__heading">{{localize "DG.ModifySkillRollDialogue.QuickModifiersHeader"}}</h3>
+        <p class="modify-roll-hint">{{localize "DG.ModifySkillRollDialogue.QuickModifiersHint"}}</p>
+        <div class="modify-roll-quick-bar">
+            {{#each quickModifiers}}
+            <button type="submit"
+                    data-action="{{action}}"
+                    class="modify-roll-quick-btn"
+                    title="{{explanation}}">
+                {{label}}
+            </button>
+            {{/each}}
+        </div>
+        <p class="modify-roll-hotkey-hint">{{localize "DG.Tactical.HotkeyHint"}}</p>
     </section>
 </div>

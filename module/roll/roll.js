@@ -5,6 +5,7 @@ import { DGDamageRoll } from "./classes/dg-damage-roll.js";
 import { DGSanityDamageRoll } from "./classes/dg-sanity-damage-roll.js";
 import appendMeleeDamageBonus from "./melee-damage.js";
 import { captureCurrentTargets } from "../combat/targeting.js";
+import DGUtils from "../utils/utility-functions.js";
 
 export {
   DGRoll,
@@ -95,34 +96,83 @@ export function createDGRollFromDataset(
 }
 
 /**
- * Show an optional modifier dialog, evaluate, and send a roll to chat.
+ * Show an optional modifier dialog (or apply fast hotkey ±20%), evaluate, and send a roll to chat.
+ *
+ * Hotkeys:
+ * - `Shift + Click` or `Right-Click`: open Tactical Roll Calculator / Modify Dialog
+ * - `Ctrl/Cmd + Click`: instant `+20%` roll without dialog
+ * - `Alt + Click`: instant `−20%` roll without dialog
+ * - `Left-Click`: unmodified `0%` roll
  *
  * @param {Event|object} event
  * @param {Roll} roll
- * @returns {Promise<void>}
+ * @returns {Promise<boolean>} `true` if the roll was evaluated and posted, `false` if blocked or canceled.
  */
 export async function processDGRoll(event, roll) {
-  const shiftKey = event?.shiftKey ?? false;
-  const which = event?.which ?? 0;
+  const shiftKey = Boolean(event?.shiftKey);
+  const ctrlOrMeta = Boolean(event?.ctrlKey || event?.metaKey);
+  const altKey = Boolean(event?.altKey);
+  const isRightClick =
+    event?.which === 3 || event?.button === 2 || event?.type === "contextmenu";
 
   if (roll instanceof DGPercentileRoll && roll.blockedRollMessage) {
     ui.notifications.warn(roll.blockedRollMessage, { localize: true });
-    return;
+    return false;
   }
 
-  if (shiftKey || which === 3) {
+  if (shiftKey || isRightClick) {
     if (!(roll instanceof DGSanityDamageRoll)) {
       const dialogData = await roll.showDialog();
-      if (!dialogData) return;
+      if (!dialogData) return false;
       if (dialogData.newFormula) {
         roll = new DGDamageRoll(dialogData.newFormula, {}, roll.options);
       }
-      roll.modifier += dialogData.targetModifier;
+      if (Number.isFinite(dialogData.targetModifier)) {
+        roll.modifier += dialogData.targetModifier;
+      }
+      if (Array.isArray(dialogData.tacticalFactors)) {
+        roll.tacticalFactors = dialogData.tacticalFactors;
+      }
+      if (dialogData.ignoreArmor) {
+        roll.ignoreArmor = true;
+      }
       if (dialogData.messageMode) {
         roll.options.messageMode = dialogData.messageMode;
       }
     }
+  } else if (roll instanceof DGPercentileRoll) {
+    if (ctrlOrMeta && !altKey) {
+      roll.modifier += 20;
+      roll.tacticalFactors = [
+        ...(roll.tacticalFactors ?? []),
+        {
+          id: "hotkey_plus_20",
+          label: DGUtils.localizeWithFallback(
+            "DG.Tactical.QuickBonus20",
+            "Quick Bonus",
+          ),
+          mod: 20,
+          ignoreArmor: false,
+        },
+      ];
+    } else if (altKey && !ctrlOrMeta) {
+      roll.modifier -= 20;
+      roll.tacticalFactors = [
+        ...(roll.tacticalFactors ?? []),
+        {
+          id: "hotkey_minus_20",
+          label: DGUtils.localizeWithFallback(
+            "DG.Tactical.QuickPenalty20",
+            "Quick Penalty",
+          ),
+          mod: -20,
+          ignoreArmor: false,
+        },
+      ];
+    }
   }
+
   await roll.evaluate();
   await roll.toChat();
+  return true;
 }

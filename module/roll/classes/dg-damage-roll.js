@@ -13,6 +13,7 @@ export class DGDamageRoll extends DGRoll {
   constructor(formula, data = {}, options = {}) {
     super(formula, data, options);
     this.isCriticalAttack = Boolean(options?.critical);
+    this.ignoreArmor = Boolean(options?.ignoreArmor);
     this.targets = options?.targets?.length
       ? options.targets
       : captureCurrentTargets();
@@ -29,11 +30,16 @@ export class DGDamageRoll extends DGRoll {
             "DG.Combat.CritMultiplierTag",
           )}]</span>`
         : "";
+      const bypassTag = this.ignoreArmor
+        ? ` <span class="dg-bypass-armor-tag">[${game.i18n.localize(
+            "DG.Combat.BypassArmorTag",
+          )}]</span>`
+        : "";
       const subtitle = `<span class="dg-chat-card__armor-piercing" data-tooltip-text="${foundry.utils.escapeHTML(
         armorPiercingTooltip,
       )}">(<b>${
         this.item.system.armorPiercing
-      }</b><img class="armor-piercing-chat-card-img" src="systems/deltagreen/assets/icons/supersonic-bullet.svg" alt=""/>)</span>${critTag}`;
+      }</b><img class="armor-piercing-chat-card-img" src="systems/deltagreen/assets/icons/supersonic-bullet.svg" alt=""/>)</span>${critTag}${bypassTag}`;
 
       const title = `${game.i18n.localize("DG.Roll.Rolling")} <b>${game.i18n
         .localize("DG.Roll.Damage")
@@ -69,6 +75,7 @@ export class DGDamageRoll extends DGRoll {
         rawDamage: this.total,
         targetArmor: t.armor,
         armorPiercing,
+        ignoreArmor: this.ignoreArmor,
       });
       return {
         ...t,
@@ -83,6 +90,7 @@ export class DGDamageRoll extends DGRoll {
         formula: this.formula,
         total: this.total,
         isCriticalAttack: this.isCriticalAttack,
+        ignoreArmor: this.ignoreArmor,
         targetPreviews,
         hasTargets: targetPreviews.length > 0,
       },
@@ -96,6 +104,7 @@ export class DGDamageRoll extends DGRoll {
             rawDamage: this.total,
             armorPiercing,
             isCritical: this.isCriticalAttack,
+            ignoreArmor: this.ignoreArmor,
             weaponName: this.item?.name ?? "",
             targets,
           },

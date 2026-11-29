@@ -21,6 +21,7 @@ export default class DeltaGreenItem extends Item {
   async roll({
     critical = false,
     lethal = false,
+    ignoreArmor = false,
     targets = null,
     event = {},
   } = {}) {
@@ -40,6 +41,7 @@ export default class DeltaGreenItem extends Item {
           item,
           token,
           critical: Boolean(critical),
+          ignoreArmor: Boolean(ignoreArmor),
           targets: resolvedTargets,
         },
       );
@@ -63,6 +65,7 @@ export default class DeltaGreenItem extends Item {
           item,
           token,
           critical: Boolean(critical),
+          ignoreArmor: Boolean(ignoreArmor),
           targets: resolvedTargets,
         },
       );

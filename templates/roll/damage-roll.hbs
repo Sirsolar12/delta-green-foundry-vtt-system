@@ -6,7 +6,9 @@
         <span class="dg-target-chip">
           <span class="dg-target-chip__name">{{t.name}}</span>
           <span class="dg-target-chip__net">→ −{{t.netDamage}} {{localize 'DG.Attributes.HP'}}</span>
-          {{#if t.effectiveArmor}}
+          {{#if ../ignoreArmor}}
+            <span class="dg-target-chip__bypass">[{{localize 'DG.Combat.BypassArmorTag'}}]</span>
+          {{else if t.effectiveArmor}}
             <span class="dg-target-chip__armor">({{localize 'DG.Gear.Armor'}} {{t.effectiveArmor}})</span>
           {{/if}}
         </span>
