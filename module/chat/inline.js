@@ -62,7 +62,9 @@ export async function handleInlineActions(btnWithAction, messageId) {
   if (!actor) return;
 
   if (action === "rollback-skill-failure-state") {
-    const rollbackFlag = message.getFlag("deltagreen", "rollbacks");
+    const rollbackFlag = foundry.utils.deepClone(
+      message.getFlag("deltagreen", "rollbacks") ?? {},
+    );
     await actor.update(foundry.utils.deepClone(rollbackFlag));
 
     // eslint-disable-next-line no-use-before-define
@@ -71,17 +73,27 @@ export async function handleInlineActions(btnWithAction, messageId) {
     const label = btnWithAction
       .closest(".rollback-section")
       ?.querySelector("label");
-    const oldHtml = label.outerHTML;
-    label.classList.toggle("strike");
+    let nextContent = message.content;
+    if (label) {
+      const oldHtml = label.outerHTML;
+      label.classList.toggle("strike");
+      nextContent = message.content.replace(oldHtml, label.outerHTML);
+    }
 
-    message.update({
+    await message.update({
       [`flags.deltagreen.rollbacks`]: rollbackFlag,
-      content: message.content.replace(oldHtml, label.outerHTML),
+      content: nextContent,
     });
   }
 }
 
 function toggleAllSkillFailures(data) {
+  if (!data || typeof data !== "object") return;
+  for (const [key, value] of Object.entries(data)) {
+    if (key.endsWith(".failure") && typeof value === "boolean") {
+      data[key] = !value;
+    }
+  }
   for (const skill of Object.values(data.system?.skills || {})) {
     skill.failure = !skill.failure;
   }

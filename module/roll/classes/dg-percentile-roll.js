@@ -284,7 +284,7 @@ export class DGPercentileRoll extends DGRoll {
     if (skillKeys.includes(this.key)) {
       // use calculated target proficiency (effects and etc like aim + 20%)
       target =
-        actorData.skills[this.key].targetProficiency ||
+        actorData.skills[this.key].targetProficiency ??
         actorData.skills[this.key].proficiency;
       localizedKey = game.i18n.localize(`DG.Skills.${this.key}`);
       skillPath = `system.skills.${this.key}`;
@@ -432,8 +432,12 @@ export class DGPercentileRoll extends DGRoll {
     }
     let isCritical = false;
 
-    // 1, 100, or any matching dice are a crit, i.e. 11, 22, 33...99.
-    if (this.total === 1 || this.total === 100 || this.total % 11 === 0) {
+    // 1 (when successful), 100, or any matching dice (11..99) are a crit.
+    if (
+      (this.total === 1 && this.isSuccess) ||
+      this.total === 100 ||
+      this.total % 11 === 0
+    ) {
       // really good, or reeaaaally bad
       isCritical = true;
     }

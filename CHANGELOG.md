@@ -1,5 +1,21 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.5 - 2026-11-28
+
+### **Bug Fixes, Rules Accuracy & Automated Verification Suites:**
+
+- **Fixed `0%` skill clamping & d100 critical/fumble edge cases (`module/active-effect/runtime/derived.js`, `module/roll/classes/dg-percentile-roll.js`, `module/roll/classes/dg-lethality-roll.js`, `module/combat/targeting.js`, `module/sanity/home-pursuits.js`, `module/medical/medical-automation.js`, `module/gear/requisition.js`, `module/macros/handler-tools.js`):**
+  - Prevented negative roll-target Active Effects (e.g., Exhaustion `-20%`) from raising untrained `0%` skills up to `1%` (`clampPercentileRollTarget(0, -20)` now stays `0%` while trained `>0%` skills still clamp at `1%`).
+  - Switched `DGPercentileRoll#getRollInfoFromKey` from `||` to `??` so `targetProficiency === 0` overrides are respected, and prevented a roll of `01` on a `0%` target from being displayed as a Critical Failure (Fumble).
+  - Unified `0%` target handling across Home Pursuits (`improve_skill_or_stat`), Medical procedures (`Surgery 0%`), Requisition, and Opposed d100 checks so `0%` skills cannot succeed on `01`, and ensured roll `100` (`00`) always fails Lethality even on critical `100%` Lethality ratings (_Agent's Handbook_ pp. 28, 43–44, 57).
+- **Fixed 6 item-matching queries in Standard Field Loadouts (`module/gear/loadouts.js`):** Resolved missing _Боевой кинжал_ and _Очки ночного видения_ in SWAT / Special Operator loadouts, and fixed pack-order collisions that previously issued beanbag shotguns instead of buckshot (_Дробовик (дробь)_), magnetic car trackers instead of handheld GPS (_Военный / туристический GPS-навигатор_), burner phones instead of encrypted radios (_Зашифрованная тактическая рация_), and standard Kevlar instead of reinforced Kevlar (_Усиленный кевларовый жилет_).
+- **Fixed Damaged Veterans _Captivity_ Breaking Point & low-stat clamping (`module/data/derived/actor-derived.js`, `module/profession/damaged-veteran-modifiers.js`) and Home Bond gain display (`module/sanity/home-pursuits.js`):** Reconstructed pre-captivity `POW` when setting initial Breaking Point after `-3 POW` (_Agent's Handbook_ p. 38), clamped `CHA`/`POW` penalties at `1`, and reported actual CHA-capped Bond deltas in _Fulfill Responsibilities_.
+- **Fixed Foundry VTT v14 runtime bugs in Vehicle creation, Chat cards, Game Pause & Stat Block Importer (`module/actor/actor.js`, `module/chat/dg-chat-card.js`, `module/chat/inline.js`, `module/deltagreen.js`, `module/macros/`):**
+  - Fixed inverted `DefaultVehicleArmorAdded` guard and eliminated stray world-level `Item.create` sidebar pollution on Vehicle creation.
+  - Forwarded `rolls` array in `createDGChatMessage` for Dice So Nice / audio integration on Medical & Requisition cards, added canvas-disabled optional chaining, fixed flat-key toggling on `rollback-skill-failure-state`, and updated `renderGamePause` to v14 `ApplicationV2` signature.
+  - Fixed 8 `TypeDataModel` & parameter bugs in `stat-parser-macro.js` and added full bilingual **Russian + English** stat-block parsing (`СИЛ/ТЕЛ/ЛОВ/ИНТ/ВОЛ/ХАР`, `ОЗ/СВ/ОР`, `Точка надлома`, `Навыки:`, `Атаки:`, `1к10` dice normalization, `Снаряжение:`, `Адаптации:`).
+- Added 3 permanent automated audit suites (`test/audits/suite1-dom-templates-and-wiring.test.js`, `suite2-assets-uuids-and-macros.test.js`, `suite3-rules-fuzz-and-regressions.test.js`).
+
 ## Version 2.1.0-ru.4 - 2026-11-28
 
 ### **Bug Fixes & Foundry VTT v14 Modernization:**

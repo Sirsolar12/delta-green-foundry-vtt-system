@@ -120,7 +120,8 @@ export function computeLethalityOutcome({
     };
   }
 
-  const isLethalSuccess = Number(rollTotal) <= effectiveTarget;
+  const isLethalSuccess =
+    Number(rollTotal) !== 100 && Number(rollTotal) <= effectiveTarget;
   const coverFallbackNetDamage = Math.max(0, nonLethalTotal - effectiveArmor);
   return {
     die1,

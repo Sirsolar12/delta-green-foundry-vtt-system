@@ -114,10 +114,16 @@ export function computeMedicalHealingOutcome({
 }
 
 function evalD100(total, target) {
-  if (total === 1) return { isSuccess: true, isCritical: true };
-  if (total === 100) return { isSuccess: false, isCritical: true };
-  const isSuccess = total <= target;
-  const isCritical = total % 11 === 0;
+  const roll = Math.trunc(Number(total) || 100);
+  const parsedTarget = Number(target);
+  const tgt = Number.isFinite(parsedTarget)
+    ? Math.max(0, Math.trunc(parsedTarget))
+    : 0;
+  const isSuccess = roll !== 100 && roll <= tgt;
+  const isCritical =
+    (roll === 1 && isSuccess) ||
+    roll === 100 ||
+    (roll > 1 && roll < 100 && roll % 11 === 0);
   return { isSuccess, isCritical };
 }
 

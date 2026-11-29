@@ -48,7 +48,7 @@ export class DGLethalityRoll extends DGPercentileRoll {
   async toChat() {
     let resultString = "";
     let styleOverride = "";
-    if (this.total <= this.effectiveLethalityTarget) {
+    if (this.total !== 100 && this.total <= this.effectiveLethalityTarget) {
       resultString = `${game.i18n.localize("DG.Roll.Lethal").toUpperCase()}`;
       styleOverride = "color: red";
     } else {

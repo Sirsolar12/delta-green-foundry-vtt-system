@@ -131,7 +131,7 @@ export default class DeltaGreenActor extends Actor {
           _temp.name === "Unarmed Attack" ||
           _temp.name === localizedUnarmedName
         ) {
-          toAdd.push(_temp);
+          toAdd.push(_temp.toObject ? _temp.toObject() : _temp);
         }
       }
 
@@ -150,32 +150,26 @@ export default class DeltaGreenActor extends Actor {
   async AddBaseVehicleItemsIfMissing() {
     try {
       const flag = await this.getFlag("deltagreen", "DefaultVehicleArmorAdded");
+      const hasArmor = this.items?.some((item) => item.type === "armor");
+      if (flag === true || hasArmor) {
+        return;
+      }
 
-      if (flag !== null && flag !== undefined && flag !== true) {
-        console.log("found a flag");
-        console.log(flag);
-      } else {
-        // mark the actor so that we don't accidently do this again later, or if we want to fix/change something on it in the future
-        this.setFlag("deltagreen", "DefaultVehicleArmorAdded", true);
+      await this.setFlag("deltagreen", "DefaultVehicleArmorAdded", true);
 
-        const toAdd = []; // createEmbeddedDocument expects an array
-
-        const armor = await Item.create({
+      const newItems = await this.createEmbeddedDocuments("Item", [
+        {
           type: "armor",
           name: game.i18n.localize("DG.VehicleSheet.DefaultArmorName"),
-        });
+          system: {
+            protection: 3,
+            equipped: true,
+          },
+        },
+      ]);
 
-        // this is the current default, but set it anyways in case it gets changed later.
-        armor.system.protection = 3;
-
-        toAdd.push(armor);
-
-        // create the item on the actor
-        const newItems = await this.createEmbeddedDocuments("Item", toAdd);
-
-        for (const item of newItems) {
-          await item.setFlag("deltagreen", "AutoAdded", true);
-        }
+      for (const item of newItems) {
+        await item.setFlag("deltagreen", "AutoAdded", true);
       }
     } catch (ex) {
       console.log(ex);
