@@ -25,6 +25,12 @@
             "type": "add",
             "value": "-20",
             "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
           }
         ]
       },
@@ -68,14 +74,15 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "obsession",
-        "badge": "−20%",
+        "badge": "−20% вне фиксации",
         "triggerSources": [
           "helplessness",
           "unnatural"
         ],
         "triggerTags": [
+          "temptation",
           "obsession",
-          "unnatural"
+          "stress"
         ]
       }
     }

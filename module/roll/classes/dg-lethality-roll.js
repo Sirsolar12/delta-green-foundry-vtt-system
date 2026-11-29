@@ -1,6 +1,7 @@
 /** @internal Import roll subclasses only from ../roll.js. */
 /* eslint-disable import/prefer-default-export */
 import { parseKillRadiusMeters } from "../../combat/blast-template.js";
+import { resolveWeaponFireModeState } from "../../combat/selective-fire.js";
 import {
   captureCurrentTargets,
   computeLethalityOutcome,
@@ -20,7 +21,16 @@ export class DGLethalityRoll extends DGPercentileRoll {
     super(formula, data, options);
     this.isCriticalAttack = Boolean(options?.critical);
     this.ignoreArmor = Boolean(options?.ignoreArmor);
-    this.baseLethality = Number(options?.item?.system?.lethality) || 0;
+    const fireState = resolveWeaponFireModeState(options?.item);
+    this.fireModeBurst = Boolean(fireState.isBurst);
+    this.killRadiusOverride =
+      options?.killRadiusOverride ||
+      (fireState.isBurst ? fireState.effectiveKillRadius : "");
+    this.baseLethality =
+      Number(options?.lethalityOverride) ||
+      (fireState.isBurst
+        ? fireState.effectiveLethality
+        : Number(options?.item?.system?.lethality) || 0);
     this.target = this.isCriticalAttack
       ? Math.min(100, this.baseLethality * 2)
       : this.baseLethality;
@@ -82,7 +92,7 @@ export class DGLethalityRoll extends DGPercentileRoll {
     });
 
     const blastRadiusMeters = parseKillRadiusMeters(
-      this.item?.system?.killRadius,
+      this.killRadiusOverride || this.item?.system?.killRadius,
     );
 
     const html = await renderTemplate(
@@ -117,6 +127,10 @@ export class DGLethalityRoll extends DGPercentileRoll {
             ignoreArmor: this.ignoreArmor,
             armorPiercing,
             weaponName: this.item?.name ?? "",
+            weaponSkill: this.item?.system?.skill ?? "",
+            isExplosiveOrFire: Boolean(
+              blastRadiusMeters > 0 && !this.fireModeBurst,
+            ),
             targets,
           },
         },

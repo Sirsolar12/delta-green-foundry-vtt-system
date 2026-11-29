@@ -166,6 +166,8 @@ describe("Suite 2: Assets, CSS url(...), @UUID Compendium Links, & Handler Macro
           createdMessages.push({ tool: "groupRoll" }),
         openHandlerSanityPromptDialog: async () =>
           createdMessages.push({ tool: "sanityPrompt" }),
+        openEntityBuilder: async () =>
+          createdMessages.push({ tool: "entityBuilder" }),
         postCellStatusSummary: async () =>
           createdMessages.push({ tool: "cell" }),
         openChaseResolutionDialog: async () =>

@@ -17,6 +17,7 @@ import registerHandlebarsHelpers from "./utils/register-helpers.js";
 import ParseDeltaGreenStatBlock from "./macros/stat-parser-macro.js";
 import {
   createDeltaGreenMacro,
+  rollActorCheckMacro,
   rollItemMacro,
   rollItemSkillCheckMacro,
   rollSkillMacro,
@@ -64,10 +65,16 @@ import {
   registerDGStatusEffects,
   toggleActorCondition,
 } from "./combat/conditions.js";
+import { processTurnStartRegeneration } from "./combat/actor-traits.js";
 import {
   openHazardRegionBuilder,
+  syncActorRespiratoryHazardEffects,
   triggerHazardRegionPrompt,
 } from "./combat/hazard-regions.js";
+import {
+  openActorTraitsDialog,
+  openEntityBuilder,
+} from "./applications/entity-builder.js";
 import {
   refreshCombatMiniHud,
   registerCombatMiniHudHooks,
@@ -117,6 +124,7 @@ Hooks.once("init", async () => {
     DeltaGreenActor,
     DeltaGreenItem,
     DGActiveEffect,
+    rollActorCheckMacro,
     rollItemMacro,
     rollItemSkillCheckMacro,
     rollSkillMacro,
@@ -127,7 +135,10 @@ Hooks.once("init", async () => {
     openChaseResolutionDialog,
     generateCoverLegendChat,
     openHazardRegionBuilder,
+    syncActorRespiratoryHazardEffects,
     triggerHazardRegionPrompt,
+    openEntityBuilder,
+    openActorTraitsDialog,
     refreshCombatMiniHud,
     toggleActorCondition,
     openHandlerSanityPromptDialog,
@@ -272,6 +283,19 @@ Hooks.on("updateItem", (item, changes) => {
     }
   }
 
+  // Dynamically apply or clear environmental respiratory hazard penalties when PPE / Hazmat is toggled
+  if (
+    item.actor &&
+    ("system.equipped" in flat ||
+      "system.respiratoryProtection" in flat ||
+      "flags.deltagreen.grantedTraits" in flat)
+  ) {
+    const hasActiveGM = Boolean(game.users?.activeGM);
+    if (hasActiveGM ? game.user?.isActiveGM : item.actor.isOwner) {
+      syncActorRespiratoryHazardEffects(item.actor);
+    }
+  }
+
   if (
     item.type === "profession" &&
     "name" in flat &&
@@ -281,19 +305,47 @@ Hooks.on("updateItem", (item, changes) => {
   }
 });
 
+Hooks.on("createItem", (item) => {
+  if (!item?.actor) return;
+  if (
+    item.system?.respiratoryProtection ||
+    item.flags?.deltagreen?.grantedTraits?.gasImmunity
+  ) {
+    const hasActiveGM = Boolean(game.users?.activeGM);
+    if (hasActiveGM ? game.user?.isActiveGM : item.actor.isOwner) {
+      syncActorRespiratoryHazardEffects(item.actor);
+    }
+  }
+});
+
+Hooks.on("deleteItem", (item) => {
+  if (!item?.actor) return;
+  if (
+    item.system?.respiratoryProtection ||
+    item.flags?.deltagreen?.grantedTraits?.gasImmunity
+  ) {
+    const hasActiveGM = Boolean(game.users?.activeGM);
+    if (hasActiveGM ? game.user?.isActiveGM : item.actor.isOwner) {
+      syncActorRespiratoryHazardEffects(item.actor);
+    }
+  }
+});
+
+Hooks.on("updateCombat", (combat, changed) => {
+  if ("round" in changed || "turn" in changed) {
+    processTurnStartRegeneration(combat);
+  }
+});
+
 Hooks.once("ready", async () => {
   await runWorldMigration();
 
   // Wait to register hotbar drop hook on ready so that modules could register earlier if they want to
-  // TODO: Fix eslint issue on next line
   // eslint-disable-next-line consistent-return
   Hooks.on("hotbarDrop", (bar, data, slot) => {
-    // note - if we don't limit this logic to just items, we'll break re-ording macros on the bar
-    if (data.type === "Item") {
-      // this is async!!
+    // Intercept owned Items and dragged Actor Skills / Stats / SAN checks without breaking Macro reordering
+    if (data?.type === "Item" || data?.type === "DGSkillRoll") {
       createDeltaGreenMacro(data, slot);
-      // this must return false here! This stops the default logic on item drop from occuring,
-      // which is a macro to open an item sheet
       return false;
     }
   });
@@ -321,25 +373,65 @@ Hooks.on("preCreateItem", (item) => {
   }
 });
 
-// Hook into the render call for the Actors Directory to add an extra button
+// Hook into the render call for the Actors Directory to add Stat Parser & Step-by-Step Entity Builder buttons
 Hooks.on("renderActorDirectory", (app, element) => {
   if (!game.user.isGM) return;
 
   const footer = element?.querySelector?.(".directory-footer");
-  if (!footer || footer.querySelector("#statParserButton")) return;
+  if (!footer) return;
 
-  const button = document.createElement("button");
-  button.id = "statParserButton";
-  button.type = "button";
+  if (!footer.querySelector("#statParserButton")) {
+    const button = document.createElement("button");
+    button.id = "statParserButton";
+    button.type = "button";
 
-  const icon = document.createElement("i");
-  icon.classList.add("fas", "fa-file-import");
-  button.appendChild(icon);
-  button.append(game.i18n.localize("DG.StatParser.Button"));
+    const icon = document.createElement("i");
+    icon.classList.add("fas", "fa-file-import");
+    button.appendChild(icon);
+    button.append(game.i18n.localize("DG.StatParser.Button"));
 
-  footer.appendChild(button);
-  button.addEventListener("click", () => {
-    ParseDeltaGreenStatBlock();
+    footer.appendChild(button);
+    button.addEventListener("click", () => {
+      ParseDeltaGreenStatBlock();
+    });
+  }
+
+  if (!footer.querySelector("#dgEntityBuilderButton")) {
+    const builderBtn = document.createElement("button");
+    builderBtn.id = "dgEntityBuilderButton";
+    builderBtn.type = "button";
+
+    const bIcon = document.createElement("i");
+    bIcon.classList.add("fas", "fa-compass-drafting");
+    builderBtn.appendChild(bIcon);
+    builderBtn.append(game.i18n.localize("DG.Builder.ActorDirButton"));
+
+    footer.appendChild(builderBtn);
+    builderBtn.addEventListener("click", () => {
+      openEntityBuilder("unnatural");
+    });
+  }
+});
+
+// Hook into the Items Directory to add the Step-by-Step Item Constructor button
+Hooks.on("renderItemDirectory", (app, element) => {
+  if (!game.user.isGM) return;
+
+  const footer = element?.querySelector?.(".directory-footer");
+  if (!footer || footer.querySelector("#dgItemBuilderButton")) return;
+
+  const builderBtn = document.createElement("button");
+  builderBtn.id = "dgItemBuilderButton";
+  builderBtn.type = "button";
+
+  const bIcon = document.createElement("i");
+  bIcon.classList.add("fas", "fa-compass-drafting");
+  builderBtn.appendChild(bIcon);
+  builderBtn.append(game.i18n.localize("DG.Builder.ItemDirButton"));
+
+  footer.appendChild(builderBtn);
+  builderBtn.addEventListener("click", () => {
+    openEntityBuilder("item");
   });
 });
 

@@ -21,6 +21,8 @@ export default class WeaponItemData extends foundry.abstract.TypeDataModel {
       isLethal: new BooleanField({ initial: false, persisted: false }),
       killRadius: new StringField({ initial: "N/A" }),
       ammo: new StringField({ initial: "" }),
+      fireModes: new StringField({ initial: "single" }),
+      activeFireMode: new StringField({ initial: "single" }),
       expense: new StringField({ initial: "Standard" }),
       equipped: new BooleanField({ initial: true }),
     };

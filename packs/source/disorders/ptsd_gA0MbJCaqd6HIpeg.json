@@ -74,15 +74,15 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "ptsd",
-        "badge": "−20%",
+        "badge": "−20% к проверкам",
         "triggerSources": [
           "violence"
         ],
         "triggerTags": [
-          "violence",
           "gore",
           "loud_noise",
-          "trauma_reminder"
+          "firefight",
+          "trauma"
         ]
       }
     }

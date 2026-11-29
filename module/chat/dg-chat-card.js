@@ -14,7 +14,10 @@ const { renderTemplate } = foundry.applications.handlebars;
  */
 export function resolveDGTokenDocument(token, scene = null) {
   if (!token) return null;
-  if (token.documentName === "Token" || token instanceof TokenDocument) {
+  if (
+    token.documentName === "Token" ||
+    (typeof TokenDocument !== "undefined" && token instanceof TokenDocument)
+  ) {
     return token;
   }
   if (token.document?.documentName === "Token") {
@@ -29,8 +32,8 @@ export function resolveDGTokenDocument(token, scene = null) {
       : scene?.id ?? token.parent?.id ?? canvas?.scene?.id;
   const sceneDoc = sceneId ? game.scenes?.get(sceneId) : canvas?.scene ?? null;
   return (
-    sceneDoc?.tokens?.get(tokenId) ??
-    canvas?.tokens?.get(tokenId)?.document ??
+    sceneDoc?.tokens?.get?.(tokenId) ??
+    canvas?.tokens?.get?.(tokenId)?.document ??
     null
   );
 }
@@ -250,6 +253,8 @@ export function enrichDGChatCardMessage(message, element) {
             lethal,
             critical,
             ignoreArmor,
+            lethalityOverride: attackCtx.lethalityOverride ?? null,
+            killRadiusOverride: attackCtx.killRadiusOverride ?? null,
             targets: attackCtx.targets ?? null,
             event,
           });

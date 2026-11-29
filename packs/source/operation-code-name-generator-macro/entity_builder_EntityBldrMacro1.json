@@ -1,0 +1,27 @@
+{
+  "name": "Конструктор сущностей, НПС, транспорта и предметов",
+  "type": "script",
+  "author": "961R6wJiqwnS0zD3",
+  "img": "systems/deltagreen/assets/icons/actor-unnatural.svg",
+  "scope": "global",
+  "command": "await game.deltagreen.openEntityBuilder('unnatural');",
+  "folder": null,
+  "sort": 275,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.12",
+    "createdTime": 1785003000000,
+    "modifiedTime": 1785003000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_id": "EntityBldrMacro1",
+  "_key": "!macros!EntityBldrMacro1"
+}

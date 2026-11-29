@@ -15,9 +15,11 @@
     "armorPiercing": 5,
     "lethality": 30,
     "killRadius": "3 м",
-    "ammo": "1500 / 4000",
+    "ammo": "1500/1500",
     "expense": "Extreme",
-    "equipped": true
+    "equipped": true,
+    "fireModes": "heavy_auto",
+    "activeFireMode": "auto30"
   },
   "effects": [],
   "flags": {},

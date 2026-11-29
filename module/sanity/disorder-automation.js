@@ -1,5 +1,8 @@
 import DG, { BASE_TEMPLATE_PATH } from "../config/index.js";
-import { getDisorderLabel } from "../profession/disorders.js";
+import {
+  getDisorderLabel,
+  resolveDisorderId,
+} from "../profession/disorders.js";
 import {
   DISORDER_MECHANICS,
   buildDisorderTransferEffectData,
@@ -271,4 +274,155 @@ export async function rollDisorderTriggerCheck(
     })}</p>`,
   });
   return { triggered: false, rollCompleted: true };
+}
+
+/**
+ * Strip any legacy `-20%` rollTarget changes or `dg-acute-episode` status from embedded
+ * `sleepDisorder` motivation items on an Agent (self-healing pre-`v2.1.0-ru.12` actors).
+ *
+ * @param {Actor|null|undefined} actor
+ * @returns {Promise<number>} Number of effects cleaned.
+ */
+export async function sanitizeSleepDisorderEffectsOnActor(actor) {
+  if (!actor || actor.type !== "agent") return 0;
+  const motivations =
+    actor.itemTypes?.motivation ??
+    [...(actor.items ?? [])].filter((i) => i.type === "motivation");
+
+  let cleaned = 0;
+  for (const item of motivations) {
+    const disId =
+      resolveDisorderId(item.system?.disorder) ||
+      resolveDisorderId(item.system?.name);
+    if (disId === "sleepDisorder") {
+      const effects = Array.isArray(item.effects)
+        ? item.effects
+        : Array.from(item.effects?.contents ?? item.effects?.values?.() ?? []);
+      for (const eff of effects) {
+        const hasChanges = (eff.system?.changes?.length ?? 0) > 0;
+        const statusesArr = Array.isArray(eff.statuses)
+          ? eff.statuses
+          : Array.from(eff.statuses ?? []);
+        const hasAcuteStatus = statusesArr.includes("dg-acute-episode");
+        if (
+          (hasChanges || hasAcuteStatus) &&
+          typeof eff.update === "function"
+        ) {
+          // eslint-disable-next-line no-await-in-loop
+          await eff.update({
+            statuses: [],
+            "system.changes": [],
+          });
+          cleaned += 1;
+        }
+      }
+    }
+  }
+  return cleaned;
+}
+
+/**
+ * Find all active (crossed-out, uncured) Sleep Disorder items on an Agent.
+ *
+ * @param {Actor|null|undefined} actor
+ * @returns {Item[]}
+ */
+export function findSleepDisorderItems(actor) {
+  if (!actor || actor.type !== "agent") return [];
+  const motivations =
+    actor.itemTypes?.motivation ??
+    [...(actor.items ?? [])].filter((i) => i.type === "motivation");
+
+  return motivations.filter((item) => {
+    const sys = item.system ?? {};
+    if (!sys.crossedOut || sys.disorderCured) return false;
+    const disId =
+      resolveDisorderId(sys.disorder) || resolveDisorderId(sys.name);
+    return disId === "sleepDisorder";
+  });
+}
+
+/**
+ * Enforce Delta Green Sleep Disorder (`Расстройство сна`, Agent's Handbook p. 72) when an Agent
+ * attempts to rest (`_restAgent`):
+ * - Automatically rolls a `1D100` Sanity Check BEFORE WP recovery / Exhaustion clearing.
+ * - On failure: blocks rest (0 WP recovered, Exhaustion remains), marks `acuteEpisode: true`
+ *   (with `changes: []` — NO `-20%` roll penalty!), and posts a clear chat report.
+ * - On success: clears `acuteEpisode: false` on the Sleep Disorder item and allows normal rest.
+ *
+ * @param {Actor} actor
+ * @param {object} [options]
+ * @param {TokenDocument|Token|null} [options.token=null]
+ * @param {Event|object} [options.event={}]
+ * @returns {Promise<{ hasSleepDisorder: boolean, blocked: boolean, cancelled?: boolean, failedSanCheck?: boolean }>}
+ */
+export async function evaluateSleepDisorderBeforeRest(
+  actor,
+  { token = null, event = {} } = {},
+) {
+  await sanitizeSleepDisorderEffectsOnActor(actor);
+
+  const sleepItems = findSleepDisorderItems(actor);
+  if (!sleepItems.length) {
+    return { hasSleepDisorder: false, blocked: false };
+  }
+
+  const { DGPercentileRoll, processDGRoll } = await import("../roll/roll.js");
+  const { createDGChatMessage, getDGRollToken } = await import(
+    "../chat/dg-chat-card.js"
+  );
+
+  const sanRoll = new DGPercentileRoll(
+    "1D100",
+    {},
+    {
+      rollType: "sanity",
+      key: "sanity",
+      actor,
+      token: getDGRollToken(actor, token),
+    },
+  );
+  const completed = await processDGRoll(event, sanRoll);
+  if (!completed) {
+    return { hasSleepDisorder: true, blocked: true, cancelled: true };
+  }
+
+  if (!sanRoll.isSuccess) {
+    for (const item of sleepItems) {
+      if (typeof item.update === "function" && !item.system?.acuteEpisode) {
+        // eslint-disable-next-line no-await-in-loop
+        await item.update({ "system.acuteEpisode": true });
+      }
+    }
+
+    await createDGChatMessage({
+      actor,
+      rollLabel: `<b>${game.i18n.localize(
+        "DG.SleepDisorder.RestFailedTitle",
+      )}</b>`,
+      content: `<div class="dg-sanity-alert dg-sanity-alert--bp">${game.i18n.format(
+        "DG.SleepDisorder.RestFailedBody",
+        { name: foundry.utils.escapeHTML(actor.name) },
+      )}</div>`,
+    });
+
+    return {
+      hasSleepDisorder: true,
+      blocked: true,
+      failedSanCheck: true,
+    };
+  }
+
+  for (const item of sleepItems) {
+    if (typeof item.update === "function" && item.system?.acuteEpisode) {
+      // eslint-disable-next-line no-await-in-loop
+      await item.update({ "system.acuteEpisode": false });
+    }
+  }
+
+  return {
+    hasSleepDisorder: true,
+    blocked: false,
+    failedSanCheck: false,
+  };
 }

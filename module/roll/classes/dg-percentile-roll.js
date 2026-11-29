@@ -14,6 +14,7 @@ import { formatProfessionSkillLabel } from "../../profession/index.js";
 import { buildRollTargetDisplayHtml } from "../../utils/roll-target-tooltip.js";
 import { parseKillRadiusMeters } from "../../combat/blast-template.js";
 import { resolveAutomaticWeaponRange } from "../../combat/range-and-aim.js";
+import { resolveWeaponFireModeState } from "../../combat/selective-fire.js";
 import { captureCurrentTargets } from "../../combat/targeting.js";
 import { parseWeaponAmmoState } from "../../combat/weapon-ammo.js";
 import {
@@ -237,14 +238,29 @@ export class DGPercentileRoll extends DGRoll {
     const hasWeaponAmmo = Boolean(
       this.type === "weapon" && parseWeaponAmmoState(this.item).hasAmmo,
     );
-    const baseLethality = Number(this.item?.system?.lethality) || 0;
+    const fireState =
+      this.type === "weapon" ? resolveWeaponFireModeState(this.item) : null;
+    const baseLethality = fireState?.isBurst
+      ? fireState.effectiveLethality
+      : Number(this.item?.system?.lethality) || 0;
     const displayLethality = isCriticalAttack
       ? Math.min(100, baseLethality * 2)
       : baseLethality;
+    const rawDamageFormula = String(this.item?.system?.damage ?? "").trim();
+    const showRollDamageButton = fireState?.hasSelectiveFire
+      ? !fireState.isBurst && rawDamageFormula.length > 0
+      : rawDamageFormula.length > 0;
+    const showRollLethalityButton = fireState?.hasSelectiveFire
+      ? fireState.isBurst
+        ? baseLethality > 0
+        : !showRollDamageButton && baseLethality > 0
+      : baseLethality > 0;
     const targets = this.type === "weapon" ? this.targets ?? [] : [];
     const blastRadiusMeters =
       this.type === "weapon"
-        ? parseKillRadiusMeters(this.item?.system?.killRadius)
+        ? parseKillRadiusMeters(
+            fireState?.effectiveKillRadius || this.item?.system?.killRadius,
+          )
         : null;
     const hasWeaponEffects = Boolean(
       this.type === "weapon" && hasNonTransferWeaponEffects(this.item),
@@ -263,6 +279,15 @@ export class DGPercentileRoll extends DGRoll {
         ignoreArmor: Boolean(factor.ignoreArmor),
       };
     });
+    if (fireState?.hasSelectiveFire) {
+      tacticalBadges.unshift({
+        label: fireState.fullLabel,
+        formattedMod: `−${fireState.ammoCost}`,
+        isBonus: false,
+        isPenalty: false,
+        ignoreArmor: false,
+      });
+    }
     if (this.consumedAiming) {
       tacticalBadges.unshift({
         label: game.i18n.localize("DG.Combat.AimingConsumedBadge"),
@@ -287,6 +312,8 @@ export class DGPercentileRoll extends DGRoll {
         isCriticalFumble,
         hasWeaponAmmo,
         ignoreArmor: Boolean(this.ignoreArmor),
+        showRollDamageButton,
+        showRollLethalityButton,
         displayLethality,
         blastRadiusMeters,
         hasWeaponEffects,
@@ -307,6 +334,12 @@ export class DGPercentileRoll extends DGRoll {
         isCritical: isCriticalAttack,
         isCriticalFumble,
         ignoreArmor: Boolean(this.ignoreArmor),
+        lethalityOverride: fireState?.isBurst
+          ? fireState.effectiveLethality
+          : null,
+        killRadiusOverride: fireState?.isBurst
+          ? fireState.effectiveKillRadius
+          : null,
         targets,
         armorPiercing: Number(this.item?.system?.armorPiercing) || 0,
       };

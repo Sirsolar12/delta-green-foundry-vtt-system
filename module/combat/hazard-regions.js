@@ -1,5 +1,6 @@
 import DG from "../config/index.js";
 import { findActiveRespiratoryProtectionGear } from "../gear/gear-automation.js";
+import { hasActorTrait, isActorImmuneToHazard } from "./actor-traits.js";
 
 /**
  * Built-in environmental hazard presets (Agent's Handbook pp. 61–64).
@@ -347,13 +348,14 @@ export async function triggerHazardRegionPrompt(region, event) {
   );
 
   const ChatMessageCls = foundry.utils.getDocumentClass("ChatMessage");
-  return ChatMessageCls.create({
+  const createdMsg = await ChatMessageCls.create({
     speaker: ChatMessageCls.getSpeaker?.({ actor }) ?? {},
     content,
     flags: {
       [DG.ID]: {
         hazardPrompt: {
           ...hazardConfig,
+          regionId: region.id ?? region._id ?? null,
           actorUuid: actor.uuid ?? "",
           tokenUuid: tokenDoc?.uuid ?? "",
           actorName: tokenDoc?.name || actor.name,
@@ -361,6 +363,105 @@ export async function triggerHazardRegionPrompt(region, event) {
       },
     },
   });
+
+  // For airborne/respiratory hazard zones (`smoke`, `chemical`, `dg-suffocating`),
+  // automatically apply the zone penalty on entry unless protected by PPE or gas immunity.
+  // eslint-disable-next-line no-use-before-define
+  if (isRespiratoryHazardConfig(hazardConfig)) {
+    // eslint-disable-next-line no-use-before-define
+    await applyHazardEffectToActor(actor, hazardConfig, {
+      regionId: region.id ?? region._id ?? null,
+    });
+  }
+
+  return createdMsg;
+}
+
+/**
+ * Determine whether a hazard zone configuration represents an airborne / respiratory hazard
+ * mitigated by PPE (`respiratoryProtection: true`) or `gasImmunity`.
+ *
+ * @param {object|null|undefined} hazardConfig
+ * @returns {boolean}
+ */
+export function isRespiratoryHazardConfig(hazardConfig) {
+  if (!hazardConfig) return false;
+  const presetId = String(hazardConfig.presetId || "").trim();
+  const statusId = String(hazardConfig.statusId || "").trim();
+  return (
+    presetId === "smoke" ||
+    presetId === "chemical" ||
+    statusId === "dg-suffocating" ||
+    Boolean(hazardConfig.requiresRespiratoryPPE)
+  );
+}
+
+/**
+ * Check whether a Token / TokenDocument currently resides inside a Foundry v14 Hazard Scene Region.
+ * Supports `region.tokens`, `tokenDoc.regions`, `region.testPoint`, and circle geometry fallback.
+ *
+ * @param {Token|TokenDocument|object} tokenLike
+ * @param {RegionDocument|object} region
+ * @param {object} [sceneDims]
+ * @returns {boolean}
+ */
+export function isTokenInsideHazardRegion(tokenLike, region, sceneDims = null) {
+  if (!tokenLike || !region) return false;
+  const doc = tokenLike.document ?? tokenLike;
+  const tokenId = doc.id ?? doc._id ?? tokenLike.id ?? null;
+  const regionId = region.id ?? region._id ?? null;
+
+  if (region.tokens) {
+    if (typeof region.tokens.has === "function" && region.tokens.has(doc)) {
+      return true;
+    }
+    const tokenArr = Array.from(region.tokens);
+    if (tokenId && tokenArr.some((t) => (t?.id ?? t?._id ?? t) === tokenId)) {
+      return true;
+    }
+  }
+
+  if (doc.regions) {
+    if (typeof doc.regions.has === "function" && doc.regions.has(region)) {
+      return true;
+    }
+    const regArr = Array.from(doc.regions);
+    if (regionId && regArr.some((r) => (r?.id ?? r?._id ?? r) === regionId)) {
+      return true;
+    }
+  }
+
+  const gridPx =
+    sceneDims?.size ??
+    (typeof canvas !== "undefined" ? canvas?.dimensions?.size : null) ??
+    100;
+  const widthSquares = Number(doc.width ?? 1) || 1;
+  const heightSquares = Number(doc.height ?? 1) || 1;
+  const cx =
+    tokenLike.center?.x ?? (Number(doc.x) || 0) + (widthSquares * gridPx) / 2;
+  const cy =
+    tokenLike.center?.y ?? (Number(doc.y) || 0) + (heightSquares * gridPx) / 2;
+
+  if (typeof region.testPoint === "function") {
+    return Boolean(
+      region.testPoint({ x: cx, y: cy, elevation: Number(doc.elevation) || 0 }),
+    );
+  }
+
+  const shapes = Array.isArray(region.shapes)
+    ? region.shapes
+    : Array.from(region.shapes ?? []);
+  for (const shape of shapes) {
+    if (shape?.type === "circle" && Number(shape.radius) > 0) {
+      const dx = cx - (Number(shape.x) || 0);
+      const dy = cy - (Number(shape.y) || 0);
+      if (dx * dx + dy * dy <= shape.radius * shape.radius) {
+        return true;
+      }
+    }
+  }
+
+  return false;
 }
 
 /**
@@ -368,9 +469,15 @@ export async function triggerHazardRegionPrompt(region, event) {
  *
  * @param {Actor} actor
  * @param {object} hazardConfig
+ * @param {object} [options]
+ * @param {string|null} [options.regionId=null]
  * @returns {Promise<boolean>}
  */
-export async function applyHazardEffectToActor(actor, hazardConfig) {
+export async function applyHazardEffectToActor(
+  actor,
+  hazardConfig,
+  { regionId = null } = {},
+) {
   if (!actor || !["agent", "npc", "unnatural"].includes(actor.type)) {
     return false;
   }
@@ -378,11 +485,19 @@ export async function applyHazardEffectToActor(actor, hazardConfig) {
   const statusId = String(hazardConfig?.statusId || "").trim();
   if (!penalty && !statusId) return false;
 
-  if (
-    (hazardConfig?.presetId === "chemical" ||
-      hazardConfig?.presetId === "smoke") &&
-    !statusId
-  ) {
+  const isRespiratory = isRespiratoryHazardConfig(hazardConfig);
+
+  if (isActorImmuneToHazard(actor, hazardConfig)) {
+    ui?.notifications?.info(
+      game.i18n.format("DG.Traits.ConditionImmuneNotification", {
+        target: actor.name,
+        effect: hazardConfig.name,
+      }),
+    );
+    return false;
+  }
+
+  if (isRespiratory) {
     const ppeItem = findActiveRespiratoryProtectionGear(actor);
     if (ppeItem) {
       ui?.notifications?.info(
@@ -422,11 +537,19 @@ export async function applyHazardEffectToActor(actor, hazardConfig) {
     : Array.from(actor.effects?.contents ?? actor.effects?.values?.() ?? []);
   const existing = existingList.find((e) => e.name === effectName);
 
+  const dgFlags = {
+    fromHazardRegion: true,
+    hazardRegionId: regionId || hazardConfig?.regionId || null,
+    hazardPresetId: hazardConfig?.presetId || "",
+    respiratoryHazard: isRespiratory,
+  };
+
   if (existing && typeof existing.update === "function") {
     await existing.update({
       disabled: false,
       statuses,
       "system.changes": changes,
+      [`flags.${DG.ID}`]: dgFlags,
     });
   } else if (typeof actor.createEmbeddedDocuments === "function") {
     await actor.createEmbeddedDocuments("ActiveEffect", [
@@ -438,7 +561,7 @@ export async function applyHazardEffectToActor(actor, hazardConfig) {
         duration: { value: 10, units: "rounds" },
         statuses,
         system: { changes },
-        flags: { [DG.ID]: { fromHazardRegion: true } },
+        flags: { [DG.ID]: dgFlags },
       },
     ]);
   }
@@ -450,6 +573,136 @@ export async function applyHazardEffectToActor(actor, hazardConfig) {
     }),
   );
   return true;
+}
+
+/**
+ * Dynamically synchronize respiratory hazard effects on an Actor whenever PPE (`СИЗ`) or
+ * `gasImmunity` gear is equipped/unequipped:
+ * - If the Actor NOW HAS active respiratory protection: immediately removes any active
+ *   respiratory hazard penalties (`smoke`, `chemical`, tear gas, pepper spray).
+ * - If the Actor LOST respiratory protection while standing inside a respiratory Hazard
+ *   Scene Region on the active scene: immediately applies that region's hazard penalty.
+ *
+ * @param {Actor|null|undefined} actor
+ * @param {object} [options]
+ * @param {Scene|object|null} [options.scene]
+ * @returns {Promise<{ removedCount: number, appliedCount: number }>}
+ */
+export async function syncActorRespiratoryHazardEffects(
+  actor,
+  { scene = undefined } = {},
+) {
+  if (!actor || !["agent", "npc", "unnatural"].includes(actor.type)) {
+    return { removedCount: 0, appliedCount: 0 };
+  }
+
+  const ppeItem = findActiveRespiratoryProtectionGear(actor);
+  const hasProtection = Boolean(ppeItem) || hasActorTrait(actor, "gasImmunity");
+
+  if (hasProtection) {
+    const existingList = Array.isArray(actor.effects)
+      ? actor.effects
+      : Array.from(actor.effects?.contents ?? actor.effects?.values?.() ?? []);
+
+    const toRemove = existingList.filter((eff) => {
+      if (!eff || eff.transfer) return false;
+      const fl = eff.flags?.[DG.ID] ?? eff.getFlag?.(DG.ID) ?? {};
+      if (fl.respiratoryHazard) return true;
+      if (
+        fl.fromHazardRegion &&
+        (fl.hazardPresetId === "smoke" || fl.hazardPresetId === "chemical")
+      ) {
+        return true;
+      }
+      return false;
+    });
+
+    if (!toRemove.length) {
+      return { removedCount: 0, appliedCount: 0 };
+    }
+
+    const ids = toRemove.map((e) => e.id ?? e._id).filter(Boolean);
+    if (ids.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
+      await actor.deleteEmbeddedDocuments("ActiveEffect", ids);
+    } else {
+      for (const eff of toRemove) {
+        if (typeof eff.delete === "function") {
+          // eslint-disable-next-line no-await-in-loop
+          await eff.delete();
+        } else if (Array.isArray(actor.effects)) {
+          const idx = actor.effects.indexOf(eff);
+          if (idx >= 0) actor.effects.splice(idx, 1);
+        }
+      }
+    }
+
+    ui?.notifications?.info(
+      game.i18n.format("DG.HazardRegion.PPERemovedPenaltyNotification", {
+        target: actor.name,
+        gear:
+          ppeItem?.name ?? game.i18n.localize("DG.Traits.GasImmunity.Label"),
+      }),
+    );
+    return { removedCount: toRemove.length, appliedCount: 0 };
+  }
+
+  // Actor has NO respiratory protection -> check if any of its tokens stand inside a respiratory hazard region
+  const resolvedScene =
+    scene ?? (typeof canvas !== "undefined" ? canvas?.scene : null);
+  if (!resolvedScene?.regions) {
+    return { removedCount: 0, appliedCount: 0 };
+  }
+
+  const rawSceneTokens = Array.isArray(resolvedScene.tokens)
+    ? resolvedScene.tokens
+    : Array.from(
+        resolvedScene.tokens?.contents ??
+          resolvedScene.tokens?.values?.() ??
+          (typeof canvas !== "undefined"
+            ? canvas?.tokens?.placeables ?? []
+            : []),
+      );
+
+  const actorTokens = rawSceneTokens.filter((t) => {
+    const tActor = t?.actor ?? null;
+    const tActorId = t?.actorId ?? t?.document?.actorId ?? tActor?.id ?? null;
+    if (actor.uuid && tActor?.uuid) return tActor.uuid === actor.uuid;
+    return Boolean(actor.id && tActorId === actor.id);
+  });
+
+  if (!actorTokens.length) {
+    return { removedCount: 0, appliedCount: 0 };
+  }
+
+  const regions = Array.isArray(resolvedScene.regions)
+    ? resolvedScene.regions
+    : Array.from(
+        resolvedScene.regions?.contents ??
+          resolvedScene.regions?.values?.() ??
+          [],
+      );
+
+  let appliedCount = 0;
+  for (const region of regions) {
+    const dgFlags = region?.flags?.[DG.ID] ?? {};
+    const cfg = dgFlags.hazardConfig;
+    if (
+      dgFlags.hazardRegion &&
+      cfg &&
+      isRespiratoryHazardConfig(cfg) &&
+      actorTokens.some((tok) =>
+        isTokenInsideHazardRegion(tok, region, resolvedScene.dimensions),
+      )
+    ) {
+      // eslint-disable-next-line no-await-in-loop
+      const applied = await applyHazardEffectToActor(actor, cfg, {
+        regionId: region.id ?? region._id ?? null,
+      });
+      if (applied) appliedCount += 1;
+    }
+  }
+
+  return { removedCount: 0, appliedCount };
 }
 
 /**

@@ -21,15 +21,27 @@
       "system": {
         "changes": [
           {
-            "key": "system.rollTarget.allSkills",
+            "key": "system.statistics.int.modifier",
+            "type": "add",
+            "value": "-4",
+            "phase": "final"
+          },
+          {
+            "key": "system.skills.bureaucracy.proficiency",
             "type": "add",
             "value": "-20",
             "phase": "final"
           },
           {
-            "key": "system.statistics.int.modifier",
+            "key": "system.skills.history.proficiency",
             "type": "add",
-            "value": "-2",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.skills.occult.proficiency",
+            "type": "add",
+            "value": "-20",
             "phase": "final"
           }
         ]
@@ -74,14 +86,13 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "amnesia",
-        "badge": "−20% / −2 ИНТ",
+        "badge": "−20% ИНТ / знания",
         "triggerSources": [
-          "unnatural",
-          "helplessness"
+          "unnatural"
         ],
         "triggerTags": [
           "unnatural",
-          "trauma_reminder"
+          "trauma"
         ]
       }
     }

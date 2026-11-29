@@ -27,9 +27,9 @@
             "phase": "final"
           },
           {
-            "key": "system.statistics.cha.modifier",
+            "key": "system.rollTarget.statistics",
             "type": "add",
-            "value": "-4",
+            "value": "-20",
             "phase": "final"
           }
         ]
@@ -74,14 +74,15 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "intermittentExplosiveDisorder",
-        "badge": "−20% / −4 ХАР",
+        "badge": "−20% к проверкам",
         "triggerSources": [
           "violence"
         ],
         "triggerTags": [
-          "violence",
           "gore",
-          "authority"
+          "threat",
+          "authority",
+          "stress"
         ]
       }
     }

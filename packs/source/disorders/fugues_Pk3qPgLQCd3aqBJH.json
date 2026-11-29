@@ -23,13 +23,13 @@
           {
             "key": "system.rollTarget.allSkills",
             "type": "add",
-            "value": "-40",
+            "value": "-20",
             "phase": "final"
           },
           {
             "key": "system.rollTarget.statistics",
             "type": "add",
-            "value": "-40",
+            "value": "-20",
             "phase": "final"
           }
         ]
@@ -74,7 +74,7 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "fugues",
-        "badge": "−40%",
+        "badge": "−20% прострация",
         "triggerSources": [
           "unnatural",
           "helplessness"

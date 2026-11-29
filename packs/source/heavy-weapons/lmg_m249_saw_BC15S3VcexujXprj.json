@@ -15,9 +15,11 @@
     "armorPiercing": 3,
     "lethality": 10,
     "killRadius": "1–3 м (очередь)",
-    "ammo": "100 / 200",
+    "ammo": "200/200",
     "expense": "Major",
-    "equipped": true
+    "equipped": true,
+    "fireModes": "heavy_auto",
+    "activeFireMode": "burst10"
   },
   "effects": [],
   "flags": {},

@@ -1,5 +1,6 @@
 import { evaluatePhysicalDamageAlerts } from "../medical/medical-automation.js";
 import { syncActorHealthStatuses } from "../medical/health-status-sync.js";
+import { applyTraitDamageModification } from "./actor-traits.js";
 
 /**
  * @typedef {object} DGTargetSnapshot
@@ -292,7 +293,16 @@ export async function applyDamagePayloadToTargets(
             ignoreArmor,
           });
 
-          if (outcome.isLethalSuccess) {
+          const traitMod = applyTraitDamageModification(actor, {
+            dealtDamage: outcome.netDamage ?? 0,
+            isLethalSuccess: outcome.isLethalSuccess,
+            nonLethalFallbackDamage: outcome.netDamage ?? 0,
+            weaponSkill: payload.weaponSkill ?? "",
+            isHypergeometric: Boolean(payload.isHypergeometric),
+            isExplosiveOrFire: Boolean(payload.isExplosiveOrFire),
+          });
+
+          if (traitMod.finalLethalSuccess) {
             newHp = 0;
             lineHtml = game.i18n.format("DG.Combat.AppliedLethalKillLine", {
               name: foundry.utils.escapeHTML(name),
@@ -300,7 +310,7 @@ export async function applyDamagePayloadToTargets(
               maxHp,
             });
           } else {
-            const dealt = outcome.netDamage ?? 0;
+            const dealt = traitMod.finalDamage;
             newHp = Math.max(0, currentHp - dealt);
             lineHtml = ignoreArmor
               ? game.i18n.format("DG.Combat.AppliedDamageBypassArmorLine", {
@@ -316,6 +326,11 @@ export async function applyDamagePayloadToTargets(
                   hp: newHp,
                   maxHp,
                 });
+            if (traitMod.traitAppliedKey) {
+              lineHtml += ` <em>(${game.i18n.localize(
+                `DG.Traits.AppliedNote.${traitMod.traitAppliedKey}`,
+              )})</em>`;
+            }
           }
         } else {
           const { effectiveArmor, netDamage } = computeNetRegularDamage({
@@ -324,21 +339,35 @@ export async function applyDamagePayloadToTargets(
             armorPiercing,
             ignoreArmor,
           });
-          newHp = Math.max(0, currentHp - netDamage);
+          const traitMod = applyTraitDamageModification(actor, {
+            dealtDamage: netDamage,
+            isLethalSuccess: false,
+            nonLethalFallbackDamage: netDamage,
+            weaponSkill: payload.weaponSkill ?? "",
+            isHypergeometric: Boolean(payload.isHypergeometric),
+            isExplosiveOrFire: Boolean(payload.isExplosiveOrFire),
+          });
+          const dealt = traitMod.finalDamage;
+          newHp = Math.max(0, currentHp - dealt);
           lineHtml = ignoreArmor
             ? game.i18n.format("DG.Combat.AppliedDamageBypassArmorLine", {
                 name: foundry.utils.escapeHTML(name),
-                damage: netDamage,
+                damage: dealt,
                 hp: newHp,
                 maxHp,
               })
             : game.i18n.format("DG.Combat.AppliedDamageLine", {
                 name: foundry.utils.escapeHTML(name),
-                damage: netDamage,
+                damage: dealt,
                 armor: effectiveArmor,
                 hp: newHp,
                 maxHp,
               });
+          if (traitMod.traitAppliedKey) {
+            lineHtml += ` <em>(${game.i18n.localize(
+              `DG.Traits.AppliedNote.${traitMod.traitAppliedKey}`,
+            )})</em>`;
+          }
         }
 
         const updatePatch = { "system.health.value": newHp };

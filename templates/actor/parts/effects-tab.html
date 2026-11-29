@@ -19,7 +19,23 @@
             <i class="fas fa-book-medical"></i>
             {{localize "DG.Conditions.BrowseCompendium"}}
         </a>
+        {{#if canManageEffects}}
+        <a class="item-control action-pill dg-open-traits-btn"
+           data-action="openActorTraits"
+           title="{{localize 'DG.Builder.TraitsButtonHint'}}">
+            <i class="fas fa-shield-virus"></i>
+            {{localize "DG.Builder.TraitsButton"}}
+        </a>
+        {{/if}}
     </div>
+
+    {{#if actorTraitBadges.length}}
+    <div class="dg-actor-traits-strip">
+        {{#each actorTraitBadges as |badge|}}
+        <span class="dg-actor-trait-badge"><i class="fas fa-shield-halved"></i> {{badge}}</span>
+        {{/each}}
+    </div>
+    {{/if}}
 
     {{#if quickConditionGroups.length}}
     <section class="dg-quick-conditions-panel">

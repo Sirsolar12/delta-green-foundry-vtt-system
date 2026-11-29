@@ -3732,6 +3732,25 @@ table.dg-roll-target-tooltip td:last-child {
   max-width: 14rem;
 }
 
+.dg-actor-traits-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 8px;
+}
+
+.dg-actor-trait-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(27, 94, 32, 0.14);
+  border: 1px solid rgba(46, 125, 50, 0.45);
+}
+
 /* Profession item sheet */
 .deltagreen .profession-sheet-grid-2col {
   display: grid;
@@ -4208,4 +4227,349 @@ table.dg-roll-target-tooltip td:last-child {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.dg-mini-hud__fire-mode,
+.dg-fire-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(129, 199, 132, 0.45);
+  background: rgba(46, 125, 50, 0.22);
+  color: #c8e6c9;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dg-mini-hud__fire-mode.is-burst,
+.dg-fire-mode-btn.is-burst {
+  border-color: rgba(255, 167, 38, 0.7);
+  background: rgba(230, 81, 0, 0.35);
+  color: #ffe0b2;
+}
+.dg-mini-hud__fire-mode:hover,
+.dg-fire-mode-btn:hover {
+  filter: brightness(1.15);
+}
+
+.dg-fire-mode-btn {
+  margin-left: 3px;
+  color: #1b5e20;
+  background: rgba(46, 125, 50, 0.14);
+}
+.dg-fire-mode-btn.is-burst {
+  color: #bf360c;
+  background: rgba(230, 81, 0, 0.16);
+  border-color: rgba(191, 54, 12, 0.55);
+}
+
+.dg-mini-hud__skills-drawer {
+  padding: 5px 8px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.dg-mini-hud__stats-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+}
+
+.dg-mini-hud__stat-pill {
+  padding: 2px 3px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8f5e9;
+  font-size: 0.66rem;
+  text-align: center;
+  cursor: pointer;
+}
+.dg-mini-hud__stat-pill:hover {
+  background: rgba(76, 175, 80, 0.25);
+  border-color: #81c784;
+}
+
+.dg-mini-hud__skill-search {
+  width: 100%;
+  height: 22px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.35);
+  color: #f1f8e9;
+}
+
+.dg-mini-hud__skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.dg-mini-hud__skill-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f1f8e9;
+  font-size: 0.72rem;
+  text-align: left;
+  cursor: pointer;
+}
+.dg-mini-hud__skill-pill[hidden] {
+  display: none !important;
+}
+.dg-mini-hud__skill-pill:hover {
+  background: rgba(76, 175, 80, 0.24);
+  border-color: #81c784;
+}
+
+.dg-mini-hud__skill-pill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dg-mini-hud__skill-pill-val {
+  font-weight: 700;
+  color: #a5d6a7;
+  flex-shrink: 0;
+}
+
+.dg-builder {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+}
+
+.dg-builder__stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.dg-builder__step-btn {
+  padding: 5px 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  cursor: pointer;
+}
+.dg-builder__step-btn.is-active {
+  background: #1b5e20;
+  border-color: #66bb6a;
+  color: #fff;
+}
+
+.dg-builder__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.dg-builder__heading {
+  margin: 6px 0;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  padding-bottom: 3px;
+}
+
+.dg-builder__subheading {
+  margin: 8px 0 4px;
+  font-size: 0.85rem;
+}
+
+.dg-builder__categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.dg-builder__cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dg-builder__cat-card.is-selected {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 1px #4caf50 inset;
+  background: rgba(46, 125, 50, 0.16);
+}
+
+.dg-builder__presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.dg-builder__preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  text-align: left;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.dg-builder__preset-btn.is-selected {
+  border-color: #4caf50;
+  background: rgba(46, 125, 50, 0.15);
+  font-weight: 700;
+}
+
+.dg-builder__grid-2col {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.dg-builder__stats-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.dg-builder__stats-row label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+  font-weight: 700;
+  gap: 2px;
+}
+
+.dg-builder__inline-pair,
+.dg-builder__inline-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.dg-builder__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.dg-builder__attack-card {
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 4px;
+  padding: 6px;
+  margin-bottom: 6px;
+}
+
+.dg-builder__skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px 8px;
+  margin-bottom: 10px;
+}
+
+.dg-builder__skill-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+.dg-builder__skill-field input {
+  width: 54px;
+  flex-shrink: 0;
+}
+
+.dg-builder__checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 0.83rem;
+}
+.dg-builder__checkbox-grid label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dg-builder__traits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dg-builder__trait-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.dg-builder__trait-hint {
+  font-size: 0.75rem;
+  opacity: 0.82;
+}
+
+.dg-builder__summary-box {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(76, 175, 80, 0.45);
+  background: rgba(46, 125, 50, 0.1);
+}
+
+.dg-builder__summary-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.dg-builder__trait-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.74rem;
+  border: 1px solid rgba(76, 175, 80, 0.5);
+}
+
+.dg-builder__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 6px;
+  border-top: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.dg-builder__nav-btn.is-primary {
+  background: #1b5e20;
+  border-color: #66bb6a;
+  color: #fff;
+  font-weight: 700;
 }

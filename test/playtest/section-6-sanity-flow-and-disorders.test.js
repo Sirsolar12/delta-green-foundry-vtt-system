@@ -406,7 +406,16 @@ describe("Section 6 (v2.1.0-ru.11): Handler → Player Sanity Check Flow & Disor
       expect(eff._key).toBe(`!items.effects!${doc._id}.${eff._id}`);
       expect(eff.transfer).toBe(true);
       expect(eff.disabled).toBe(false);
-      expect(eff.statuses).toContain("dg-acute-episode");
+      if (doc.system.disorder === "sleepDisorder") {
+        expect(eff.statuses).toEqual([]);
+        expect(eff.system.changes).toEqual([]);
+      } else {
+        expect(eff.statuses).toContain("dg-acute-episode");
+        for (const ch of eff.system.changes) {
+          expect(ch.type).toBe("add");
+          expect(ch.phase).toBe("final");
+        }
+      }
       expect(eff.flags?.deltagreen?.disorderEffect).toBe(true);
       expect(eff.flags?.deltagreen?.disorderId).toBe(doc.system.disorder);
 
@@ -625,15 +634,15 @@ describe("Section 6 (v2.1.0-ru.11): Handler → Player Sanity Check Flow & Disor
     expect(ptsdItem.effects[0].system.changes).toEqual([
       {
         key: "system.rollTarget.allSkills",
-        mode: "add",
+        type: "add",
         value: "-20",
-        priority: null,
+        phase: "final",
       },
       {
         key: "system.rollTarget.statistics",
-        mode: "add",
+        type: "add",
         value: "-20",
-        priority: null,
+        phase: "final",
       },
     ]);
   });

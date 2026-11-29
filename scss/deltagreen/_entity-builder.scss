@@ -1,0 +1,229 @@
+.dg-builder {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+}
+
+.dg-builder__stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.dg-builder__step-btn {
+  padding: 5px 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  cursor: pointer;
+
+  &.is-active {
+    background: #1b5e20;
+    border-color: #66bb6a;
+    color: #fff;
+  }
+}
+
+.dg-builder__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.dg-builder__heading {
+  margin: 6px 0;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  padding-bottom: 3px;
+}
+
+.dg-builder__subheading {
+  margin: 8px 0 4px;
+  font-size: 0.85rem;
+}
+
+.dg-builder__categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.dg-builder__cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.is-selected {
+    border-color: #4caf50;
+    box-shadow: 0 0 0 1px #4caf50 inset;
+    background: rgba(46, 125, 50, 0.16);
+  }
+}
+
+.dg-builder__presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.dg-builder__preset-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  text-align: left;
+  font-size: 0.82rem;
+  cursor: pointer;
+
+  &.is-selected {
+    border-color: #4caf50;
+    background: rgba(46, 125, 50, 0.15);
+    font-weight: 700;
+  }
+}
+
+.dg-builder__grid-2col {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.dg-builder__stats-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.78rem;
+    font-weight: 700;
+    gap: 2px;
+  }
+}
+
+.dg-builder__inline-pair,
+.dg-builder__inline-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.dg-builder__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.dg-builder__attack-card {
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 4px;
+  padding: 6px;
+  margin-bottom: 6px;
+}
+
+.dg-builder__skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px 8px;
+  margin-bottom: 10px;
+}
+
+.dg-builder__skill-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.78rem;
+
+  input {
+    width: 54px;
+    flex-shrink: 0;
+  }
+}
+
+.dg-builder__checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 0.83rem;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.dg-builder__traits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dg-builder__trait-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+}
+
+.dg-builder__trait-hint {
+  font-size: 0.75rem;
+  opacity: 0.82;
+}
+
+.dg-builder__summary-box {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(76, 175, 80, 0.45);
+  background: rgba(46, 125, 50, 0.1);
+}
+
+.dg-builder__summary-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.dg-builder__trait-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.74rem;
+  border: 1px solid rgba(76, 175, 80, 0.5);
+}
+
+.dg-builder__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 6px;
+  border-top: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.dg-builder__nav-btn.is-primary {
+  background: #1b5e20;
+  border-color: #66bb6a;
+  color: #fff;
+  font-weight: 700;
+}

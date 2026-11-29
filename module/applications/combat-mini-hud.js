@@ -11,6 +11,11 @@ import {
   setWeaponJammed,
 } from "../combat/range-and-aim.js";
 import {
+  cycleWeaponFireMode,
+  resolveWeaponDamageOutcomeMode,
+  resolveWeaponFireModeState,
+} from "../combat/selective-fire.js";
+import {
   adjustWeaponAmmo,
   parseWeaponAmmoState,
   reloadWeaponAmmo,
@@ -83,7 +88,12 @@ export function resolveActiveHudSubject() {
  */
 export function buildCombatMiniHudContext(
   actor,
-  { token = null, collapsed = false, isGM = false } = {},
+  {
+    token = null,
+    collapsed = false,
+    skillsExpanded = false,
+    isGM = false,
+  } = {},
 ) {
   if (!actor || !SUPPORTED_HUD_ACTOR_TYPES.has(actor.type)) return null;
 
@@ -120,24 +130,36 @@ export function buildCombatMiniHudContext(
   const equippedWeapons = rawItems
     .filter((i) => i?.type === "weapon" && i.system?.equipped !== false)
     .map((w) => {
-      const hasDmg = hasRollableDamage(w.system?.damage);
-      const lethVal = Number(w.system?.lethality) || 0;
-      const hasLeth = lethVal > 0;
+      const fireMode = resolveWeaponFireModeState(w);
       let damageRollType = "";
       let damageDisplay = "";
-      if (hasDmg && hasLeth) {
-        damageRollType = "damage-or-lethality";
-        damageDisplay = `${String(w.system.damage).toUpperCase()}/${lethVal}%`;
-      } else if (hasDmg) {
-        damageRollType = "damage";
-        damageDisplay = String(w.system.damage).toUpperCase();
-      } else if (hasLeth) {
-        damageRollType = "lethality";
-        damageDisplay = `${lethVal}%`;
+
+      if (fireMode.hasSelectiveFire) {
+        const outcome = resolveWeaponDamageOutcomeMode(w);
+        damageRollType = outcome.rollType;
+        damageDisplay = outcome.display;
+      } else {
+        const hasDmg = hasRollableDamage(w.system?.damage);
+        const lethVal = Number(w.system?.lethality) || 0;
+        const hasLeth = lethVal > 0;
+        if (hasDmg && hasLeth) {
+          damageRollType = "damage-or-lethality";
+          damageDisplay = `${String(
+            w.system.damage,
+          ).toUpperCase()}/${lethVal}%`;
+        } else if (hasDmg) {
+          damageRollType = "damage";
+          damageDisplay = String(w.system.damage).toUpperCase();
+        } else if (hasLeth) {
+          damageRollType = "lethality";
+          damageDisplay = `${lethVal}%`;
+        }
       }
 
       const ammoState = parseWeaponAmmoState(w);
-      const blastRadius = parseKillRadiusMeters(w.system?.killRadius);
+      const blastRadius = parseKillRadiusMeters(
+        fireMode.effectiveKillRadius || w.system?.killRadius,
+      );
       const hasEffects = hasNonTransferWeaponEffects(w);
 
       return {
@@ -147,6 +169,10 @@ export function buildCombatMiniHudContext(
         skillKey: w.system?.skill || "firearms",
         damageRollType,
         damageDisplay,
+        hasSelectiveFire: fireMode.hasSelectiveFire,
+        isBurstMode: fireMode.isBurst,
+        fireModeBadge: fireMode.shortBadge,
+        fireModeLabel: fireMode.fullLabel,
         hasAmmo: ammoState.hasAmmo,
         ammoDisplay: ammoState.display,
         ammoEmpty: ammoState.hasAmmo && ammoState.current <= 0,
@@ -157,7 +183,73 @@ export function buildCombatMiniHudContext(
       };
     });
 
+  const localizeKey = (k, fallback) => {
+    const res = globalThis.game?.i18n?.localize?.(k);
+    return res && res !== k ? res : fallback;
+  };
+
+  const quickStats = ["str", "con", "dex", "int", "pow", "cha"]
+    .filter((statKey) => Boolean(sys.statistics?.[statKey]))
+    .map((statKey) => {
+      const st = sys.statistics[statKey];
+      const x5 = Number(st?.x5 ?? (Number(st?.value) || 0) * 5) || 0;
+      return {
+        key: statKey,
+        label: localizeKey(`DG.Attributes.${statKey}`, statKey.toUpperCase()),
+        target: x5,
+      };
+    });
+
+  const quickSkills = [];
+  for (const [skillKey, sk] of Object.entries(sys.skills ?? {})) {
+    const target = Number(sk?.targetProficiency ?? sk?.proficiency ?? 0) || 0;
+    if (target > 0) {
+      const label = localizeKey(`DG.Skills.${skillKey}`, sk?.label || skillKey);
+      quickSkills.push({
+        rollType: "skill",
+        key: skillKey,
+        specialTrainingName: "",
+        label,
+        filterText: label.toLowerCase(),
+        target,
+      });
+    }
+  }
+  for (const [typedKey, tsk] of Object.entries(sys.typedSkills ?? {})) {
+    const target = Number(tsk?.targetProficiency ?? tsk?.proficiency ?? 0) || 0;
+    if (target > 0) {
+      const groupLabel = tsk?.group
+        ? localizeKey(`DG.TypeSkills.${tsk.group}`, tsk.group)
+        : "";
+      const subLabel = tsk?.label || typedKey;
+      const label = groupLabel ? `${groupLabel} (${subLabel})` : subLabel;
+      quickSkills.push({
+        rollType: "skill",
+        key: typedKey,
+        specialTrainingName: "",
+        label,
+        filterText: label.toLowerCase(),
+        target,
+      });
+    }
+  }
+  for (const stEntry of sys.specialTraining ?? []) {
+    const target = Number(stEntry?.targetNumber ?? 0) || 0;
+    if (stEntry?.name && target > 0) {
+      quickSkills.push({
+        rollType: "special-training",
+        key: stEntry.attribute || "",
+        specialTrainingName: stEntry.name,
+        label: stEntry.name,
+        filterText: String(stEntry.name).toLowerCase(),
+        target,
+      });
+    }
+  }
+  quickSkills.sort((a, b) => a.label.localeCompare(b.label, "ru"));
+
   return {
+    actorUuid: actor.uuid ?? "",
     actorName: token?.name || actor.name,
     actorImg:
       token?.document?.texture?.src || actor.img || "icons/svg/mystery-man.svg",
@@ -176,6 +268,10 @@ export function buildCombatMiniHudContext(
     unarmedTarget,
     weapons: equippedWeapons,
     hasWeapons: equippedWeapons.length > 0,
+    quickStats,
+    quickSkills,
+    hasQuickSkills: quickSkills.length > 0 || quickStats.length > 0,
+    skillsExpanded: Boolean(skillsExpanded),
     collapsed: Boolean(collapsed),
     isGM: Boolean(isGM),
   };
@@ -201,6 +297,8 @@ export function getCombatMiniHud() {
     constructor(options = {}) {
       super(options);
       this._collapsed = false;
+      this._skillsExpanded = false;
+      this._skillFilter = "";
       this._customPos = null;
     }
 
@@ -215,10 +313,12 @@ export function getCombatMiniHud() {
       actions: {
         openSheet: DGCombatMiniHud._onOpenSheet,
         toggleCollapse: DGCombatMiniHud._onToggleCollapse,
+        toggleSkillsDrawer: DGCombatMiniHud._onToggleSkillsDrawer,
         toggleStatus: DGCombatMiniHud._onToggleStatus,
         hudRoll: DGCombatMiniHud._onHudRoll,
         hudRollLuck: DGCombatMiniHud._onHudRollLuck,
         hudOpenCalc: DGCombatMiniHud._onHudOpenCalc,
+        hudCycleFireMode: DGCombatMiniHud._onHudCycleFireMode,
         hudReloadAmmo: DGCombatMiniHud._onHudReloadAmmo,
         hudClearJam: DGCombatMiniHud._onHudClearJam,
         hudBlastTemplate: DGCombatMiniHud._onHudBlastTemplate,
@@ -243,23 +343,24 @@ export function getCombatMiniHud() {
         buildCombatMiniHudContext(actor, {
           token,
           collapsed: this._collapsed,
+          skillsExpanded: this._skillsExpanded,
           isGM: Boolean(game?.user?.isGM),
         }) ?? {}
       );
     }
 
-    _onRender(context, options) {
-      super._onRender?.(context, options);
-      const { element } = this;
-      if (!element) return;
+    async _onFirstRender(context, options) {
+      await super._onFirstRender?.(context, options);
+      this._bindDelegatedHudEvents();
+    }
 
-      if (this._customPos) {
-        element.style.left = `${this._customPos.left}px`;
-        element.style.top = `${this._customPos.top}px`;
-        element.style.bottom = "auto";
-      }
+    _bindDelegatedHudEvents() {
+      const { element } = this;
+      if (!element || element.dataset.dgHudEventsBound === "true") return;
+      element.dataset.dgHudEventsBound = "true";
 
       // Modifier-click (`Shift`, `Ctrl`, `Alt`) & Right-click support on HUD roll buttons
+      // Bound ONCE on persistent ApplicationV2 `this.element` so right-clicks never stack!
       element.addEventListener(
         "click",
         (event) => {
@@ -301,12 +402,69 @@ export function getCombatMiniHud() {
         }
       });
 
+      element.addEventListener("input", (event) => {
+        const filterInput = event.target.closest(".dg-mini-hud__skill-search");
+        if (!filterInput) return;
+        this._skillFilter = String(filterInput.value ?? "");
+        this._applySkillFilterDom(element);
+      });
+
+      element.addEventListener("dragstart", (event) => {
+        const rollBtn = event.target.closest("[data-hud-draggable='true']");
+        if (!rollBtn) return;
+        const { actor } = this.subject;
+        if (!actor) return;
+        const dragData = {
+          type: "DGSkillRoll",
+          actorUuid: actor.uuid,
+          actorId: actor.id,
+          rollType: rollBtn.dataset.rolltype || "skill",
+          key: rollBtn.dataset.key || "",
+          specialTrainingName: rollBtn.dataset.name || "",
+          label: rollBtn.dataset.label || rollBtn.dataset.key || "",
+        };
+        event.dataTransfer?.setData("text/plain", JSON.stringify(dragData));
+      });
+    }
+
+    _applySkillFilterDom(element) {
+      const needle = String(this._skillFilter ?? "")
+        .trim()
+        .toLowerCase();
+      element
+        .querySelectorAll(".dg-mini-hud__skill-pill[data-filter-text]")
+        .forEach((pill) => {
+          const text = pill.dataset.filterText || "";
+          pill.hidden = Boolean(needle && !text.includes(needle));
+        });
+    }
+
+    _onRender(context, options) {
+      super._onRender?.(context, options);
+      const { element } = this;
+      if (!element) return;
+
+      this._bindDelegatedHudEvents();
+
+      if (this._customPos) {
+        element.style.left = `${this._customPos.left}px`;
+        element.style.top = `${this._customPos.top}px`;
+        element.style.bottom = "auto";
+      }
+
+      const searchInput = element.querySelector(".dg-mini-hud__skill-search");
+      if (searchInput && this._skillFilter) {
+        searchInput.value = this._skillFilter;
+        this._applySkillFilterDom(element);
+      }
+
       this._bindHeaderDrag(element);
     }
 
     _bindHeaderDrag(element) {
       const handle = element.querySelector(".dg-mini-hud__drag-handle");
-      if (!handle) return;
+      if (!handle || handle.dataset.dgDragBound === "true") return;
+      handle.dataset.dgDragBound = "true";
       handle.addEventListener("pointerdown", (ev) => {
         if (ev.button !== 0) return;
         if (ev.target.closest("button, a, input")) return;
@@ -357,6 +515,24 @@ export function getCombatMiniHud() {
       this.render();
     }
 
+    static _onToggleSkillsDrawer(event) {
+      event.preventDefault();
+      this._skillsExpanded = !this._skillsExpanded;
+      this.render();
+    }
+
+    static async _onHudCycleFireMode(event, target) {
+      event.preventDefault();
+      const { actor } = this.subject;
+      const itemId =
+        target.dataset.itemId ||
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = actor?.items?.get?.(itemId);
+      if (item?.type !== "weapon") return;
+      await cycleWeaponFireMode(item, 1);
+      if (this.rendered) this.render();
+    }
+
     static async _onToggleStatus(event, target) {
       event.preventDefault();
       const { actor } = this.subject;
@@ -394,7 +570,7 @@ export function getCombatMiniHud() {
         ? actor.items?.get?.(target.dataset.iid)
         : null;
       const rollDataset = { ...target.dataset };
-      let shouldDeductAmmo = false;
+      let weaponAmmoCost = 0;
 
       if (rollDataset.rolltype === "weapon" && item?.type === "weapon") {
         if (isWeaponJammed(item)) {
@@ -405,6 +581,7 @@ export function getCombatMiniHud() {
           );
           return;
         }
+        const fireState = resolveWeaponFireModeState(item);
         if (game.settings?.get?.(DG.ID, "trackWeaponAmmo")) {
           const ammoState = parseWeaponAmmoState(item);
           if (ammoState.hasAmmo) {
@@ -416,17 +593,33 @@ export function getCombatMiniHud() {
               );
               return;
             }
-            shouldDeductAmmo = true;
+            if (ammoState.current < fireState.ammoCost) {
+              ui.notifications.warn(
+                game.i18n.format("DG.Combat.InsufficientBurstAmmoWarning", {
+                  name: item.name,
+                  mode: fireState.fullLabel,
+                  needed: fireState.ammoCost,
+                  current: ammoState.current,
+                }),
+              );
+              return;
+            }
+            weaponAmmoCost = fireState.ammoCost;
           }
         }
       }
 
       if (rollDataset.rolltype === "damage-or-lethality") {
-        const choice = await showDamageOrLethalityChoiceDialog({
-          itemName: item?.name ?? "",
-        });
-        if (!choice) return;
-        rollDataset.rolltype = choice;
+        const fireState = resolveWeaponFireModeState(item);
+        if (fireState.hasSelectiveFire) {
+          rollDataset.rolltype = fireState.isBurst ? "lethality" : "damage";
+        } else {
+          const choice = await showDamageOrLethalityChoiceDialog({
+            itemName: item?.name ?? "",
+          });
+          if (!choice) return;
+          rollDataset.rolltype = choice;
+        }
       }
 
       const effectiveEvent =
@@ -448,8 +641,8 @@ export function getCombatMiniHud() {
         token: getDGRollToken(actor, token?.document ?? token),
       });
       const rolled = await processDGRoll(effectiveEvent, roll);
-      if (rolled && shouldDeductAmmo) {
-        await adjustWeaponAmmo(item, -1);
+      if (rolled && weaponAmmoCost > 0) {
+        await adjustWeaponAmmo(item, -weaponAmmoCost);
       }
       if (this.rendered) this.render();
     }

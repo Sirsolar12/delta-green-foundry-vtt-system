@@ -4,13 +4,29 @@ import {
 } from "../profession/disorders.js";
 
 /**
+ * Helper to create a Foundry v14 `DGActiveEffectTypeDataModel` additive change.
+ *
+ * @param {string} key
+ * @param {number} value
+ * @returns {{ key: string, type: string, value: string, phase: string }}
+ */
+function aeAdd(key, value) {
+  return {
+    key,
+    type: "add",
+    value: String(value),
+    phase: "final",
+  };
+}
+
+/**
  * Canonical mechanical penalties and situational triggers for all Delta Green Mental Disorders
  * per Agent's Handbook pp. 71–73.
  *
- * Every disorder item in `deltagreen.disorders` (and any crossed-out motivation item on an Agent)
- * uses a `transfer: true` ActiveEffect (`statuses: ["dg-acute-episode"]`) whose suppression state
- * is controlled automatically by `DGActiveEffect.getTransferSuppressionState(item)` via
- * `item.system.acuteEpisode` (and `item.system.disorderCured`).
+ * Note on Sleep Disorder (`sleepDisorder`):
+ * Per Agent's Handbook p. 72, Sleep Disorder does NOT apply `-20%` to checks; instead,
+ * whenever the Agent attempts to rest/sleep (`_restAgent`), they must pass a SAN check
+ * or fail to rest (recovering 0 WP and not clearing Exhaustion).
  */
 export const DISORDER_MECHANICS = /** @type {const} */ ({
   // 1. Violence Disorders
@@ -19,18 +35,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["violence", "helplessness", "unnatural"],
     triggerTags: ["deprivation", "temptation", "stress"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   depression: {
@@ -38,18 +44,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["violence", "helplessness"],
     triggerTags: ["isolation", "failure", "stress"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   intermittentExplosiveDisorder: {
@@ -57,18 +53,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["violence"],
     triggerTags: ["gore", "threat", "authority", "stress"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   ligyrophobia: {
@@ -76,18 +62,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["violence"],
     triggerTags: ["loud_noise", "firefight", "explosion"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   paranoia: {
@@ -95,18 +71,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["violence", "unnatural"],
     triggerTags: ["betrayal", "authority", "stress"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   ptsd: {
@@ -114,22 +80,12 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["violence"],
     triggerTags: ["gore", "loud_noise", "firefight", "trauma"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   sleepDisorder: {
-    badge: "Сон: тест ОР",
+    badge: "Отдых: тест ОР",
     triggerSources: ["violence", "unnatural"],
     triggerTags: ["sleep", "rest", "nightmare"],
     changes: [],
@@ -139,24 +95,9 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["violence", "helplessness"],
     triggerTags: ["deprivation", "totem_lost"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-10",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-10",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.sanity",
-        mode: "add",
-        value: "-10",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -10),
+      aeAdd("system.rollTarget.statistics", -10),
+      aeAdd("system.rollTarget.sanity", -10),
     ],
   },
 
@@ -166,18 +107,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["helplessness", "violence", "unnatural"],
     triggerTags: ["stress", "panic"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   conversionDisorder: {
@@ -185,24 +116,9 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["helplessness"],
     triggerTags: ["stress", "shock"],
     changes: [
-      {
-        key: "system.statistics.dex.rollTargetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.statistics.con.rollTargetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.statistics.str.rollTargetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.statistics.dex.modifier", -4),
+      aeAdd("system.statistics.con.modifier", -4),
+      aeAdd("system.statistics.str.modifier", -4),
     ],
   },
   dissociativeIdentityDisorder: {
@@ -210,18 +126,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["helplessness", "unnatural"],
     triggerTags: ["stress", "trauma"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   enclosureOrOpenSpacePhobia: {
@@ -229,18 +135,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["helplessness"],
     triggerTags: ["confinement", "open_space"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   obsession: {
@@ -248,18 +144,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["helplessness", "unnatural"],
     triggerTags: ["temptation", "obsession", "stress"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   obsessiveCompulsiveDisorder: {
@@ -267,18 +153,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["helplessness"],
     triggerTags: ["stress", "contamination", "deprivation"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
 
@@ -288,30 +164,10 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["unnatural"],
     triggerTags: ["unnatural", "trauma"],
     changes: [
-      {
-        key: "system.statistics.int.rollTargetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.skills.bureaucracy.targetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.skills.history.targetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.skills.occult.targetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.statistics.int.modifier", -4),
+      aeAdd("system.skills.bureaucracy.proficiency", -20),
+      aeAdd("system.skills.history.proficiency", -20),
+      aeAdd("system.skills.occult.proficiency", -20),
     ],
   },
   depersonalizationDisorder: {
@@ -319,18 +175,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["unnatural", "helplessness"],
     triggerTags: ["unnatural", "stress"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   fugues: {
@@ -338,18 +184,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["unnatural", "helplessness"],
     triggerTags: ["unnatural", "stress"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   megalomania: {
@@ -357,24 +193,9 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["unnatural"],
     triggerTags: ["authority", "unnatural"],
     changes: [
-      {
-        key: "system.statistics.cha.rollTargetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.skills.humint.targetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.skills.persuade.targetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.statistics.cha.modifier", -4),
+      aeAdd("system.skills.humint.proficiency", -20),
+      aeAdd("system.skills.persuade.proficiency", -20),
     ],
   },
 
@@ -384,24 +205,9 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["violence", "helplessness", "unnatural"],
     triggerTags: ["authority", "stress"],
     changes: [
-      {
-        key: "system.statistics.cha.rollTargetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.skills.humint.targetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.skills.persuade.targetBonus",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.statistics.cha.modifier", -4),
+      aeAdd("system.skills.humint.proficiency", -20),
+      aeAdd("system.skills.persuade.proficiency", -20),
     ],
   },
   agoraphobia: {
@@ -409,18 +215,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["helplessness"],
     triggerTags: ["open_space", "confinement"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
   claustrophobia: {
@@ -428,18 +224,8 @@ export const DISORDER_MECHANICS = /** @type {const} */ ({
     triggerSources: ["helplessness"],
     triggerTags: ["confinement"],
     changes: [
-      {
-        key: "system.rollTarget.allSkills",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
-      {
-        key: "system.rollTarget.statistics",
-        mode: "add",
-        value: "-20",
-        priority: null,
-      },
+      aeAdd("system.rollTarget.allSkills", -20),
+      aeAdd("system.rollTarget.statistics", -20),
     ],
   },
 });
@@ -449,18 +235,8 @@ const DEFAULT_DISORDER_MECHANIC = /** @type {const} */ ({
   triggerSources: ["violence", "helplessness", "unnatural"],
   triggerTags: ["stress"],
   changes: [
-    {
-      key: "system.rollTarget.allSkills",
-      mode: "add",
-      value: "-20",
-      priority: null,
-    },
-    {
-      key: "system.rollTarget.statistics",
-      mode: "add",
-      value: "-20",
-      priority: null,
-    },
+    aeAdd("system.rollTarget.allSkills", -20),
+    aeAdd("system.rollTarget.statistics", -20),
   ],
 });
 
@@ -521,7 +297,7 @@ export function buildDisorderTransferEffectData(
     type: "base",
     transfer: true,
     disabled: false,
-    statuses: ["dg-acute-episode"],
+    statuses: mech.id === "sleepDisorder" ? [] : ["dg-acute-episode"],
     system: {
       changes: mech.changes,
     },

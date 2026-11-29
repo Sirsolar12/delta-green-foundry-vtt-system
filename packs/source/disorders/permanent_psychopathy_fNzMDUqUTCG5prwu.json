@@ -21,21 +21,21 @@
       "system": {
         "changes": [
           {
-            "key": "system.rollTarget.allSkills",
-            "type": "add",
-            "value": "-40",
-            "phase": "final"
-          },
-          {
-            "key": "system.rollTarget.statistics",
-            "type": "add",
-            "value": "-40",
-            "phase": "final"
-          },
-          {
             "key": "system.statistics.cha.modifier",
             "type": "add",
-            "value": "-6",
+            "value": "-4",
+            "phase": "final"
+          },
+          {
+            "key": "system.skills.humint.proficiency",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.skills.persuade.proficiency",
+            "type": "add",
+            "value": "-20",
             "phase": "final"
           }
         ]
@@ -80,15 +80,15 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "psychopathy",
-        "badge": "0 ОР (−40%)",
+        "badge": "−20% ХАР / эмпатия",
         "triggerSources": [
           "violence",
           "helplessness",
-          "unnatural",
-          "general"
+          "unnatural"
         ],
         "triggerTags": [
-          "zero_san"
+          "authority",
+          "stress"
         ]
       }
     }

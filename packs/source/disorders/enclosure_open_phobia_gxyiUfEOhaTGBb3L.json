@@ -74,12 +74,13 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "enclosureOrOpenSpacePhobia",
-        "badge": "−20%",
+        "badge": "−20% к проверкам",
         "triggerSources": [
           "helplessness"
         ],
         "triggerTags": [
-          "confinement"
+          "confinement",
+          "open_space"
         ]
       }
     }

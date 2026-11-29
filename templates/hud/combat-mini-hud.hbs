@@ -101,7 +101,61 @@
               title="{{localize 'DG.RollLuck'}} (50%)">
         <i class="fas fa-clover" aria-hidden="true"></i> {{localize "DG.Luck"}}
       </button>
+      {{#if hasQuickSkills}}
+        <button type="button"
+                class="dg-mini-hud__chip {{#if skillsExpanded}}is-active-bonus{{/if}}"
+                data-action="toggleSkillsDrawer"
+                title="{{localize 'DG.MiniHud.SkillsDrawerTooltip'}}">
+          <i class="fas fa-list-check" aria-hidden="true"></i> {{localize "DG.MiniHud.SkillsShort"}}
+        </button>
+      {{/if}}
     </div>
+
+    {{#if skillsExpanded}}
+      <div class="dg-mini-hud__skills-drawer">
+        {{#if quickStats.length}}
+          <div class="dg-mini-hud__stats-strip">
+            {{#each quickStats as |st|}}
+              <button type="button"
+                      class="dg-mini-hud__stat-pill"
+                      draggable="true"
+                      data-hud-draggable="true"
+                      data-action="hudRoll"
+                      data-rolltype="stat"
+                      data-key="{{st.key}}"
+                      data-label="{{st.label}}×5"
+                      title="{{st.label}}×5 ({{st.target}}% · {{localize 'DG.MiniHud.DragToHotbarHint'}})">
+                <strong>{{st.label}}</strong> {{st.target}}%
+              </button>
+            {{/each}}
+          </div>
+        {{/if}}
+        {{#if quickSkills.length}}
+          <input type="search"
+                 class="dg-mini-hud__skill-search"
+                 placeholder="{{localize 'DG.MiniHud.SkillSearchPlaceholder'}}"
+                 aria-label="{{localize 'DG.MiniHud.SkillSearchPlaceholder'}}" />
+          <div class="dg-mini-hud__skills-grid">
+            {{#each quickSkills as |sk|}}
+              <button type="button"
+                      class="dg-mini-hud__skill-pill"
+                      draggable="true"
+                      data-hud-draggable="true"
+                      data-action="hudRoll"
+                      data-rolltype="{{sk.rollType}}"
+                      data-key="{{sk.key}}"
+                      data-name="{{sk.specialTrainingName}}"
+                      data-label="{{sk.label}}"
+                      data-filter-text="{{sk.filterText}}"
+                      title="{{sk.label}} ({{sk.target}}% · {{localize 'DG.MiniHud.DragToHotbarHint'}})">
+                <span class="dg-mini-hud__skill-pill-name">{{sk.label}}</span>
+                <span class="dg-mini-hud__skill-pill-val">{{sk.target}}%</span>
+              </button>
+            {{/each}}
+          </div>
+        {{/if}}
+      </div>
+    {{/if}}
 
     {{#if hasWeapons}}
       <ul class="dg-mini-hud__weapons">
@@ -127,6 +181,16 @@
                     title="{{localize 'DG.Tactical.OpenCalculatorTooltip'}}">
               <i class="fas fa-sliders" aria-hidden="true"></i>
             </button>
+
+            {{#if w.hasSelectiveFire}}
+              <button type="button"
+                      class="dg-mini-hud__fire-mode {{#if w.isBurstMode}}is-burst{{/if}}"
+                      data-action="hudCycleFireMode"
+                      data-item-id="{{w.id}}"
+                      title="{{localize 'DG.Combat.CycleFireModeTooltip'}}: {{w.fireModeLabel}}">
+                {{w.fireModeBadge}}
+              </button>
+            {{/if}}
 
             {{#if w.damageRollType}}
               <button type="button"

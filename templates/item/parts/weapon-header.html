@@ -74,5 +74,24 @@
     <span class="resource-label">{{localize 'DG.ItemWindow.Weapons.Ammo'}}:</span>
     <input type="text" name="system.ammo" value="{{item.system.ammo}}" data-dtype="String"/>
 
+    <span class="resource-label">{{localize 'DG.ItemWindow.Weapons.FireModes'}}:</span>
+    <select name="system.fireModes">
+      <option {{#if_eq item.system.fireModes 'single'}}selected{{/if_eq}} value="single">{{localize 'DG.Combat.FireProfile.single'}}</option>
+      <option {{#if_eq item.system.fireModes 'burst'}}selected{{/if_eq}} value="burst">{{localize 'DG.Combat.FireProfile.burst'}}</option>
+      <option {{#if_eq item.system.fireModes 'auto'}}selected{{/if_eq}} value="auto">{{localize 'DG.Combat.FireProfile.auto'}}</option>
+      <option {{#if_eq item.system.fireModes 'heavy_auto'}}selected{{/if_eq}} value="heavy_auto">{{localize 'DG.Combat.FireProfile.heavy_auto'}}</option>
+      <option {{#if_eq item.system.fireModes 'full_spectrum'}}selected{{/if_eq}} value="full_spectrum">{{localize 'DG.Combat.FireProfile.full_spectrum'}}</option>
+    </select>
+
+    <span class="resource-label">{{localize 'DG.ItemWindow.Weapons.ActiveFireMode'}}:</span>
+    <select name="system.activeFireMode">
+      <option {{#if_eq item.system.activeFireMode 'single'}}selected{{/if_eq}} value="single">{{localize 'DG.Combat.FireMode.single'}}</option>
+      <option {{#if_eq item.system.activeFireMode 'burst3'}}selected{{/if_eq}} value="burst3">{{localize 'DG.Combat.FireMode.burst3'}}</option>
+      <option {{#if_eq item.system.activeFireMode 'burst5'}}selected{{/if_eq}} value="burst5">{{localize 'DG.Combat.FireMode.burst5'}}</option>
+      <option {{#if_eq item.system.activeFireMode 'burst10'}}selected{{/if_eq}} value="burst10">{{localize 'DG.Combat.FireMode.burst10'}}</option>
+      <option {{#if_eq item.system.activeFireMode 'auto20'}}selected{{/if_eq}} value="auto20">{{localize 'DG.Combat.FireMode.auto20'}}</option>
+      <option {{#if_eq item.system.activeFireMode 'auto30'}}selected{{/if_eq}} value="auto30">{{localize 'DG.Combat.FireMode.auto30'}}</option>
+    </select>
+
   </div>
 </header>

@@ -33,8 +33,9 @@ import { showMedicalCareDialog } from "../medical/medical-automation.js";
 import { showHomePursuitDialog } from "../sanity/home-pursuits.js";
 import {
   ensureMotivationDisorderEffect,
-  postDisorderTriggerPrompt,
+  evaluateSleepDisorderBeforeRest,
   rollDisorderTriggerCheck,
+  sanitizeSleepDisorderEffectsOnActor,
 } from "../sanity/disorder-automation.js";
 import {
   applyPermanentAdaptationCost,
@@ -337,6 +338,9 @@ export default class DGAgentSheet extends DGActorSheet {
   async _onRender(context, options) {
     await super._onRender(context, options);
     this._syncCustomSkillsEditModeUi();
+    if (this.actor?.isOwner) {
+      sanitizeSleepDisorderEffectsOnActor(this.actor);
+    }
   }
 
   /** @returns {void} */
@@ -682,8 +686,17 @@ export default class DGAgentSheet extends DGActorSheet {
     });
   }
 
-  static async _restAgent() {
+  static async _restAgent(event) {
     const { actor } = this;
+
+    // Enforce Sleep Disorder (`Расстройство сна`): requires passing a SAN check BEFORE resting!
+    const sleepCheck = await evaluateSleepDisorderBeforeRest(actor, {
+      token: this.token,
+      event: event ?? {},
+    });
+    if (sleepCheck.blocked) {
+      return;
+    }
 
     const wasExhausted = DGAgentSheet._isActorExhausted(actor);
     const wpRoll = await new Roll("1d6").evaluate();
@@ -714,13 +727,6 @@ export default class DGAgentSheet extends DGActorSheet {
           max: maxWp,
         }),
       },
-    });
-
-    // If the Agent suffers from a dormant Sleep Disorder, automatically post its trigger prompt!
-    await postDisorderTriggerPrompt(actor, {
-      source: "general",
-      triggerTag: "sleep",
-      sanLoss: 0,
     });
   }
 

@@ -21,15 +21,21 @@
       "system": {
         "changes": [
           {
-            "key": "system.rollTarget.allSkills",
+            "key": "system.statistics.dex.modifier",
             "type": "add",
-            "value": "-40",
+            "value": "-4",
             "phase": "final"
           },
           {
-            "key": "system.rollTarget.statistics",
+            "key": "system.statistics.con.modifier",
             "type": "add",
-            "value": "-20",
+            "value": "-4",
+            "phase": "final"
+          },
+          {
+            "key": "system.statistics.str.modifier",
+            "type": "add",
+            "value": "-4",
             "phase": "final"
           }
         ]
@@ -74,15 +80,13 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "conversionDisorder",
-        "badge": "−40% / −20%",
+        "badge": "−20% ЛОВ/ВЫН/СИЛ",
         "triggerSources": [
-          "helplessness",
-          "violence",
-          "unnatural"
+          "helplessness"
         ],
         "triggerTags": [
           "stress",
-          "helplessness"
+          "shock"
         ]
       }
     }

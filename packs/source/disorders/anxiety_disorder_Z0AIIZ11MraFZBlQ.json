@@ -74,16 +74,15 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "anxietyDisorder",
-        "badge": "−20%",
+        "badge": "−20% к проверкам",
         "triggerSources": [
           "helplessness",
           "violence",
-          "unnatural",
-          "general"
+          "unnatural"
         ],
         "triggerTags": [
           "stress",
-          "helplessness"
+          "panic"
         ]
       }
     }

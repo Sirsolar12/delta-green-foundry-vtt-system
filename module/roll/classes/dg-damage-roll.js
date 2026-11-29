@@ -1,5 +1,6 @@
 /** @internal Import roll subclasses only from ../roll.js. */
 /* eslint-disable import/prefer-default-export */
+import { parseKillRadiusMeters } from "../../combat/blast-template.js";
 import {
   captureCurrentTargets,
   computeNetRegularDamage,
@@ -106,6 +107,10 @@ export class DGDamageRoll extends DGRoll {
             isCritical: this.isCriticalAttack,
             ignoreArmor: this.ignoreArmor,
             weaponName: this.item?.name ?? "",
+            weaponSkill: this.item?.system?.skill ?? "",
+            isExplosiveOrFire: Boolean(
+              parseKillRadiusMeters(this.item?.system?.killRadius) > 0,
+            ),
             targets,
           },
         },
