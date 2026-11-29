@@ -1,6 +1,10 @@
 import DG from "../config/index.js";
 import { parseKillRadiusMeters } from "../combat/blast-template.js";
 import { isWeaponJammed } from "../combat/range-and-aim.js";
+import {
+  resolveWeaponDamageOutcomeMode,
+  resolveWeaponFireModeState,
+} from "../combat/selective-fire.js";
 import { parseWeaponAmmoState } from "../combat/weapon-ammo.js";
 import {
   formatWeaponEffectsLabel,
@@ -218,5 +222,13 @@ export default function registerHandlebarsHelpers() {
 
   Handlebars.registerHelper("dgDisorderBadge", (rawDisorder) => {
     return getDisorderMechanic(rawDisorder)?.badge ?? "";
+  });
+
+  Handlebars.registerHelper("dgWeaponFireMode", (item) => {
+    return resolveWeaponFireModeState(item);
+  });
+
+  Handlebars.registerHelper("dgWeaponDamageOutcome", (item) => {
+    return resolveWeaponDamageOutcomeMode(item);
   });
 }

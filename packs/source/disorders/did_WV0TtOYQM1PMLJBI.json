@@ -25,6 +25,12 @@
             "type": "add",
             "value": "-20",
             "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
           }
         ]
       },
@@ -68,15 +74,14 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "dissociativeIdentityDisorder",
-        "badge": "−20%",
+        "badge": "−20% дезориентация",
         "triggerSources": [
           "helplessness",
-          "unnatural",
-          "violence"
+          "unnatural"
         ],
         "triggerTags": [
           "stress",
-          "unnatural"
+          "trauma"
         ]
       }
     }

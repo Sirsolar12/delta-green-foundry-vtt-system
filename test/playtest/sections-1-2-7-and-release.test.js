@@ -383,6 +383,13 @@ describe("Section 1 — UI, Weapon Controls, Hotbar Ammo, Fast-Roll & Settings",
       max: 15,
       display: "14/15",
     }));
+    hbs.registerHelper("dgWeaponFireMode", () => ({
+      isSelective: false,
+      activeId: "single",
+      shortBadge: "1×",
+      label: "Одиночный (1 патр.)",
+    }));
+    hbs.registerHelper("dgWeaponDamageOutcome", () => "damage");
     hbs.registerHelper("dgBlastRadiusMeters", () => 5);
 
     const tplSource = fs.readFileSync(

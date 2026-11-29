@@ -3,6 +3,7 @@ import {
   getTokenFromChatSpeaker,
 } from "../chat/dg-chat-card.js";
 import { isWeaponJammed } from "../combat/range-and-aim.js";
+import { resolveWeaponFireModeState } from "../combat/selective-fire.js";
 import {
   adjustWeaponAmmo,
   parseWeaponAmmoState,
@@ -13,32 +14,85 @@ import { isRollableWeaponDamage } from "../utils/register-helpers.js";
 
 const { fromUuid } = foundry.utils;
 
+const CHECK_MACRO_ICONS = {
+  sanity: "systems/deltagreen/assets/icons/cowled.svg",
+  stat: "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "special-training": "systems/deltagreen/assets/icons/crosshair.svg",
+  skill: "systems/deltagreen/assets/icons/papers.svg",
+};
+
 /* -------------------------------------------- */
 /*  Hotbar Macros                               */
 /* -------------------------------------------- */
 
 /**
- * Create a Macro from an Item drop.
- * Get an existing item macro if one exists, otherwise create a new one.
+ * Create a Hotbar Script Macro from a dragged Skill, Stat, SAN, or Special Training check.
+ *
+ * @param {object} data
+ * @param {number} slot
+ * @returns {Promise<Macro|null>}
+ */
+export async function createDeltaGreenSkillMacro(data, slot) {
+  if (data?.type !== "DGSkillRoll") return null;
+
+  const rollType = String(data.rollType || "skill");
+  const key = String(data.key || "");
+  const specialTrainingName = String(data.specialTrainingName || "");
+  const actorUuid = String(data.actorUuid || "");
+  const label = String(data.label || key || rollType).trim();
+
+  const payloadJson = JSON.stringify({
+    rollType,
+    key,
+    specialTrainingName,
+    actorUuid,
+  });
+  const command = `await game.deltagreen.rollActorCheckMacro({ ...${payloadJson}, event: typeof event !== "undefined" ? event : undefined });`;
+  const img = CHECK_MACRO_ICONS[rollType] || CHECK_MACRO_ICONS.skill;
+
+  let macro =
+    game.macros?.find?.(
+      (m) => m.name === label && m.command === command && m.isOwner,
+    ) ?? null;
+
+  if (!macro) {
+    macro = await Macro.create({
+      name: label,
+      type: "script",
+      img,
+      command,
+      flags: { "deltagreen.skillMacro": true },
+    });
+  }
+
+  await game.user.assignHotbarMacro(macro, slot);
+  return macro;
+}
+
+/**
+ * Create a Macro from an Item or Skill/Check drop onto the Foundry Hotbar.
  * @param {Object} data     The dropped data
  * @param {number} slot     The hotbar slot to use
  * @returns {Promise}
  */
 export async function createDeltaGreenMacro(data, slot) {
+  if (data?.type === "DGSkillRoll") {
+    return createDeltaGreenSkillMacro(data, slot);
+  }
   if (data.type !== "Item") {
-    return;
+    return null;
   }
 
   if (!data.uuid.includes("Actor.") && !data.uuid.includes("Token.")) {
     ui.notifications.warn(game.i18n.localize("DG.Macros.OwnedItemsOnly"));
-    return;
+    return null;
   }
 
   const item = await fromUuid(data.uuid);
 
   if (item === null || typeof item === "undefined") {
     ui.notifications.warn(game.i18n.localize("DG.Macros.BadItem"));
-    return;
+    return null;
   }
 
   let command = "";
@@ -60,6 +114,7 @@ export async function createDeltaGreenMacro(data, slot) {
   });
 
   await game.user.assignHotbarMacro(macro, slot);
+  return macro;
 }
 
 /**
@@ -160,7 +215,8 @@ export function rollSkillMacro(skillName, explicitEvent) {
       game.i18n.localize("DG.Macros.SelectActorFirst"),
     );
 
-  const skill = actor.system.skills[skillName];
+  const skill =
+    actor.system?.skills?.[skillName] ?? actor.system?.typedSkills?.[skillName];
 
   if (!skill)
     return ui.notifications.warn(game.i18n.localize("DG.Macros.BadSkill"));
@@ -170,6 +226,86 @@ export function rollSkillMacro(skillName, explicitEvent) {
     "1D100",
     {},
     { rollType: "skill", key: skillName, actor, token },
+  );
+  const resolvedEvent =
+    explicitEvent ?? (typeof window !== "undefined" ? window.event ?? {} : {});
+  return DGRolls.processDGRoll(resolvedEvent, roll);
+}
+
+/**
+ * Execute any dragged Actor check (skill, typedSkill, special-training, stat, sanity, luck)
+ * from a Hotbar macro without needing to open the character sheet.
+ * Prefers the currently controlled token's Actor when one is selected, otherwise falls back
+ * to the macro's saved `actorUuid` or `game.user.character`.
+ *
+ * @param {object} params
+ * @param {string} [params.rollType="skill"]
+ * @param {string} [params.key=""]
+ * @param {string} [params.specialTrainingName=""]
+ * @param {string} [params.actorUuid=""]
+ * @param {Event|object} [params.event]
+ * @returns {Promise<boolean|void>}
+ */
+export async function rollActorCheckMacro({
+  rollType = "skill",
+  key = "",
+  specialTrainingName = "",
+  actorUuid = "",
+  event: explicitEvent = undefined,
+} = {}) {
+  let actor = null;
+  let token = null;
+
+  const controlled =
+    typeof canvas !== "undefined" && canvas?.ready
+      ? canvas.tokens?.controlled?.[0] ?? null
+      : null;
+  if (controlled?.actor) {
+    actor = controlled.actor;
+    token = controlled.document ?? controlled;
+  }
+
+  if (!actor && actorUuid && typeof globalThis.fromUuid === "function") {
+    try {
+      const resolved = await globalThis.fromUuid(actorUuid);
+      actor = resolved?.actor ?? resolved ?? null;
+    } catch {
+      actor = null;
+    }
+  }
+
+  if (!actor) {
+    const speaker = ChatMessage.getSpeaker();
+    if (speaker.token) actor = game.actors?.tokens?.[speaker.token] ?? null;
+    if (!actor && speaker.actor)
+      actor = game.actors?.get?.(speaker.actor) ?? null;
+    if (!actor && game.user?.character) actor = game.user.character;
+    token = getTokenFromChatSpeaker(speaker) ?? getDGRollToken(actor);
+  } else if (!token) {
+    token = getDGRollToken(actor);
+  }
+
+  if (!actor) {
+    return ui.notifications.warn(
+      game.i18n.localize("DG.Macros.SelectActorFirst"),
+    );
+  }
+
+  if (rollType === "skill") {
+    const skillObj =
+      actor.system?.skills?.[key] ?? actor.system?.typedSkills?.[key];
+    if (!skillObj) {
+      return ui.notifications.warn(game.i18n.localize("DG.Macros.BadSkill"));
+    }
+  }
+
+  const roll = DGRolls.createDGRollFromDataset(
+    {
+      rolltype: rollType,
+      key,
+      name: specialTrainingName || undefined,
+    },
+    { actor, token },
   );
   const resolvedEvent =
     explicitEvent ?? (typeof window !== "undefined" ? window.event ?? {} : {});
@@ -217,7 +353,8 @@ export async function rollSkillTestAndDamageForOwnedItem(
     return null;
   }
 
-  let shouldDeductAmmo = false;
+  const fireState = resolveWeaponFireModeState(item);
+  let weaponAmmoCost = 0;
   if (game.settings?.get(DG.ID, "trackWeaponAmmo")) {
     const ammoState = parseWeaponAmmoState(item);
     if (ammoState.hasAmmo) {
@@ -227,7 +364,18 @@ export async function rollSkillTestAndDamageForOwnedItem(
         );
         return null;
       }
-      shouldDeductAmmo = true;
+      if (ammoState.current < fireState.ammoCost) {
+        ui.notifications.warn(
+          game.i18n.format("DG.Combat.InsufficientBurstAmmoWarning", {
+            name: item.name,
+            mode: fireState.fullLabel,
+            needed: fireState.ammoCost,
+            current: ammoState.current,
+          }),
+        );
+        return null;
+      }
+      weaponAmmoCost = fireState.ammoCost;
     }
   }
 
@@ -250,8 +398,8 @@ export async function rollSkillTestAndDamageForOwnedItem(
   const rolled = await DGRolls.processDGRoll(resolvedEvent, roll);
   if (!rolled) return null;
 
-  if (shouldDeductAmmo) {
-    await adjustWeaponAmmo(item, -1);
+  if (weaponAmmoCost > 0) {
+    await adjustWeaponAmmo(item, -weaponAmmoCost);
   }
 
   if (roll.isSuccess && rollDamageOnSuccess) {
@@ -259,8 +407,17 @@ export async function rollSkillTestAndDamageForOwnedItem(
     const hasLethality =
       Number.isFinite(Number(item.system.lethality)) &&
       Number(item.system.lethality) > 0;
+    const useLethal = fireState.hasSelectiveFire
+      ? fireState.isBurst
+      : !hasRegularDamage && hasLethality;
     await item.roll({
-      lethal: !hasRegularDamage && hasLethality,
+      lethal: useLethal,
+      lethalityOverride: fireState.isBurst
+        ? fireState.effectiveLethality
+        : null,
+      killRadiusOverride: fireState.isBurst
+        ? fireState.effectiveKillRadius
+        : null,
       critical: roll.isCritical,
       ignoreArmor: roll.ignoreArmor,
       targets: roll.targets,

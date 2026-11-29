@@ -5,6 +5,10 @@ import {
 } from "../../combat/blast-template.js";
 import { setWeaponJammed } from "../../combat/range-and-aim.js";
 import {
+  cycleWeaponFireMode,
+  resolveWeaponFireModeState,
+} from "../../combat/selective-fire.js";
+import {
   adjustWeaponAmmo,
   reloadWeaponAmmo,
 } from "../../combat/weapon-ammo.js";
@@ -94,6 +98,52 @@ export default function ItemListMixin(Base) {
         li.setAttribute("draggable", true);
         li.addEventListener("dragstart", handler, false);
       });
+
+      const rollDragHandler = (ev) => this._onRollableDragStart(ev);
+      element
+        .querySelectorAll(
+          "[data-action='roll'][data-rolltype='skill'], [data-action='roll'][data-rolltype='stat'], [data-action='roll'][data-rolltype='sanity'], [data-action='roll'][data-rolltype='special-training']",
+        )
+        .forEach((el) => {
+          if (
+            el.classList.contains("dg-skill-calc-btn") ||
+            el.classList.contains("dg-open-calc-btn")
+          ) {
+            return;
+          }
+          el.setAttribute("draggable", true);
+          el.addEventListener("dragstart", rollDragHandler, false);
+        });
+    }
+
+    /**
+     * Allow dragging any skill, typed skill, special training, stat, or SAN check onto the Hotbar.
+     *
+     * @param {DragEvent} event
+     */
+    _onRollableDragStart(event) {
+      const el = event.currentTarget;
+      const rollType = el?.dataset?.rolltype;
+      if (!rollType) return;
+
+      event.stopPropagation();
+      const key = el.dataset.key || "";
+      const specialTrainingName = el.dataset.name || "";
+      const rawLabel = (el.dataset.label || el.textContent || key)
+        .replace(/\(\s*\d+%\s*\)/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      const dragData = {
+        type: "DGSkillRoll",
+        actorUuid: this.actor.uuid,
+        actorId: this.actor.id,
+        rollType,
+        key,
+        specialTrainingName,
+        label: rawLabel || key,
+      };
+      event.dataTransfer?.setData("text/plain", JSON.stringify(dragData));
     }
 
     /** @override */
@@ -348,6 +398,18 @@ export default function ItemListMixin(Base) {
       if (this.rendered) this.render();
     }
 
+    static async _cycleFireMode(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ||
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      if (item?.type !== "weapon") return;
+      await cycleWeaponFireMode(item, 1);
+      if (this.rendered) this.render();
+    }
+
     static async _placeWeaponBlastTemplate(event, target) {
       event.preventDefault();
       event.stopPropagation();
@@ -355,9 +417,12 @@ export default function ItemListMixin(Base) {
         target.dataset.itemId ||
         target.closest("[data-item-id]")?.dataset?.itemId;
       const item = this.actor.items.get(itemId);
+      const fireState = resolveWeaponFireModeState(item);
       const radiusMeters =
         Number(target.dataset.radius) ||
-        parseKillRadiusMeters(item?.system?.killRadius);
+        parseKillRadiusMeters(
+          fireState.effectiveKillRadius || item?.system?.killRadius,
+        );
       if (!radiusMeters) return;
       await placeBlastMeasuredTemplate({
         radiusMeters,

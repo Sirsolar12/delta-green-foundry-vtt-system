@@ -2,6 +2,7 @@ import {
   findActiveBlastRegionForWeapon,
   getTokensInBlastRegion,
 } from "./blast-template.js";
+import { hasActorTrait, isActorImmuneToCondition } from "./actor-traits.js";
 import { findActiveRespiratoryProtectionGear } from "../gear/gear-automation.js";
 
 const CHARACTER_ACTOR_TYPES = new Set(["agent", "npc", "unnatural"]);
@@ -194,12 +195,28 @@ export async function applyWeaponEffectsToActors(item, targetActors) {
   );
   for (const actor of validActors) {
     const ppeItem = findActiveRespiratoryProtectionGear(actor);
+    const gasImmune = hasActorTrait(actor, "gasImmunity");
     const applicablePayloads = effectPayloads.filter((payload) => {
-      if (payload.flags?.deltagreen?.respiratoryHazard && ppeItem) {
+      if (
+        payload.flags?.deltagreen?.respiratoryHazard &&
+        (ppeItem || gasImmune)
+      ) {
         ui?.notifications?.info(
           game.i18n.format("DG.Gear.RespiratoryProtectedNotification", {
             target: actor.name,
-            gear: ppeItem.name,
+            gear: ppeItem?.name ?? game.i18n.localize("DG.Traits.InnateBadge"),
+            effect: payload.name,
+          }),
+        );
+        return false;
+      }
+      if (
+        payload.statuses?.length > 0 &&
+        payload.statuses.every((st) => isActorImmuneToCondition(actor, st))
+      ) {
+        ui?.notifications?.info(
+          game.i18n.format("DG.Traits.ConditionImmuneNotification", {
+            target: actor.name,
             effect: payload.name,
           }),
         );

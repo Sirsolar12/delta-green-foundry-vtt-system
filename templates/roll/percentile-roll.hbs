@@ -59,7 +59,7 @@
 
     {{#if successfulAttack }}
         <div class="dg-result-actions">
-            {{#if (hasWeaponDamage item.system.damage) }}
+            {{#if showRollDamageButton }}
                 <button type="button"
                         data-item-id="{{item.uuid}}"
                         data-critical="{{#if isCriticalAttack}}true{{else}}false{{/if}}"
@@ -69,7 +69,7 @@
                     {{#if isCriticalAttack}}2×({{item.system.damage}}){{else}}{{item.system.damage}}{{/if}}{{#if ignoreArmor}} ({{localize 'DG.Combat.BypassArmorTag'}}){{/if}}
                 </button>
             {{/if}}
-            {{#if (hasWeaponLethality item.system.lethality) }}
+            {{#if showRollLethalityButton }}
                 <button type="button"
                         data-item-id="{{item.uuid}}"
                         data-critical="{{#if isCriticalAttack}}true{{else}}false{{/if}}"

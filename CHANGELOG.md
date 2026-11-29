@@ -1,5 +1,25 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.12 - 2026-11-28
+
+### **Live-Playtest Bugfixes & Tactical Enhancements (HUD Right-Click, Sleep Disorder, PPE Hazard Sync, Hotbar Skills, Selective Fire & Step-by-Step Constructors):**
+
+- **Fixed Combat Mini-HUD Right-Click Duplicate Dialogs (`module/applications/combat-mini-hud.js`, `module/sheets/mixins/roll-sheet-mixin.js`):**
+  - Bound delegated `click` (capture) and `contextmenu` roll listeners strictly once per persistent `ApplicationV2` element (`_onFirstRender` + `dgHudEventsBound` guard), eliminating stacked modifier dialogs when right-clicking weapons after multiple HUD re-renders.
+- **Fixed Sleep Disorder (`Расстройство сна`) Mechanics & Rest SAN Check (`module/sanity/{disorder-mechanics.js,disorder-automation.js}`, `packs/source/disorders/*`, `module/sheets/agent-sheet.js`):**
+  - Removed erroneous `-20%` roll penalties and `dg-acute-episode` status from `sleepDisorder` (and updated all 19 disorder compendium items to Foundry v14 `{ key, type: "add", value, phase: "final" }` schema with self-healing migration `sanitizeSleepDisorderEffectsOnActor` for existing worlds).
+  - Updated `_restAgent` (`evaluateSleepDisorderBeforeRest`) so Agents with an uncured Sleep Disorder automatically roll a `1D100` Sanity check before resting — blocking WP recovery and Exhaustion clearing on failure.
+- **Fixed Environmental Hazard Scene Regions & Dynamic PPE (`СИЗ`) Synchronization (`module/combat/hazard-regions.js`, `module/deltagreen.js`):**
+  - Added `syncActorRespiratoryHazardEffects` hooked into `updateItem` / `createItem` / `deleteItem` so unequipping or removing PPE while inside a respiratory hazard zone (`smoke` / `chemical`) immediately applies the zone's penalty, and equipping PPE (or `gasImmunity` gear) automatically clears active respiratory hazard penalties.
+- **Hotbar Skill Macros & Quick Skills Drawer in Combat Mini-HUD (`module/macros/macro-functions.js`, `module/sheets/mixins/item-list-mixin.js`, `module/applications/combat-mini-hud.js`, `templates/hud/combat-mini-hud.hbs`):**
+  - Enabled dragging any Skill, Typed Skill, Special Training, Statistic (`STR`–`CHA`), or `SAN` check from Actor sheets or the Mini-HUD onto the Foundry Macro Hotbar (`rollActorCheckMacro`).
+  - Added an expandable **Quick Skills & Stats Drawer** (`toggleSkillsDrawer`) with live search inside the Combat Mini-HUD for rolling any skill or stat without opening the character sheet.
+- **Weapon Selective Fire — Burst & Full-Auto Modes with Exact Ammo Deduction (`module/combat/selective-fire.js`, `module/data/item/weapon.js`, `templates/item/parts/weapon-header.html`, `templates/actor/partials/weapons-section-partial.html`, `packs/source/{firearms,heavy-weapons}/*`):**
+  - Added selective-fire profiles (`single`, `burst`, `auto`, `heavy_auto`, `full_spectrum`) and 1-click mode cycling (`single` `1×`, `burst3` `3× / 10% / 1 м`, `burst5` `5× / 10% / 1 м`, `burst10` `10× / 10% / 2 м`, `auto20` `20× / 15% / 3 м`, `auto30` `30× / 20% / 4 м`) across Weapon sheets, Actor sheets, Combat Mini-HUD, and Weapon Macros with exact magazine round checks and `-ammoCost` deduction.
+- **Built-In Step-by-Step Constructors & Mechanical Capabilities/Immunities (`module/applications/entity-builder.js`, `module/combat/actor-traits.js`, `templates/dialog/entity-builder.hbs`, `templates/actor/parts/effects-tab.html`):**
+  - Added a 4-step Constructor Wizard (`openEntityBuilder`) accessible from the Actors Directory, Items Directory, and Handler Macros for building **Unnatural Entities**, **NPCs**, **Vehicles**, and **Items** (`weapon`, `armor`, `gear`) from customizable archetypes.
+  - Added real mechanical capabilities & immunities (`gasImmunity`, `poisonImmunity`, `fireImmunity`, `bulletImmunity`, `bulletResistanceMin1`, `mundaneHalfDamage`, `lethalityImmunity`, `stunFearImmunity`, `blindImmunity`, and per-turn `regeneration`) enforced automatically across combat damage/Lethality (`targeting.js`), weapon effects (`weapon-effects.js`), conditions (`conditions.js`), hazard zones (`hazard-regions.js`), and equipped protective gear/armor.
+
 ## Version 2.1.0-ru.11 - 2026-11-28
 
 ### **Section 6 — Streamlined Handler → Player Sanity Check Flow & Mental Disorder Compendium Active Effects:**

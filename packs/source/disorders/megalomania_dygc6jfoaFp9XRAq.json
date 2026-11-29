@@ -21,15 +21,21 @@
       "system": {
         "changes": [
           {
-            "key": "system.rollTarget.allSkills",
+            "key": "system.statistics.cha.modifier",
+            "type": "add",
+            "value": "-4",
+            "phase": "final"
+          },
+          {
+            "key": "system.skills.humint.proficiency",
             "type": "add",
             "value": "-20",
             "phase": "final"
           },
           {
-            "key": "system.statistics.cha.modifier",
+            "key": "system.skills.persuade.proficiency",
             "type": "add",
-            "value": "-4",
+            "value": "-20",
             "phase": "final"
           }
         ]
@@ -74,7 +80,7 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "megalomania",
-        "badge": "−20% / −4 ХАР",
+        "badge": "−20% ХАР / общение",
         "triggerSources": [
           "unnatural"
         ],

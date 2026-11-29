@@ -42,6 +42,7 @@ export default class DGActorSheet extends ComposedActorSheetBase {
       browsePack: this._browsePack,
       adjustWeaponAmmo: this._adjustWeaponAmmo,
       reloadWeaponAmmo: this._reloadWeaponAmmo,
+      cycleFireMode: this._cycleFireMode,
       clearWeaponJam: this._clearWeaponJam,
       placeWeaponBlastTemplate: this._placeWeaponBlastTemplate,
       applyWeaponEffects: this._applyWeaponEffects,
@@ -53,6 +54,7 @@ export default class DGActorSheet extends ComposedActorSheetBase {
       toggleEffect: ComposedActorSheetBase.toggleEffect,
       openEffectOrigin: ComposedActorSheetBase.openEffectOrigin,
       toggleQuickCondition: ComposedActorSheetBase.toggleQuickCondition,
+      openActorTraits: ComposedActorSheetBase.openActorTraits,
       promptSanityCheck: this._promptSanityCheck,
     },
   });

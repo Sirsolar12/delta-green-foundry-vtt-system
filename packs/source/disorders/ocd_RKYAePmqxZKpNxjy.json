@@ -74,13 +74,14 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "obsessiveCompulsiveDisorder",
-        "badge": "−20%",
+        "badge": "−20% к проверкам",
         "triggerSources": [
           "helplessness"
         ],
         "triggerTags": [
           "stress",
-          "helplessness"
+          "contamination",
+          "deprivation"
         ]
       }
     }

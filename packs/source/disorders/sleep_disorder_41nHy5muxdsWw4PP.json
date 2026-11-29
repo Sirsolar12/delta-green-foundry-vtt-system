@@ -19,26 +19,7 @@
       "img": "systems/deltagreen/assets/icons/cowled.svg",
       "type": "base",
       "system": {
-        "changes": [
-          {
-            "key": "system.rollTarget.allSkills",
-            "type": "add",
-            "value": "-20",
-            "phase": "final"
-          },
-          {
-            "key": "system.rollTarget.statistics",
-            "type": "add",
-            "value": "-20",
-            "phase": "final"
-          },
-          {
-            "key": "system.rollTarget.sanity",
-            "type": "add",
-            "value": "-20",
-            "phase": "final"
-          }
-        ]
+        "changes": []
       },
       "disabled": false,
       "start": null,
@@ -52,9 +33,7 @@
       "origin": null,
       "tint": "#ffffff",
       "transfer": true,
-      "statuses": [
-        "dg-acute-episode"
-      ],
+      "statuses": [],
       "sort": 0,
       "flags": {
         "deltagreen": {
@@ -80,13 +59,15 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "sleepDisorder",
-        "badge": "−20% все",
+        "badge": "Отдых: тест ОР",
         "triggerSources": [
           "violence",
           "unnatural"
         ],
         "triggerTags": [
-          "sleep"
+          "sleep",
+          "rest",
+          "nightmare"
         ]
       }
     }

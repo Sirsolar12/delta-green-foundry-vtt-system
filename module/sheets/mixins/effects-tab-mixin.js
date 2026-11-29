@@ -3,6 +3,11 @@ import {
   SUPPORTED_ITEM_TYPES,
 } from "../../active-effect/effect-fields.js";
 import { getTransferSuppressionReasonKey } from "../../active-effect/documents/dg-active-effect.js";
+import { openActorTraitsDialog } from "../../applications/entity-builder.js";
+import {
+  formatTraitLabels,
+  getActorTraits,
+} from "../../combat/actor-traits.js";
 import {
   buildQuickConditionGroups,
   toggleActorCondition,
@@ -89,6 +94,9 @@ export default function EffectsTabMixin(Base) {
         if (this._effectsParent?.documentName === "Actor") {
           context.quickConditionGroups = buildQuickConditionGroups(
             this._effectsParent,
+          );
+          context.actorTraitBadges = formatTraitLabels(
+            getActorTraits(this._effectsParent),
           );
         }
       }
@@ -184,6 +192,16 @@ export default function EffectsTabMixin(Base) {
       if (!conditionId) return;
       await toggleActorCondition(sheet._effectsParent, conditionId);
       if (sheet.rendered) sheet.render();
+    }
+
+    static async openActorTraits(event) {
+      event?.preventDefault?.();
+      const sheet = /** @type {EffectsTabHost} */ (this);
+      if (!sheet.isEditable || sheet._effectsParent?.documentName !== "Actor") {
+        return;
+      }
+      const saved = await openActorTraitsDialog(sheet._effectsParent);
+      if (saved && sheet.rendered) sheet.render();
     }
   };
 }

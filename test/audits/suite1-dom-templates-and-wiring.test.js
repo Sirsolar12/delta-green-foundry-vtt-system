@@ -189,6 +189,21 @@ describe("Suite 1: DOM Template Rendering, Sheet Actions, & Schema Wiring", () =
       display: "",
     }));
     hbs.registerHelper("dgGearSkillBonusBadge", () => "");
+    hbs.registerHelper("dgWeaponFireMode", () => ({
+      hasSelectiveFire: true,
+      isBurst: false,
+      ammoCost: 1,
+      effectiveLethality: 0,
+      effectiveKillRadius: "",
+      shortBadge: "1× ОД",
+      fullLabel: "Одиночный (1 патр.)",
+    }));
+    hbs.registerHelper("dgWeaponDamageOutcome", () => ({
+      rollType: "damage",
+      display: "1D10",
+      effectiveLethality: 0,
+      effectiveKillRadius: "",
+    }));
     hbs.registerHelper("showImpossibleLandscapesContent", () => false);
     hbs.registerHelper("hasWeaponDamage", (d) =>
       Boolean(d && d !== "—" && d !== "N/A"),

@@ -17,10 +17,12 @@
     "armorPiercing": 3,
     "lethality": 10,
     "killRadius": "Н/Д",
-    "ammo": "",
+    "ammo": "30/30",
     "expense": "Standard",
     "equipped": true,
     "skillModifier": 0,
-    "customSkillTarget": 50
+    "customSkillTarget": 50,
+    "fireModes": "auto",
+    "activeFireMode": "single"
   }
 }

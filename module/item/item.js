@@ -22,6 +22,8 @@ export default class DeltaGreenItem extends Item {
     critical = false,
     lethal = false,
     ignoreArmor = false,
+    lethalityOverride = null,
+    killRadiusOverride = null,
     targets = null,
     event = {},
   } = {}) {
@@ -42,6 +44,8 @@ export default class DeltaGreenItem extends Item {
           token,
           critical: Boolean(critical),
           ignoreArmor: Boolean(ignoreArmor),
+          lethalityOverride,
+          killRadiusOverride,
           targets: resolvedTargets,
         },
       );

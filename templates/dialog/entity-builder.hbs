@@ -1,0 +1,395 @@
+<div class="dg-builder">
+  <nav class="dg-builder__stepper" aria-label="{{localize 'DG.Builder.WindowTitle'}}">
+    <button type="button"
+            class="dg-builder__step-btn {{#if isStep1}}is-active{{/if}}"
+            data-action="goToStep"
+            data-step="1">
+      1. {{localize "DG.Builder.Step1Tab"}}
+    </button>
+    <button type="button"
+            class="dg-builder__step-btn {{#if isStep2}}is-active{{/if}}"
+            data-action="goToStep"
+            data-step="2">
+      2. {{localize "DG.Builder.Step2Tab"}}
+    </button>
+    <button type="button"
+            class="dg-builder__step-btn {{#if isStep3}}is-active{{/if}}"
+            data-action="goToStep"
+            data-step="3">
+      3. {{localize "DG.Builder.Step3Tab"}}
+    </button>
+    <button type="button"
+            class="dg-builder__step-btn {{#if isStep4}}is-active{{/if}}"
+            data-action="goToStep"
+            data-step="4">
+      4. {{localize "DG.Builder.Step4Tab"}}
+    </button>
+  </nav>
+
+  <section class="dg-builder__body">
+    {{#if isStep1}}
+      <h3 class="dg-builder__heading">{{localize "DG.Builder.ChooseCategory"}}</h3>
+      <div class="dg-builder__categories">
+        <button type="button"
+                class="dg-builder__cat-card {{#if isUnnatural}}is-selected{{/if}}"
+                data-action="selectCategory"
+                data-category="unnatural">
+          <img src="systems/deltagreen/assets/icons/actor-unnatural.svg" alt="" width="28" height="28" />
+          <span>{{localize "DG.Builder.Category.unnatural"}}</span>
+        </button>
+        <button type="button"
+                class="dg-builder__cat-card {{#if isNpc}}is-selected{{/if}}"
+                data-action="selectCategory"
+                data-category="npc">
+          <img src="systems/deltagreen/assets/icons/actor-npc.svg" alt="" width="28" height="28" />
+          <span>{{localize "DG.Builder.Category.npc"}}</span>
+        </button>
+        <button type="button"
+                class="dg-builder__cat-card {{#if isVehicle}}is-selected{{/if}}"
+                data-action="selectCategory"
+                data-category="vehicle">
+          <img src="systems/deltagreen/assets/icons/actor-vehicle.svg" alt="" width="28" height="28" />
+          <span>{{localize "DG.Builder.Category.vehicle"}}</span>
+        </button>
+        <button type="button"
+                class="dg-builder__cat-card {{#if isItem}}is-selected{{/if}}"
+                data-action="selectCategory"
+                data-category="item">
+          <img src="systems/deltagreen/assets/icons/ak47.svg" alt="" width="28" height="28" />
+          <span>{{localize "DG.Builder.Category.item"}}</span>
+        </button>
+      </div>
+
+      <h3 class="dg-builder__heading">{{localize "DG.Builder.ChoosePreset"}}</h3>
+      <div class="dg-builder__presets">
+        {{#each presets as |p|}}
+          <button type="button"
+                  class="dg-builder__preset-btn {{#if p.selected}}is-selected{{/if}}"
+                  data-action="selectPreset"
+                  data-preset-id="{{p.id}}">
+            <i class="fas {{#if p.selected}}fa-circle-check{{else}}fa-circle{{/if}}" aria-hidden="true"></i>
+            <span>{{p.label}}</span>
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if isStep2}}
+      <h3 class="dg-builder__heading">{{localize "DG.Builder.Step2Tab"}}</h3>
+      <div class="dg-builder__grid-2col">
+        <label>{{localize "DG.Bonds.Name"}}</label>
+        <input type="text" name="name" value="{{state.name}}" />
+
+        {{#if isNpc}}
+          <label>{{localize "DG.CV.OccupationLabel"}}</label>
+          <input type="text" name="profession" value="{{state.profession}}" />
+        {{/if}}
+
+        {{#if isItem}}
+          <label>{{localize "DG.Builder.ItemSubtype"}}</label>
+          <select name="itemType">
+            <option {{#if_eq state.itemType "weapon"}}selected{{/if_eq}} value="weapon">{{localize "TYPES.Item.weapon"}}</option>
+            <option {{#if_eq state.itemType "armor"}}selected{{/if_eq}} value="armor">{{localize "TYPES.Item.armor"}}</option>
+            <option {{#if_eq state.itemType "gear"}}selected{{/if_eq}} value="gear">{{localize "TYPES.Item.gear"}}</option>
+          </select>
+
+          <label>{{localize "DG.ItemWindow.Weapons.Expense"}}</label>
+          <select name="expense">
+            <option {{#if_eq state.expense "Incidental"}}selected{{/if_eq}} value="Incidental">{{localize "DG.Gear.Expense.Incidental"}}</option>
+            <option {{#if_eq state.expense "Standard"}}selected{{/if_eq}} value="Standard">{{localize "DG.Gear.Expense.Standard"}}</option>
+            <option {{#if_eq state.expense "Unusual"}}selected{{/if_eq}} value="Unusual">{{localize "DG.Gear.Expense.Unusual"}}</option>
+            <option {{#if_eq state.expense "Major"}}selected{{/if_eq}} value="Major">{{localize "DG.Gear.Expense.Major"}}</option>
+            <option {{#if_eq state.expense "Extreme"}}selected{{/if_eq}} value="Extreme">{{localize "DG.Gear.Expense.Extreme"}}</option>
+          </select>
+
+          <label>{{localize "DG.ItemWindow.Description"}}</label>
+          <input type="text" name="description" value="{{state.description}}" />
+        {{else}}
+          <label>{{localize "DG.Builder.ShortConcept"}}</label>
+          <input type="text" name="shortDescription" value="{{state.shortDescription}}" />
+        {{/if}}
+      </div>
+
+      {{#if (or isUnnatural isNpc)}}
+        <h4 class="dg-builder__subheading">{{localize "DG.Builder.StatsSection"}}</h4>
+        <div class="dg-builder__stats-row">
+          <label>{{localize "DG.Attributes.str"}} <input type="number" name="stat_str" value="{{state.stats.str}}" min="1" max="99" /></label>
+          <label>{{localize "DG.Attributes.con"}} <input type="number" name="stat_con" value="{{state.stats.con}}" min="1" max="99" /></label>
+          <label>{{localize "DG.Attributes.dex"}} <input type="number" name="stat_dex" value="{{state.stats.dex}}" min="1" max="99" /></label>
+          <label>{{localize "DG.Attributes.int"}} <input type="number" name="stat_int" value="{{state.stats.int}}" min="1" max="99" /></label>
+          <label>{{localize "DG.Attributes.pow"}} <input type="number" name="stat_pow" value="{{state.stats.pow}}" min="1" max="99" /></label>
+          <label>{{localize "DG.Attributes.cha"}} <input type="number" name="stat_cha" value="{{state.stats.cha}}" min="1" max="99" /></label>
+        </div>
+
+        <div class="dg-builder__grid-2col">
+          {{#if isUnnatural}}
+            <label>{{localize "DG.Attributes.HP"}}</label>
+            <input type="number" name="hp" value="{{state.hp}}" min="1" max="500" />
+            <label>{{localize "DG.Attributes.WP"}}</label>
+            <input type="number" name="wp" value="{{state.wp}}" min="1" max="200" />
+            <label>{{localize "DG.Builder.SanLossFormula"}}</label>
+            <div class="dg-builder__inline-pair">
+              <input type="text" name="sanSuccess" value="{{state.sanSuccess}}" placeholder="1" />
+              <span>/</span>
+              <input type="text" name="sanFailure" value="{{state.sanFailure}}" placeholder="1D8" />
+            </div>
+          {{/if}}
+          <label>{{localize "DG.Gear.ArmorRating"}}</label>
+          <input type="number" name="armor" value="{{state.armor}}" min="0" max="50" />
+        </div>
+      {{/if}}
+
+      {{#if isVehicle}}
+        <div class="dg-builder__grid-2col">
+          <label>{{localize "DG.Attributes.HP"}}</label>
+          <input type="number" name="hp" value="{{state.hp}}" min="1" max="500" />
+          <label>{{localize "DG.Gear.ArmorRating"}}</label>
+          <input type="number" name="armor" value="{{state.armor}}" min="0" max="50" />
+          <label>{{localize "DG.VehicleSheet.SpeedLabel"}}</label>
+          <input type="text" name="speed" value="{{state.speed}}" />
+          <label>{{localize "DG.ItemWindow.Weapons.Expense"}}</label>
+          <select name="expense">
+            <option {{#if_eq state.expense "Standard"}}selected{{/if_eq}} value="Standard">{{localize "DG.Gear.Expense.Standard"}}</option>
+            <option {{#if_eq state.expense "Unusual"}}selected{{/if_eq}} value="Unusual">{{localize "DG.Gear.Expense.Unusual"}}</option>
+            <option {{#if_eq state.expense "Major"}}selected{{/if_eq}} value="Major">{{localize "DG.Gear.Expense.Major"}}</option>
+            <option {{#if_eq state.expense "Extreme"}}selected{{/if_eq}} value="Extreme">{{localize "DG.Gear.Expense.Extreme"}}</option>
+          </select>
+        </div>
+      {{/if}}
+
+      {{#if isWeaponItem}}
+        <div class="dg-builder__grid-2col">
+          <label>{{localize "DG.ItemWindow.Weapons.Skill"}}</label>
+          <select name="weapon_skill">
+            <option {{#if_eq state.weapon.skill "firearms"}}selected{{/if_eq}} value="firearms">{{localize "DG.Skills.firearms"}}</option>
+            <option {{#if_eq state.weapon.skill "heavy_weapons"}}selected{{/if_eq}} value="heavy_weapons">{{localize "DG.Skills.heavy_weapons"}}</option>
+            <option {{#if_eq state.weapon.skill "melee_weapons"}}selected{{/if_eq}} value="melee_weapons">{{localize "DG.Skills.melee_weapons"}}</option>
+            <option {{#if_eq state.weapon.skill "unarmed_combat"}}selected{{/if_eq}} value="unarmed_combat">{{localize "DG.Skills.unarmed_combat"}}</option>
+            <option {{#if_eq state.weapon.skill "athletics"}}selected{{/if_eq}} value="athletics">{{localize "DG.Skills.athletics"}}</option>
+            <option {{#if_eq state.weapon.skill "demolitions"}}selected{{/if_eq}} value="demolitions">{{localize "DG.Skills.demolitions"}}</option>
+          </select>
+          <label>{{localize "DG.ItemWindow.Weapons.Range"}}</label>
+          <input type="text" name="weapon_range" value="{{state.weapon.range}}" />
+          <label>{{localize "DG.ItemWindow.Weapons.Damage"}}</label>
+          <input type="text" name="weapon_damage" value="{{state.weapon.damage}}" />
+          <label>{{localize "DG.ItemWindow.Weapons.ArmorPiercing"}}</label>
+          <input type="number" name="weapon_armorPiercing" value="{{state.weapon.armorPiercing}}" step="1" />
+          <label>{{localize "DG.ItemWindow.Weapons.Lethality"}} %</label>
+          <input type="number" name="weapon_lethality" value="{{state.weapon.lethality}}" min="0" max="100" />
+          <label>{{localize "DG.ItemWindow.Weapons.KillRadius"}}</label>
+          <input type="text" name="weapon_killRadius" value="{{state.weapon.killRadius}}" />
+          <label>{{localize "DG.ItemWindow.Weapons.Ammo"}}</label>
+          <input type="text" name="weapon_ammo" value="{{state.weapon.ammo}}" placeholder="30/30" />
+          <label>{{localize "DG.ItemWindow.Weapons.FireModes"}}</label>
+          <select name="weapon_fireModes">
+            <option {{#if_eq state.weapon.fireModes "single"}}selected{{/if_eq}} value="single">{{localize "DG.Combat.FireProfile.single"}}</option>
+            <option {{#if_eq state.weapon.fireModes "burst"}}selected{{/if_eq}} value="burst">{{localize "DG.Combat.FireProfile.burst"}}</option>
+            <option {{#if_eq state.weapon.fireModes "auto"}}selected{{/if_eq}} value="auto">{{localize "DG.Combat.FireProfile.auto"}}</option>
+            <option {{#if_eq state.weapon.fireModes "heavy_auto"}}selected{{/if_eq}} value="heavy_auto">{{localize "DG.Combat.FireProfile.heavy_auto"}}</option>
+          </select>
+        </div>
+      {{/if}}
+
+      {{#if isArmorItem}}
+        <div class="dg-builder__grid-2col">
+          <label>{{localize "DG.Gear.ArmorRating"}}</label>
+          <input type="number" name="armorProtection" value="{{state.armorProtection}}" min="0" max="30" />
+        </div>
+      {{/if}}
+
+      {{#if isGearItem}}
+        <div class="dg-builder__grid-2col">
+          <label>{{localize "DG.ItemWindow.Gear.UsesMax"}}</label>
+          <input type="number" name="gear_usesMax" value="{{state.gear.usesMax}}" min="0" max="100" />
+          <label>{{localize "DG.ItemWindow.Gear.SkillBonusKey"}}</label>
+          <select name="gear_skillBonusSkill">
+            <option value="">—</option>
+            <option {{#if_eq state.gear.skillBonusSkill "first_aid"}}selected{{/if_eq}} value="first_aid">{{localize "DG.Skills.first_aid"}}</option>
+            <option {{#if_eq state.gear.skillBonusSkill "medicine"}}selected{{/if_eq}} value="medicine">{{localize "DG.Skills.medicine"}}</option>
+            <option {{#if_eq state.gear.skillBonusSkill "search"}}selected{{/if_eq}} value="search">{{localize "DG.Skills.search"}}</option>
+            <option {{#if_eq state.gear.skillBonusSkill "alertness"}}selected{{/if_eq}} value="alertness">{{localize "DG.Skills.alertness"}}</option>
+            <option {{#if_eq state.gear.skillBonusSkill "stealth"}}selected{{/if_eq}} value="stealth">{{localize "DG.Skills.stealth"}}</option>
+            <option {{#if_eq state.gear.skillBonusSkill "computer_science"}}selected{{/if_eq}} value="computer_science">{{localize "DG.Skills.computer_science"}}</option>
+            <option {{#if_eq state.gear.skillBonusSkill "demolitions"}}selected{{/if_eq}} value="demolitions">{{localize "DG.Skills.demolitions"}}</option>
+            <option {{#if_eq state.gear.skillBonusSkill "forensics"}}selected{{/if_eq}} value="forensics">{{localize "DG.Skills.forensics"}}</option>
+          </select>
+          <label>{{localize "DG.ItemWindow.Gear.SkillBonusValue"}}</label>
+          <input type="number" name="gear_skillBonusMod" value="{{state.gear.skillBonusMod}}" step="10" />
+          <label>{{localize "DG.ItemWindow.Gear.ConsumeUse"}}</label>
+          <input type="checkbox" name="gear_consumeUseOnRoll" {{checked state.gear.consumeUseOnRoll}} />
+          <label>{{localize "DG.ItemWindow.Gear.RespiratoryProtection"}}</label>
+          <input type="checkbox" name="gear_respiratoryProtection" {{checked state.gear.respiratoryProtection}} />
+          <label>{{localize "DG.Builder.GearArmorBonus"}}</label>
+          <input type="number" name="gear_protectionBonus" value="{{state.gear.protectionBonus}}" min="0" max="20" />
+        </div>
+      {{/if}}
+    {{/if}}
+
+    {{#if isStep3}}
+      {{#if isUnnatural}}
+        <div class="dg-builder__section-header">
+          <h3 class="dg-builder__heading">{{localize "DG.Builder.UnnaturalSkillsHeading"}}</h3>
+          <button type="button" class="dg-builder__small-btn" data-action="addCustomSkill">
+            <i class="fas fa-plus"></i> {{localize "DG.Generic.AddButtonLabel"}}
+          </button>
+        </div>
+        {{#each state.customSkills as |cs idx|}}
+          <div class="dg-builder__inline-row">
+            <input type="text" name="cskill_group_{{idx}}" value="{{cs.group}}" placeholder="Группа" />
+            <input type="text" name="cskill_label_{{idx}}" value="{{cs.label}}" placeholder="Навык" />
+            <input type="number" name="cskill_prof_{{idx}}" value="{{cs.proficiency}}" min="0" max="99" />
+            <button type="button" class="dg-builder__icon-del" data-action="removeCustomSkill" data-index="{{idx}}">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        {{/each}}
+
+        <div class="dg-builder__section-header">
+          <h3 class="dg-builder__heading">{{localize "DG.Builder.NaturalAttacksHeading"}}</h3>
+          <button type="button" class="dg-builder__small-btn" data-action="addAttack">
+            <i class="fas fa-plus"></i> {{localize "DG.Generic.AddButtonLabel"}}
+          </button>
+        </div>
+        {{#each state.attacks as |atk idx|}}
+          <div class="dg-builder__attack-card">
+            <div class="dg-builder__inline-row">
+              <input type="text" name="atk_name_{{idx}}" value="{{atk.name}}" placeholder="Название атаки" />
+              <label>% <input type="number" name="atk_target_{{idx}}" value="{{atk.customSkillTarget}}" min="1" max="100" /></label>
+              <button type="button" class="dg-builder__icon-del" data-action="removeAttack" data-index="{{idx}}">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+            <div class="dg-builder__inline-row">
+              <label>{{localize "DG.ItemWindow.Weapons.Damage"}} <input type="text" name="atk_damage_{{idx}}" value="{{atk.damage}}" placeholder="1D8" /></label>
+              <label>{{localize "DG.ItemWindow.Weapons.ArmorPiercing"}} <input type="number" name="atk_ap_{{idx}}" value="{{atk.armorPiercing}}" /></label>
+              <label>{{localize "DG.ItemWindow.Weapons.Lethality"}}% <input type="number" name="atk_leth_{{idx}}" value="{{atk.lethality}}" min="0" max="100" /></label>
+              <select name="atk_cond_{{idx}}">
+                <option value="">{{localize "DG.Builder.NoOnHitEffect"}}</option>
+                <option {{#if_eq atk.onHitCondition "dg-pinned"}}selected{{/if_eq}} value="dg-pinned">{{localize "DG.Conditions.Pinned"}}</option>
+                <option {{#if_eq atk.onHitCondition "dg-stunned"}}selected{{/if_eq}} value="dg-stunned">{{localize "DG.Conditions.Stunned"}}</option>
+                <option {{#if_eq atk.onHitCondition "dg-poisoned"}}selected{{/if_eq}} value="dg-poisoned">{{localize "DG.Conditions.Poisoned"}}</option>
+                <option {{#if_eq atk.onHitCondition "dg-burning"}}selected{{/if_eq}} value="dg-burning">{{localize "DG.Conditions.Burning"}}</option>
+              </select>
+            </div>
+          </div>
+        {{/each}}
+      {{/if}}
+
+      {{#if isNpc}}
+        <h3 class="dg-builder__heading">{{localize "DG.Builder.NpcSkillsHeading"}}</h3>
+        <div class="dg-builder__skills-grid">
+          {{#each npcSkillRows as |row|}}
+            <label class="dg-builder__skill-field">
+              <span>{{row.label}}</span>
+              <input type="number" name="npcSkill_{{row.key}}" value="{{row.value}}" min="0" max="99" />
+            </label>
+          {{/each}}
+        </div>
+
+        <h3 class="dg-builder__heading">{{localize "DG.Builder.NpcLoadoutHeading"}}</h3>
+        <div class="dg-builder__checkbox-grid">
+          <label><input type="checkbox" name="loadout_carbineAuto" {{checked state.loadout.carbineAuto}} /> {{localize "DG.Builder.Loadout.carbineAuto"}}</label>
+          <label><input type="checkbox" name="loadout_pistol" {{checked state.loadout.pistol}} /> {{localize "DG.Builder.Loadout.pistol"}}</label>
+          <label><input type="checkbox" name="loadout_shotgun" {{checked state.loadout.shotgun}} /> {{localize "DG.Builder.Loadout.shotgun"}}</label>
+          <label><input type="checkbox" name="loadout_ritualKnife" {{checked state.loadout.ritualKnife}} /> {{localize "DG.Builder.Loadout.ritualKnife"}}</label>
+          <label><input type="checkbox" name="loadout_kevlar" {{checked state.loadout.kevlar}} /> {{localize "DG.Builder.Loadout.kevlar"}}</label>
+          <label><input type="checkbox" name="loadout_gasMask" {{checked state.loadout.gasMask}} /> {{localize "DG.Builder.Loadout.gasMask"}}</label>
+          <label><input type="checkbox" name="loadout_ifak" {{checked state.loadout.ifak}} /> {{localize "DG.Builder.Loadout.ifak"}}</label>
+        </div>
+      {{/if}}
+
+      {{#if isVehicle}}
+        <h3 class="dg-builder__heading">{{localize "DG.Builder.VehicleModulesHeading"}}</h3>
+        <div class="dg-builder__checkbox-grid">
+          <label><input type="checkbox" name="vload_ram" {{checked state.vehicleLoadout.ram}} /> {{localize "DG.Builder.VehicleLoadout.ram"}}</label>
+          <label><input type="checkbox" name="vload_mountedMg" {{checked state.vehicleLoadout.mountedMg}} /> {{localize "DG.Builder.VehicleLoadout.mountedMg"}}</label>
+          <label><input type="checkbox" name="vload_radio" {{checked state.vehicleLoadout.radio}} /> {{localize "DG.Builder.VehicleLoadout.radio"}}</label>
+          <label><input type="checkbox" name="vload_medkit" {{checked state.vehicleLoadout.medkit}} /> {{localize "DG.Builder.VehicleLoadout.medkit"}}</label>
+        </div>
+      {{/if}}
+
+      {{#if isItem}}
+        {{#if isWeaponItem}}
+          <h3 class="dg-builder__heading">{{localize "DG.Builder.WeaponTargetEffectsHeading"}}</h3>
+          <div class="dg-builder__grid-2col">
+            <label>{{localize "DG.Builder.OnHitCondition"}}</label>
+            <select name="weapon_onHitCondition">
+              <option value="">{{localize "DG.Builder.NoOnHitEffect"}}</option>
+              <option {{#if_eq state.weapon.onHitCondition "dg-stunned"}}selected{{/if_eq}} value="dg-stunned">{{localize "DG.Conditions.Stunned"}}</option>
+              <option {{#if_eq state.weapon.onHitCondition "dg-blinded"}}selected{{/if_eq}} value="dg-blinded">{{localize "DG.Conditions.Blinded"}}</option>
+              <option {{#if_eq state.weapon.onHitCondition "dg-burning"}}selected{{/if_eq}} value="dg-burning">{{localize "DG.Conditions.Burning"}}</option>
+              <option {{#if_eq state.weapon.onHitCondition "dg-poisoned"}}selected{{/if_eq}} value="dg-poisoned">{{localize "DG.Conditions.Poisoned"}}</option>
+              <option {{#if_eq state.weapon.onHitCondition "dg-suffocating"}}selected{{/if_eq}} value="dg-suffocating">{{localize "DG.Conditions.Suffocating"}}</option>
+              <option {{#if_eq state.weapon.onHitCondition "dg-pinned"}}selected{{/if_eq}} value="dg-pinned">{{localize "DG.Conditions.Pinned"}}</option>
+            </select>
+            <label>{{localize "DG.Builder.OnHitPenalty"}}</label>
+            <input type="number" name="weapon_onHitPenalty" value="{{state.weapon.onHitPenalty}}" max="0" min="-80" step="10" />
+            <label>{{localize "DG.Builder.OnHitDuration"}}</label>
+            <input type="number" name="weapon_onHitDuration" value="{{state.weapon.onHitDuration}}" min="1" max="60" />
+            <label>{{localize "DG.Builder.OnHitRespiratory"}}</label>
+            <input type="checkbox" name="weapon_onHitRespiratory" {{checked state.weapon.onHitRespiratory}} />
+          </div>
+        {{else}}
+          <p class="dg-builder__note">{{localize "DG.Builder.ItemStep3ProceedHint"}}</p>
+        {{/if}}
+      {{/if}}
+    {{/if}}
+
+    {{#if isStep4}}
+      <h3 class="dg-builder__heading">{{localize "DG.Builder.Step4Tab"}}</h3>
+      <p class="dg-builder__note">{{localize "DG.Builder.Step4Subtitle"}}</p>
+
+      {{#if hasTraitRows}}
+        <div class="dg-builder__traits-list">
+          {{#each traitRows as |tr|}}
+            <label class="dg-builder__trait-item">
+              <input type="checkbox" name="trait_{{tr.key}}" {{checked tr.checked}} />
+              <div>
+                <strong>{{tr.label}}</strong>
+                <div class="dg-builder__trait-hint">{{tr.hint}}</div>
+              </div>
+            </label>
+          {{/each}}
+        </div>
+      {{/if}}
+
+      {{#if showRegenField}}
+        <div class="dg-builder__grid-2col" style="margin-top:8px;">
+          <label>{{localize "DG.Traits.Regeneration.Label"}}</label>
+          <input type="number" name="trait_regeneration" value="{{state.traits.regeneration}}" min="0" max="50" step="1" />
+        </div>
+      {{/if}}
+
+      <div class="dg-builder__summary-box">
+        <strong>{{localize "DG.Builder.PreviewTitle"}}: {{state.name}}</strong>
+        {{#if activeTraitsPreview.length}}
+          <div class="dg-builder__summary-traits">
+            {{#each activeTraitsPreview as |lbl|}}
+              <span class="dg-builder__trait-badge">{{lbl}}</span>
+            {{/each}}
+          </div>
+        {{/if}}
+      </div>
+    {{/if}}
+  </section>
+
+  <footer class="dg-builder__footer">
+    {{#unless isStep1}}
+      <button type="button" class="dg-builder__nav-btn" data-action="prevStep">
+        <i class="fas fa-arrow-left"></i> {{localize "DG.Builder.PrevBtn"}}
+      </button>
+    {{else}}
+      <span></span>
+    {{/unless}}
+
+    {{#if isStep4}}
+      <button type="button" class="dg-builder__nav-btn is-primary" data-action="finishBuild">
+        <i class="fas fa-check"></i> {{localize "DG.Builder.FinishBtn"}}
+      </button>
+    {{else}}
+      <button type="button" class="dg-builder__nav-btn is-primary" data-action="nextStep">
+        {{localize "DG.Builder.NextBtn"}} <i class="fas fa-arrow-right"></i>
+      </button>
+    {{/if}}
+  </footer>
+</div>

@@ -6,6 +6,7 @@ import {
   clearStimulantEffects,
   hasActiveStimulantEffect,
 } from "../active-effect/runtime/stimulant-effect.js";
+import { isActorImmuneToCondition } from "./actor-traits.js";
 
 /**
  * Build a Foundry v14 ActiveEffect V2 change entry (`DGActiveEffectTypeDataModel`).
@@ -483,6 +484,20 @@ export async function toggleActorCondition(
 
   const currentlyActive = isActorConditionActive(actor, conditionId);
   const nextActive = typeof active === "boolean" ? active : !currentlyActive;
+
+  if (nextActive && isActorImmuneToCondition(actor, conditionId)) {
+    if (typeof ui !== "undefined" && ui?.notifications?.info) {
+      ui.notifications.info(
+        game?.i18n?.format
+          ? game.i18n.format("DG.Traits.ConditionImmuneNotification", {
+              target: actor.name,
+              effect: game.i18n.localize(def.nameKey),
+            })
+          : `${actor.name}: иммунитет`,
+      );
+    }
+    return false;
+  }
 
   // Mutual exclusion for Temporary Insanity (Flee / Struggle / Submit)
   if (nextActive && INSANITY_CONDITION_IDS.includes(conditionId)) {

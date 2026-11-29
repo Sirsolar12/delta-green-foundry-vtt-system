@@ -1,5 +1,6 @@
 import { getDGRollToken } from "../../chat/dg-chat-card.js";
 import { isWeaponJammed } from "../../combat/range-and-aim.js";
+import { resolveWeaponFireModeState } from "../../combat/selective-fire.js";
 import {
   adjustWeaponAmmo,
   parseWeaponAmmoState,
@@ -19,7 +20,8 @@ export default function RollSheetMixin(Base) {
      */
     _setRightClickListeners() {
       const { element } = this;
-      if (!element) return;
+      if (!element || element.dataset.dgRightClickBound === "true") return;
+      element.dataset.dgRightClickBound = "true";
 
       element.addEventListener(
         "click",
@@ -87,7 +89,7 @@ export default function RollSheetMixin(Base) {
 
       const item = this.actor.items.get(target.dataset.iid);
       const rollDataset = { ...target.dataset };
-      let shouldDeductWeaponAmmo = false;
+      let weaponAmmoCost = 0;
 
       if (rollDataset.rolltype === "weapon" && item?.type === "weapon") {
         if (isWeaponJammed(item)) {
@@ -99,6 +101,7 @@ export default function RollSheetMixin(Base) {
           return;
         }
 
+        const fireState = resolveWeaponFireModeState(item);
         if (game.settings?.get(DG.ID, "trackWeaponAmmo")) {
           const ammoState = parseWeaponAmmoState(item);
           if (ammoState.hasAmmo) {
@@ -110,17 +113,33 @@ export default function RollSheetMixin(Base) {
               );
               return;
             }
-            shouldDeductWeaponAmmo = true;
+            if (ammoState.current < fireState.ammoCost) {
+              ui.notifications.warn(
+                game.i18n.format("DG.Combat.InsufficientBurstAmmoWarning", {
+                  name: item.name,
+                  mode: fireState.fullLabel,
+                  needed: fireState.ammoCost,
+                  current: ammoState.current,
+                }),
+              );
+              return;
+            }
+            weaponAmmoCost = fireState.ammoCost;
           }
         }
       }
 
       if (rollDataset.rolltype === "damage-or-lethality") {
-        const choice = await showDamageOrLethalityChoiceDialog({
-          itemName: item?.name ?? "",
-        });
-        if (!choice) return;
-        rollDataset.rolltype = choice;
+        const fireState = resolveWeaponFireModeState(item);
+        if (fireState.hasSelectiveFire) {
+          rollDataset.rolltype = fireState.isBurst ? "lethality" : "damage";
+        } else {
+          const choice = await showDamageOrLethalityChoiceDialog({
+            itemName: item?.name ?? "",
+          });
+          if (!choice) return;
+          rollDataset.rolltype = choice;
+        }
       }
 
       const effectiveEvent =
@@ -142,8 +161,8 @@ export default function RollSheetMixin(Base) {
         token: getDGRollToken(this.actor, this.token),
       });
       const rolled = await this.processRoll(effectiveEvent, roll);
-      if (rolled && shouldDeductWeaponAmmo) {
-        await adjustWeaponAmmo(item, -1);
+      if (rolled && weaponAmmoCost > 0) {
+        await adjustWeaponAmmo(item, -weaponAmmoCost);
       }
     }
 

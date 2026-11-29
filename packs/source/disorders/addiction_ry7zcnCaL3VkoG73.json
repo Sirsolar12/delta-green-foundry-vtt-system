@@ -31,12 +31,6 @@
             "type": "add",
             "value": "-20",
             "phase": "final"
-          },
-          {
-            "key": "system.rollTarget.sanity",
-            "type": "add",
-            "value": "-20",
-            "phase": "final"
           }
         ]
       },
@@ -80,14 +74,16 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "addiction",
-        "badge": "−20% все",
+        "badge": "−20% к проверкам",
         "triggerSources": [
           "violence",
-          "helplessness"
+          "helplessness",
+          "unnatural"
         ],
         "triggerTags": [
+          "deprivation",
           "temptation",
-          "deprivation"
+          "stress"
         ]
       }
     }

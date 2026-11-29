@@ -27,9 +27,9 @@
             "phase": "final"
           },
           {
-            "key": "system.statistics.cha.modifier",
+            "key": "system.rollTarget.statistics",
             "type": "add",
-            "value": "-2",
+            "value": "-20",
             "phase": "final"
           }
         ]
@@ -74,15 +74,15 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "paranoia",
-        "badge": "−20% / −2 ХАР",
+        "badge": "−20% к проверкам",
         "triggerSources": [
           "violence",
           "unnatural"
         ],
         "triggerTags": [
-          "isolation",
+          "betrayal",
           "authority",
-          "unnatural"
+          "stress"
         ]
       }
     }

@@ -74,15 +74,14 @@
     "deltagreen": {
       "disorderMeta": {
         "disorderId": "depression",
-        "badge": "−20%",
+        "badge": "−20% к проверкам",
         "triggerSources": [
           "violence",
-          "helplessness",
-          "unnatural",
-          "general"
+          "helplessness"
         ],
         "triggerTags": [
-          "trauma_reminder",
+          "isolation",
+          "failure",
           "stress"
         ]
       }
