@@ -20,6 +20,7 @@ import {
   formatWeaponEffectsLabel,
   hasNonTransferWeaponEffects,
 } from "../../combat/weapon-effects.js";
+import { resolveMatchingEquippedGearBonus } from "../../gear/gear-automation.js";
 import { DGRoll } from "./dg-roll.js";
 
 const { renderTemplate } = foundry.applications.handlebars;
@@ -94,6 +95,13 @@ export class DGPercentileRoll extends DGRoll {
         this.target = 50;
         this.localizedKey = game.i18n.localize("DG.Luck");
         break;
+      case "skill":
+      case "stat":
+        this.matchedGearBonus = resolveMatchingEquippedGearBonus(this.actor, {
+          rollType: this.type,
+          key: this.key,
+        });
+        break;
       default:
         break;
     }
@@ -156,6 +164,7 @@ export class DGPercentileRoll extends DGRoll {
       preDialogModifier,
       allowOver99: this.target > 99 && this.type === "stat",
       autoRangeInfo: this.autoRangeInfo,
+      matchedGearBonus: this.matchedGearBonus,
     });
   }
 

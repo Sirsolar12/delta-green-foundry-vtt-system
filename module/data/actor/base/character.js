@@ -18,9 +18,12 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
 
   /** @inheritdoc */
   prepareBaseData() {
-    // rollTarget is modified by add-type Active Effects each prepare cycle.
+    // rollTarget and protectionBonus are modified by add-type Active Effects each prepare cycle.
     this.rollTarget.allSkills = 0;
     this.rollTarget.sanity = 0;
     this.rollTarget.statistics = 0;
+    if (this.health) {
+      this.health.protectionBonus = 0;
+    }
   }
 }

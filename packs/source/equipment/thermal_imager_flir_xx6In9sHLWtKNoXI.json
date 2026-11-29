@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Регистрирует инфракрасное тепловое излучение людей, животных, недавно работавших двигателей и скрытых полостей за тонкими перегородками в полной темноте, сквозь дым, туман и листву (даёт <strong>+20% к Поиску / Бдительности</strong> при поиске теплокровных целей; не видит сквозь оконное стекло, стр. 101).</p>",
     "equipped": true,
-    "expense": "Major"
+    "expense": "Major",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "search,alertness",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

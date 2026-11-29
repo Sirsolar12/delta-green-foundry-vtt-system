@@ -6,6 +6,10 @@ import {
   formatWeaponEffectsLabel,
   hasNonTransferWeaponEffects,
 } from "../combat/weapon-effects.js";
+import {
+  formatGearSkillBonusBadge,
+  parseGearUsesState,
+} from "../gear/gear-automation.js";
 import { getDisorderLabel } from "../profession/disorders.js";
 import DGUtils from "./utility-functions.js";
 
@@ -201,5 +205,13 @@ export default function registerHandlebarsHelpers() {
 
   Handlebars.registerHelper("dgWeaponEffectsLabel", (item) => {
     return formatWeaponEffectsLabel(item);
+  });
+
+  Handlebars.registerHelper("dgGearUsesState", (item) => {
+    return parseGearUsesState(item);
+  });
+
+  Handlebars.registerHelper("dgGearSkillBonusBadge", (item) => {
+    return formatGearSkillBonusBadge(item);
   });
 }

@@ -15,6 +15,7 @@ export const EFFECT_FIELD_GROUPS = {
     label: "DG.ActiveEffects.Groups.Resources",
     fields: {
       "system.health.maxBonus": "DG.ActiveEffects.Fields.MaxHP",
+      "system.health.protectionBonus": "DG.ActiveEffects.Fields.ArmorBonus",
       "system.wp.maxBonus": "DG.ActiveEffects.Fields.MaxWP",
       "system.sanity.maxBonus": "DG.ActiveEffects.Fields.MaxSanity",
     },

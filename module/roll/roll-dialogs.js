@@ -91,6 +91,7 @@ export async function showPercentileRollModifyDialog({
   preDialogModifier = 0,
   allowOver99 = false,
   autoRangeInfo = null,
+  matchedGearBonus = null,
 }) {
   const isLethality = rollType === "lethality";
   const baseTacticalChips = getTacticalChipsForRoll({
@@ -102,6 +103,26 @@ export async function showPercentileRollModifyDialog({
 
   /** @type {Set<string>} */
   let selectedChipIds = new Set();
+  if (matchedGearBonus?.bonus) {
+    const gearChipId = `gear_bonus_${matchedGearBonus.itemId || "kit"}`;
+    const sign = matchedGearBonus.bonus > 0 ? "+" : "−";
+    const chipLabel = matchedGearBonus.usesState?.hasUses
+      ? `${matchedGearBonus.itemName} (${matchedGearBonus.usesState.display})`
+      : matchedGearBonus.itemName;
+    baseTacticalChips.unshift({
+      id: gearChipId,
+      group: "equipped_gear",
+      label: chipLabel,
+      mod: matchedGearBonus.bonus,
+      formattedMod: `${sign}${Math.abs(matchedGearBonus.bonus)}%`,
+      isBonus: matchedGearBonus.bonus > 0,
+      isPenalty: matchedGearBonus.bonus < 0,
+      ignoreArmor: false,
+      lockedByEffect: false,
+      tooltip: chipLabel,
+    });
+    selectedChipIds.add(gearChipId);
+  }
   if (
     autoRangeInfo?.chipId &&
     baseTacticalChips.some(

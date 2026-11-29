@@ -830,6 +830,36 @@
     column-gap: 6px;
   }
 
+  .tab.combat .items-list.other-gear-items-list .item-header,
+  .tab.combat .items-list.other-gear-items-list .item:not(.item-header) {
+    grid-template-columns:
+      24px minmax(0, 1fr)
+      minmax(0, 5.75rem)
+      minmax(0, 4.75rem)
+      auto;
+    column-gap: 8px;
+  }
+
+  .dg-gear-name-cell {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .dg-gear-bonus-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(33, 81, 18, 0.14);
+    border: 1px solid rgba(33, 81, 18, 0.42);
+    color: #1b4d12;
+    white-space: nowrap;
+  }
+
   .tab.combat .items-list .weapons-col-damage,
   .tab.combat .items-list .weapons-col-armor-piercing,
   .tab.combat .items-list .weapons-col-ammo {

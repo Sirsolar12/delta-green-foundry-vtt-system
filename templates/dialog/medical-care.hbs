@@ -33,6 +33,15 @@
         </select>
     </div>
 
+    {{#if hasMedicalKit}}
+    <div class="form-group">
+        <label>
+            <input type="checkbox" name="useMedicalKit" checked />
+            {{localize "DG.Medical.UseEquippedKitLabel"}}: <b>{{medicalKitName}}</b> (+{{medicalKitBonus}}%{{#if medicalKitUses}}, {{medicalKitUses}}{{/if}})
+        </label>
+    </div>
+    {{/if}}
+
     <div class="form-group">
         <label>{{localize "DG.ModifySkillRollDialogue.Modifier"}}</label>
         <select name="modifier">

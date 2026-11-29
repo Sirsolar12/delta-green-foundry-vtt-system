@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Стерильные скальпели, зажимы, шовный материал, антибиотики широкого спектра, местная и общая анестезия, плазмозаменители и дефибриллятор. Позволяет проводить экстренные операции и стабилизацию с навыками <strong>Медицина</strong> и <strong>Хирургия</strong> вне стационара со сниженным штрафом (стр. 102).</p>",
     "equipped": true,
-    "expense": "Unusual"
+    "expense": "Unusual",
+    "uses": {
+      "value": 6,
+      "max": 6
+    },
+    "skillBonus": {
+      "skill": "first_aid,medicine,surgery",
+      "bonus": 20,
+      "consumeUse": true
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

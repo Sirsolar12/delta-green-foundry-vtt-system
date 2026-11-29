@@ -101,6 +101,10 @@ input.item-sheet-short-input {
   @include item-sheet-horizontal-grid;
 }
 
+.gear-sheet-stats-grid {
+  padding-top: 8px;
+}
+
 /*
   Weapon Item Sheet
 */

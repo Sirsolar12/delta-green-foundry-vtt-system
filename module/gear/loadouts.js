@@ -41,6 +41,10 @@ export const STANDARD_LOADOUTS = Object.freeze([
       { pack: "deltagreen.armor", match: /кевларовый шлем/i },
       { pack: "deltagreen.equipment", match: /таран|инструмент взлома|фомка/i },
       { pack: "deltagreen.equipment", match: /пластиковые стяжки|наручники/i },
+      {
+        pack: "deltagreen.equipment",
+        match: /аптечка первой помощи|индивидуальная аптечка/i,
+      },
     ],
   },
   {
@@ -67,6 +71,10 @@ export const STANDARD_LOADOUTS = Object.freeze([
       },
       { pack: "deltagreen.equipment", match: /отмыч|набор взлома/i },
       { pack: "deltagreen.equipment", match: /gps-навигатор|компас/i },
+      {
+        pack: "deltagreen.equipment",
+        match: /аптечка первой помощи|индивидуальная аптечка/i,
+      },
     ],
   },
   {

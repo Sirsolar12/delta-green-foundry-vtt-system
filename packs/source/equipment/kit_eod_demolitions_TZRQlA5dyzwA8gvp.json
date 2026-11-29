@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Неискрящий немагнитный инструмент, эндоскоп-бороскоп, цифровой мультиметр, портативный рентгеновский дефектоскоп, кошка со шнуром для дистанционного сдёргивания и гидропушка-разрушитель взрывателей. Позволяет обезвреживать СВУ проверкой <strong>Подрывного дела</strong> без штрафа (стр. 135).</p>",
     "equipped": true,
-    "expense": "Unusual"
+    "expense": "Unusual",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "demolitions",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

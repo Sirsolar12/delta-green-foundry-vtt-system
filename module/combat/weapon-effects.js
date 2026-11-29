@@ -2,6 +2,7 @@ import {
   findActiveBlastRegionForWeapon,
   getTokensInBlastRegion,
 } from "./blast-template.js";
+import { findActiveRespiratoryProtectionGear } from "../gear/gear-automation.js";
 
 const CHARACTER_ACTOR_TYPES = new Set(["agent", "npc", "unnatural"]);
 
@@ -192,37 +193,56 @@ export async function applyWeaponEffectsToActors(item, targetActors) {
     (actor) => actor && CHARACTER_ACTOR_TYPES.has(actor.type),
   );
   for (const actor of validActors) {
-    const existingList = Array.isArray(actor.effects)
-      ? actor.effects
-      : Array.from(actor.effects?.contents ?? actor.effects?.values?.() ?? []);
-
-    const toCreate = [];
-    for (const payload of effectPayloads) {
-      const existing = existingList.find(
-        (e) =>
-          e.name === payload.name &&
-          (!payload.origin || !e.origin || e.origin === payload.origin),
-      );
-      if (existing && typeof existing.update === "function") {
-        await existing.update({
-          disabled: false,
-          start: payload.start,
-          duration: payload.duration,
-          statuses: payload.statuses,
-          "system.changes": payload.system?.changes ?? [],
-        });
-      } else {
-        toCreate.push(payload);
+    const ppeItem = findActiveRespiratoryProtectionGear(actor);
+    const applicablePayloads = effectPayloads.filter((payload) => {
+      if (payload.flags?.deltagreen?.respiratoryHazard && ppeItem) {
+        ui?.notifications?.info(
+          game.i18n.format("DG.Gear.RespiratoryProtectedNotification", {
+            target: actor.name,
+            gear: ppeItem.name,
+            effect: payload.name,
+          }),
+        );
+        return false;
       }
-    }
+      return true;
+    });
 
-    if (
-      toCreate.length > 0 &&
-      typeof actor.createEmbeddedDocuments === "function"
-    ) {
-      await actor.createEmbeddedDocuments("ActiveEffect", toCreate);
+    if (applicablePayloads.length > 0) {
+      const existingList = Array.isArray(actor.effects)
+        ? actor.effects
+        : Array.from(
+            actor.effects?.contents ?? actor.effects?.values?.() ?? [],
+          );
+
+      const toCreate = [];
+      for (const payload of applicablePayloads) {
+        const existing = existingList.find(
+          (e) =>
+            e.name === payload.name &&
+            (!payload.origin || !e.origin || e.origin === payload.origin),
+        );
+        if (existing && typeof existing.update === "function") {
+          await existing.update({
+            disabled: false,
+            start: payload.start,
+            duration: payload.duration,
+            statuses: payload.statuses,
+            "system.changes": payload.system?.changes ?? [],
+          });
+        } else {
+          toCreate.push(payload);
+        }
+      }
+
+      if (
+        toCreate.length > 0 &&
+        typeof actor.createEmbeddedDocuments === "function"
+      ) {
+        await actor.createEmbeddedDocuments("ActiveEffect", toCreate);
+      }
+      affectedActors.push(actor.name);
     }
-    affectedActors.push(actor.name);
   }
 
   return {

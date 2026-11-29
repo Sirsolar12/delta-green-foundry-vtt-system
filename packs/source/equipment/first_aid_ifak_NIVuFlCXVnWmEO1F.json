@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Кровоостанавливающие турникеты CAT, гемостатические бинты, окклюзионные пластыри при проникающих ранениях груди, декомпрессионная игла и обезболивающее. Даёт бонус <strong>+20% к проверке Первой помощи</strong> (до 4 применений, стр. 102).</p>",
     "equipped": true,
-    "expense": "Incidental"
+    "expense": "Incidental",
+    "uses": {
+      "value": 4,
+      "max": 4
+    },
+    "skillBonus": {
+      "skill": "first_aid",
+      "bonus": 20,
+      "consumeUse": true
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

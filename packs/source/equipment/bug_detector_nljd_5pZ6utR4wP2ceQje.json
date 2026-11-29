@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Обнаруживает активные радиопередатчики, скрытые Wi-Fi/GSM-камеры, GPS-маячки, а в режиме нелинейного локатора — даже выключенную полупроводниковую электронику и SIM-карты в стенах и мебели (бонус <strong>+20% к Поиску</strong> при проверке помещения на прослушку, стр. 101).</p>",
     "equipped": true,
-    "expense": "Unusual"
+    "expense": "Unusual",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "search",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

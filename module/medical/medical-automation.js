@@ -1,4 +1,9 @@
 import { BASE_TEMPLATE_PATH } from "../config/index.js";
+import {
+  consumeGearUseAfterRoll,
+  findAvailableMedicalGear,
+} from "../gear/gear-automation.js";
+import { syncActorHealthStatuses } from "./health-status-sync.js";
 
 /**
  * Pure helper evaluating physical trauma alerts when an Agent or NPC loses HP (pp. 54–55).
@@ -138,7 +143,12 @@ function evalD100(total, target) {
  */
 export async function executeMedicalProcedure(
   actor,
-  { mode = "first_aid", skillKey = "first_aid", modifier = 0 } = {},
+  {
+    mode = "first_aid",
+    skillKey = "first_aid",
+    modifier = 0,
+    useMedicalKit = true,
+  } = {},
 ) {
   if (!actor) return null;
 
@@ -152,7 +162,14 @@ export async function executeMedicalProcedure(
   const { createDGChatMessage } = await import("../chat/dg-chat-card.js");
   const rolls = [];
   const lines = [];
-  const mod = Number(modifier) || 0;
+  let mod = Number(modifier) || 0;
+
+  const matchedKit = useMedicalKit
+    ? findAvailableMedicalGear(actor, mode, skillKey)
+    : null;
+  if (matchedKit?.bonus) {
+    mod += matchedKit.bonus;
+  }
 
   if (mode === "permanent_injury") {
     const conX5 = Number(actor.system?.statistics?.con?.x5 ?? 50);
@@ -246,6 +263,23 @@ export async function executeMedicalProcedure(
     updateData["system.physical.firstAidAttempted"] = true;
   }
   await actor.update(updateData);
+  await syncActorHealthStatuses(actor, currentHp);
+
+  if (matchedKit) {
+    const remaining = await consumeGearUseAfterRoll(matchedKit);
+    lines.push(
+      game.i18n.format("DG.Medical.Chat.UsedMedicalKit", {
+        kit: matchedKit.itemName,
+        bonus:
+          matchedKit.bonus > 0
+            ? `+${matchedKit.bonus}%`
+            : `${matchedKit.bonus}%`,
+        uses: remaining
+          ? `${remaining.current}/${remaining.max}`
+          : matchedKit.usesState?.display || "∞",
+      }),
+    );
+  }
 
   if (mode === "resuscitation" && !isSuccess) {
     lines.push(
@@ -311,6 +345,16 @@ export async function showMedicalCareDialog(actor) {
   const currentHp = Number(actor.system?.health?.value ?? 0) || 0;
   const maxHp = Number(actor.system?.health?.max ?? 10) || 10;
   const firstAidAttempted = Boolean(actor.system?.physical?.firstAidAttempted);
+  const defaultMode =
+    currentHp === 0
+      ? "resuscitation"
+      : currentHp > 0 && currentHp <= 2
+      ? "permanent_injury"
+      : "first_aid";
+  const initialKit =
+    findAvailableMedicalGear(actor, defaultMode, "first_aid") ??
+    findAvailableMedicalGear(actor, "first_aid", "first_aid") ??
+    findAvailableMedicalGear(actor, "hospital", "surgery");
 
   const content = await renderTemplate(
     `${BASE_TEMPLATE_PATH}/dialog/medical-care.hbs`,
@@ -320,6 +364,10 @@ export async function showMedicalCareDialog(actor) {
       firstAidAttempted,
       defaultResuscitate: currentHp === 0,
       defaultPermanentInjury: currentHp > 0 && currentHp <= 2,
+      hasMedicalKit: Boolean(initialKit),
+      medicalKitName: initialKit?.itemName ?? "",
+      medicalKitBonus: initialKit?.bonus ?? 20,
+      medicalKitUses: initialKit?.usesState?.display ?? "",
     },
   );
 
@@ -343,7 +391,16 @@ export async function showMedicalCareDialog(actor) {
             root?.querySelector('[name="skillKey"]')?.value ?? "first_aid";
           const modifier =
             Number(root?.querySelector('[name="modifier"]')?.value) || 0;
-          await executeMedicalProcedure(actor, { mode, skillKey, modifier });
+          const kitCheckbox = root?.querySelector('[name="useMedicalKit"]');
+          const useMedicalKit = kitCheckbox
+            ? Boolean(kitCheckbox.checked)
+            : true;
+          await executeMedicalProcedure(actor, {
+            mode,
+            skillKey,
+            modifier,
+            useMedicalKit,
+          });
         },
       },
       {

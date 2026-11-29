@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Армейский ударопрочный ноутбук (Panasonic Toughbook) с аппаратным шифрованием накопителя, экранированием, виртуальными средами анализа данных, криминалистическим ПО и спутниковым модемом (стр. 100).</p>",
     "equipped": true,
-    "expense": "Unusual"
+    "expense": "Unusual",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "computer_science,sigint",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

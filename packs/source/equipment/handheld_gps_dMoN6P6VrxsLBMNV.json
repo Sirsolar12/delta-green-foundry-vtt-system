@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Автономный спутниковый приёмник с офлайн-топографическими картами; даёт бонус <strong>+20% к Навигации</strong> при работе под открытым небом (стр. 100).</p>",
     "equipped": true,
-    "expense": "Incidental"
+    "expense": "Incidental",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "navigation",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

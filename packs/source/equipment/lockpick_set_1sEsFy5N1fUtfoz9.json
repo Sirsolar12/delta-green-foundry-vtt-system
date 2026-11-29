@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Профессиональный слесарный набор натяжителей, крючков и бампинг-ключей для бесшумного вскрытия механических цилиндровых и сувальдных замков с помощью <strong>Ремесла (Слесарное дело)</strong> (в ряде штатов хранение без лицензии незаконно, стр. 102).</p>",
     "equipped": true,
-    "expense": "Incidental"
+    "expense": "Incidental",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "craft",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

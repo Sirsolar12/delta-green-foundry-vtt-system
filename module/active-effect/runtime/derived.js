@@ -1,6 +1,7 @@
 import {
   applyAgentResourceMaxBonuses,
   calculateHealthMax,
+  computeEquippedArmorProtection,
   setSkillTargetProficiencies,
   calculateMeleeDamageBonusFormula,
   clampSanityRitualValue,
@@ -171,6 +172,14 @@ export function refreshDerivedAfterActiveEffects(actor) {
   prepareAgentRollTargetDisplay(actor);
   setSkillTargetProficiencies(system.skills);
   setSkillTargetProficiencies(system.typedSkills);
+
+  if (system.health && actor.items) {
+    system.health.protection = Math.max(
+      0,
+      computeEquippedArmorProtection(actor.items) +
+        (Number(system.health.protectionBonus) || 0),
+    );
+  }
 
   if (actor.type !== "agent") {
     if (system.statistics?.str) {

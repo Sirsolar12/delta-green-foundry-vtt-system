@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Тонкий оптоволоконный зонд с ИК-подсветкой, просовываемый в замочную скважину, вентиляцию или щель под дверью для бесшумного осмотра помещения перед штурмом (стр. 101–102).</p>",
     "equipped": true,
-    "expense": "Standard"
+    "expense": "Standard",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "stealth",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},
