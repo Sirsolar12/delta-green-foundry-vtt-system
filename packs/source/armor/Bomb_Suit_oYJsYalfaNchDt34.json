@@ -4,7 +4,37 @@
   "type": "armor",
   "flags": {},
   "img": "systems/deltagreen/assets/icons/space-suit.svg",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dgEffEODSuitArm1",
+      "name": "Громоздкий костюм сапёра (−20% подвижность)",
+      "img": "systems/deltagreen/assets/icons/space-suit.svg",
+      "description": "<p>Тяжёлый защитный костюм сапёра сковывает движения и обзор (−20% ко всем навыкам и характеристикам, стр. 58, 99).</p>",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "flags": {},
+      "sort": 0,
+      "_key": "!items.effects!oYJsYalfaNchDt34.dgEffEODSuitArm1"
+    }
+  ],
   "_key": "!items!oYJsYalfaNchDt34",
   "ownership": {
     "default": 0
@@ -12,7 +42,7 @@
   "system": {
     "description": "<p>Уже включает защитный шлем. Скрытое ношение невозможно. См. стр. 58, 99 «Справочника агента».</p>",
     "protection": 10,
-    "equipped": true,
+    "equipped": false,
     "expense": "Extreme"
   }
 }

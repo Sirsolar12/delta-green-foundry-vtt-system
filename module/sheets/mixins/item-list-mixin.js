@@ -9,6 +9,7 @@ import {
   reloadWeaponAmmo,
 } from "../../combat/weapon-ammo.js";
 import { applyWeaponEffectsFromItem } from "../../combat/weapon-effects.js";
+import { adjustGearUses, refillGearUses } from "../../gear/gear-automation.js";
 
 /** @param {typeof foundry.applications.api.ApplicationV2} Base */
 export default function ItemListMixin(Base) {
@@ -372,6 +373,39 @@ export default function ItemListMixin(Base) {
       const item = this.actor.items.get(itemId);
       if (item?.type !== "weapon") return;
       await applyWeaponEffectsFromItem(item, { useBlastRegionTokens: true });
+    }
+
+    static async _adjustGearUses(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ||
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      if (item?.type !== "gear") return;
+      const delta = Number(target.dataset.delta) || 0;
+      await adjustGearUses(item, delta);
+      if (this.rendered) this.render();
+    }
+
+    static async _refillGearUses(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ||
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      if (item?.type !== "gear") return;
+      const refilled = await refillGearUses(item);
+      if (refilled) {
+        ui.notifications.info(
+          game.i18n.format("DG.Gear.UsesRefilledNotification", {
+            name: item.name,
+            uses: `${refilled.current}/${refilled.max}`,
+          }),
+        );
+        if (this.rendered) this.render();
+      }
     }
   };
 }

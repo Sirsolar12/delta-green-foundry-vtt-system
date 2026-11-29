@@ -1,4 +1,5 @@
 import DG from "../config/index.js";
+import { findActiveRespiratoryProtectionGear } from "../gear/gear-automation.js";
 
 /**
  * Built-in environmental hazard presets (Agent's Handbook pp. 61–64).
@@ -376,6 +377,24 @@ export async function applyHazardEffectToActor(actor, hazardConfig) {
   const penalty = Number(hazardConfig?.effectPenalty) || 0;
   const statusId = String(hazardConfig?.statusId || "").trim();
   if (!penalty && !statusId) return false;
+
+  if (
+    (hazardConfig?.presetId === "chemical" ||
+      hazardConfig?.presetId === "smoke") &&
+    !statusId
+  ) {
+    const ppeItem = findActiveRespiratoryProtectionGear(actor);
+    if (ppeItem) {
+      ui?.notifications?.info(
+        game.i18n.format("DG.Gear.RespiratoryProtectedNotification", {
+          target: actor.name,
+          gear: ppeItem.name,
+          effect: hazardConfig.name,
+        }),
+      );
+      return false;
+    }
+  }
 
   const effectName = `${hazardConfig.name} (${
     penalty ? `${penalty}%` : statusId

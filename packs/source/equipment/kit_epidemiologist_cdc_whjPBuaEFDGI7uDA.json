@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Защитные комбинезоны биозащиты (СИЗ), полнолицевые респираторы P100, криоконтейнер для транспортировки опасных биопроб, экспресс-анализатор ПЦР, антисептические распылители и карантинные ленты (стр. 160).</p>",
     "equipped": true,
-    "expense": "Unusual"
+    "expense": "Unusual",
+    "uses": {
+      "value": 5,
+      "max": 5
+    },
+    "skillBonus": {
+      "skill": "medicine,science",
+      "bonus": 20,
+      "consumeUse": true
+    },
+    "respiratoryProtection": true
   },
   "effects": [],
   "flags": {},

@@ -954,5 +954,21 @@
   "DG.HazardRegion.Presets.Chemical": "CS Tear Gas / Chemical Cloud",
   "DG.HazardRegion.Presets.Radiation": "Ionizing Radiation Zone",
   "DG.HazardRegion.Presets.Acid": "Corrosive Acid / Fumes",
-  "DG.HazardRegion.Presets.UnnaturalTerror": "Unnatural Terror Zone (SAN Check)"
+  "DG.HazardRegion.Presets.UnnaturalTerror": "Unnatural Terror Zone (SAN Check)",
+  "DG.ActiveEffects.Fields.ArmorBonus": "Armor Protection Bonus",
+  "DG.Gear.Uses": "Uses",
+  "DG.Gear.RefillUses": "Refill Uses / Restock Kit",
+  "DG.Gear.UseConsumedNotification": "{name}: spent 1 use ({uses} remaining).",
+  "DG.Gear.UsesRefilledNotification": "{name}: restocked ({uses}).",
+  "DG.Gear.RespiratoryProtectedNotification": "{target} is protected by PPE (\"{gear}\") against \"{effect}\"!",
+  "DG.ItemWindow.Gear.UsesCurrent": "Uses (Current)",
+  "DG.ItemWindow.Gear.UsesMax": "Uses (Max)",
+  "DG.ItemWindow.Gear.SkillBonusKey": "Bonus Skill Key",
+  "DG.ItemWindow.Gear.SkillBonusKeyHint": "Comma-separated skill or stat key(s), e.g.: first_aid, medicine, surgery, search, navigation, str.",
+  "DG.ItemWindow.Gear.SkillBonusValue": "Skill Bonus",
+  "DG.ItemWindow.Gear.ConsumeUse": "Spend Use on Roll",
+  "DG.ItemWindow.Gear.RespiratoryProtection": "Respiratory PPE",
+  "DG.ItemWindow.Gear.RespiratoryProtectionHint": "When equipped, protects the wearer against CS tear gas, OC pepper spray, smoke, and chemical hazard clouds.",
+  "DG.Medical.UseEquippedKitLabel": "Use Equipped Medical Kit",
+  "DG.Medical.Chat.UsedMedicalKit": "Used medical kit \"<b>{kit}</b>\" ({bonus}, remaining uses: <b>{uses}</b>)."
 }

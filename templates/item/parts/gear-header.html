@@ -1,4 +1,4 @@
-<header class="">
+<header class="gear-sheet-header">
     <div class="gear-sheet-grid-2col">
 
         <img class="item-img" src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}"/>
@@ -9,7 +9,7 @@
             <input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'DG.ItemWindow.Gear.NamePlaceholder'}}"/>
 
             <span class="resource-label">{{localize 'DG.ItemWindow.Gear.Expense'}}:</span>
-            <select name="system.expense" >
+            <select name="system.expense">
                 <option {{#if_eq item.system.expense 'NA'}}selected{{/if_eq}} value="NA">{{localize 'DG.Gear.Expense.NA'}}</option>
                 <option {{#if_eq item.system.expense 'Incidental'}}selected{{/if_eq}} value="Incidental">{{localize 'DG.Gear.Expense.Incidental'}}</option>
                 <option {{#if_eq item.system.expense 'Standard'}}selected{{/if_eq}} value="Standard">{{localize 'DG.Gear.Expense.Standard'}}</option>
@@ -24,4 +24,49 @@
         </div>
     </div>
 
+    <div class="weapon-sheet-stats-grid gear-sheet-stats-grid">
+        <span class="resource-label">{{localize 'DG.ItemWindow.Gear.UsesCurrent'}}:</span>
+        <input type="number"
+               name="system.uses.value"
+               value="{{#if item.system.uses.value}}{{item.system.uses.value}}{{else}}0{{/if}}"
+               min="0"
+               step="1" />
+
+        <span class="resource-label">{{localize 'DG.ItemWindow.Gear.UsesMax'}}:</span>
+        <input type="number"
+               name="system.uses.max"
+               value="{{#if item.system.uses.max}}{{item.system.uses.max}}{{else}}0{{/if}}"
+               min="0"
+               step="1" />
+
+        <span class="resource-label" title="{{localize 'DG.ItemWindow.Gear.SkillBonusKeyHint'}}">
+            {{localize 'DG.ItemWindow.Gear.SkillBonusKey'}}:
+        </span>
+        <input type="text"
+               name="system.skillBonus.skill"
+               value="{{item.system.skillBonus.skill}}"
+               placeholder="first_aid, medicine" />
+
+        <span class="resource-label">{{localize 'DG.ItemWindow.Gear.SkillBonusValue'}} %:</span>
+        <input type="number"
+               name="system.skillBonus.bonus"
+               value="{{#if item.system.skillBonus.bonus}}{{item.system.skillBonus.bonus}}{{else}}0{{/if}}"
+               step="5" />
+
+        <span class="resource-label">{{localize 'DG.ItemWindow.Gear.ConsumeUse'}}:</span>
+        <input class="labeled-resource-checkbox"
+               type="checkbox"
+               name="system.skillBonus.consumeUse"
+               {{checked item.system.skillBonus.consumeUse}}
+               data-dtype="Boolean" />
+
+        <span class="resource-label" title="{{localize 'DG.ItemWindow.Gear.RespiratoryProtectionHint'}}">
+            {{localize 'DG.ItemWindow.Gear.RespiratoryProtection'}}:
+        </span>
+        <input class="labeled-resource-checkbox"
+               type="checkbox"
+               name="system.respiratoryProtection"
+               {{checked item.system.respiratoryProtection}}
+               data-dtype="Boolean" />
+    </div>
 </header>

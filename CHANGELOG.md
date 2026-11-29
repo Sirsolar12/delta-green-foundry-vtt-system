@@ -1,5 +1,19 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.9 - 2026-11-28
+
+### **Section 4 — Medical Kits & Gear Charges (`uses`), Automatic `+20%` Equipment Bonuses, Respiratory PPE & Compendium Gear Active Effects:**
+
+- **Gear Charges (`uses`), Skill Bonuses (`skillBonus`) & Sheet Controls (`module/data/item/gear.js`, `module/gear/gear-automation.js`, `templates/item/parts/gear-header.html`, `templates/actor/partials/other-gear-section-partial.html`):**
+  - Extended `GearItemData` with `uses: { value, max }`, `skillBonus: { skill, bonus, consumeUse }`, and `respiratoryProtection`, editable directly on the Gear item sheet.
+  - Added live `−` / `+` / `↻` charge controls and `+20%` skill-bonus badges on the Actor sheet's Other Gear list.
+- **Automatic `+20%` Equipment Bonus & Charge Consumption in Rolls & Medical Care (`module/roll/*`, `module/medical/medical-automation.js`, `templates/dialog/medical-care.hbs`):**
+  - Equipped gear items (such as the **Tactical First Aid Kit IFAK** `4/4`, **Field Surgical Kit** `6/6`, **CSI Forensic Kit** `10/10`, **Halligan Breaching Kit**, **Military GPS**, **FLIR Thermal Imager**, **Lockpicks**, **EOD Kit**, **Encrypted Laptop**, etc.) automatically apply their `+20%` bonus to matching skill, typed-skill, and statistic rolls, pre-populate a toggleable equipment chip in the Tactical Roll Calculator, and spend `1` charge only when the roll is executed.
+  - Integrated equipped medical kits directly into `showMedicalCareDialog` and `executeMedicalProcedure` (with automatic health-status synchronization after healing/resuscitation).
+- **Compendium Wearable Active Effects, `protectionBonus` & Respiratory PPE (`packs/source/{equipment,armor,heavy-weapons}`, `module/active-effect/*`, `module/combat/*`):**
+  - Added `system.health.protectionBonus` Active Effect support and equipped `transfer: true` Active Effects on **CBRN Gas Mask M50** (`−10%`), **Level A BSL-4 Hazmat Suit** (`−20%`), **EOD-9 Bomb Suit** (`+6` Armor, `−20%`), and **EOD Armor Suit** (`−20%`).
+  - Equipped respiratory PPE (`respiratoryProtection: true` — Gas Mask, Rebreather, BSL-4 Suit, CDC Epi Kit) automatically blocks respiratory penalties from **CS Tear Gas**, **OC Pepper Spray**, and **Smoke / Chemical Hazard Scene Regions**.
+
 ## Version 2.1.0-ru.8 - 2026-11-28
 
 ### **Section 3 — Compact Combat Mini-HUD, Blast Region Deduplication, Weapon On-Hit/AoE Effects & Hazard Scene Regions:**

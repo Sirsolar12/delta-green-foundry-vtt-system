@@ -5,7 +5,7 @@
         <span>{{localize 'DG.Gear.OtherGear'}}</span>
     </div>
 
-    <ol class="items-list">
+    <ol class="items-list other-gear-items-list">
         <li class="item flexrow item-header">
             <div class="item-image">
                 {{#if actor.system.settings.sorting.gearSortAlphabetical }}
@@ -32,6 +32,7 @@
                 </a>
             </div>
 
+            <span class="centered-item-property">{{localize 'DG.Gear.Uses'}}</span>
             <span class="centered-item-property">{{localize 'DG.Gear.Equipped'}}</span>
 
             <div class="item-controls">
@@ -59,11 +60,44 @@
 
         {{#each actor.gear as |item id| }}
             <li class="item flexrow" data-item-id="{{item._id}}">
-                <div class="item-image">
+                <a class="item-image weapon-icon-edit"
+                   data-action="itemAction"
+                   data-action-type="edit"
+                   title="{{localize 'DG.Generic.EditItem'}}">
                     <img src="{{item.img}}" title="{{item.name}}" width="24" height="24" />
-                </div>
+                </a>
 
-                <span class="item-name items-list-name-col">{{item.name}}</span>
+                <span class="item-name items-list-name-col dg-gear-name-cell">
+                    <span>{{item.name}}</span>
+                    {{#with (dgGearSkillBonusBadge item) as |bonusBadge|}}
+                        {{#if bonusBadge}}
+                            <span class="dg-gear-bonus-pill">{{bonusBadge}}</span>
+                        {{/if}}
+                    {{/with}}
+                </span>
+
+                <span class="centered-item-property">
+                    {{#with (dgGearUsesState item) as |usesState|}}
+                        {{#if usesState.hasUses}}
+                            <span class="dg-weapon-ammo-counter" title="{{localize 'DG.Gear.Uses'}}">
+                                <a class="dg-weapon-ammo-step"
+                                   data-action="adjustGearUses"
+                                   data-delta="-1">−</a>
+                                <span class="dg-weapon-ammo-value {{#if_eq usesState.current 0}}is-empty{{/if_eq}}">{{usesState.display}}</span>
+                                <a class="dg-weapon-ammo-step"
+                                   data-action="adjustGearUses"
+                                   data-delta="1">+</a>
+                                <a class="dg-weapon-ammo-reload"
+                                   data-action="refillGearUses"
+                                   title="{{localize 'DG.Gear.RefillUses'}}">
+                                    <i class="fas fa-rotate-right"></i>
+                                </a>
+                            </span>
+                        {{else}}
+                            —
+                        {{/if}}
+                    {{/with}}
+                </span>
 
                 <a class="centered-item-property"
                    data-action="toggle"

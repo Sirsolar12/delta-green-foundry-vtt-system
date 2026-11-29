@@ -7,8 +7,18 @@
   "system": {
     "name": "",
     "description": "<p>Дыхательный аппарат замкнутого цикла (Dräger LAR): поглощает углекислый газ и не выпускает пузырьков воздуха на поверхность, позволяя боевым пловцам и спасателям EPA/EOD работать под водой или в непригодной для дыхания шахте до 3–4 часов (стр. 102, 145, 163).</p>",
-    "equipped": true,
-    "expense": "Unusual"
+    "equipped": false,
+    "expense": "Unusual",
+    "uses": {
+      "value": 4,
+      "max": 4
+    },
+    "skillBonus": {
+      "skill": "swim",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": true
   },
   "effects": [],
   "flags": {},

@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Поддельные или оперативные документы (водительские права штата, карта соцстрахования, кредитная карта, служебный бейдж). На уровне <em>Необычных</em> расходов выдерживают визуальную и базовую полицейскую проверку; на уровне <em>Крупных</em> расходов проведены по федеральным базам данных (стр. 85, 100).</p>",
     "equipped": true,
-    "expense": "Unusual"
+    "expense": "Unusual",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "persuade,bureaucracy",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

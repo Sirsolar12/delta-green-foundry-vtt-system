@@ -1455,6 +1455,10 @@ input.item-sheet-short-input {
   padding-right: 5px;
 }
 
+.gear-sheet-stats-grid {
+  padding-top: 8px;
+}
+
 /*
   Weapon Item Sheet
 */
@@ -2924,6 +2928,29 @@ table.dg-roll-target-tooltip td:last-child {
 .agent-sheet .tab.combat .items-list.weapons-items-list .item:not(.item-header) {
   grid-template-columns: 24px minmax(0, 1fr) minmax(0, calc(4rem + var(--weapons-col-damage-trail))) minmax(0, 3.25rem) minmax(0, 6.25rem) 76px;
   column-gap: 6px;
+}
+.agent-sheet .tab.combat .items-list.other-gear-items-list .item-header,
+.agent-sheet .tab.combat .items-list.other-gear-items-list .item:not(.item-header) {
+  grid-template-columns: 24px minmax(0, 1fr) minmax(0, 5.75rem) minmax(0, 4.75rem) auto;
+  column-gap: 8px;
+}
+.agent-sheet .dg-gear-name-cell {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.agent-sheet .dg-gear-bonus-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(33, 81, 18, 0.14);
+  border: 1px solid rgba(33, 81, 18, 0.42);
+  color: #1b4d12;
+  white-space: nowrap;
 }
 .agent-sheet .tab.combat .items-list .weapons-col-damage,
 .agent-sheet .tab.combat .items-list .weapons-col-armor-piercing,

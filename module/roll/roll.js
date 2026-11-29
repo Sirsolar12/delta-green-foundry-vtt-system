@@ -6,6 +6,7 @@ import { DGSanityDamageRoll } from "./classes/dg-sanity-damage-roll.js";
 import appendMeleeDamageBonus from "./melee-damage.js";
 import { consumeAimingAfterAttack } from "../combat/range-and-aim.js";
 import { captureCurrentTargets } from "../combat/targeting.js";
+import { consumeGearUseAfterRoll } from "../gear/gear-automation.js";
 import DGUtils from "../utils/utility-functions.js";
 
 export {
@@ -150,6 +151,23 @@ export async function processDGRoll(event, roll) {
       }
     }
   } else if (roll instanceof DGPercentileRoll) {
+    if (roll.matchedGearBonus?.bonus) {
+      const gearChipId = `gear_bonus_${roll.matchedGearBonus.itemId || "kit"}`;
+      const gearLabel = roll.matchedGearBonus.usesState?.hasUses
+        ? `${roll.matchedGearBonus.itemName} (${roll.matchedGearBonus.usesState.display})`
+        : roll.matchedGearBonus.itemName;
+      roll.modifier += roll.matchedGearBonus.bonus;
+      roll.tacticalFactors = [
+        ...(roll.tacticalFactors ?? []),
+        {
+          id: gearChipId,
+          label: gearLabel,
+          mod: roll.matchedGearBonus.bonus,
+          ignoreArmor: false,
+        },
+      ];
+    }
+
     if (roll.autoRangeInfo) {
       if (roll.autoRangeInfo.outOfMaxRange) {
         ui.notifications.warn(
@@ -207,6 +225,15 @@ export async function processDGRoll(event, roll) {
   await roll.evaluate();
   if (roll instanceof DGPercentileRoll && roll.type === "weapon") {
     roll.consumedAiming = await consumeAimingAfterAttack(roll.actor);
+  }
+  if (roll instanceof DGPercentileRoll && roll.matchedGearBonus?.consumeUse) {
+    const gearChipId = `gear_bonus_${roll.matchedGearBonus.itemId || "kit"}`;
+    const usedGearChip = (roll.tacticalFactors ?? []).some(
+      (f) => f.id === gearChipId,
+    );
+    if (usedGearChip) {
+      await consumeGearUseAfterRoll(roll.matchedGearBonus);
+    }
   }
   await roll.toChat();
   return true;

@@ -38,6 +38,8 @@ export default class DGActorSheet extends ComposedActorSheetBase {
       clearWeaponJam: this._clearWeaponJam,
       placeWeaponBlastTemplate: this._placeWeaponBlastTemplate,
       applyWeaponEffects: this._applyWeaponEffects,
+      adjustGearUses: this._adjustGearUses,
+      refillGearUses: this._refillGearUses,
     },
   });
 

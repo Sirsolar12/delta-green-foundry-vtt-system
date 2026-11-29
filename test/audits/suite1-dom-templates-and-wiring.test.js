@@ -181,6 +181,13 @@ describe("Suite 1: DOM Template Rendering, Sheet Actions, & Schema Wiring", () =
     );
     hbs.registerHelper("dgHasWeaponEffects", () => false);
     hbs.registerHelper("dgWeaponEffectsLabel", () => "");
+    hbs.registerHelper("dgGearUsesState", () => ({
+      hasUses: false,
+      current: 0,
+      max: 0,
+      display: "",
+    }));
+    hbs.registerHelper("dgGearSkillBonusBadge", () => "");
     hbs.registerHelper("showImpossibleLandscapesContent", () => false);
     hbs.registerHelper("hasWeaponDamage", (d) =>
       Boolean(d && d !== "—" && d !== "N/A"),

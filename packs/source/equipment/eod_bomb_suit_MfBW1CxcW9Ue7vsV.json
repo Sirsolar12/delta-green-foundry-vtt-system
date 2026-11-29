@@ -7,10 +7,56 @@
   "system": {
     "name": "",
     "description": "<p>Многослойный кевларово-керамический скафандр разминирования с забралом весом более 35 кг: даёт <strong>Броню 10</strong> против осколков и взрывной волны (и Броню 6 от пуль), но из-за крайней громоздкости накладывает штраф <strong>−20% ко всем физическим проверкам и перемещению</strong> (стр. 58, 96, 135).</p>",
-    "equipped": true,
-    "expense": "Major"
+    "equipped": false,
+    "expense": "Major",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dgEffEODSuitGear",
+      "name": "Тяжёлый скафандр сапёра EOD-9 (+6 Броня, −20%)",
+      "img": "systems/deltagreen/assets/icons/bomb-suit.svg",
+      "description": "<p>Многослойный скафандр разминирования: +6 к Броне от пуль (10 от взрывов), штраф −20% ко всем проверкам из-за веса более 35 кг.</p>",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.health.protectionBonus",
+            "type": "add",
+            "value": "6",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "flags": {},
+      "sort": 0,
+      "_key": "!items.effects!MfBW1CxcW9Ue7vsV.dgEffEODSuitGear"
+    }
+  ],
   "flags": {},
   "_stats": {
     "coreVersion": "14.364",

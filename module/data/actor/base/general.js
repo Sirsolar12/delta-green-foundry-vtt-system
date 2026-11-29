@@ -19,6 +19,7 @@ export function resourceField(initialValue, initialMax) {
     min: new NumberField({ initial: 0, min: 0, integer: true }),
     value: new NumberField({ initial: initialValue, min: 0, integer: true }),
     max: new NumberField({ initial: initialMax, min: 0, integer: true }),
+    protectionBonus: new NumberField({ initial: 0, integer: true }),
   });
 }
 
@@ -29,6 +30,7 @@ export function agentResourceField(initialValue, initialMax) {
     value: new NumberField({ initial: initialValue, min: 0, integer: true }),
     max: new NumberField({ initial: initialMax, min: 0, integer: true }),
     maxBonus: new NumberField({ initial: 0, integer: true }),
+    protectionBonus: new NumberField({ initial: 0, integer: true }),
   });
 }
 

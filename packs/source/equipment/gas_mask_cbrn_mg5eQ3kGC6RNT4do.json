@@ -7,10 +7,44 @@
   "system": {
     "name": "",
     "description": "<p>Защищает органы дыхания и глаза от слезоточивого газа (CS/OC), дыма, радиоактивной пыли, спор и большинства боевых отравляющих веществ при исправной фильтрующей коробке; накладывает штраф −10% к обзору/Бдительности по усмотрению Куратора (стр. 96, 102).</p>",
-    "equipped": true,
-    "expense": "Standard"
+    "equipped": false,
+    "expense": "Standard",
+    "uses": {
+      "value": 4,
+      "max": 4
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dgEffGasMaskM501",
+      "name": "Противогаз РХБЗ (−10% обзор, защита дыхания)",
+      "img": "systems/deltagreen/assets/icons/gas-mask.svg",
+      "description": "<p>Защищает органы дыхания и глаза от аэрозолей CS/OC и дыма; ограничивает периферийный обзор и речь (−10% к проверкам навыков).</p>",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-10",
+            "phase": "final"
+          }
+        ]
+      },
+      "flags": {},
+      "sort": 0,
+      "_key": "!items.effects!mg5eQ3kGC6RNT4do.dgEffGasMaskM501"
+    }
+  ],
   "flags": {},
   "_stats": {
     "coreVersion": "14.364",

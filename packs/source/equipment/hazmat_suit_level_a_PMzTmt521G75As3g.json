@@ -7,10 +7,50 @@
   "system": {
     "name": "",
     "description": "<p>Полностью герметичный защитный скафандр с замкнутым дыхательным аппаратом избыточного давления (запас воздуха 45–60 минут). Обеспечивает полную защиту от контакта с кислотами, токсичными парами, спорами и смертельными патогенами до тех пор, пока оболочка не пробита режущим или огнестрельным уроном (стр. 102, 130, 163).</p>",
-    "equipped": true,
-    "expense": "Unusual"
+    "equipped": false,
+    "expense": "Unusual",
+    "uses": {
+      "value": 3,
+      "max": 3
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": true
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dgEffHazmatBSL41",
+      "name": "Изолирующий скафандр BSL-4 (−20% скованность)",
+      "img": "systems/deltagreen/assets/icons/hazmat-suit.svg",
+      "description": "<p>Полная герметичная био- и химзащита с автономной подачей воздуха; сковывает движения и обзор (−20% ко всем навыкам и характеристикам).</p>",
+      "transfer": true,
+      "disabled": false,
+      "duration": {},
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "flags": {},
+      "sort": 0,
+      "_key": "!items.effects!PMzTmt521G75As3g.dgEffHazmatBSL41"
+    }
+  ],
   "flags": {},
   "_stats": {
     "coreVersion": "14.364",

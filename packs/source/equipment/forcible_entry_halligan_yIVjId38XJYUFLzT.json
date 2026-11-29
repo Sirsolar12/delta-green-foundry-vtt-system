@@ -8,7 +8,17 @@
     "name": "",
     "description": "<p>Кованый лом-гвоздодёр Halligan, болторез и ручной таран спецназа: даёт бонус <strong>+20% к проверкам СИЛ×5</strong> при выбивании дверей, срыве навесных замков, решёток и люков, но производит сильный шум (стр. 102).</p>",
     "equipped": true,
-    "expense": "Standard"
+    "expense": "Standard",
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "str",
+      "bonus": 20,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
   },
   "effects": [],
   "flags": {},

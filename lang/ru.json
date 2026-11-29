@@ -954,5 +954,21 @@
   "DG.HazardRegion.Presets.Chemical": "Слезоточивый газ CS / Химзаражение",
   "DG.HazardRegion.Presets.Radiation": "Зона ионизирующей радиации",
   "DG.HazardRegion.Presets.Acid": "Кислота / Едкие реагенты",
-  "DG.HazardRegion.Presets.UnnaturalTerror": "Аномальная зона Ужаса (Проверка ОР)"
+  "DG.HazardRegion.Presets.UnnaturalTerror": "Аномальная зона Ужаса (Проверка ОР)",
+  "DG.ActiveEffects.Fields.ArmorBonus": "Бонус к Броне (защита)",
+  "DG.Gear.Uses": "Заряды",
+  "DG.Gear.RefillUses": "Пополнить заряды / укладку",
+  "DG.Gear.UseConsumedNotification": "«{name}»: израсходован 1 заряд (осталось {uses}).",
+  "DG.Gear.UsesRefilledNotification": "«{name}»: укладка пополнена ({uses}).",
+  "DG.Gear.RespiratoryProtectedNotification": "{target}: защищён СИЗ («{gear}») от эффекта «{effect}»!",
+  "DG.ItemWindow.Gear.UsesCurrent": "Заряды (тек.)",
+  "DG.ItemWindow.Gear.UsesMax": "Заряды (макс.)",
+  "DG.ItemWindow.Gear.SkillBonusKey": "Бонус к навыку",
+  "DG.ItemWindow.Gear.SkillBonusKeyHint": "Ключ навыка или характеристики (через запятую), например: first_aid, medicine, surgery, search, navigation, str.",
+  "DG.ItemWindow.Gear.SkillBonusValue": "Модификатор",
+  "DG.ItemWindow.Gear.ConsumeUse": "Тратить заряд",
+  "DG.ItemWindow.Gear.RespiratoryProtection": "Защита дыхания (СИЗ)",
+  "DG.ItemWindow.Gear.RespiratoryProtectionHint": "Если предмет экипирован, защищает носителя от эффектов слезоточивого газа CS, перцового аэрозоля OC, дыма и химического облака.",
+  "DG.Medical.UseEquippedKitLabel": "Применить медукладку",
+  "DG.Medical.Chat.UsedMedicalKit": "Использовано снаряжение «<b>{kit}</b>» ({bonus}, остаток зарядов: <b>{uses}</b>)."
 }
