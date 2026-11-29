@@ -83,21 +83,46 @@ export async function showPercentileRollModifyDialog({
   target,
   targetDisplayClass = "",
   hideTarget = false,
-  defaultModifier = 20,
+  defaultModifier = 0,
   actor = null,
   rollType = "skill",
   key = "",
   item = null,
   preDialogModifier = 0,
   allowOver99 = false,
+  autoRangeInfo = null,
 }) {
   const isLethality = rollType === "lethality";
-  const tacticalChips = getTacticalChipsForRoll({
+  const baseTacticalChips = getTacticalChipsForRoll({
     rollType,
     key,
     item,
     actor,
   });
+
+  /** @type {Set<string>} */
+  let selectedChipIds = new Set();
+  if (
+    autoRangeInfo?.chipId &&
+    baseTacticalChips.some(
+      (c) => c.id === autoRangeInfo.chipId && !c.lockedByEffect,
+    )
+  ) {
+    selectedChipIds.add(autoRangeInfo.chipId);
+  }
+  const tacticalChips = baseTacticalChips.map((chip) => ({
+    ...chip,
+    selected: selectedChipIds.has(chip.id),
+  }));
+
+  const initialSummary = summarizeTacticalSelection(
+    selectedChipIds,
+    tacticalChips,
+  );
+  const startingModifier =
+    selectedChipIds.size > 0
+      ? initialSummary.chipModifierTotal
+      : defaultModifier;
 
   const quickModifiers = QUICK_MODIFIER_PRESETS.map((preset) => ({
     ...preset,
@@ -110,7 +135,7 @@ export async function showPercentileRollModifyDialog({
   const initialEffectiveTarget = computePreviewEffectiveTarget({
     baseTarget: target,
     preDialogModifier,
-    dialogModifier: defaultModifier,
+    dialogModifier: startingModifier,
     allowOver99,
     isLethality,
   });
@@ -122,17 +147,18 @@ export async function showPercentileRollModifyDialog({
       initialEffectiveTarget,
       showLivePreview: !hideTarget,
       targetDisplayClass,
-      targetModifier: defaultModifier,
+      targetModifier: startingModifier,
       hideTarget,
+      rangeBanner: autoRangeInfo?.summaryLabel ?? "",
+      rangeOutOfMax: Boolean(autoRangeInfo?.outOfMaxRange),
     },
     tacticalChips,
     quickModifiers,
   });
 
-  /** @type {Set<string>} */
-  let selectedChipIds = new Set();
   let hasTouchedManualInput = false;
-  let manualOffset = Number(defaultModifier) || 0;
+  let manualOffset =
+    selectedChipIds.size > 0 ? 0 : Number(defaultModifier) || 0;
 
   /**
    * @type {{

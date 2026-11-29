@@ -6,6 +6,10 @@ import {
 } from "../active-effect/runtime/exhaustion-effect.js";
 import { pruneExpiredStimulantEffects } from "../active-effect/runtime/stimulant-effect.js";
 import sanitizeActiveEffectBackedUpdateData from "../active-effect/runtime/submit.js";
+import {
+  resolveDefaultActorIcon,
+  syncActorHealthStatuses,
+} from "../medical/health-status-sync.js";
 
 /**
  * Extend the base Actor entity by defining a custom roll data structure which is ideal for the Simple system.
@@ -27,17 +31,23 @@ export default class DeltaGreenActor extends Actor {
     );
     const shouldSyncExhaustion =
       this.type === "agent" && updateTouchesExhaustionPhysical(sanitized);
+    const expandedUpdate = foundry.utils.expandObject(sanitized);
     // Detect a CHA change in both nested and flat (dotted-key) payloads.
     const chaChanged =
       this.type === "agent" &&
-      foundry.utils.hasProperty(
-        foundry.utils.expandObject(sanitized),
-        "system.statistics.cha",
-      );
+      foundry.utils.hasProperty(expandedUpdate, "system.statistics.cha");
+    const hpChanged = foundry.utils.hasProperty(
+      expandedUpdate,
+      "system.health.value",
+    );
+    const previousHp = hpChanged
+      ? Number(this.system?.health?.value ?? 0)
+      : null;
     // Capture the pre-update CHA cap so we can shift Bonds by the change.
     const oldMaxBondScore = chaChanged ? this._getMaxBondScore() : null;
     const result = await super.update(sanitized, options);
     if (shouldSyncExhaustion) await syncExhaustionEffect(this);
+    if (hpChanged) await syncActorHealthStatuses(this, previousHp);
     // A Bond's score tracks the agent's CHA: each Bond keeps its gap below the
     // cap (its accumulated Bond damage), so a CHA change shifts every Bond score
     // by the same amount, floored at 0. E.g. 12/14 -> CHA 16 becomes 14/16, and
@@ -80,7 +90,23 @@ export default class DeltaGreenActor extends Actor {
 
   /** @override */
   static async create(data, options = {}) {
+    const resolvedIcon = resolveDefaultActorIcon(data.type, data.img);
+    if (resolvedIcon) {
+      data.img = resolvedIcon;
+    }
+
     data.prototypeToken = data.prototypeToken || {};
+    if (
+      resolvedIcon &&
+      (!data.prototypeToken.texture?.src ||
+        data.prototypeToken.texture.src === "icons/svg/mystery-man.svg")
+    ) {
+      data.prototypeToken.texture = {
+        ...(data.prototypeToken.texture ?? {}),
+        src: resolvedIcon,
+      };
+    }
+
     if (data.type === "agent") {
       foundry.utils.mergeObject(
         data.prototypeToken,

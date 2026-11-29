@@ -176,6 +176,9 @@ describe("Suite 1: DOM Template Rendering, Sheet Actions, & Schema Wiring", () =
       display: "15/15",
     }));
     hbs.registerHelper("dgBlastRadiusMeters", () => null);
+    hbs.registerHelper("dgIsWeaponJammed", (item) =>
+      Boolean(item?.flags?.deltagreen?.jammed),
+    );
     hbs.registerHelper("showImpossibleLandscapesContent", () => false);
     hbs.registerHelper("hasWeaponDamage", (d) =>
       Boolean(d && d !== "—" && d !== "N/A"),

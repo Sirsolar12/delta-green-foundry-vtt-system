@@ -88,4 +88,33 @@
             {{/if}}
         </div>
     {{/if}}
+
+    {{#if isCriticalFumble }}
+        <div class="dg-fumble-box">
+            <div class="dg-fumble-box__title">
+                <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+                {{localize 'DG.Combat.FumbleHeader'}}
+            </div>
+            <p class="dg-fumble-box__hint">{{localize 'DG.Combat.FumbleHint'}}</p>
+            <div class="dg-fumble-actions">
+                {{#if hasWeaponAmmo }}
+                    <button type="button"
+                            data-action="fumble-jam"
+                            data-item-uuid="{{item.uuid}}">
+                        <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> {{localize 'DG.Combat.FumbleJam'}}
+                    </button>
+                    <button type="button"
+                            data-action="fumble-empty-ammo"
+                            data-item-uuid="{{item.uuid}}">
+                        <i class="fas fa-ban" aria-hidden="true"></i> {{localize 'DG.Combat.FumbleEmptyAmmo'}}
+                    </button>
+                {{/if}}
+                <button type="button"
+                        data-action="fumble-expose"
+                        data-actor-uuid="{{actorUuid}}">
+                    <i class="fas fa-person-falling-burst" aria-hidden="true"></i> {{localize 'DG.Combat.FumbleExpose'}}
+                </button>
+            </div>
+        </div>
+    {{/if}}
 </div>

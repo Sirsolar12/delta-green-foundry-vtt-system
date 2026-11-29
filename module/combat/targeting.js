@@ -1,4 +1,5 @@
 import { evaluatePhysicalDamageAlerts } from "../medical/medical-automation.js";
+import { syncActorHealthStatuses } from "../medical/health-status-sync.js";
 
 /**
  * @typedef {object} DGTargetSnapshot
@@ -358,6 +359,8 @@ export async function applyDamagePayloadToTargets(
 
         // eslint-disable-next-line no-await-in-loop
         await actor.update(updatePatch);
+        // eslint-disable-next-line no-await-in-loop
+        await syncActorHealthStatuses(actor, currentHp);
         summaryLines.push(`<li>${lineHtml}</li>`);
 
         if (actor.type === "agent" || actor.type === "npc") {

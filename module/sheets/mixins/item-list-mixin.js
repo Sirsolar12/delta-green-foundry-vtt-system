@@ -3,6 +3,7 @@ import {
   parseKillRadiusMeters,
   placeBlastMeasuredTemplate,
 } from "../../combat/blast-template.js";
+import { setWeaponJammed } from "../../combat/range-and-aim.js";
 import {
   adjustWeaponAmmo,
   reloadWeaponAmmo,
@@ -144,7 +145,7 @@ export default function ItemListMixin(Base) {
           break;
         case "edit": {
           const item = this.actor.items.get(itemId);
-          item.sheet.render(true);
+          item?.sheet?.render({ force: true });
           break;
         }
         case "delete": {
@@ -297,19 +298,20 @@ export default function ItemListMixin(Base) {
       event.preventDefault();
       event.stopPropagation();
       const itemId =
-        target.dataset.itemId ??
+        target.dataset.itemId ||
         target.closest("[data-item-id]")?.dataset?.itemId;
       const item = this.actor.items.get(itemId);
       if (item?.type !== "weapon") return;
       const delta = Number(target.dataset.delta) || 0;
       await adjustWeaponAmmo(item, delta);
+      if (this.rendered) this.render();
     }
 
     static async _reloadWeaponAmmo(event, target) {
       event.preventDefault();
       event.stopPropagation();
       const itemId =
-        target.dataset.itemId ??
+        target.dataset.itemId ||
         target.closest("[data-item-id]")?.dataset?.itemId;
       const item = this.actor.items.get(itemId);
       if (item?.type !== "weapon") return;
@@ -321,14 +323,32 @@ export default function ItemListMixin(Base) {
             ammo: `${reloaded.current}/${reloaded.max}`,
           }),
         );
+        if (this.rendered) this.render();
       }
+    }
+
+    static async _clearWeaponJam(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ||
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      if (item?.type !== "weapon") return;
+      await setWeaponJammed(item, false);
+      ui.notifications.info(
+        game.i18n.format("DG.Combat.WeaponJamClearedNotification", {
+          name: item.name,
+        }),
+      );
+      if (this.rendered) this.render();
     }
 
     static async _placeWeaponBlastTemplate(event, target) {
       event.preventDefault();
       event.stopPropagation();
       const itemId =
-        target.dataset.itemId ??
+        target.dataset.itemId ||
         target.closest("[data-item-id]")?.dataset?.itemId;
       const item = this.actor.items.get(itemId);
       const radiusMeters =

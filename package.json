@@ -8,6 +8,7 @@
     "format:check": "prettier --check .",
     "format:fix": "prettier --write .",
     "build:css": "sass scss:css --style=expanded --no-source-map",
+    "build:release": "./build/build-release.sh",
     "watch:css": "sass scss:css --watch --style=expanded --source-map",
     "test": "jest"
   },

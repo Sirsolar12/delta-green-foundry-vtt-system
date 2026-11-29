@@ -214,7 +214,7 @@ class AutomationSettings extends SettingForm {
   static get settings() {
     return {
       skillFailure: {
-        default: false,
+        default: true,
         type: Boolean,
       },
       autoDexInitiative: {
@@ -315,6 +315,15 @@ export default function registerSystemSettings() {
       // A callback function which triggers when the setting is changed
       // console.log(value)
     },
+  });
+
+  game.settings.register("deltagreen", "alwaysShowRollDialog", {
+    name: "DG.Settings.alwaysShowRollDialog.name",
+    hint: "DG.Settings.alwaysShowRollDialog.hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
   });
 
   game.settings.register("deltagreen", "sortSkills", {

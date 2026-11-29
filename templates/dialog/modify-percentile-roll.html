@@ -20,6 +20,12 @@
             </span>
         </span>
     </div>
+    {{#if data.rangeBanner}}
+    <div class="modify-roll-range-banner {{#if data.rangeOutOfMax}}is-warning{{/if}}">
+        <i class="fas fa-ruler-horizontal" aria-hidden="true"></i>
+        <span>{{localize "DG.Combat.MeasuredRangeLabel"}}: <b>{{data.rangeBanner}}</b></span>
+    </div>
+    {{/if}}
     <div class="form-group">
         <label for="messageMode">{{localize "DG.RollMode"}}</label>
         <select id="messageMode" name="messageMode">
@@ -34,9 +40,9 @@
         <div class="dg-tactical-chips">
             {{#each tacticalChips}}
             <button type="button"
-                    class="dg-tactical-chip {{#if isBonus}}is-bonus{{/if}} {{#if isPenalty}}is-penalty{{/if}} {{#if lockedByEffect}}is-locked{{/if}}"
+                    class="dg-tactical-chip {{#if isBonus}}is-bonus{{/if}} {{#if isPenalty}}is-penalty{{/if}} {{#if lockedByEffect}}is-locked{{/if}} {{#if selected}}is-active{{/if}}"
                     data-chip-id="{{id}}"
-                    aria-pressed="false"
+                    aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
                     {{#if lockedByEffect}}disabled{{/if}}
                     title="{{tooltip}}">
                 <span class="dg-tactical-chip__label">{{label}}</span>

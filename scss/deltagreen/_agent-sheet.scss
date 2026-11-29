@@ -444,6 +444,23 @@
     max-width: 20px;
   }
 
+  .tab.skills .dg-skill-calc-btn {
+    flex: 0 0 16px;
+    width: 16px;
+    text-align: center;
+    font-size: 0.72rem;
+    opacity: 0.35;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .tab.skills .skill-row:hover .dg-skill-calc-btn {
+    opacity: 0.78;
+  }
+
   /* Typed skills: label grows, controls stay fixed width */
   .tab.skills .typed-skill-row > .flexrow > .skill-label {
     flex: 1 1 0;
@@ -681,12 +698,16 @@
   }
 
   .left-bar-action-pill {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     width: 100%;
     box-sizing: border-box;
     margin: 0 0 8px;
     text-align: center;
-    padding-block: 4px; /* +8px height vs default 2px .action-pill padding */
+    line-height: 1.25;
+    padding: 4px 6px;
   }
 
   .left-bar-action-stack .left-bar-action-pill {
@@ -798,8 +819,20 @@
     column-gap: 10px;
   }
 
+  .tab.combat .items-list.weapons-items-list .item-header,
+  .tab.combat .items-list.weapons-items-list .item:not(.item-header) {
+    grid-template-columns:
+      24px minmax(0, 1fr)
+      minmax(0, calc(4rem + var(--weapons-col-damage-trail)))
+      minmax(0, 3.25rem)
+      minmax(0, 6.25rem)
+      76px;
+    column-gap: 6px;
+  }
+
   .tab.combat .items-list .weapons-col-damage,
-  .tab.combat .items-list .weapons-col-armor-piercing {
+  .tab.combat .items-list .weapons-col-armor-piercing,
+  .tab.combat .items-list .weapons-col-ammo {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -830,6 +863,55 @@
 
   .tab.combat .items-list .item:not(.item-header) > .flexrow {
     display: contents;
+  }
+
+  .tab.combat .items-list .weapon-icon-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .dg-weapon-name-cell {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .dg-open-calc-btn {
+    flex: 0 0 auto;
+    padding: 1px 5px;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    border-radius: 3px;
+    border: 1px solid rgba(128, 128, 128, 0.45);
+    background: rgba(128, 128, 128, 0.1);
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.8;
+
+    &:hover {
+      opacity: 1;
+      background: rgba(128, 128, 128, 0.22);
+    }
+  }
+
+  .dg-weapon-jammed-btn {
+    flex: 0 0 auto;
+    padding: 1px 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 3px;
+    border: 1px solid #b71c1c;
+    background: rgba(183, 28, 28, 0.16);
+    color: #b71c1c;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(183, 28, 28, 0.28);
+    }
   }
 
   .tab.combat .items-list .item:not(.item-header) .item-image {

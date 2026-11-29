@@ -274,6 +274,23 @@
   display: none;
 }
 
+.dg-dialog--modify-roll .modify-roll-range-banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  background: rgba(46, 125, 50, 0.12);
+  border-left: 3px solid #2e7d32;
+}
+
+.dg-dialog--modify-roll .modify-roll-range-banner.is-warning {
+  background: rgba(183, 28, 28, 0.14);
+  border-left-color: #b71c1c;
+}
+
 .dg-dialog--modify-roll .modify-roll-section {
   margin-top: 0.85rem;
   padding-top: 0.65rem;

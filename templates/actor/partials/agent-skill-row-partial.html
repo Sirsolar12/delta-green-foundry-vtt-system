@@ -13,6 +13,19 @@
                    {{/unless }}>
                 {{skill.displayLabel}}
             </label>
+            {{#if (gt skill.proficiency 0) }}
+                <a class="dg-skill-calc-btn"
+                   data-action="roll"
+                   data-open-calculator="true"
+                   data-key="{{skill.key}}"
+                   data-rolltype="skill"
+                   data-roll="d100"
+                   data-target="{{skill.proficiency}}"
+                   data-label="{{skill.label}}"
+                   title="{{localize 'DG.Tactical.OpenCalculatorTooltip'}}">
+                    <i class="fas fa-sliders" aria-hidden="true"></i>
+                </a>
+            {{/if}}
             <div class="custom-skill-controls-slot">
                 <div class="custom-skill-play-controls">
                     <input class="percentile-skill-input {{skill.rollTargetDisplayClass}}"
@@ -64,6 +77,17 @@
                {{/unless }}>
             {{localizeWithFallback (concat "DG.Skills." skill.key) skill.label }}
         </label>
+
+        {{#if (gt skill.proficiency 0) }}
+            <a class="dg-skill-calc-btn"
+               data-action="roll"
+               data-open-calculator="true"
+               data-key="{{skill.key}}"
+               data-rolltype="skill"
+               title="{{localize 'DG.Tactical.OpenCalculatorTooltip'}}">
+                <i class="fas fa-sliders" aria-hidden="true"></i>
+            </a>
+        {{/if}}
 
         {{#if (and @root.hideUnnatural (eq skill.key "unnatural")) }}
             <span class="percentile-skill-input percentile-skill-masked"
