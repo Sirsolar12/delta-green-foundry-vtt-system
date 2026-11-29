@@ -11,7 +11,13 @@
     "expense": "Unusual"
   },
   "effects": [],
-  "flags": {},
+  "flags": {
+    "deltagreen": {
+      "grantedTraits": {
+        "blindImmunity": true
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",

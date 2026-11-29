@@ -3,6 +3,11 @@ import { placeBlastMeasuredTemplate } from "../combat/blast-template.js";
 import { toggleActorCondition } from "../combat/conditions.js";
 import { applyHazardEffectToActor } from "../combat/hazard-regions.js";
 import { setWeaponJammed } from "../combat/range-and-aim.js";
+import {
+  applyMeleeCounterDamageFromMessage,
+  applySuppressivePinFromAttackMessage,
+  resolveMeleeReactionFromAttackMessage,
+} from "../combat/tactical-actions.js";
 import { applyDamagePayloadToTargets } from "../combat/targeting.js";
 import { parseWeaponAmmoState } from "../combat/weapon-ammo.js";
 import { applyWeaponEffectsFromItem } from "../combat/weapon-effects.js";
@@ -48,6 +53,29 @@ export async function handleInlineActions(btnWithAction, messageId) {
       weaponName: btnWithAction.dataset.weaponName || "",
       sourceItemUuid,
     });
+    return;
+  }
+
+  if (action === "apply-suppressive-pin") {
+    await applySuppressivePinFromAttackMessage(message, {
+      itemUuid: btnWithAction.dataset.itemUuid || null,
+      weaponName: btnWithAction.dataset.weaponName || "",
+    });
+    return;
+  }
+
+  if (action === "melee-react-dodge") {
+    await resolveMeleeReactionFromAttackMessage(message, "dodge");
+    return;
+  }
+
+  if (action === "melee-react-fight-back") {
+    await resolveMeleeReactionFromAttackMessage(message, "fight-back");
+    return;
+  }
+
+  if (action === "apply-melee-counter-damage") {
+    await applyMeleeCounterDamageFromMessage(message);
     return;
   }
 

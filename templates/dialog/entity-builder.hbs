@@ -91,6 +91,8 @@
             <option {{#if_eq state.itemType "weapon"}}selected{{/if_eq}} value="weapon">{{localize "TYPES.Item.weapon"}}</option>
             <option {{#if_eq state.itemType "armor"}}selected{{/if_eq}} value="armor">{{localize "TYPES.Item.armor"}}</option>
             <option {{#if_eq state.itemType "gear"}}selected{{/if_eq}} value="gear">{{localize "TYPES.Item.gear"}}</option>
+            <option {{#if_eq state.itemType "tome"}}selected{{/if_eq}} value="tome">{{localize "TYPES.Item.tome"}}</option>
+            <option {{#if_eq state.itemType "ritual"}}selected{{/if_eq}} value="ritual">{{localize "TYPES.Item.ritual"}}</option>
           </select>
 
           <label>{{localize "DG.ItemWindow.Weapons.Expense"}}</label>
@@ -221,6 +223,50 @@
           <input type="checkbox" name="gear_respiratoryProtection" {{checked state.gear.respiratoryProtection}} />
           <label>{{localize "DG.Builder.GearArmorBonus"}}</label>
           <input type="number" name="gear_protectionBonus" value="{{state.gear.protectionBonus}}" min="0" max="20" />
+        </div>
+      {{/if}}
+
+      {{#if isTomeItem}}
+        <h4 class="dg-builder__subheading">{{localize "TYPES.Item.tome"}}</h4>
+        <div class="dg-builder__grid-2col">
+          <label>{{localize "DG.Tome.Language"}}</label>
+          <input type="text" name="tome_language" value="{{state.tome.language}}" />
+          <label>{{localize "DG.Tome.StudyTime"}}</label>
+          <input type="text" name="tome_studyTime" value="{{state.tome.studyTime}}" />
+          <label>{{localize "DG.Skills.unnatural"}} (+%)</label>
+          <input type="number" name="tome_unnaturalSkillIncrease" value="{{state.tome.unnaturalSkillIncrease}}" min="0" max="50" />
+          <label>{{localize "DG.Skills.occult"}} (+%)</label>
+          <input type="number" name="tome_occultSkillIncrease" value="{{state.tome.occultSkillIncrease}}" min="0" max="50" />
+          <label>{{localize "DG.Builder.SanOnSuccess"}}</label>
+          <input type="text" name="tome_sanSuccess" value="{{state.tome.sanSuccess}}" />
+          <label>{{localize "DG.Builder.SanOnFailure"}}</label>
+          <input type="text" name="tome_sanFailure" value="{{state.tome.sanFailure}}" />
+          <label>{{localize "DG.Hypergeometry.RevealTomeOnStudy"}}</label>
+          <input type="checkbox" name="tome_revealed" {{checked state.tome.revealed}} />
+        </div>
+      {{/if}}
+
+      {{#if isRitualItem}}
+        <h4 class="dg-builder__subheading">{{localize "TYPES.Item.ritual"}}</h4>
+        <div class="dg-builder__grid-2col">
+          <label>{{localize "DG.Ritual.ComplexityLabel"}}</label>
+          <select name="ritual_complexity">
+            <option {{#if_eq state.ritual.complexity "Simple"}}selected{{/if_eq}} value="Simple">{{localize "DG.Ritual.Complexity.Simple"}}</option>
+            <option {{#if_eq state.ritual.complexity "Complex"}}selected{{/if_eq}} value="Complex">{{localize "DG.Ritual.Complexity.Complex"}}</option>
+            <option {{#if_eq state.ritual.complexity "Elaborate"}}selected{{/if_eq}} value="Elaborate">{{localize "DG.Ritual.Complexity.Elaborate"}}</option>
+          </select>
+          <label>{{localize "DG.Ritual.ActivationTime"}}</label>
+          <input type="text" name="ritual_activationTime" value="{{state.ritual.activationTime}}" />
+          <label>{{localize "DG.Ritual.ActivationCosts"}}</label>
+          <input type="text" name="ritual_activationCosts" value="{{state.ritual.activationCosts}}" />
+          <label>{{localize "DG.Tome.StudyTime"}}</label>
+          <input type="text" name="ritual_studyTime" value="{{state.ritual.studyTime}}" />
+          <label>{{localize "DG.Skills.unnatural"}} (+%)</label>
+          <input type="number" name="ritual_unnaturalSkillIncrease" value="{{state.ritual.unnaturalSkillIncrease}}" min="0" max="50" />
+          <label>{{localize "DG.Builder.SanOnSuccess"}}</label>
+          <input type="text" name="ritual_sanSuccess" value="{{state.ritual.sanSuccess}}" />
+          <label>{{localize "DG.Builder.SanOnFailure"}}</label>
+          <input type="text" name="ritual_sanFailure" value="{{state.ritual.sanFailure}}" />
         </div>
       {{/if}}
     {{/if}}

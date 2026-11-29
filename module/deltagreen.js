@@ -75,6 +75,7 @@ import {
   openActorTraitsDialog,
   openEntityBuilder,
 } from "./applications/entity-builder.js";
+import { openChaseTracker } from "./applications/chase-tracker.js";
 import {
   refreshCombatMiniHud,
   registerCombatMiniHudHooks,
@@ -139,6 +140,7 @@ Hooks.once("init", async () => {
     triggerHazardRegionPrompt,
     openEntityBuilder,
     openActorTraitsDialog,
+    openChaseTracker,
     refreshCombatMiniHud,
     toggleActorCondition,
     openHandlerSanityPromptDialog,
@@ -224,13 +226,15 @@ function getCharacterFromEffect(effect) {
   const { parent } = effect;
   if (
     parent?.documentName === "Actor" &&
-    ["agent", "npc", "unnatural"].includes(parent.type)
+    ["agent", "npc", "unnatural", "vehicle"].includes(parent.type)
   ) {
     return parent;
   }
   if (parent?.documentName === "Item") {
     const { actor } = parent;
-    if (["agent", "npc", "unnatural"].includes(actor?.type)) return actor;
+    if (["agent", "npc", "unnatural", "vehicle"].includes(actor?.type)) {
+      return actor;
+    }
   }
   return undefined;
 }
@@ -409,6 +413,22 @@ Hooks.on("renderActorDirectory", (app, element) => {
     footer.appendChild(builderBtn);
     builderBtn.addEventListener("click", () => {
       openEntityBuilder("unnatural");
+    });
+  }
+
+  if (!footer.querySelector("#dgChaseTrackerButton")) {
+    const chaseBtn = document.createElement("button");
+    chaseBtn.id = "dgChaseTrackerButton";
+    chaseBtn.type = "button";
+
+    const cIcon = document.createElement("i");
+    cIcon.classList.add("fas", "fa-person-running");
+    chaseBtn.appendChild(cIcon);
+    chaseBtn.append(game.i18n.localize("DG.Chase.ActorDirButton"));
+
+    footer.appendChild(chaseBtn);
+    chaseBtn.addEventListener("click", () => {
+      openChaseTracker();
     });
   }
 });

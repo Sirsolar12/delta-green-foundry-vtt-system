@@ -85,7 +85,9 @@
         "killRadius": "3 м",
         "ammo": "210",
         "expense": "NA",
-        "equipped": true
+        "equipped": true,
+        "fireModes": "heavy_auto",
+        "activeFireMode": "auto20"
       },
       "ownership": {
         "default": 0
@@ -125,7 +127,9 @@
         "killRadius": "3 м",
         "ammo": "400",
         "expense": "NA",
-        "equipped": true
+        "equipped": true,
+        "fireModes": "heavy_auto",
+        "activeFireMode": "auto20"
       },
       "ownership": {
         "default": 0
@@ -148,7 +152,13 @@
   "effects": [],
   "flags": {
     "deltagreen": {
-      "DefaultVehicleArmorAdded": true
+      "DefaultVehicleArmorAdded": true,
+      "traits": {
+        "hugeTarget": true,
+        "poisonImmunity": true,
+        "stunFearImmunity": true,
+        "gasImmunity": true
+      }
     }
   },
   "_stats": {

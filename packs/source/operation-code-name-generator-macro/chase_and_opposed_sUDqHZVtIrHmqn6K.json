@@ -4,7 +4,7 @@
   "author": "961R6wJiqwnS0zD3",
   "img": "icons/svg/direction.svg",
   "scope": "global",
-  "command": "await game.deltagreen.openChaseResolutionDialog();",
+  "command": "if (game.deltagreen.openChaseTracker) { await game.deltagreen.openChaseTracker(); } else { await game.deltagreen.openChaseResolutionDialog(); }",
   "folder": null,
   "sort": 300,
   "ownership": {

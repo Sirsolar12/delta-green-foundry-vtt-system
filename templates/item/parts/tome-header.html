@@ -42,5 +42,12 @@
         </div>
 
     </div>
+    {{#if item.actor}}
+        <div class="dg-item-header-actions" style="margin-top:6px;">
+            <button type="button" class="dg-inline-btn" data-action="studyTome">
+                <i class="fas fa-book-open"></i> {{localize 'DG.Hypergeometry.StudyTomeBtn'}}
+            </button>
+        </div>
+    {{/if}}
 
 </header>

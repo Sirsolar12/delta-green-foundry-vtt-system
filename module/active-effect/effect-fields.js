@@ -34,7 +34,12 @@ export const ROLL_TARGET_FIELD_KEYS = Object.keys(
   EFFECT_FIELD_GROUPS.rollTargets.fields,
 );
 
-export const SUPPORTED_ACTOR_TYPES = new Set(["agent", "npc", "unnatural"]);
+export const SUPPORTED_ACTOR_TYPES = new Set([
+  "agent",
+  "npc",
+  "unnatural",
+  "vehicle",
+]);
 
 export const SUPPORTED_ITEM_TYPES = new Set([
   "weapon",
@@ -52,6 +57,9 @@ export function getEffectFieldGroupsForDocument(effect) {
 
   if (parent?.documentName === "Actor") {
     if (!SUPPORTED_ACTOR_TYPES.has(parent.type)) return {};
+    if (parent.type === "vehicle") {
+      return { resources: EFFECT_FIELD_GROUPS.resources };
+    }
     return EFFECT_FIELD_GROUPS;
   }
 

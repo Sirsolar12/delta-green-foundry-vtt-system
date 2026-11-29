@@ -48,6 +48,12 @@ export const DG_TRAIT_CATALOG = /** @type {const} */ ([
     appliesTo: ["unnatural", "npc", "vehicle", "armor"],
   },
   {
+    key: "hugeTarget",
+    labelKey: "DG.Traits.HugeTarget.Label",
+    hintKey: "DG.Traits.HugeTarget.Hint",
+    appliesTo: ["unnatural", "npc", "vehicle"],
+  },
+  {
     key: "stunFearImmunity",
     labelKey: "DG.Traits.StunFearImmunity.Label",
     hintKey: "DG.Traits.StunFearImmunity.Hint",
@@ -74,6 +80,9 @@ export function getActorTraits(actor) {
 
   const innate =
     actor.getFlag?.(DG.ID, "traits") ?? actor.flags?.[DG.ID]?.traits ?? {};
+  if (actor.type === "vehicle" && innate.hugeTarget === undefined) {
+    merged.hugeTarget = true;
+  }
   for (const [k, v] of Object.entries(innate)) {
     if (v) merged[k] = v;
   }

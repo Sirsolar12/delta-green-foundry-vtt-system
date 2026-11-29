@@ -1,0 +1,112 @@
+<div class="tab crew {{tabs.crew.cssClass}}"
+     data-group="primary"
+     data-tab="crew">
+
+    <section class="dg-vehicle-specs-bar">
+        <div class="dg-vehicle-spec-field">
+            <label>{{localize "DG.Vehicle.SpeedLabel"}}</label>
+            <input type="text" name="system.speed" value="{{actor.system.speed}}" placeholder="Высокая (180 км/ч)" />
+        </div>
+        <div class="dg-vehicle-spec-field">
+            <label>{{localize "DG.ItemWindow.Weapons.Expense"}}</label>
+            <select name="system.expense">
+                <option {{#if_eq actor.system.expense "NA"}}selected{{/if_eq}} value="NA">{{localize "DG.Gear.Expense.NA"}}</option>
+                <option {{#if_eq actor.system.expense "Incidental"}}selected{{/if_eq}} value="Incidental">{{localize "DG.Gear.Expense.Incidental"}}</option>
+                <option {{#if_eq actor.system.expense "Standard"}}selected{{/if_eq}} value="Standard">{{localize "DG.Gear.Expense.Standard"}}</option>
+                <option {{#if_eq actor.system.expense "Unusual"}}selected{{/if_eq}} value="Unusual">{{localize "DG.Gear.Expense.Unusual"}}</option>
+                <option {{#if_eq actor.system.expense "Major"}}selected{{/if_eq}} value="Major">{{localize "DG.Gear.Expense.Major"}}</option>
+                <option {{#if_eq actor.system.expense "Extreme"}}selected{{/if_eq}} value="Extreme">{{localize "DG.Gear.Expense.Extreme"}}</option>
+            </select>
+        </div>
+        <div class="dg-vehicle-spec-badge">
+            <span>{{localize "DG.Vehicle.HullArmorLabel"}}</span>
+            <strong>{{actor.system.health.protection}}</strong>
+        </div>
+        <div class="dg-vehicle-spec-badge">
+            <span>{{localize "DG.Vehicle.RamLethalityLabel"}}</span>
+            <strong>{{ramLethality}}%</strong>
+        </div>
+    </section>
+
+    <section class="dg-vehicle-tactical-bar">
+        <button type="button"
+                class="dg-inline-btn"
+                data-action="rollVehicleManeuver"
+                title="{{localize 'DG.Vehicle.ManeuverTooltip'}}">
+            <i class="fas fa-steering-wheel fa-gauge-high"></i> {{localize "DG.Vehicle.ManeuverBtn"}}
+        </button>
+        <button type="button"
+                class="dg-inline-btn"
+                data-action="rollVehicleRam"
+                title="{{localize 'DG.Vehicle.RamTooltip'}}">
+            <i class="fas fa-truck-monster"></i> {{localize "DG.Vehicle.RamBtn"}} ({{ramLethality}}%)
+        </button>
+        <button type="button"
+                class="dg-inline-btn"
+                data-action="openVehicleCrash"
+                title="{{localize 'DG.Vehicle.CrashTooltip'}}">
+            <i class="fas fa-car-burst"></i> {{localize "DG.Vehicle.CrashBtn"}}
+        </button>
+        <button type="button"
+                class="dg-inline-btn"
+                data-action="addSelectedToCrew"
+                title="{{localize 'DG.Vehicle.AddSelectedCrewTooltip'}}">
+            <i class="fas fa-user-plus"></i> {{localize "DG.Vehicle.AddSelectedCrewBtn"}}
+        </button>
+    </section>
+
+    <div class="horizontal-bar-section-divider">
+        <span>{{localize "DG.Vehicle.CrewSectionTitle"}}</span>
+    </div>
+
+    <div class="dg-vehicle-crew-dropzone">
+        {{#if vehicleCrew.length}}
+            <ol class="items-list dg-vehicle-crew-list">
+                {{#each vehicleCrew as |member|}}
+                    <li class="item flexrow dg-vehicle-crew-row" data-crew-actor-id="{{member.actorId}}">
+                        <div class="item-image">
+                            <img src="{{member.img}}" alt="{{member.name}}" width="28" height="28" />
+                        </div>
+                        <div class="item-name items-list-name-col">
+                            <a data-action="openCrewSheet" data-crew-actor-id="{{member.actorId}}">
+                                <strong>{{member.name}}</strong>
+                            </a>
+                            {{#if (ne member.hpValue null)}}
+                                <span class="dg-vehicle-crew-hp">
+                                    ({{localize "DG.Attributes.HP"}}: {{member.hpValue}}/{{member.hpMax}})
+                                </span>
+                            {{/if}}
+                        </div>
+                        <div class="dg-vehicle-crew-stats">
+                            <span title="{{localize 'DG.Skills.drive'}}"><i class="fas fa-road"></i> {{member.driveProficiency}}%</span>
+                            <span title="{{localize 'DG.Skills.heavy_weapons'}}"><i class="fas fa-crosshairs"></i> {{member.gunneryProficiency}}%</span>
+                        </div>
+                        <div class="dg-vehicle-crew-role">
+                            <button type="button"
+                                    class="action-pill dg-crew-role-pill is-{{member.role}}"
+                                    data-action="cycleCrewRole"
+                                    data-crew-actor-id="{{member.actorId}}"
+                                    data-crew-role="{{member.role}}"
+                                    title="{{localize 'DG.Vehicle.CycleRoleTooltip'}}">
+                                {{member.roleLabel}}
+                            </button>
+                        </div>
+                        <div class="item-controls">
+                            <a class="item-control"
+                               data-action="removeCrewMember"
+                               data-crew-actor-id="{{member.actorId}}"
+                               title="{{localize 'DG.Vehicle.RemoveCrewMember'}}">
+                                <i class="fas fa-user-minus"></i>
+                            </a>
+                        </div>
+                    </li>
+                {{/each}}
+            </ol>
+        {{else}}
+            <p class="notes dg-vehicle-crew-empty">
+                <i class="fas fa-people-arrows"></i> {{localize "DG.Vehicle.CrewEmptyHint"}}
+            </p>
+        {{/if}}
+    </div>
+
+</div>

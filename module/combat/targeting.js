@@ -1,6 +1,6 @@
 import { evaluatePhysicalDamageAlerts } from "../medical/medical-automation.js";
 import { syncActorHealthStatuses } from "../medical/health-status-sync.js";
-import { applyTraitDamageModification } from "./actor-traits.js";
+import { applyTraitDamageModification, hasActorTrait } from "./actor-traits.js";
 
 /**
  * @typedef {object} DGTargetSnapshot
@@ -98,6 +98,7 @@ export function computeLethalityOutcome({
   modifier = 0,
   isCritical = false,
   targetType = "agent",
+  isHugeTarget = false,
   targetArmor = 0,
   armorPiercing = 0,
   ignoreArmor = false,
@@ -114,7 +115,7 @@ export function computeLethalityOutcome({
     ? 0
     : computeEffectiveArmor(targetArmor, armorPiercing);
 
-  if (targetType === "vehicle") {
+  if (targetType === "vehicle" || isHugeTarget) {
     const netDamage = Math.max(0, doubledBase - effectiveArmor);
     return {
       die1,
@@ -288,15 +289,18 @@ export async function applyDamagePayloadToTargets(
             modifier: payload.modifier ?? 0,
             isCritical: Boolean(payload.isCritical),
             targetType: actor.type,
+            isHugeTarget: hasActorTrait(actor, "hugeTarget"),
             targetArmor: liveArmor,
             armorPiercing,
             ignoreArmor,
           });
 
           const traitMod = applyTraitDamageModification(actor, {
-            dealtDamage: outcome.netDamage ?? 0,
+            dealtDamage:
+              outcome.netDamage ?? outcome.coverFallbackNetDamage ?? 0,
             isLethalSuccess: outcome.isLethalSuccess,
-            nonLethalFallbackDamage: outcome.netDamage ?? 0,
+            nonLethalFallbackDamage:
+              outcome.coverFallbackNetDamage ?? outcome.netDamage ?? 0,
             weaponSkill: payload.weaponSkill ?? "",
             isHypergeometric: Boolean(payload.isHypergeometric),
             isExplosiveOrFire: Boolean(payload.isExplosiveOrFire),

@@ -192,6 +192,12 @@
 
                     <div class="item-controls">
                         <a class="item-control"
+                           data-action="studyTome"
+                           data-item-id="{{item._id}}"
+                           title="{{localize 'DG.Hypergeometry.StudyTomeTooltip'}}">
+                            <i class="fas fa-book-open"></i>
+                        </a>
+                        <a class="item-control"
                            data-action="itemAction"
                            data-action-type="edit"
                            title="{{localize 'DG.Generic.EditItem'}}">
@@ -280,6 +286,12 @@
                     </span>
 
                     <div class="item-controls">
+                        <a class="item-control"
+                           data-action="castRitual"
+                           data-item-id="{{item._id}}"
+                           title="{{localize 'DG.Hypergeometry.CastRitualTooltip'}}">
+                            <i class="fas fa-dharmachakra"></i>
+                        </a>
                         <a class="item-control"
                            data-action="itemAction"
                            data-action-type="edit"

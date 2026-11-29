@@ -11,6 +11,10 @@ import {
   applyConditionPresetItemToActor,
   isConditionPresetItem,
 } from "../combat/conditions.js";
+import {
+  openActivateRitualDialog,
+  openStudyTomeDialog,
+} from "../sanity/hypergeometry.js";
 import { openHandlerSanityPromptDialog } from "../sanity/sanity-automation.js";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -56,6 +60,8 @@ export default class DGActorSheet extends ComposedActorSheetBase {
       toggleQuickCondition: ComposedActorSheetBase.toggleQuickCondition,
       openActorTraits: ComposedActorSheetBase.openActorTraits,
       promptSanityCheck: this._promptSanityCheck,
+      studyTome: this._studyTome,
+      castRitual: this._castRitual,
     },
   });
 
@@ -226,5 +232,25 @@ export default class DGActorSheet extends ComposedActorSheetBase {
       triggerTag: isUnnatural ? "unnatural" : "",
       flavor: isUnnatural ? this.actor.name : "",
     });
+  }
+
+  static async _studyTome(event, target) {
+    event?.preventDefault?.();
+    const itemId =
+      target?.dataset?.itemId ||
+      target?.closest?.("[data-item-id]")?.dataset?.itemId;
+    const item = this.actor?.items?.get?.(itemId);
+    if (item?.type !== "tome") return;
+    await openStudyTomeDialog(this.actor, item);
+  }
+
+  static async _castRitual(event, target) {
+    event?.preventDefault?.();
+    const itemId =
+      target?.dataset?.itemId ||
+      target?.closest?.("[data-item-id]")?.dataset?.itemId;
+    const item = this.actor?.items?.get?.(itemId);
+    if (item?.type !== "ritual") return;
+    await openActivateRitualDialog(this.actor, item);
   }
 }

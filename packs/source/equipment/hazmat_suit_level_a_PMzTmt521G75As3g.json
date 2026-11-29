@@ -51,7 +51,15 @@
       "_key": "!items.effects!PMzTmt521G75As3g.dgEffHazmatBSL41"
     }
   ],
-  "flags": {},
+  "flags": {
+    "deltagreen": {
+      "grantedTraits": {
+        "gasImmunity": true,
+        "poisonImmunity": true,
+        "fireImmunity": true
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",

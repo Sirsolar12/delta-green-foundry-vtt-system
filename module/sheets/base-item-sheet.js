@@ -181,6 +181,8 @@ export default class DGItemSheet extends ItemSheetBase {
     actions: {
       roll: DGItemSheet._onRoll,
       toggleTomeRevealed: DGItemSheet._toggleTomeRevealed,
+      studyTome: DGItemSheet._studyTome,
+      castRitual: DGItemSheet._castRitual,
       addAutomaticSkill: DGItemSheet.addAutomaticSkill,
       addOptionSkill: DGItemSheet.addOptionSkill,
       removeAutomaticSkill: DGItemSheet.removeAutomaticSkill,
@@ -319,6 +321,22 @@ export default class DGItemSheet extends ItemSheetBase {
     event.preventDefault();
     const revealed = !this.item.system.revealed;
     this.item.update({ "system.revealed": revealed });
+  }
+
+  static async _studyTome(event) {
+    event?.preventDefault?.();
+    if (!this.actor || this.item?.type !== "tome") return;
+    const { openStudyTomeDialog } = await import("../sanity/hypergeometry.js");
+    await openStudyTomeDialog(this.actor, this.item);
+  }
+
+  static async _castRitual(event) {
+    event?.preventDefault?.();
+    if (!this.actor || this.item?.type !== "ritual") return;
+    const { openActivateRitualDialog } = await import(
+      "../sanity/hypergeometry.js"
+    );
+    await openActivateRitualDialog(this.actor, this.item);
   }
 
   /** @override */

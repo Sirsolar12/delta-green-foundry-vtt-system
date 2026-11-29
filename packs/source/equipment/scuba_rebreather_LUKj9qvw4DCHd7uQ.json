@@ -21,7 +21,13 @@
     "respiratoryProtection": true
   },
   "effects": [],
-  "flags": {},
+  "flags": {
+    "deltagreen": {
+      "grantedTraits": {
+        "gasImmunity": true
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",

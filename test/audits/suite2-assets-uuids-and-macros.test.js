@@ -170,6 +170,8 @@ describe("Suite 2: Assets, CSS url(...), @UUID Compendium Links, & Handler Macro
           createdMessages.push({ tool: "entityBuilder" }),
         postCellStatusSummary: async () =>
           createdMessages.push({ tool: "cell" }),
+        openChaseTracker: async () =>
+          createdMessages.push({ tool: "chaseTracker" }),
         openChaseResolutionDialog: async () =>
           createdMessages.push({ tool: "chase" }),
         generateCoverLegendChat: async () =>

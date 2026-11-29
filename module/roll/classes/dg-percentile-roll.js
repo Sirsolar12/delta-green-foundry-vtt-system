@@ -262,6 +262,20 @@ export class DGPercentileRoll extends DGRoll {
             fireState?.effectiveKillRadius || this.item?.system?.killRadius,
           )
         : null;
+    const isBurstAttack = Boolean(fireState?.isBurst);
+    const showSuppressiveActions = Boolean(
+      this.type === "weapon" && !isCriticalFumble && blastRadiusMeters > 0,
+    );
+    const weaponSkillKey = String(
+      this.item?.system?.skill || this.key || "",
+    ).trim();
+    const isMeleeAttackRoll =
+      (this.type === "weapon" || this.type === "skill") &&
+      (weaponSkillKey === "melee_weapons" ||
+        weaponSkillKey === "unarmed_combat");
+    const showMeleeReactionBar = Boolean(
+      isMeleeAttackRoll && !isCriticalFumble,
+    );
     const hasWeaponEffects = Boolean(
       this.type === "weapon" && hasNonTransferWeaponEffects(this.item),
     );
@@ -316,6 +330,9 @@ export class DGPercentileRoll extends DGRoll {
         showRollLethalityButton,
         displayLethality,
         blastRadiusMeters,
+        isBurstAttack,
+        showSuppressiveActions,
+        showMeleeReactionBar,
         hasWeaponEffects,
         weaponEffectLabel,
         targets,
@@ -327,13 +344,20 @@ export class DGPercentileRoll extends DGRoll {
     );
 
     const extraFlags = {};
-    if (this.type === "weapon") {
+    if (this.type === "weapon" || isMeleeAttackRoll) {
       extraFlags.attackContext = {
         itemUuid: this.item?.uuid ?? null,
+        weaponName: this.item?.name ?? "",
         actorUuid: this.actor?.uuid ?? null,
+        attackerName: this.options?.token?.name || this.actor?.name || "",
+        attackerTokenUuid: this.options?.token?.uuid ?? null,
+        rollTotal: Number(this.total) || 0,
+        rollTarget: Number(this.effectiveTarget ?? this.target) || 50,
+        isSuccess: Boolean(this.isSuccess),
         isCritical: isCriticalAttack,
         isCriticalFumble,
         ignoreArmor: Boolean(this.ignoreArmor),
+        isBurstAttack,
         lethalityOverride: fireState?.isBurst
           ? fireState.effectiveLethality
           : null,

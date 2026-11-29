@@ -1,0 +1,124 @@
+<div class="dg-chase">
+  <header class="dg-chase__top">
+    <div class="dg-chase__mode-row">
+      <label>{{localize "DG.Chase.ModeLabel"}}</label>
+      <select name="chaseMode">
+        {{#each modes as |m|}}
+          <option value="{{m.id}}" {{#if m.selected}}selected{{/if}}>{{m.label}}</option>
+        {{/each}}
+      </select>
+
+      <label>{{localize "DG.Chase.ThresholdLabel"}}</label>
+      <select name="threshold">
+        <option value="3" {{#if_eq state.threshold 3}}selected{{/if_eq}}>3 ({{localize "DG.Chase.ThresholdShort"}})</option>
+        <option value="5" {{#if_eq state.threshold 5}}selected{{/if_eq}}>5 ({{localize "DG.Chase.ThresholdStandard"}})</option>
+        <option value="10" {{#if_eq state.threshold 10}}selected{{/if_eq}}>10 ({{localize "DG.Chase.ThresholdLong"}})</option>
+      </select>
+    </div>
+
+    <div class="dg-chase__status-banner is-{{state.status}}">
+      <strong>{{statusBanner}}</strong>
+    </div>
+
+    <div class="dg-chase__track">
+      <button type="button"
+              class="dg-inline-btn"
+              data-action="adjustChaseMargin"
+              data-delta="-1"
+              title="−1">
+        <i class="fas fa-angles-left"></i>
+      </button>
+      <div class="dg-chase__pips">
+        {{#each pips as |pip|}}
+          <span class="dg-chase__pip {{#if pip.isCurrent}}is-current{{/if}} {{#if pip.isZero}}is-zero{{/if}} {{#if pip.isEscapeGoal}}is-escape{{/if}} {{#if pip.isCatchGoal}}is-catch{{/if}}">
+            {{pip.label}}
+          </span>
+        {{/each}}
+      </div>
+      <button type="button"
+              class="dg-inline-btn"
+              data-action="adjustChaseMargin"
+              data-delta="1"
+              title="+1">
+        <i class="fas fa-angles-right"></i>
+      </button>
+    </div>
+    <div class="dg-chase__track-labels">
+      <span><i class="fas fa-person-running"></i> {{localize "DG.Chase.EscapeEnd"}}</span>
+      <span>{{localize "DG.Chase.StartCenter"}}</span>
+      <span>{{localize "DG.Chase.CatchEnd"}} <i class="fas fa-crosshairs"></i></span>
+    </div>
+  </header>
+
+  <section class="dg-chase__combatants">
+    <div class="dg-chase__side is-pursuer">
+      <h4><i class="fas fa-crosshairs"></i> {{localize "DG.Chase.PursuerTitle"}}</h4>
+      <select name="pursuerActorId">
+        <option value="">— {{localize "DG.Chase.CustomParticipant"}} —</option>
+        {{#each actors as |a|}}
+          <option value="{{a.id}}" {{#if a.selectedPursuer}}selected{{/if}}>{{a.name}}</option>
+        {{/each}}
+      </select>
+      <input type="text" name="pursuerName" value="{{state.pursuer.name}}" />
+      <div class="dg-chase__target-row">
+        <label>{{localize "DG.Chase.SkillPercent"}}</label>
+        <input type="number" name="pursuerTarget" value="{{state.pursuer.target}}" min="1" max="99" />
+        <label>{{localize "DG.Chase.ModifierPercent"}}</label>
+        <input type="number" name="pursuerMod" value="{{state.pursuer.modifier}}" step="10" />
+      </div>
+    </div>
+
+    <div class="dg-chase__side is-quarry">
+      <h4><i class="fas fa-person-running"></i> {{localize "DG.Chase.QuarryTitle"}}</h4>
+      <select name="quarryActorId">
+        <option value="">— {{localize "DG.Chase.CustomParticipant"}} —</option>
+        {{#each actors as |a|}}
+          <option value="{{a.id}}" {{#if a.selectedQuarry}}selected{{/if}}>{{a.name}}</option>
+        {{/each}}
+      </select>
+      <input type="text" name="quarryName" value="{{state.quarry.name}}" />
+      <div class="dg-chase__target-row">
+        <label>{{localize "DG.Chase.SkillPercent"}}</label>
+        <input type="number" name="quarryTarget" value="{{state.quarry.target}}" min="1" max="99" />
+        <label>{{localize "DG.Chase.ModifierPercent"}}</label>
+        <input type="number" name="quarryMod" value="{{state.quarry.modifier}}" step="10" />
+      </div>
+    </div>
+  </section>
+
+  {{#if state.activeComplication}}
+    <div class="dg-chase__complication">
+      <i class="fas fa-triangle-exclamation"></i>
+      <span>{{state.activeComplication}}</span>
+    </div>
+  {{/if}}
+
+  <section class="dg-chase__actions">
+    <button type="button" class="dg-inline-btn is-primary" data-action="rollChaseRound">
+      <i class="fas fa-dice-d20"></i> {{localize "DG.Chase.RollRoundBtn"}}
+    </button>
+    <button type="button" class="dg-inline-btn" data-action="rollChaseObstacle">
+      <i class="fas fa-road-barrier"></i> {{localize "DG.Chase.ObstacleBtn"}}
+    </button>
+    <button type="button" class="dg-inline-btn" data-action="resetChaseTracker">
+      <i class="fas fa-rotate-left"></i> {{localize "DG.Chase.ResetBtn"}}
+    </button>
+  </section>
+
+  <section class="dg-chase__history">
+    <h4>{{localize "DG.Chase.HistoryTitle"}}</h4>
+    {{#if state.history.length}}
+      <ol class="dg-chase__log">
+        {{#each state.history as |entry|}}
+          <li>
+            <b>#{{entry.round}}</b>: {{entry.pursuerRoll}}/{{entry.pursuerTarget}}% vs {{entry.quarryRoll}}/{{entry.quarryTarget}}%
+            → <strong>{{#if (gt entry.delta 0)}}+{{entry.delta}}{{else}}{{entry.delta}}{{/if}}</strong>
+            ({{entry.marginAfter}})
+          </li>
+        {{/each}}
+      </ol>
+    {{else}}
+      <p class="notes">{{localize "DG.Chase.HistoryEmpty"}}</p>
+    {{/if}}
+  </section>
+</div>

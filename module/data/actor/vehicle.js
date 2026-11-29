@@ -16,6 +16,8 @@ export default class VehicleData extends foundry.abstract.TypeDataModel {
         value: new NumberField({ initial: 10 }),
         min: new NumberField({ initial: 0 }),
         max: new NumberField({ initial: 10 }),
+        maxBonus: new NumberField({ initial: 0 }),
+        protectionBonus: new NumberField({ initial: 0 }),
       }),
       speed: new StringField({ initial: "" }),
       expense: new StringField({ initial: "Standard" }),
@@ -25,6 +27,8 @@ export default class VehicleData extends foundry.abstract.TypeDataModel {
 
   /** @inheritdoc */
   prepareDerivedData() {
-    this.health.protection = computeEquippedArmorProtection(this.parent.items);
+    this.health.protection =
+      computeEquippedArmorProtection(this.parent.items) +
+      (Number(this.health.protectionBonus) || 0);
   }
 }

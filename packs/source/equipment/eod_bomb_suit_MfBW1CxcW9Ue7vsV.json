@@ -57,7 +57,13 @@
       "_key": "!items.effects!MfBW1CxcW9Ue7vsV.dgEffEODSuitGear"
     }
   ],
-  "flags": {},
+  "flags": {
+    "deltagreen": {
+      "grantedTraits": {
+        "fireImmunity": true
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",

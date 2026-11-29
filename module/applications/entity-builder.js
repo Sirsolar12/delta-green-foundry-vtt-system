@@ -516,6 +516,47 @@ export const ENTITY_BUILDER_PRESETS = /** @type {const} */ ({
       },
       traits: {},
     },
+    {
+      id: "occult_tome",
+      labelKey: "DG.Builder.Presets.occult_tome",
+      fallbackLabel: "Фолиант / Гримуар гипергеометрии",
+      itemType: "tome",
+      name: "Рукопись «О пересечении сфер»",
+      description:
+        "Переплетённый в телячью кожу трактат с неевклидовыми чертежами.",
+      expense: "Major",
+      tome: {
+        language: "Латынь / Древнегреческий",
+        studyTime: "4 недели",
+        unnaturalSkillIncrease: 8,
+        occultSkillIncrease: 5,
+        sanSuccess: "1D4",
+        sanFailure: "1D8",
+        handlerNotes:
+          "Содержит ритуал пространственного прокола и формулу расщепления.",
+      },
+      traits: {},
+    },
+    {
+      id: "hyper_ritual",
+      labelKey: "DG.Builder.Presets.hyper_ritual",
+      fallbackLabel: "Ритуал гипергеометрии",
+      itemType: "ritual",
+      name: "Ритуал пространственного прокола",
+      description:
+        "Искривляет локальную топологию, открывая проход через смежный угол.",
+      expense: "NA",
+      ritual: {
+        complexity: "Complex",
+        activationTime: "1 час",
+        activationCosts: "6 ПВ, 2 ОЗ",
+        studyTime: "1 неделя",
+        unnaturalSkillIncrease: 2,
+        sanSuccess: "1",
+        sanFailure: "1D8",
+      },
+      traits: {},
+    },
   ],
 });
 
@@ -621,7 +662,30 @@ export function createInitialWizardState(
       protectionBonus: 0,
       ...(chosen.gear ?? {}),
     },
+    tome: {
+      language: "Английский / Латынь",
+      studyTime: "2 недели",
+      unnaturalSkillIncrease: 5,
+      occultSkillIncrease: 5,
+      sanSuccess: "1D4",
+      sanFailure: "1D8",
+      handlerNotes: "",
+      revealed: false,
+      ...(chosen.tome ?? {}),
+    },
+    ritual: {
+      complexity: "Simple",
+      activationTime: "10 минут",
+      activationCosts: "4 ПВ",
+      studyTime: "3 дня",
+      unnaturalSkillIncrease: 1,
+      sanSuccess: "1",
+      sanFailure: "1D6",
+      revealed: false,
+      ...(chosen.ritual ?? {}),
+    },
     traits: {
+      hugeTarget: validCategory === "vehicle",
       gasImmunity: false,
       poisonImmunity: false,
       fireImmunity: false,
@@ -719,9 +783,81 @@ export function buildEntityPayloadFromWizardState(state) {
     : "";
 
   if (state.category === "item") {
-    const itemType = ["weapon", "armor", "gear"].includes(state.itemType)
+    const itemType = ["weapon", "armor", "gear", "tome", "ritual"].includes(
+      state.itemType,
+    )
       ? state.itemType
       : "gear";
+
+    if (itemType === "tome") {
+      const t = state.tome ?? {};
+      return {
+        documentType: "Item",
+        data: {
+          name: String(state.name || "Оккультный фолиант").trim(),
+          type: "tome",
+          img: "systems/deltagreen/assets/icons/book-cover.svg",
+          system: {
+            description: `<p>${state.description || ""}</p>`,
+            expense: state.expense || "Unusual",
+            language: String(t.language || "").trim(),
+            studyTime: String(t.studyTime || "").trim(),
+            unnaturalSkillIncrease: Math.max(
+              0,
+              Math.trunc(Number(t.unnaturalSkillIncrease) || 0),
+            ),
+            occultSkillIncrease: Math.max(
+              0,
+              Math.trunc(Number(t.occultSkillIncrease) || 0),
+            ),
+            handlerNotes: t.handlerNotes ? `<p>${t.handlerNotes}</p>` : "",
+            revealed: Boolean(t.revealed),
+            sanity: {
+              successLoss: String(t.sanSuccess || "1D4").trim() || "0",
+              failedLoss: String(t.sanFailure || "1D8").trim() || "1D6",
+            },
+          },
+        },
+      };
+    }
+
+    if (itemType === "ritual") {
+      const r = state.ritual ?? {};
+      const sLoss = String(r.sanSuccess || "1").trim() || "0";
+      const fLoss = String(r.sanFailure || "1D6").trim() || "1D6";
+      return {
+        documentType: "Item",
+        data: {
+          name: String(state.name || "Ритуал гипергеометрии").trim(),
+          type: "ritual",
+          img: "systems/deltagreen/assets/icons/magic-palm.svg",
+          system: {
+            description: `<p>${state.description || ""}</p>`,
+            complexity: ["Simple", "Complex", "Elaborate"].includes(
+              r.complexity,
+            )
+              ? r.complexity
+              : "Simple",
+            activationTime: String(r.activationTime || "").trim(),
+            activationCosts: String(r.activationCosts || "4 ПВ").trim(),
+            studyTime: String(r.studyTime || "").trim(),
+            unnaturalSkillIncrease: Math.max(
+              0,
+              Math.trunc(Number(r.unnaturalSkillIncrease) || 0),
+            ),
+            revealed: Boolean(r.revealed),
+            sanity: {
+              successLoss: sLoss,
+              failedLoss: fLoss,
+            },
+            learnedSanity: {
+              successLoss: sLoss,
+              failedLoss: fLoss,
+            },
+          },
+        },
+      };
+    }
 
     if (itemType === "weapon") {
       const w = state.weapon ?? {};
@@ -1477,6 +1613,38 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         st.gear.protectionBonus = Number(val("gear_protectionBonus")) || 0;
       }
 
+      for (const tField of [
+        "language",
+        "studyTime",
+        "unnaturalSkillIncrease",
+        "occultSkillIncrease",
+        "sanSuccess",
+        "sanFailure",
+        "handlerNotes",
+      ]) {
+        const domName = `tome_${tField}`;
+        if (has(domName)) {
+          st.tome[tField] = val(domName);
+        }
+      }
+      if (has("tome_revealed")) st.tome.revealed = chk("tome_revealed");
+
+      for (const rField of [
+        "complexity",
+        "activationTime",
+        "activationCosts",
+        "studyTime",
+        "unnaturalSkillIncrease",
+        "sanSuccess",
+        "sanFailure",
+      ]) {
+        const domName = `ritual_${rField}`;
+        if (has(domName)) {
+          st.ritual[rField] = val(domName);
+        }
+      }
+      if (has("ritual_revealed")) st.ritual.revealed = chk("ritual_revealed");
+
       for (const skKey of Object.keys(st.npcSkills)) {
         if (has(`npcSkill_${skKey}`)) {
           st.npcSkills[skKey] = Math.max(
@@ -1578,6 +1746,8 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         isWeaponItem: st.category === "item" && st.itemType === "weapon",
         isArmorItem: st.category === "item" && st.itemType === "armor",
         isGearItem: st.category === "item" && st.itemType === "gear",
+        isTomeItem: st.category === "item" && st.itemType === "tome",
+        isRitualItem: st.category === "item" && st.itemType === "ritual",
         presets,
         traitRows,
         hasTraitRows: traitRows.length > 0,
