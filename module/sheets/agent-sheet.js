@@ -12,7 +12,6 @@ import {
 } from "../roll/skill-improvement-roll.js";
 import DGActorSheet from "./base-actor-sheet.js";
 import ActorEditStatForm from "../applications/edit-stats.js";
-import EffectsTabMixin from "./mixins/effects-tab-mixin.js";
 import {
   applyStimulantEffect,
   clearStimulantEffects,
@@ -40,10 +39,8 @@ import {
 
 const { renderTemplate } = foundry.applications.handlebars;
 
-const AgentSheetBase = EffectsTabMixin(DGActorSheet);
-
-/** @extends {AgentSheetBase} */
-export default class DGAgentSheet extends AgentSheetBase {
+/** @extends {DGActorSheet} */
+export default class DGAgentSheet extends DGActorSheet {
   /** @override */
   static DEFAULT_OPTIONS = /** @type {const} */ ({
     classes: ["agent-sheet"],
@@ -63,11 +60,6 @@ export default class DGAgentSheet extends AgentSheetBase {
         this._syncCustomSkillsEditModeUi();
         return this.render();
       },
-      createEffect: AgentSheetBase.createEffect,
-      openEffect: AgentSheetBase.openEffect,
-      deleteEffect: AgentSheetBase.deleteEffect,
-      toggleEffect: AgentSheetBase.toggleEffect,
-      openEffectOrigin: AgentSheetBase.openEffectOrigin,
       toggleAcuteEpisode: DGAgentSheet._toggleAcuteEpisode,
       exhaustAgent: DGAgentSheet._exhaustAgent,
       restAgent: DGAgentSheet._restAgent,

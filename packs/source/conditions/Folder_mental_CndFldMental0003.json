@@ -1,0 +1,22 @@
+{
+  "name": "3. Психические состояния и препараты",
+  "type": "Item",
+  "_id": "CndFldMental0003",
+  "folder": null,
+  "sorting": "a",
+  "sort": 300,
+  "color": "#2b4c59",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_key": "!folders!CndFldMental0003"
+}

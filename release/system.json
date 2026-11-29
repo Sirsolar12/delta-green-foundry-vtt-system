@@ -15,7 +15,7 @@
       "discord": "jalensailin"
     }
   ],
-  "version": "2.1.0-ru.9",
+  "version": "2.1.0-ru.10",
   "compatibility": {
     "minimum": "14",
     "verified": "14",
@@ -114,6 +114,7 @@
       "color": "#556b2f",
       "packs": [
         "handbook-rules",
+        "conditions",
         "professions",
         "federal-agencies",
         "disorders",
@@ -258,6 +259,18 @@
       "label": "Психические расстройства",
       "system": "deltagreen",
       "path": "packs/disorders",
+      "type": "Item",
+      "flags": {},
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "conditions",
+      "label": "Состояния и тактические эффекты",
+      "system": "deltagreen",
+      "path": "packs/conditions",
       "type": "Item",
       "flags": {},
       "ownership": {

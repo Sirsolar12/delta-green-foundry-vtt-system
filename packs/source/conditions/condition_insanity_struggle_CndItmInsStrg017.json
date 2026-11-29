@@ -1,0 +1,89 @@
+{
+  "folder": "CndFldMental0003",
+  "name": "Временное помешательство: Сражайся",
+  "type": "gear",
+  "_id": "CndItmInsStrg017",
+  "img": "systems/deltagreen/assets/icons/punch.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 69–70):</strong> Потеря <strong>5 и более ОР</strong> за одну проверку вызывает неконтролируемую ярость (реакция «Сражайся»). Агент исступлённо атакует источник ужаса любым оружием под рукой, не думая о самосохранении, а если на пути встанет союзник — может обрушиться и на него.</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffInsStrg017",
+      "name": "Временное помешательство: Сражайся",
+      "img": "systems/deltagreen/assets/icons/punch.svg",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 69–70):</strong> Потеря <strong>5 и более ОР</strong> за одну проверку вызывает неконтролируемую ярость (реакция «Сражайся»). Агент исступлённо атакует источник ужаса любым оружием под рукой, не думая о самосохранении, а если на пути встанет союзник — может обрушиться и на него.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "dg-insanity-struggle"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "dg-insanity-struggle"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmInsStrg017.CndEffInsStrg017"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "dg-insanity-struggle"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 400,
+  "_key": "!items!CndItmInsStrg017"
+}

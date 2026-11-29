@@ -1,0 +1,89 @@
+{
+  "folder": "CndFldMental0003",
+  "name": "Временное помешательство: Беги",
+  "type": "gear",
+  "_id": "CndItmInsFlee016",
+  "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 69–70):</strong> Потеря <strong>5 и более ОР</strong> за одну проверку ввергает агента во <em>Временное помешательство</em> (реакция «Беги»). Агент бросает всё и на пределе сил бежит прочь от источника ужаса в течение <strong>1D6 ходов</strong> (или пока не окажется в безопасности либо не будет удержан союзниками).</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffInsFlee016",
+      "name": "Временное помешательство: Беги",
+      "img": "systems/deltagreen/assets/icons/person-black-bg.svg",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 69–70):</strong> Потеря <strong>5 и более ОР</strong> за одну проверку ввергает агента во <em>Временное помешательство</em> (реакция «Беги»). Агент бросает всё и на пределе сил бежит прочь от источника ужаса в течение <strong>1D6 ходов</strong> (или пока не окажется в безопасности либо не будет удержан союзниками).</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "dg-insanity-flee"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "dg-insanity-flee"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmInsFlee016.CndEffInsFlee016"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "dg-insanity-flee"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300,
+  "_key": "!items!CndItmInsFlee016"
+}

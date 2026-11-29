@@ -7,7 +7,7 @@ export default class DGNPCSheet extends DGActorSheet {
     primary: {
       initial: "skills",
       labelPrefix: "DG.Navigation.NPC",
-      tabs: [{ id: "skills" }, { id: "gear" }],
+      tabs: [{ id: "skills" }, { id: "gear" }, { id: "effects" }],
     },
   });
 
@@ -20,6 +20,7 @@ export default class DGNPCSheet extends DGActorSheet {
     tabs: this.BASE_PARTS.tabs,
     skills: this.BASE_PARTS.skills,
     gear: this.BASE_PARTS.gear,
+    effects: this.BASE_PARTS.effects,
   });
 
   /* -------------------------------------------- */

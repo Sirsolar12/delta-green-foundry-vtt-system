@@ -1,0 +1,96 @@
+{
+  "folder": "CndFldMental0003",
+  "name": "Обострение расстройства (−20%)",
+  "type": "gear",
+  "_id": "CndItmAcuteEp014",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 71–74):</strong> Столкновение с триггером психического расстройства и провал проверки Рассудка (или переломный момент) вызывают острый приступ расстройства. Во время приступа все проверки навыков агента получают штраф <strong>−20%</strong>, пока агент не подавит симптом (ценой 1D4 ПСВ и проекции на Связь) или угроза не минует.</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffAcuteEp014",
+      "name": "Обострение расстройства (−20%)",
+      "img": "systems/deltagreen/assets/icons/cowled.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 71–74):</strong> Столкновение с триггером психического расстройства и провал проверки Рассудка (или переломный момент) вызывают острый приступ расстройства. Во время приступа все проверки навыков агента получают штраф <strong>−20%</strong>, пока агент не подавит симптом (ценой 1D4 ПСВ и проекции на Связь) или угроза не минует.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "dg-acute-episode"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "dg-acute-episode"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmAcuteEp014.CndEffAcuteEp014"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "dg-acute-episode"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 100,
+  "_key": "!items!CndItmAcuteEp014"
+}

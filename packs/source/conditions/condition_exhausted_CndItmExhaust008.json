@@ -1,0 +1,108 @@
+{
+  "folder": "CndFldPhysic0002",
+  "name": "Истощение (−20%)",
+  "type": "gear",
+  "_id": "CndItmExhaust008",
+  "img": "systems/deltagreen/assets/icons/magic-shield.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 51):</strong> Работа сутки без сна, сильное обезвоживание, переохлаждение, голод или нервное выгорание (при 1–2 ПСВ). Налагает штраф <strong>−20%</strong> ко всем навыкам, характеристикам и проверкам Рассудка до полноценного отдыха (на бланке Агента автоматически синхронизируется с индикатором «Истощён»).</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffExhaust008",
+      "name": "Истощение (−20%)",
+      "img": "systems/deltagreen/assets/icons/magic-shield.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.sanity",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 51):</strong> Работа сутки без сна, сильное обезвоживание, переохлаждение, голод или нервное выгорание (при 1–2 ПСВ). Налагает штраф <strong>−20%</strong> ко всем навыкам, характеристикам и проверкам Рассудка до полноценного отдыха (на бланке Агента автоматически синхронизируется с индикатором «Истощён»).</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "dg-exhausted"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "dg-exhausted"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmExhaust008.CndEffExhaust008"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "dg-exhausted"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 200,
+  "_key": "!items!CndItmExhaust008"
+}

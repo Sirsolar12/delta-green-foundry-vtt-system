@@ -1,5 +1,22 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.10 - 2026-11-28
+
+### **Section 5 — Compendium `deltagreen.conditions` & 1-Click Condition Toggles on Actor Effects Tab:**
+
+- **Expanded Delta Green Condition Catalog & Smart Status Synchronization (`module/combat/conditions.js`):**
+  - Expanded the canonical status & condition catalog to **18 tactical, physical, hazard, and psychological conditions** across 3 groups:
+    - _Combat & Tactical:_ Aiming (`+20%`), Pinned (`−20%`), Prone, Grappled (`−20%`), Stunned, Blinded / Darkness (`−40%`).
+    - _Wounds, Exhaustion & Hazards:_ Severe Injury / Bleeding (`−20%`), Exhausted (`−20%`), Stimulants (suppress exhaustion), Burning (`−20%`), Poisoned / Diseased / Irradiated (`−20%`), Suffocating / Drowning (`−20%`), Unconscious.
+    - _Sanity & Pharmaceuticals:_ Acute Disorder Episode (`−20%`), Sedatives (`+20%` SAN / `−20%` skills & stats), and mutually exclusive Temporary Insanity reactions (`Flee`, `Struggle`, `Submit`).
+  - Synchronized `dg-exhausted` and `dg-stimulants` bi-directionally with Agent physiology (`system.physical.exhausted` & `applyStimulantEffect` / `clearStimulantEffects`) so Agent sheets never double-apply penalties, while applying status effects directly on `npc` and `unnatural` actors.
+- **1-Click Quick Condition Toggles & Effects Tab on Agent, NPC & Unnatural Sheets (`module/sheets/mixins/effects-tab-mixin.js`, `module/sheets/{base-actor-sheet.js,npc-sheet.js,agent-sheet.js}`, `templates/actor/parts/effects-tab.html`, `scss/deltagreen/_effects-tab.scss`):**
+  - Promoted `EffectsTabMixin` to `DGActorSheet` and added the **Effects** tab to `DGNPCSheet` and `DGUnnaturalSheet` so Handlers can manage Active Effects and toggle conditions in 1 click across Agents, NPCs, and Unnatural entities alike.
+  - Added the grouped **Quick Condition Toggles** chip grid (`toggleQuickCondition`) with active olive-green indicators, modifier badges, rules tooltips, and a 1-click **Conditions Library** (`deltagreen.conditions`) button.
+- **New Compendium `deltagreen.conditions` & Drag-and-Drop onto Sheets/Tokens (`packs/source/conditions/*`, `system.json`, `release/system.json`, `module/deltagreen.js`):**
+  - Added the `deltagreen.conditions` ("Состояния и тактические эффекты") compendium with 3 folders and 18 condition presets containing _Agent's Handbook_ rule references and embedded `ActiveEffect` definitions.
+  - Dragging any condition preset from `deltagreen.conditions` onto an Actor sheet (`_onDropItem`) or directly onto a Canvas Token (`dropCanvasData`) applies the condition immediately as an active status effect without cluttering gear inventory.
+
 ## Version 2.1.0-ru.9 - 2026-11-28
 
 ### **Section 4 — Medical Kits & Gear Charges (`uses`), Automatic `+20%` Equipment Bonuses, Respiratory PPE & Compendium Gear Active Effects:**
