@@ -12,8 +12,80 @@
     "disorderCured": false,
     "acuteEpisode": false
   },
-  "effects": [],
-  "flags": {},
+  "effects": [
+    {
+      "_id": "DsrEff05EPakWnU3",
+      "name": "Обострение: Расстройство деперсонализации",
+      "img": "systems/deltagreen/assets/icons/cowled.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Источник:</strong> Сверхъестественное (стр. 72).</p><p>Мучительное ощущение нереальности собственного тела, мыслей и окружающего мира — словно агент смотрит кино о чужой жизни со стороны. Во время <strong>Обострения</strong> все проверки проходят со штрафом <strong>−20%</strong>.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [
+        "dg-acute-episode"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "disorderEffect": true,
+          "disorderId": "depersonalizationDisorder"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.2",
+        "createdTime": 1785001000000,
+        "modifiedTime": 1785001000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!EPakWnU3horZG3My.DsrEff05EPakWnU3"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "disorderMeta": {
+        "disorderId": "depersonalizationDisorder",
+        "badge": "−20%",
+        "triggerSources": [
+          "unnatural",
+          "helplessness"
+        ],
+        "triggerTags": [
+          "unnatural",
+          "stress"
+        ]
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",

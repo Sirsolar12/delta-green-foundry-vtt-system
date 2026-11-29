@@ -12,8 +12,75 @@
     "disorderCured": false,
     "acuteEpisode": false
   },
-  "effects": [],
-  "flags": {},
+  "effects": [
+    {
+      "_id": "DsrEff07WV0TtOYQ",
+      "name": "Обострение: Диссоциативное расстройство личности",
+      "img": "systems/deltagreen/assets/icons/cowled.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Источник:</strong> Беспомощность или Сверхъестественное (стр. 71).</p><p>При <strong>Обострении</strong> контроль над телом агента перехватывает альтернативная личность со своими манерами, воспоминаниями и мотивами. Куратор определяет, сохраняет ли игрок управление персонажем на время эпизода.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [
+        "dg-acute-episode"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "disorderEffect": true,
+          "disorderId": "dissociativeIdentityDisorder"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.2",
+        "createdTime": 1785001000000,
+        "modifiedTime": 1785001000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!WV0TtOYQM1PMLJBI.DsrEff07WV0TtOYQ"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "disorderMeta": {
+        "disorderId": "dissociativeIdentityDisorder",
+        "badge": "−20%",
+        "triggerSources": [
+          "helplessness",
+          "unnatural",
+          "violence"
+        ],
+        "triggerTags": [
+          "stress",
+          "unnatural"
+        ]
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",

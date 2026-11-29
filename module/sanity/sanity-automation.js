@@ -1,4 +1,9 @@
-import { BASE_TEMPLATE_PATH } from "../config/index.js";
+import DG, { BASE_TEMPLATE_PATH } from "../config/index.js";
+import {
+  INSANITY_CONDITION_IDS,
+  toggleActorCondition,
+} from "../combat/conditions.js";
+import { postDisorderTriggerPrompt } from "./disorder-automation.js";
 
 export const SANITY_SOURCES = /** @type {const} */ ([
   "general",
@@ -6,6 +11,112 @@ export const SANITY_SOURCES = /** @type {const} */ ([
   "helplessness",
   "unnatural",
 ]);
+
+/**
+ * Standard Agent's Handbook Sanity Check presets for 1-click Handler dispatch (pp. 67–69).
+ */
+export const SANITY_PROMPT_PRESETS = [
+  {
+    id: "corpse",
+    labelKey: "DG.SanityPrompt.Preset.Corpse",
+    source: "violence",
+    onSuccess: "0",
+    onFailure: "1D4",
+    triggerTag: "gore",
+  },
+  {
+    id: "firefight",
+    labelKey: "DG.SanityPrompt.Preset.Firefight",
+    source: "violence",
+    onSuccess: "0",
+    onFailure: "1D6",
+    triggerTag: "loud_noise",
+  },
+  {
+    id: "atrocity",
+    labelKey: "DG.SanityPrompt.Preset.Atrocity",
+    source: "violence",
+    onSuccess: "1",
+    onFailure: "1D8",
+    triggerTag: "gore",
+  },
+  {
+    id: "allyDown",
+    labelKey: "DG.SanityPrompt.Preset.AllyDown",
+    source: "helplessness",
+    onSuccess: "1",
+    onFailure: "1D6",
+    triggerTag: "helplessness",
+  },
+  {
+    id: "catastrophe",
+    labelKey: "DG.SanityPrompt.Preset.Catastrophe",
+    source: "helplessness",
+    onSuccess: "1",
+    onFailure: "1D8",
+    triggerTag: "confinement",
+  },
+  {
+    id: "minorUnnatural",
+    labelKey: "DG.SanityPrompt.Preset.MinorUnnatural",
+    source: "unnatural",
+    onSuccess: "0",
+    onFailure: "1D6",
+    triggerTag: "unnatural",
+  },
+  {
+    id: "manifestation",
+    labelKey: "DG.SanityPrompt.Preset.Manifestation",
+    source: "unnatural",
+    onSuccess: "1",
+    onFailure: "1D8",
+    triggerTag: "unnatural",
+  },
+  {
+    id: "cosmicHorror",
+    labelKey: "DG.SanityPrompt.Preset.CosmicHorror",
+    source: "unnatural",
+    onSuccess: "1D4",
+    onFailure: "1D20",
+    triggerTag: "unnatural",
+  },
+  {
+    id: "triggerOnly",
+    labelKey: "DG.SanityPrompt.Preset.TriggerOnly",
+    source: "general",
+    onSuccess: "0",
+    onFailure: "0",
+    triggerTag: "stress",
+  },
+];
+
+export const SANITY_TRIGGER_TAGS = [
+  { id: "", labelKey: "DG.SanityPrompt.TriggerTag.None" },
+  { id: "gore", labelKey: "DG.SanityPrompt.TriggerTag.Gore" },
+  { id: "loud_noise", labelKey: "DG.SanityPrompt.TriggerTag.LoudNoise" },
+  { id: "confinement", labelKey: "DG.SanityPrompt.TriggerTag.Confinement" },
+  { id: "temptation", labelKey: "DG.SanityPrompt.TriggerTag.Temptation" },
+  { id: "deprivation", labelKey: "DG.SanityPrompt.TriggerTag.Deprivation" },
+  { id: "authority", labelKey: "DG.SanityPrompt.TriggerTag.Authority" },
+  { id: "isolation", labelKey: "DG.SanityPrompt.TriggerTag.Isolation" },
+  { id: "sleep", labelKey: "DG.SanityPrompt.TriggerTag.Sleep" },
+  { id: "unnatural", labelKey: "DG.SanityPrompt.TriggerTag.Unnatural" },
+  { id: "stress", labelKey: "DG.SanityPrompt.TriggerTag.Stress" },
+];
+
+/**
+ * Resolve a localized label for a Sanity threat source.
+ *
+ * @param {string} source
+ * @returns {string}
+ */
+export function getSanitySourceLabel(source) {
+  const localize = (k) => game?.i18n?.localize?.(k) ?? k;
+  if (source === "violence") return localize("DG.Mental.Violence");
+  if (source === "helplessness") return localize("DG.Mental.Helplessness");
+  if (source === "unnatural") return localize("DG.Skills.unnatural");
+  return localize("DG.Mental.SourceGeneral");
+}
 
 /**
  * Check whether an Agent is adapted to a given Sanity threat source (Agent's Handbook p. 73).
@@ -197,8 +308,6 @@ export async function applyPermanentAdaptationCost(actor, source) {
     );
   }
 
-  // Note: DeltaGreenActor._onUpdate shifts Bonds automatically when CHA changes (#285),
-  // so updating CHA by -actualStatDelta automatically reduces every Bond by that same amount!
   await actor.update(actorUpdate);
 
   const { createDGChatMessage } = await import("../chat/dg-chat-card.js");
@@ -225,18 +334,20 @@ export async function applyPermanentAdaptationCost(actor, source) {
 
 /**
  * Apply Sanity loss to an Agent, with optional Bond Projection, Adaptation tracking,
- * Temporary Insanity & Breaking Point detection, and chat report.
+ * Temporary Insanity & Breaking Point 1-click chat actions, and automatic Acute Disorder
+ * Episode trigger detection.
  *
  * @param {Actor} actor
  * @param {object} options
  * @param {number} options.rawSanLoss
  * @param {string} [options.source]
  * @param {string|null} [options.bondId]
+ * @param {string} [options.triggerTag]
  * @returns {Promise<object|null>}
  */
 export async function applySanityLossToAgent(
   actor,
-  { rawSanLoss, source = "general", bondId = null },
+  { rawSanLoss, source = "general", bondId = null, triggerTag = "" },
 ) {
   if (!actor || actor.type !== "agent") return null;
 
@@ -306,6 +417,7 @@ export async function applySanityLossToAgent(
 
   await actor.update(actorUpdate);
 
+  const actorUuid = actor.uuid ?? "";
   const notes = [];
   if (projectionSummaryHtml) notes.push(projectionSummaryHtml);
 
@@ -319,21 +431,52 @@ export async function applySanityLossToAgent(
 
   if (outcome.temporaryInsanity) {
     notes.push(
-      `<div class="dg-sanity-alert dg-sanity-alert--insanity"><b>${game.i18n.localize(
-        "DG.Mental.TemporaryInsanityAlertTitle",
-      )}</b>: ${game.i18n.localize(
-        "DG.Mental.TemporaryInsanityAlertBody",
-      )}</div>`,
+      `<div class="dg-sanity-alert dg-sanity-alert--insanity">
+        <b>${game.i18n.localize(
+          "DG.Mental.TemporaryInsanityAlertTitle",
+        )}</b>: ${game.i18n.localize("DG.Mental.TemporaryInsanityAlertBody")}
+        <div class="dg-damage-apply-actions">
+          <button type="button" data-action="apply-insanity-reaction" data-condition-id="dg-insanity-flee" data-actor-uuid="${actorUuid}">
+            <i class="fas fa-person-running"></i> ${game.i18n.localize(
+              "DG.Conditions.Short.InsanityFlee",
+            )}
+          </button>
+          <button type="button" data-action="apply-insanity-reaction" data-condition-id="dg-insanity-struggle" data-actor-uuid="${actorUuid}">
+            <i class="fas fa-fist-raised"></i> ${game.i18n.localize(
+              "DG.Conditions.Short.InsanityStruggle",
+            )}
+          </button>
+          <button type="button" data-action="apply-insanity-reaction" data-condition-id="dg-insanity-submit" data-actor-uuid="${actorUuid}">
+            <i class="fas fa-user-injured"></i> ${game.i18n.localize(
+              "DG.Conditions.Short.InsanitySubmit",
+            )}
+          </button>
+          <button type="button" data-action="repress-acute-episode" data-actor-uuid="${actorUuid}">
+            <i class="fas fa-hand-fist"></i> ${game.i18n.localize(
+              "DG.Mental.RepressInsanityShort",
+            )}
+          </button>
+        </div>
+      </div>`,
     );
   }
 
   if (outcome.breakingPointReached) {
     notes.push(
-      `<div class="dg-sanity-alert dg-sanity-alert--bp"><b>${game.i18n.localize(
-        "DG.Mental.BreakingPointAlertTitle",
-      )}</b>: ${game.i18n.format("DG.Mental.BreakingPointAlertBody", {
-        bp: outcome.nextBreakingPoint,
-      })}</div>`,
+      `<div class="dg-sanity-alert dg-sanity-alert--bp">
+        <b>${game.i18n.localize(
+          "DG.Mental.BreakingPointAlertTitle",
+        )}</b>: ${game.i18n.format("DG.Mental.BreakingPointAlertBody", {
+          bp: outcome.nextBreakingPoint,
+        })}
+        <div class="dg-damage-apply-actions">
+          <button type="button" data-action="browse-disorders-pack">
+            <i class="fas fa-book-medical"></i> ${game.i18n.localize(
+              "DG.SanityPrompt.BrowseDisordersButton",
+            )}
+          </button>
+        </div>
+      </div>`,
     );
   }
 
@@ -367,6 +510,15 @@ export async function applySanityLossToAgent(
     await applyPermanentAdaptationCost(actor, source);
   }
 
+  // Automatically detect matching dormant Mental Disorders & post Acute Episode Trigger prompt!
+  await postDisorderTriggerPrompt(actor, {
+    source,
+    triggerTag,
+    sanLoss: outcome.actualLoss,
+    breakingPointReached: outcome.breakingPointReached,
+    temporaryInsanity: outcome.temporaryInsanity,
+  });
+
   return outcome;
 }
 
@@ -377,10 +529,11 @@ export async function applySanityLossToAgent(
  * @param {object} [defaults]
  * @param {number} [defaults.sanLoss]
  * @param {string} [defaults.source]
+ * @param {string} [defaults.triggerTag]
  */
 export async function showApplySanityLossDialog(
   actor,
-  { sanLoss = 1, source = "general" } = {},
+  { sanLoss = 1, source = "general", triggerTag = "" } = {},
 ) {
   if (!actor || actor.type !== "agent") return null;
 
@@ -442,6 +595,7 @@ export async function showApplySanityLossDialog(
             rawSanLoss: Math.max(0, Number(lossEl?.value) || 0),
             source: srcEl?.value || "general",
             bondId: bondEl?.value || null,
+            triggerTag,
           };
           return true;
         },
@@ -562,6 +716,11 @@ export async function showRepressInsanityDialog(actor) {
     await Promise.all(
       activeAcute.map((m) => m.update({ "system.acuteEpisode": false })),
     );
+    // Also clear any active Temporary Insanity status effects
+    for (const insanityId of INSANITY_CONDITION_IDS) {
+      // eslint-disable-next-line no-await-in-loop
+      await toggleActorCondition(actor, insanityId, { active: false });
+    }
   }
 
   await createDGChatMessage({
@@ -582,4 +741,412 @@ export async function showRepressInsanityDialog(actor) {
   });
 
   return { succeeded: suppressed };
+}
+
+/**
+ * Normalize a SAN loss formula string (e.g. `""` -> `"0"`, `"1d6"` -> `"1D6"`).
+ *
+ * @param {string|number} raw
+ * @param {string} fallback
+ * @returns {string}
+ */
+export function normalizeSanLossFormula(raw, fallback = "0") {
+  const trimmed = String(raw ?? "").trim();
+  if (!trimmed) return fallback;
+  return trimmed.toUpperCase();
+}
+
+/**
+ * Post an interactive Handler → Player Sanity Check Prompt Card to chat.
+ *
+ * @param {object} options
+ * @param {string} [options.onSuccess]
+ * @param {string} [options.onFailure]
+ * @param {string} [options.source]
+ * @param {string} [options.triggerTag]
+ * @param {string} [options.flavor]
+ * @param {Actor[]} [options.targetActors]
+ * @param {boolean} [options.whisperTargets]
+ * @returns {Promise<ChatMessage|object>}
+ */
+export async function postHandlerSanityPrompt({
+  onSuccess = "0",
+  onFailure = "1D6",
+  source = "violence",
+  triggerTag = "",
+  flavor = "",
+  targetActors = [],
+  whisperTargets = false,
+} = {}) {
+  const cleanSuccess = normalizeSanLossFormula(onSuccess, "0");
+  const cleanFailure = normalizeSanLossFormula(onFailure, "0");
+  const cleanSource = SANITY_SOURCES.includes(source) ? source : "general";
+  const cleanTag = String(triggerTag ?? "").trim();
+  const cleanFlavor = String(flavor ?? "").trim();
+  const isTriggerOnly = cleanSuccess === "0" && cleanFailure === "0";
+
+  const targets = targetActors
+    .filter((a) => a && a.type === "agent")
+    .map((a) => ({
+      actorId: a.id,
+      actorUuid: a.uuid ?? `Actor.${a.id}`,
+      name: a.name,
+      img: a.img ?? "systems/deltagreen/assets/icons/actor-agent.svg",
+      adapted: isAgentAdaptedToSanitySource(a, cleanSource),
+    }));
+
+  const promptPayload = {
+    onSuccess: cleanSuccess,
+    onFailure: cleanFailure,
+    source: cleanSource,
+    sourceLabel: getSanitySourceLabel(cleanSource),
+    triggerTag: cleanTag,
+    flavor: cleanFlavor,
+    isTriggerOnly,
+    targets,
+  };
+
+  const { renderTemplate } = foundry.applications.handlebars;
+  const html = await renderTemplate(
+    `${BASE_TEMPLATE_PATH}/chat/sanity-prompt-card.hbs`,
+    promptPayload,
+  );
+
+  let whisper = [];
+  if (whisperTargets && typeof ChatMessage !== "undefined") {
+    const gmIds = (ChatMessage.getWhisperRecipients?.("GM") ?? []).map(
+      (u) => u.id,
+    );
+    const ownerIds = [];
+    for (const actor of targetActors) {
+      for (const user of game?.users ?? []) {
+        if (!user.isGM && actor.testUserPermission?.(user, "OWNER")) {
+          ownerIds.push(user.id);
+        }
+      }
+    }
+    whisper = [...new Set([...gmIds, ...ownerIds])];
+  }
+
+  const msgData = {
+    content: html,
+    flags: {
+      [DG.ID]: {
+        sanityPrompt: promptPayload,
+      },
+    },
+  };
+  if (whisper.length > 0) {
+    msgData.whisper = whisper;
+  }
+
+  const message = await ChatMessage.create(msgData);
+
+  // If dispatched purely as a narrative disorder trigger (0/0), surface matching disorder prompts immediately!
+  if (isTriggerOnly && cleanTag) {
+    for (const agent of targetActors) {
+      // eslint-disable-next-line no-await-in-loop
+      await postDisorderTriggerPrompt(agent, {
+        source: cleanSource,
+        triggerTag: cleanTag,
+        sanLoss: 0,
+      });
+    }
+  }
+
+  return message;
+}
+
+/**
+ * Evaluate a player's 1-click Sanity Check response to a Handler Sanity Prompt Card:
+ * - Automatically honors Violence/Helplessness Adaptation (auto-success per Agent's Handbook p. 73).
+ * - Otherwise rolls `DGPercentileRoll` (`rollType: "sanity"`) via `processDGRoll` (supporting Shift calculator & Sedatives).
+ * - Immediately rolls the exact resulting SAN loss (`onSuccess` or `onFailure`) and posts 1-click
+ *   "Apply −X SAN" and "Project onto Bond..." actions pre-wired with `source` & `triggerTag`!
+ *
+ * @param {Actor} actor
+ * @param {object} promptData
+ * @param {Event|object} [event]
+ * @returns {Promise<{ completed: boolean, succeeded: boolean, adapted: boolean, lossTotal: number }>}
+ */
+export async function resolveSanityPromptForActor(
+  actor,
+  promptData = {},
+  event = {},
+) {
+  if (!actor || actor.type !== "agent") {
+    return { completed: false, succeeded: false, adapted: false, lossTotal: 0 };
+  }
+
+  const source = SANITY_SOURCES.includes(promptData.source)
+    ? promptData.source
+    : "general";
+  const sourceLabel = getSanitySourceLabel(source);
+  const onSuccess = normalizeSanLossFormula(promptData.onSuccess, "0");
+  const onFailure = normalizeSanLossFormula(promptData.onFailure, "1D6");
+  const triggerTag = String(promptData.triggerTag ?? "").trim();
+
+  const adapted = isAgentAdaptedToSanitySource(actor, source);
+  let succeeded = false;
+
+  if (adapted) {
+    succeeded = true;
+  } else {
+    const { DGPercentileRoll, processDGRoll } = await import("../roll/roll.js");
+    const sanRoll = new DGPercentileRoll(
+      "1D100",
+      {},
+      { rollType: "sanity", key: "sanity", actor },
+    );
+    const completed = await processDGRoll(event, sanRoll);
+    if (!completed) {
+      return {
+        completed: false,
+        succeeded: false,
+        adapted: false,
+        lossTotal: 0,
+      };
+    }
+    succeeded = Boolean(sanRoll.isSuccess);
+  }
+
+  const activeFormula = succeeded ? onSuccess : onFailure;
+  let lossTotal = 0;
+  let rollObj = null;
+
+  if (activeFormula !== "0") {
+    if (/^\d+$/.test(activeFormula)) {
+      lossTotal = Math.max(0, Number.parseInt(activeFormula) || 0);
+    } else {
+      rollObj = new Roll(activeFormula);
+      await rollObj.evaluate();
+      lossTotal = Math.max(0, Math.trunc(Number(rollObj.total) || 0));
+    }
+  }
+
+  const { createDGChatMessage } = await import("../chat/dg-chat-card.js");
+  const actorUuid = actor.uuid ?? "";
+
+  if (lossTotal <= 0) {
+    const zeroBody = adapted
+      ? game.i18n.format("DG.SanityPrompt.AdaptedAutoSuccessZeroChat", {
+          source: foundry.utils.escapeHTML(sourceLabel),
+        })
+      : game.i18n.format("DG.SanityPrompt.NoSanLossChat", {
+          source: foundry.utils.escapeHTML(sourceLabel),
+        });
+    await createDGChatMessage({
+      actor,
+      rollLabel: `<b>${game.i18n.localize(
+        "DG.Attributes.SAN",
+      )} (${foundry.utils.escapeHTML(sourceLabel)})</b>`,
+      content: `<p>${zeroBody}</p>`,
+    });
+
+    if (triggerTag && !succeeded) {
+      await postDisorderTriggerPrompt(actor, {
+        source,
+        triggerTag,
+        sanLoss: 0,
+      });
+    }
+
+    return { completed: true, succeeded, adapted, lossTotal: 0 };
+  }
+
+  const adaptedNote = adapted
+    ? `<p><em>${game.i18n.format("DG.SanityPrompt.AdaptedAutoSuccessNote", {
+        source: foundry.utils.escapeHTML(sourceLabel),
+      })}</em></p>`
+    : "";
+
+  const outcomeTitle = succeeded
+    ? game.i18n.localize("DG.Roll.Success")
+    : game.i18n.localize("DG.Roll.Failure");
+
+  const cardHtml = `
+    ${adaptedNote}
+    <p>${game.i18n.format("DG.SanityPrompt.RolledLossSummary", {
+      outcome: outcomeTitle,
+      formula: foundry.utils.escapeHTML(activeFormula),
+      loss: lossTotal,
+      source: foundry.utils.escapeHTML(sourceLabel),
+    })}</p>
+    <div class="dg-damage-apply-actions">
+      <button type="button"
+              data-action="apply-san-loss-direct"
+              data-san-loss="${lossTotal}"
+              data-san-source="${source}"
+              data-trigger-tag="${foundry.utils.escapeHTML(triggerTag)}"
+              data-actor-uuid="${actorUuid}">
+        <i class="fas fa-bolt"></i> ${game.i18n.format(
+          "DG.SanityPrompt.ApplyLossDirectButton",
+          { loss: lossTotal },
+        )}
+      </button>
+      <button type="button"
+              class="dg-damage-apply-actions__override"
+              data-action="apply-san-loss"
+              data-san-loss="${lossTotal}"
+              data-san-source="${source}"
+              data-trigger-tag="${foundry.utils.escapeHTML(triggerTag)}"
+              data-actor-uuid="${actorUuid}">
+        <i class="fas fa-people-arrows"></i> ${game.i18n.localize(
+          "DG.SanityPrompt.ProjectBondButton",
+        )}
+      </button>
+    </div>
+  `;
+
+  await createDGChatMessage({
+    actor,
+    rollLabel: `<b>${game.i18n.localize(
+      "DG.Generic.SanDamage",
+    )} (${foundry.utils.escapeHTML(sourceLabel)})</b>`,
+    content: cardHtml,
+    rolls: rollObj ? [rollObj] : undefined,
+  });
+
+  return { completed: true, succeeded, adapted, lossTotal };
+}
+
+/**
+ * Open the Handler Sanity Check Prompt Dialog (`Куратор → Игроки`).
+ *
+ * @param {object} [defaults]
+ * @param {string} [defaults.onSuccess]
+ * @param {string} [defaults.onFailure]
+ * @param {string} [defaults.source]
+ * @param {string} [defaults.triggerTag]
+ * @param {string} [defaults.flavor]
+ * @returns {Promise<object|null>}
+ */
+export async function openHandlerSanityPromptDialog(defaults = {}) {
+  const allAgents = (game.actors?.contents ?? []).filter(
+    (a) => a.type === "agent",
+  );
+  const playerAgents = allAgents.filter((a) => a.hasPlayerOwner);
+  const candidateAgents = playerAgents.length > 0 ? playerAgents : allAgents;
+
+  const targetedAgentIds = new Set();
+  for (const tok of game.user?.targets ?? []) {
+    if (tok?.actor?.type === "agent") targetedAgentIds.add(tok.actor.id);
+  }
+  for (const tok of canvas?.tokens?.controlled ?? []) {
+    if (tok?.actor?.type === "agent") targetedAgentIds.add(tok.actor.id);
+  }
+
+  const agents = candidateAgents.map((a) => ({
+    id: a.id,
+    name: a.name,
+    san: a.system?.sanity?.value ?? 0,
+    bp: a.system?.sanity?.currentBreakingPoint ?? 0,
+    selected: targetedAgentIds.size > 0 ? targetedAgentIds.has(a.id) : true,
+  }));
+
+  const presets = SANITY_PROMPT_PRESETS.map((p) => ({
+    ...p,
+    label: game.i18n.localize(p.labelKey),
+  }));
+
+  const triggerTags = SANITY_TRIGGER_TAGS.map((t) => ({
+    id: t.id,
+    label: game.i18n.localize(t.labelKey),
+  }));
+
+  const initialSource = SANITY_SOURCES.includes(defaults.source)
+    ? defaults.source
+    : "violence";
+  const initialSuccess = normalizeSanLossFormula(defaults.onSuccess, "0");
+  const initialFailure = normalizeSanLossFormula(defaults.onFailure, "1D6");
+  const initialTriggerTag = String(defaults.triggerTag ?? "").trim();
+  const initialFlavor = String(defaults.flavor ?? "").trim();
+
+  const { renderTemplate } = foundry.applications.handlebars;
+  const content = await renderTemplate(
+    `${BASE_TEMPLATE_PATH}/dialog/sanity-check-prompt.hbs`,
+    {
+      presets,
+      sources: [
+        { id: "violence", label: game.i18n.localize("DG.Mental.Violence") },
+        {
+          id: "helplessness",
+          label: game.i18n.localize("DG.Mental.Helplessness"),
+        },
+        { id: "unnatural", label: game.i18n.localize("DG.Skills.unnatural") },
+        { id: "general", label: game.i18n.localize("DG.Mental.SourceGeneral") },
+      ],
+      triggerTags,
+      initialSource,
+      initialSuccess,
+      initialFailure,
+      initialTriggerTag,
+      initialFlavor,
+      agents,
+    },
+  );
+
+  const { getDialogContentRoot, showDgDialog } = await import(
+    "../applications/dg-dialog.js"
+  );
+  let payload = null;
+
+  const confirmed = await showDgDialog({
+    modifier: "sanity-check-prompt",
+    content,
+    window: {
+      title: game.i18n.localize("DG.SanityPrompt.DialogTitle"),
+    },
+    render: (_event, dialog) => {
+      const root = getDialogContentRoot(dialog);
+      const presetSelect = root?.querySelector?.('[name="presetId"]');
+      if (!presetSelect) return;
+      presetSelect.addEventListener("change", () => {
+        const chosen = SANITY_PROMPT_PRESETS.find(
+          (p) => p.id === presetSelect.value,
+        );
+        if (!chosen) return;
+        const srcEl = root.querySelector('[name="source"]');
+        const succEl = root.querySelector('[name="onSuccess"]');
+        const failEl = root.querySelector('[name="onFailure"]');
+        const tagEl = root.querySelector('[name="triggerTag"]');
+        if (srcEl) srcEl.value = chosen.source;
+        if (succEl) succEl.value = chosen.onSuccess;
+        if (failEl) failEl.value = chosen.onFailure;
+        if (tagEl) tagEl.value = chosen.triggerTag;
+      });
+    },
+    buttons: [
+      {
+        action: "send",
+        label: game.i18n.localize("DG.SanityPrompt.SendButton"),
+        icon: "fas fa-bullhorn",
+        default: true,
+        callback: (_event, _button, dialog) => {
+          const root = getDialogContentRoot(dialog);
+          const selectedIds = [
+            ...root.querySelectorAll('input[name="agentIds"]:checked'),
+          ].map((el) => el.value);
+          const targetActors = candidateAgents.filter((a) =>
+            selectedIds.includes(a.id),
+          );
+          payload = {
+            source: root.querySelector('[name="source"]')?.value || "violence",
+            onSuccess: root.querySelector('[name="onSuccess"]')?.value || "0",
+            onFailure: root.querySelector('[name="onFailure"]')?.value || "1D6",
+            triggerTag: root.querySelector('[name="triggerTag"]')?.value || "",
+            flavor: root.querySelector('[name="flavor"]')?.value || "",
+            whisperTargets: Boolean(
+              root.querySelector('[name="whisperTargets"]')?.checked,
+            ),
+            targetActors,
+          };
+          return true;
+        },
+      },
+    ],
+  });
+
+  if (!confirmed || !payload) return null;
+  return postHandlerSanityPrompt(payload);
 }

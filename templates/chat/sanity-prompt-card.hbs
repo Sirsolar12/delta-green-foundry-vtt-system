@@ -1,0 +1,57 @@
+<div class="dg-chat-card dg-sanity-prompt-card">
+  <header class="dg-sanity-prompt-header">
+    <span class="dg-sanity-prompt-title">
+      <i class="fas fa-brain"></i>
+      {{#if isTriggerOnly}}
+        {{localize "DG.DisorderTrigger.CardTitle"}}
+      {{else}}
+        {{localize "DG.SanityPrompt.CardTitle"}}
+      {{/if}}
+    </span>
+    {{#if sourceLabel}}
+    <span class="dg-sanity-prompt-source-badge">{{sourceLabel}}</span>
+    {{/if}}
+  </header>
+
+  {{#if flavor}}
+  <p class="dg-sanity-prompt-flavor"><em>{{flavor}}</em></p>
+  {{/if}}
+
+  {{#unless isTriggerOnly}}
+  <div class="dg-sanity-prompt-formula">
+    <span>{{localize "DG.SanityPrompt.FormulaSummary"}}:</span>
+    <strong>{{#if onSuccess}}{{onSuccess}}{{else}}0{{/if}} / {{#if onFailure}}{{onFailure}}{{else}}1D6{{/if}} {{localize "DG.Attributes.SAN"}}</strong>
+  </div>
+  {{/unless}}
+
+  {{#if targets.length}}
+  <div class="dg-sanity-prompt-targets">
+    {{#each targets as |tgt|}}
+    <div class="dg-sanity-prompt-target-row">
+      <span class="dg-sanity-prompt-target-name">
+        <b>{{tgt.name}}</b>
+        {{#if tgt.adapted}}
+        <span class="dg-sanity-adapted-pill">{{localize "DG.SanityPrompt.AdaptedAutoSuccessBadge"}}</span>
+        {{/if}}
+      </span>
+      {{#unless ../isTriggerOnly}}
+      <button type="button"
+              class="dg-sanity-prompt-roll-btn"
+              data-action="sanity-prompt-roll"
+              data-actor-uuid="{{tgt.actorUuid}}">
+        <i class="fas fa-dice-d20"></i> {{localize "DG.SanityPrompt.RollForAgentButton"}}
+      </button>
+      {{/unless}}
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#unless isTriggerOnly}}
+  <div class="dg-damage-apply-actions">
+    <button type="button" data-action="sanity-prompt-roll">
+      <i class="fas fa-brain"></i> {{localize "DG.SanityPrompt.RollMySanityButton"}}
+    </button>
+  </div>
+  {{/unless}}
+</div>

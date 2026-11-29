@@ -1,4 +1,5 @@
 <div class="resource-outer-grid-1col">
+<div class="dg-san-header-row">
 <label for="system.san.value"
        class="resource-label rollable"
        data-action="roll"
@@ -10,5 +11,14 @@
        data-tooltip="{{localize 'DG.Attributes.Tooltip.SAN' }}">
     {{localize 'DG.Attributes.SAN' }} <i class="fas fa-dice"></i>
 </label>
+{{#if_eq actor.type 'unnatural'}}
+<button type="button"
+        class="dg-unnatural-san-prompt-btn"
+        data-action="promptSanityCheck"
+        data-tooltip="{{localize 'DG.SanityPrompt.OpenFromUnnaturalTooltip'}}">
+    <i class="fas fa-bullhorn"></i>
+</button>
+{{/if_eq}}
+</div>
 <div class="resource-inner-grid-3col">{{{ sanityInputs }}}</div>
 </div>

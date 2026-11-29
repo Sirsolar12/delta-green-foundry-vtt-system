@@ -11,6 +11,7 @@ import {
   applyConditionPresetItemToActor,
   isConditionPresetItem,
 } from "../combat/conditions.js";
+import { openHandlerSanityPromptDialog } from "../sanity/sanity-automation.js";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
 
@@ -52,6 +53,7 @@ export default class DGActorSheet extends ComposedActorSheetBase {
       toggleEffect: ComposedActorSheetBase.toggleEffect,
       openEffectOrigin: ComposedActorSheetBase.openEffectOrigin,
       toggleQuickCondition: ComposedActorSheetBase.toggleQuickCondition,
+      promptSanityCheck: this._promptSanityCheck,
     },
   });
 
@@ -200,5 +202,27 @@ export default class DGActorSheet extends ComposedActorSheetBase {
       return null;
     }
     return super._onDropItem(event, item);
+  }
+
+  /**
+   * Open the Handler Sanity Check Prompt Dialog pre-populated from an Unnatural entity's
+   * `successLoss` / `failedLoss` (or defaults).
+   *
+   * @param {PointerEvent} event
+   */
+  static async _promptSanityCheck(event) {
+    event?.preventDefault?.();
+    const isUnnatural = this.actor?.type === "unnatural";
+    await openHandlerSanityPromptDialog({
+      source: isUnnatural ? "unnatural" : "violence",
+      onSuccess: isUnnatural
+        ? this.actor.system?.sanity?.successLoss || "0"
+        : "0",
+      onFailure: isUnnatural
+        ? this.actor.system?.sanity?.failedLoss || "1D6"
+        : "1D6",
+      triggerTag: isUnnatural ? "unnatural" : "",
+      flavor: isUnnatural ? this.actor.name : "",
+    });
   }
 }

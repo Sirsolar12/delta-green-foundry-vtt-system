@@ -1,0 +1,38 @@
+<div class="dg-disorder-trigger-card">
+  <p class="dg-disorder-trigger-intro">
+    {{localize "DG.DisorderTrigger.PromptIntro"}}
+  </p>
+
+  {{#if disorders.length}}
+  <div class="dg-disorder-trigger-list">
+    {{#each disorders as |dsr|}}
+    <div class="dg-disorder-trigger-item">
+      <div class="dg-disorder-trigger-item-header">
+        <b>{{dsr.label}}</b>
+        {{#if dsr.badge}}
+        <span class="dg-disorder-trigger-badge">{{dsr.badge}}</span>
+        {{/if}}
+      </div>
+      {{#if dsr.triggerHint}}
+      <p class="dg-disorder-trigger-hint"><em>{{dsr.triggerHint}}</em></p>
+      {{/if}}
+      <div class="dg-damage-apply-actions">
+        <button type="button"
+                data-action="disorder-trigger-roll"
+                data-actor-uuid="{{../actorUuid}}"
+                data-item-id="{{dsr.id}}">
+          <i class="fas fa-dice-d20"></i> {{localize "DG.DisorderTrigger.RollCheckButton"}}
+        </button>
+        <button type="button"
+                class="dg-damage-apply-actions__override"
+                data-action="disorder-activate-episode"
+                data-actor-uuid="{{../actorUuid}}"
+                data-item-id="{{dsr.id}}">
+          <i class="fas fa-triangle-exclamation"></i> {{localize "DG.DisorderTrigger.ActivateNowButton"}}
+        </button>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+</div>

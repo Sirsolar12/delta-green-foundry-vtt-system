@@ -19,7 +19,10 @@ export default async function preloadHandlebarsTemplates() {
     "systems/deltagreen/templates/dialog/standard-loadout.hbs",
     "systems/deltagreen/templates/dialog/medical-care.hbs",
     "systems/deltagreen/templates/dialog/hazard-region-builder.hbs",
+    "systems/deltagreen/templates/dialog/sanity-check-prompt.hbs",
     "systems/deltagreen/templates/chat/hazard-prompt-card.hbs",
+    "systems/deltagreen/templates/chat/sanity-prompt-card.hbs",
+    "systems/deltagreen/templates/chat/disorder-trigger-card.hbs",
     "systems/deltagreen/templates/hud/combat-mini-hud.hbs",
   ]);
 }

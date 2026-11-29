@@ -12,8 +12,86 @@
     "disorderCured": false,
     "acuteEpisode": false
   },
-  "effects": [],
-  "flags": {},
+  "effects": [
+    {
+      "_id": "DsrEff01ry7zcnCa",
+      "name": "Обострение: Зависимость (алкоголь, седативные, опиоиды)",
+      "img": "systems/deltagreen/assets/icons/cowled.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.sanity",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Источник:</strong> Насилие или Беспомощность (стр. 70 «Справочника агента»).</p><p>Непреодолимая потребность в веществе или деструктивной привычке ради притупления травмы. Если агент в течение 24 часов не удовлетворяет зависимость, он получает штраф <strong>−20% ко всем проверкам</strong>, пока не сорвётся. При провале проверки ОР на триггер агент идёт на безрассудные шаги ради дозы или выпивки.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [
+        "dg-acute-episode"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "disorderEffect": true,
+          "disorderId": "addiction"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.2",
+        "createdTime": 1785001000000,
+        "modifiedTime": 1785001000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!ry7zcnCaL3VkoG73.DsrEff01ry7zcnCa"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "disorderMeta": {
+        "disorderId": "addiction",
+        "badge": "−20% все",
+        "triggerSources": [
+          "violence",
+          "helplessness"
+        ],
+        "triggerTags": [
+          "temptation",
+          "deprivation"
+        ]
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",

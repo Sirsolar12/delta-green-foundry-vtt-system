@@ -1,5 +1,19 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.11 - 2026-11-28
+
+### **Section 6 — Streamlined Handler → Player Sanity Check Flow & Mental Disorder Compendium Active Effects:**
+
+- **1-Click Handler → Player Sanity Check Prompt (`module/sanity/sanity-automation.js`, `module/chat/inline.js`, `templates/dialog/sanity-check-prompt.hbs`, `templates/chat/sanity-prompt-card.hbs`):**
+  - Added `openHandlerSanityPromptDialog()` and `postHandlerSanityPrompt()` accessible from the Token Scene Controls (`fa-brain`), Unnatural entity sheet SAN header (`promptSanityCheck`), `game.deltagreen.openHandlerSanityPromptDialog()`, and the Handler Macros compendium (`deltagreen.operation-code-name-generator-macro`).
+  - Includes 9 _Agent's Handbook_ threat presets (`0 / 1D4` Corpse, `0 / 1D6` Firefight, `1 / 1D8` Atrocity, `1 / 1D6` Ally Down, `1 / 1D8` Catastrophe, `0 / 1D6` Minor Unnatural, `1 / 1D8` Manifestation, `1D4 / 1D20` Cosmic Horror, and `0 / 0` Disorder Trigger), threat source (`violence` / `helplessness` / `unnatural` / `general`), situational disorder trigger tags, target Agent selection, and optional whisper delivery.
+  - Clicking **Roll SAN** (`sanity-prompt-roll`) automatically honors Violence/Helplessness Adaptation (auto-success per _Agent's Handbook_ p. 73), evaluates the `1D100` Sanity check when unadapted, immediately rolls the matching `onSuccess` or `onFailure` SAN loss formula, and posts 1-click **Apply −X SAN** (`apply-san-loss-direct`) and **Project onto Bond…** (`apply-san-loss`) buttons pre-wired with the threat source and trigger tag.
+  - Enhanced `DGSanityDamageRoll` (`templates/roll/sanity-damage-roll.hbs`) to pass `data-san-source="unnatural"` automatically for Unnatural entities, and enriched `applySanityLossToAgent()` with 1-click Temporary Insanity reaction buttons (`Flee`, `Struggle`, `Submit`, `Repress Insanity`) and a 1-click **Open Disorders Compendium** button on Breaking Point.
+- **Ready-to-Use Mental Disorder Active Effects & Automatic Acute Episode Triggers (`module/sanity/disorder-automation.js`, `packs/source/disorders/*`, `module/active-effect/documents/dg-active-effect.js`, `module/sheets/agent-sheet.js`, `templates/actor/parts/motivations-tab-agent.html`, `templates/chat/disorder-trigger-card.hbs`):**
+  - Enriched all **19 Mental Disorder items** in `deltagreen.disorders` (plus Damaged Veteran `thingsMan` disorders and manually configured sheet disorders) with canonical `transfer: true` `ActiveEffect`s (`statuses: ["dg-acute-episode"]`, tailored skill/stat penalties per _Agent's Handbook_ pp. 71–73) and `disorderMeta` trigger definitions.
+  - Updated `DGActiveEffect.getTransferSuppressionState` so `motivation` transfer effects activate exclusively when `crossedOut && !disorderCured && acuteEpisode === true` (and automatically suppress when cured or dormant).
+  - Added automatic dormant-disorder trigger detection (`postDisorderTriggerPrompt`) after SAN loss, situational Handler prompts, and Agent rest (`sleepDisorder`), posting 1-click **Roll SAN Trigger Check** (`disorder-trigger-roll`) and **Trigger Episode Now** (`disorder-activate-episode`) chat actions alongside a 1-click trigger check button and penalty badge on the Agent Psychological tab.
+
 ## Version 2.1.0-ru.10 - 2026-11-28
 
 ### **Section 5 — Compendium `deltagreen.conditions` & 1-Click Condition Toggles on Actor Effects Tab:**

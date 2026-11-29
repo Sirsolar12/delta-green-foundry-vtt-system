@@ -12,8 +12,80 @@
     "disorderCured": false,
     "acuteEpisode": false
   },
-  "effects": [],
-  "flags": {},
+  "effects": [
+    {
+      "_id": "DsrEff02RmkZ1kud",
+      "name": "Обострение: Амнезия",
+      "img": "systems/deltagreen/assets/icons/cowled.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.statistics.int.modifier",
+            "type": "add",
+            "value": "-2",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Источник:</strong> Сверхъестественное (стр. 72).</p><p>Защитная блокировка памяти: разум отказывается удерживать пережитый контакт с непостижимым. При <strong>Обострении</strong> агент теряет память о текущем эпизоде или выпадает из времени, обнаруживая себя часы спустя в незнакомом месте без понимания, что он только что совершил.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [
+        "dg-acute-episode"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "disorderEffect": true,
+          "disorderId": "amnesia"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.2",
+        "createdTime": 1785001000000,
+        "modifiedTime": 1785001000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!RmkZ1kudN0qu0x5R.DsrEff02RmkZ1kud"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "disorderMeta": {
+        "disorderId": "amnesia",
+        "badge": "−20% / −2 ИНТ",
+        "triggerSources": [
+          "unnatural",
+          "helplessness"
+        ],
+        "triggerTags": [
+          "unnatural",
+          "trauma_reminder"
+        ]
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",
