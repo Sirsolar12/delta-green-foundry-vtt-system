@@ -1,0 +1,89 @@
+{
+  "folder": "CndFldCombat0001",
+  "name": "Залёг / Сбит с ног",
+  "type": "gear",
+  "_id": "CndItmProne00003",
+  "img": "systems/deltagreen/assets/icons/camping-gear.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 52):</strong> Персонаж лежит на земле (умышленно залёг за низким укрытием либо сбит с ног взрывом/ударом). Стрельба по залёгшей цели на дистанции затруднена (стрелки получают <strong>−20%</strong>), однако в ближнем бою противники получают преимущество против лежащего. Подъём на ноги требует траты действия перемещения.</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffProne00003",
+      "name": "Залёг / Сбит с ног",
+      "img": "systems/deltagreen/assets/icons/camping-gear.svg",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 52):</strong> Персонаж лежит на земле (умышленно залёг за низким укрытием либо сбит с ног взрывом/ударом). Стрельба по залёгшей цели на дистанции затруднена (стрелки получают <strong>−20%</strong>), однако в ближнем бою противники получают преимущество против лежащего. Подъём на ноги требует траты действия перемещения.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "dg-prone"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "dg-prone"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmProne00003.CndEffProne00003"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "dg-prone"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 300,
+  "_key": "!items!CndItmProne00003"
+}

@@ -1,5 +1,12 @@
-import { SUPPORTED_ITEM_TYPES } from "../../active-effect/effect-fields.js";
+import {
+  SUPPORTED_ACTOR_TYPES,
+  SUPPORTED_ITEM_TYPES,
+} from "../../active-effect/effect-fields.js";
 import { getTransferSuppressionReasonKey } from "../../active-effect/documents/dg-active-effect.js";
+import {
+  buildQuickConditionGroups,
+  toggleActorCondition,
+} from "../../combat/conditions.js";
 
 /** @param {typeof foundry.applications.api.ApplicationV2} Base */
 export default function EffectsTabMixin(Base) {
@@ -79,6 +86,11 @@ export default function EffectsTabMixin(Base) {
       if (this._shouldPrepareSheetEffects()) {
         context.sheetEffects = await this._prepareSheetEffects();
         context.canManageEffects = this.isEditable;
+        if (this._effectsParent?.documentName === "Actor") {
+          context.quickConditionGroups = buildQuickConditionGroups(
+            this._effectsParent,
+          );
+        }
       }
       return context;
     }
@@ -87,7 +99,7 @@ export default function EffectsTabMixin(Base) {
     _shouldPrepareSheetEffects() {
       const parent = this._effectsParent;
       if (parent.documentName === "Actor") {
-        return parent.type === "agent";
+        return SUPPORTED_ACTOR_TYPES.has(parent.type);
       }
       return SUPPORTED_ITEM_TYPES.has(parent.type);
     }
@@ -152,6 +164,26 @@ export default function EffectsTabMixin(Base) {
       if (!itemId || sheet._effectsParent.documentName !== "Actor") return;
       const item = sheet._effectsParent.items.get(itemId);
       item?.sheet?.render({ force: true });
+    }
+
+    /**
+     * Toggle a 1-click Delta Green condition directly from the Actor Effects tab.
+     *
+     * @param {PointerEvent} event
+     * @param {HTMLElement} target
+     */
+    static async toggleQuickCondition(event, target) {
+      event?.preventDefault?.();
+      const sheet = /** @type {EffectsTabHost} */ (this);
+      if (!sheet.isEditable || sheet._effectsParent?.documentName !== "Actor") {
+        return;
+      }
+      const conditionId =
+        target?.dataset?.conditionId ??
+        target?.closest?.("[data-condition-id]")?.dataset?.conditionId;
+      if (!conditionId) return;
+      await toggleActorCondition(sheet._effectsParent, conditionId);
+      if (sheet.rendered) sheet.render();
     }
   };
 }

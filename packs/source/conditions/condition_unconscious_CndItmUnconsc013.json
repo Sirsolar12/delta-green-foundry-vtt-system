@@ -1,0 +1,89 @@
+{
+  "folder": "CndFldPhysic0002",
+  "name": "Без сознания",
+  "type": "gear",
+  "_id": "CndItmUnconsc013",
+  "img": "systems/deltagreen/assets/icons/first-aid-kit.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 51, 59):</strong> При падении ОЗ или ПСВ до <strong>1–2 пунктов</strong>, провале проверки <strong>ВЫН×5</strong> при тяжёлом ранении (потеря ≥ 5 ОЗ за раз) или воздействии анестетиков персонаж теряет сознание и полностью беззащитен до стабилизации или прихода в себя.</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffUnconsc013",
+      "name": "Без сознания",
+      "img": "systems/deltagreen/assets/icons/first-aid-kit.svg",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 51, 59):</strong> При падении ОЗ или ПСВ до <strong>1–2 пунктов</strong>, провале проверки <strong>ВЫН×5</strong> при тяжёлом ранении (потеря ≥ 5 ОЗ за раз) или воздействии анестетиков персонаж теряет сознание и полностью беззащитен до стабилизации или прихода в себя.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "unconscious"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "unconscious"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmUnconsc013.CndEffUnconsc013"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "unconscious"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 700,
+  "_key": "!items!CndItmUnconsc013"
+}

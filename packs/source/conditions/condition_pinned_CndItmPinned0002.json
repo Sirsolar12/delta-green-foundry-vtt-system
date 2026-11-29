@@ -1,0 +1,102 @@
+{
+  "folder": "CndFldCombat0001",
+  "name": "Подавлен огнём (−20%)",
+  "type": "gear",
+  "_id": "CndItmPinned0002",
+  "img": "systems/deltagreen/assets/icons/bullet-impacts.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 53, 57):</strong> Под подавляющим автоматическим огнём или в радиусе поражения взрывчатки персонаж вынужден прижаться к укрытию. Пока длится подавление, все его проверки навыков и характеристик проходят со штрафом <strong>−20%</strong>.</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffPinned0002",
+      "name": "Подавлен огнём (−20%)",
+      "img": "systems/deltagreen/assets/icons/bullet-impacts.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 53, 57):</strong> Под подавляющим автоматическим огнём или в радиусе поражения взрывчатки персонаж вынужден прижаться к укрытию. Пока длится подавление, все его проверки навыков и характеристик проходят со штрафом <strong>−20%</strong>.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "dg-pinned"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "dg-pinned"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmPinned0002.CndEffPinned0002"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "dg-pinned"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 200,
+  "_key": "!items!CndItmPinned0002"
+}

@@ -27,6 +27,8 @@ packs/vehicles
 packs/vehicles*
 packs/disorders
 packs/disorders*
+packs/conditions
+packs/conditions*
 deltagreen.lock
 
 # Ignore npm modules

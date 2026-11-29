@@ -1,17 +1,54 @@
 <div class="tab effects {{tabs.effects.cssClass}}"
      data-group="primary"
      data-tab="effects">
-    {{#if canManageEffects}}
-        <div class="effect-add">
-            <a class="item-control action-pill"
-               data-action="createEffect"
-               data-document-class="ActiveEffect"
-               data-render-sheet="true"
-               title="{{localize 'DG.ActiveEffects.Add'}}">
-                <i class="fas fa-plus"></i>
-                {{localize "DG.ActiveEffects.Add"}}
-            </a>
+    <div class="effect-add dg-effects-toolbar">
+        {{#if canManageEffects}}
+        <a class="item-control action-pill"
+           data-action="createEffect"
+           data-document-class="ActiveEffect"
+           data-render-sheet="true"
+           title="{{localize 'DG.ActiveEffects.Add'}}">
+            <i class="fas fa-plus"></i>
+            {{localize "DG.ActiveEffects.Add"}}
+        </a>
+        {{/if}}
+        <a class="item-control action-pill dg-browse-conditions-btn"
+           data-action="browsePack"
+           data-pack-type="conditions"
+           title="{{localize 'DG.Conditions.BrowseCompendiumHint'}}">
+            <i class="fas fa-book-medical"></i>
+            {{localize "DG.Conditions.BrowseCompendium"}}
+        </a>
+    </div>
+
+    {{#if quickConditionGroups.length}}
+    <section class="dg-quick-conditions-panel">
+        <div class="dg-quick-conditions-header">
+            <i class="fas fa-bolt"></i>
+            <span>{{localize "DG.Conditions.QuickTogglesTitle"}}</span>
         </div>
+        {{#each quickConditionGroups as |group|}}
+        <div class="dg-quick-condition-group" data-condition-group="{{group.id}}">
+            <span class="dg-quick-condition-group-label">{{group.label}}</span>
+            <div class="dg-quick-condition-chips">
+                {{#each group.conditions as |cond|}}
+                <button type="button"
+                        class="dg-condition-chip {{#if cond.active}}is-active{{/if}}"
+                        data-action="toggleQuickCondition"
+                        data-condition-id="{{cond.id}}"
+                        title="{{cond.tooltip}}"
+                        {{#unless ../../canManageEffects}}disabled{{/unless}}>
+                    <img class="dg-condition-chip-icon" src="{{cond.img}}" alt="" />
+                    <span class="dg-condition-chip-label">{{cond.shortLabel}}</span>
+                    {{#if cond.badge}}
+                    <span class="dg-condition-chip-badge">{{cond.badge}}</span>
+                    {{/if}}
+                </button>
+                {{/each}}
+            </div>
+        </div>
+        {{/each}}
+    </section>
     {{/if}}
 
     <div class="effect-header flexrow">

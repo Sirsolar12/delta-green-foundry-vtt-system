@@ -1,0 +1,108 @@
+{
+  "folder": "CndFldMental0003",
+  "name": "Седативные средства (+20% ОР / −20% навыки)",
+  "type": "gear",
+  "_id": "CndItmSedativ015",
+  "img": "systems/deltagreen/assets/icons/ppe.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 51, 74):</strong> Приём транквилизаторов (бензодиазепинов), седативных препаратов или крепкого спиртного притупляет страх, давая бонус <strong>+20% к проверкам Рассудка</strong> (или подавлению приступа), но затормаживает реакцию: штраф <strong>−20% ко всем навыкам и характеристикам</strong> на время действия.</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffSedativ015",
+      "name": "Седативные средства (+20% ОР / −20% навыки)",
+      "img": "systems/deltagreen/assets/icons/ppe.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.sanity",
+            "type": "add",
+            "value": "20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 51, 74):</strong> Приём транквилизаторов (бензодиазепинов), седативных препаратов или крепкого спиртного притупляет страх, давая бонус <strong>+20% к проверкам Рассудка</strong> (или подавлению приступа), но затормаживает реакцию: штраф <strong>−20% ко всем навыкам и характеристикам</strong> на время действия.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "dg-sedatives"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "dg-sedatives"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmSedativ015.CndEffSedativ015"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "dg-sedatives"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 200,
+  "_key": "!items!CndItmSedativ015"
+}

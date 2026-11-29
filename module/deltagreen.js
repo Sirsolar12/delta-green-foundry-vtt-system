@@ -59,7 +59,11 @@ import {
   applyCombatantAutoDexInitiative,
   createDGCombatClass,
 } from "./combat/dg-combat.js";
-import { registerDGStatusEffects } from "./combat/conditions.js";
+import {
+  handleConditionCanvasDrop,
+  registerDGStatusEffects,
+  toggleActorCondition,
+} from "./combat/conditions.js";
 import {
   openHazardRegionBuilder,
   triggerHazardRegionPrompt,
@@ -121,6 +125,7 @@ Hooks.once("init", async () => {
     openHazardRegionBuilder,
     triggerHazardRegionPrompt,
     refreshCombatMiniHud,
+    toggleActorCondition,
   };
 
   /**
@@ -358,6 +363,10 @@ Hooks.on("createActor", async (actor, options, userId) => {
 
 Hooks.on("preCreateCombatant", (combatant, data) => {
   applyCombatantAutoDexInitiative(combatant, data);
+});
+
+Hooks.on("dropCanvasData", (canvasInstance, data) => {
+  handleConditionCanvasDrop(canvasInstance, data);
 });
 
 Hooks.on("renderGamePause", function (_, html, context, options) {

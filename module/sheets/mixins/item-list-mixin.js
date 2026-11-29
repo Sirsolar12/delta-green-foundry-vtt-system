@@ -210,9 +210,11 @@ export default function ItemListMixin(Base) {
         return;
       }
 
-      game.packs
-        .find((k) => k.collection === `deltagreen.${packType}`)
-        ?.render(true);
+      const packKey = `deltagreen.${packType}`;
+      const pack =
+        game.packs?.get?.(packKey) ??
+        game.packs?.find?.((k) => k.collection === packKey);
+      pack?.render(true);
     }
 
     async _browseWeaponPack() {

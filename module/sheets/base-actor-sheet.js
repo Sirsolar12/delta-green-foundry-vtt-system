@@ -1,15 +1,21 @@
 import DGSheetMixin from "./base-sheet.js";
 import composeMixins from "./mixins/compose-mixins.js";
+import EffectsTabMixin from "./mixins/effects-tab-mixin.js";
 import ItemListMixin from "./mixins/item-list-mixin.js";
 import RollSheetMixin from "./mixins/roll-sheet-mixin.js";
 import SkillPrepMixin from "./mixins/skill-prep-mixin.js";
 import SpecialTrainingMixin from "./mixins/special-training-mixin.js";
 import TypedSkillMixin from "./mixins/typed-skill-mixin.js";
 import AeInputMixin from "./mixins/ae-input-mixin.js";
+import {
+  applyConditionPresetItemToActor,
+  isConditionPresetItem,
+} from "../combat/conditions.js";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
 
 const ComposedActorSheetBase = composeMixins(
+  EffectsTabMixin,
   AeInputMixin,
   SpecialTrainingMixin,
   TypedSkillMixin,
@@ -40,6 +46,12 @@ export default class DGActorSheet extends ComposedActorSheetBase {
       applyWeaponEffects: this._applyWeaponEffects,
       adjustGearUses: this._adjustGearUses,
       refillGearUses: this._refillGearUses,
+      createEffect: ComposedActorSheetBase.createEffect,
+      openEffect: ComposedActorSheetBase.openEffect,
+      deleteEffect: ComposedActorSheetBase.deleteEffect,
+      toggleEffect: ComposedActorSheetBase.toggleEffect,
+      openEffectOrigin: ComposedActorSheetBase.openEffectOrigin,
+      toggleQuickCondition: ComposedActorSheetBase.toggleQuickCondition,
     },
   });
 
@@ -83,6 +95,10 @@ export default class DGActorSheet extends ComposedActorSheetBase {
     gear: {
       template: `${this.TEMPLATE_PATH}/parts/gear-tab.html`,
       templates: this.GEAR_SECTION_PARTIALS,
+      scrollable: [""],
+    },
+    effects: {
+      template: `${this.TEMPLATE_PATH}/parts/effects-tab.html`,
       scrollable: [""],
     },
   });
@@ -167,5 +183,22 @@ export default class DGActorSheet extends ComposedActorSheetBase {
     this._setupItemDragListeners();
     this._tooltipsSettings(element);
     this._bindAeBackedInputs(element);
+  }
+
+  /**
+   * Intercept dropped Condition Preset items from `deltagreen.conditions` so they apply
+   * directly as active status effects rather than creating inventory gear items.
+   *
+   * @override
+   * @param {DragEvent} event
+   * @param {Item} item
+   * @returns {Promise<Item|null>}
+   */
+  async _onDropItem(event, item) {
+    if (isConditionPresetItem(item)) {
+      await applyConditionPresetItemToActor(this.actor, item);
+      return null;
+    }
+    return super._onDropItem(event, item);
   }
 }

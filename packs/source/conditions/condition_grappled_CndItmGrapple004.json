@@ -1,0 +1,102 @@
+{
+  "folder": "CndFldCombat0001",
+  "name": "В захвате (−20%)",
+  "type": "gear",
+  "_id": "CndItmGrapple004",
+  "img": "systems/deltagreen/assets/icons/handcuffs.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 54 — Захват / Pin):</strong> Персонаж удерживается противником в захвате. Любые попытки действовать (кроме вырывания встречной проверкой <strong>СИЛ×5</strong> или <strong>Рукопашного боя</strong>) либо невозможны, либо проходят со штрафом <strong>−20%</strong>, а союзники удерживающего бьют по схваченной цели с бонусом +20%.</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffGrapple004",
+      "name": "В захвате (−20%)",
+      "img": "systems/deltagreen/assets/icons/handcuffs.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 54 — Захват / Pin):</strong> Персонаж удерживается противником в захвате. Любые попытки действовать (кроме вырывания встречной проверкой <strong>СИЛ×5</strong> или <strong>Рукопашного боя</strong>) либо невозможны, либо проходят со штрафом <strong>−20%</strong>, а союзники удерживающего бьют по схваченной цели с бонусом +20%.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "dg-grappled"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "dg-grappled"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmGrapple004.CndEffGrapple004"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "dg-grappled"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 400,
+  "_key": "!items!CndItmGrapple004"
+}

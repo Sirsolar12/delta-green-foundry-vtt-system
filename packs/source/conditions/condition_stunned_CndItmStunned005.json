@@ -1,0 +1,89 @@
+{
+  "folder": "CndFldCombat0001",
+  "name": "Оглушён",
+  "type": "gear",
+  "_id": "CndItmStunned005",
+  "img": "systems/deltagreen/assets/icons/electroshock.svg",
+  "system": {
+    "name": "",
+    "description": "<p><strong>Правило («Справочник агента», стр. 54, 93):</strong> Результат критического удара, электрошокера (CED), светошумовой гранаты M84 или контузии. Оглушённый персонаж не способен совершать активные действия в течение 1 хода (или 1d6 ходов при провале проверки <strong>ВЫН×5</strong>).</p>",
+    "expense": "NA",
+    "equipped": true,
+    "uses": {
+      "value": 0,
+      "max": 0
+    },
+    "skillBonus": {
+      "skill": "",
+      "bonus": 0,
+      "consumeUse": false
+    },
+    "respiratoryProtection": false
+  },
+  "effects": [
+    {
+      "_id": "CndEffStunned005",
+      "name": "Оглушён",
+      "img": "systems/deltagreen/assets/icons/electroshock.svg",
+      "type": "base",
+      "system": {
+        "changes": []
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Правило («Справочник агента», стр. 54, 93):</strong> Результат критического удара, электрошокера (CED), светошумовой гранаты M84 или контузии. Оглушённый персонаж не способен совершать активные действия в течение 1 хода (или 1d6 ходов при провале проверки <strong>ВЫН×5</strong>).</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [
+        "dg-stunned"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "conditionId": "dg-stunned"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.10",
+        "createdTime": 1785002000000,
+        "modifiedTime": 1785002000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!CndItmStunned005.CndEffStunned005"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "isConditionPreset": true,
+      "conditionId": "dg-stunned"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.10",
+    "createdTime": 1785002000000,
+    "modifiedTime": 1785002000000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "ownership": {
+    "default": 0
+  },
+  "sort": 500,
+  "_key": "!items!CndItmStunned005"
+}
