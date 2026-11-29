@@ -9,6 +9,9 @@
             <span class="dg-target-chip__lethal">→ 0 {{localize 'DG.Attributes.HP'}}!</span>
           {{else}}
             <span class="dg-target-chip__net">→ −{{t.netDamage}} {{localize 'DG.Attributes.HP'}}</span>
+            {{#if ../ignoreArmor}}
+              <span class="dg-target-chip__bypass">[{{localize 'DG.Combat.BypassArmorTag'}}]</span>
+            {{/if}}
           {{/if}}
         </span>
       {{/each}}

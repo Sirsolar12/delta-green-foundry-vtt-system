@@ -85,7 +85,10 @@ export function getDGRollToken(actor, sheetToken = null) {
 
   if (!actor) return null;
 
-  const controlled = canvas.tokens?.controlled?.find((t) => t.actor === actor);
+  const controlled =
+    typeof canvas !== "undefined"
+      ? canvas?.tokens?.controlled?.find((t) => t.actor === actor)
+      : null;
   if (controlled?.document) return controlled.document;
 
   const active = actor.getActiveTokens?.(true, true)?.[0];
@@ -240,9 +243,13 @@ export function enrichDGChatCardMessage(message, element) {
           const critical =
             damageButton.dataset.critical === "true" ||
             Boolean(attackCtx.isCritical);
+          const ignoreArmor =
+            damageButton.dataset.ignoreArmor === "true" ||
+            Boolean(attackCtx.ignoreArmor);
           await item.roll({
             lethal,
             critical,
+            ignoreArmor,
             targets: attackCtx.targets ?? null,
             event,
           });

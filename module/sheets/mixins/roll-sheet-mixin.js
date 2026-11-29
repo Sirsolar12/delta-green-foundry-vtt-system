@@ -53,6 +53,7 @@ export default function RollSheetMixin(Base) {
 
       const item = this.actor.items.get(target.dataset.iid);
       const rollDataset = { ...target.dataset };
+      let shouldDeductWeaponAmmo = false;
 
       if (
         rollDataset.rolltype === "weapon" &&
@@ -69,7 +70,7 @@ export default function RollSheetMixin(Base) {
             );
             return;
           }
-          await adjustWeaponAmmo(item, -1);
+          shouldDeductWeaponAmmo = true;
         }
       }
 
@@ -88,7 +89,10 @@ export default function RollSheetMixin(Base) {
         sanityDamageSource: "actor",
         token: getDGRollToken(this.actor, this.token),
       });
-      await this.processRoll(event, roll);
+      const rolled = await this.processRoll(event, roll);
+      if (rolled && shouldDeductWeaponAmmo) {
+        await adjustWeaponAmmo(item, -1);
+      }
     }
 
     static async _onRollLuck(event) {

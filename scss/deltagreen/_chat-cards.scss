@@ -226,6 +226,49 @@
   font-size: 0.78rem;
 }
 
+.dg-bypass-armor-tag {
+  color: #8b1e1e;
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.dg-tactical-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.dg-tactical-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dg-tactical-badge.is-bonus {
+  color: #1b5e20;
+  border-color: rgba(46, 125, 50, 0.4);
+  background: rgba(46, 125, 50, 0.12);
+}
+
+.dg-tactical-badge.is-penalty {
+  color: #8b1e1e;
+  border-color: rgba(183, 28, 28, 0.4);
+  background: rgba(183, 28, 28, 0.1);
+}
+
+.dg-target-chip__bypass {
+  font-weight: 700;
+  color: #8b1e1e;
+  font-size: 0.72rem;
+}
+
 .dg-target-strip {
   display: flex;
   flex-wrap: wrap;

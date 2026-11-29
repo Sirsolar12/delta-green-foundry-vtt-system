@@ -1,5 +1,18 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.6 - 2026-11-28
+
+### **QoL Enhancements & Combat Automation:**
+
+- **Interactive Tactical Roll Calculator (`module/roll/tactical-modifiers.js`, `module/roll/roll-dialogs.js`, `templates/dialog/modify-percentile-roll.html`):**
+  - Added context-aware situational modifier chips (_Agent's Handbook_ pp. 43, 52–59) for ranged combat, melee combat, Sanity checks, Lethality rolls, and general skill/stat checks, with automatic mutual exclusion for competing tiers (range, cover, called shots, difficulty).
+  - Added live effective target `%` preview, automatic double-counting protection when the `dg-aiming` condition effect is already active on an Agent, a one-click `0%` reset button, a `0` instant-roll preset button, and tactical factor badges + breakdown tooltips on chat cards.
+- **End-to-End Called Shot Bypass Armor (`ignoreArmor`, p. 59) (`module/roll/classes/*`, `module/chat/dg-chat-card.js`, `module/item/item.js`, `module/combat/targeting.js`):**
+  - Selecting a Called Shot chip (`−20%` partial armor / `−40%` heavy armor gap) propagates `ignoreArmor: true` from the attack chat card's `attackContext` into Damage and Lethality rolls, bypassing target armor (`effectiveArmor = 0`) in both target preview strips and `applyDamagePayloadToTargets`.
+- **Fast Roll Modifier Hotkeys & Ammo-on-Cancel Fix (`module/roll/roll.js`, `module/sheets/mixins/roll-sheet-mixin.js`, `module/chat/dg-chat-card.js`):**
+  - Added `Ctrl/Cmd + Click` (`+20%`) and `Alt + Click` (`−20%`) instant roll hotkeys while preserving `Left-Click` (`0%`) and `Shift + Click` / `Right-Click` (Tactical Roll Calculator).
+  - Deferred weapon ammo deduction until `processDGRoll` completes so canceling a roll dialog never wastes ammunition, and guarded `getDGRollToken` when rolling without an active canvas scene.
+
 ## Version 2.1.0-ru.5 - 2026-11-28
 
 ### **Bug Fixes, Rules Accuracy & Automated Verification Suites:**

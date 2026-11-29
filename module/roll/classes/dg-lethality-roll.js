@@ -19,6 +19,7 @@ export class DGLethalityRoll extends DGPercentileRoll {
   constructor(formula, data, options) {
     super(formula, data, options);
     this.isCriticalAttack = Boolean(options?.critical);
+    this.ignoreArmor = Boolean(options?.ignoreArmor);
     this.baseLethality = Number(options?.item?.system?.lethality) || 0;
     this.target = this.isCriticalAttack
       ? Math.min(100, this.baseLethality * 2)
@@ -69,6 +70,7 @@ export class DGLethalityRoll extends DGPercentileRoll {
         targetType: t.actorType,
         targetArmor: t.armor,
         armorPiercing,
+        ignoreArmor: this.ignoreArmor,
       });
       return {
         ...t,
@@ -93,6 +95,7 @@ export class DGLethalityRoll extends DGPercentileRoll {
         die2: nonLethalDamage.die2,
         nonLethalTotal: nonLethalDamage.total,
         isCriticalAttack: this.isCriticalAttack,
+        ignoreArmor: this.ignoreArmor,
         damageLabel: game.i18n.localize("DG.Roll.Damage"),
         weaponName: this.item?.name ?? "",
         blastRadiusMeters,
@@ -110,6 +113,7 @@ export class DGLethalityRoll extends DGPercentileRoll {
             baseLethality: this.baseLethality,
             modifier: Number(this.modifier) || 0,
             isCritical: this.isCriticalAttack,
+            ignoreArmor: this.ignoreArmor,
             armorPiercing,
             weaponName: this.item?.name ?? "",
             targets,
@@ -132,11 +136,17 @@ export class DGLethalityRoll extends DGPercentileRoll {
       targetValue: `${effectiveTarget}%`,
       base,
       manualModifier,
+      tacticalFactors: this.tacticalFactors,
       finalTarget: effectiveTarget,
     });
     const critTag = this.isCriticalAttack
       ? ` <span class="dg-crit-tag">[${game.i18n.localize(
           "DG.Combat.CritMultiplierTag",
+        )}]</span>`
+      : "";
+    const bypassTag = this.ignoreArmor
+      ? ` <span class="dg-bypass-armor-tag">[${game.i18n.localize(
+          "DG.Combat.BypassArmorTag",
         )}]</span>`
       : "";
 
@@ -147,7 +157,7 @@ export class DGLethalityRoll extends DGPercentileRoll {
     )} <b>${this.item.name.toUpperCase()}</b>`;
 
     return {
-      rollLabel: `${title}: ${targetLine}${critTag}`,
+      rollLabel: `${title}: ${targetLine}${critTag}${bypassTag}`,
     };
   }
 

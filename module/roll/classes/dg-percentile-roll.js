@@ -43,6 +43,11 @@ export class DGPercentileRoll extends DGRoll {
   constructor(formula = "1D100", data = {}, options) {
     super("1D100", {}, options);
 
+    this.tacticalFactors = Array.isArray(options?.tacticalFactors)
+      ? options.tacticalFactors
+      : [];
+    this.ignoreArmor = Boolean(options?.ignoreArmor);
+
     // Set roll info for Skill, Stat, Typed Skill, and non-custom Weapon Percentile rolls.
     const { target, localizedKey, skillPath } = this.getRollInfoFromKey();
     this.target = target;
@@ -122,6 +127,8 @@ export class DGPercentileRoll extends DGRoll {
     const { rollTargetModifier } = this;
     const targetDisplayClass =
       getRollTargetDisplayClassFromModifier(rollTargetModifier);
+    const preDialogModifier =
+      (Number(rollTargetModifier) || 0) + (Number(this.modifier) || 0);
 
     return showPercentileRollModifyDialog({
       label: this.localizedKey,
@@ -130,6 +137,11 @@ export class DGPercentileRoll extends DGRoll {
       hideTarget: hideSanTarget,
       defaultModifier: customModifierTarget,
       actor: this.actor,
+      rollType: this.type,
+      key: this.key,
+      item: this.item,
+      preDialogModifier,
+      allowOver99: this.target > 99 && this.type === "stat",
     });
   }
 
@@ -195,6 +207,17 @@ export class DGPercentileRoll extends DGRoll {
       this.type === "weapon"
         ? parseKillRadiusMeters(this.item?.system?.killRadius)
         : null;
+    const tacticalBadges = (this.tacticalFactors ?? []).map((factor) => {
+      const mod = Number(factor.mod) || 0;
+      const sign = mod > 0 ? "+" : "−";
+      return {
+        label: factor.label,
+        formattedMod: `${sign}${Math.abs(mod)}%`,
+        isBonus: mod > 0,
+        isPenalty: mod < 0,
+        ignoreArmor: Boolean(factor.ignoreArmor),
+      };
+    });
 
     const html = await renderTemplate(
       "systems/deltagreen/templates/roll/percentile-roll.hbs",
@@ -206,10 +229,13 @@ export class DGPercentileRoll extends DGRoll {
         item: this.item,
         successfulAttack,
         isCriticalAttack,
+        ignoreArmor: Boolean(this.ignoreArmor),
         displayLethality,
         blastRadiusMeters,
         targets,
         hasTargets: targets.length > 0,
+        tacticalBadges,
+        hasTacticalBadges: tacticalBadges.length > 0,
         failureMark,
       },
     );
@@ -219,6 +245,7 @@ export class DGPercentileRoll extends DGRoll {
       extraFlags.attackContext = {
         itemUuid: this.item?.uuid ?? null,
         isCritical: isCriticalAttack,
+        ignoreArmor: Boolean(this.ignoreArmor),
         targets,
         armorPiercing: Number(this.item?.system?.armorPiercing) || 0,
       };
@@ -363,20 +390,26 @@ export class DGPercentileRoll extends DGRoll {
       rollTargetFieldKey: this.rollTargetFieldKey,
       base,
       manualModifier: this.modifier,
+      tacticalFactors: this.tacticalFactors,
       finalTarget: this.effectiveTarget,
       allowOver99: this.target > 99 && this.type === "stat",
     });
+    const bypassTag = this.ignoreArmor
+      ? ` <span class="dg-bypass-armor-tag">[${game.i18n.localize(
+          "DG.Combat.BypassArmorTag",
+        )}]</span>`
+      : "";
 
     const hideUnnatural =
       this.key === "unnatural" &&
       Boolean(game.settings?.get(DG.ID, "hideUnnaturalFromPlayers"));
     if (hideUnnatural) {
       return {
-        rollLabel: `${title}: <span class="dg-gm-only">${targetLine}</span><span class="dg-player-only">??%</span>`,
+        rollLabel: `${title}: <span class="dg-gm-only">${targetLine}</span><span class="dg-player-only">??%</span>${bypassTag}`,
       };
     }
 
-    return { rollLabel: `${title}: ${targetLine}` };
+    return { rollLabel: `${title}: ${targetLine}${bypassTag}` };
   }
 
   /**

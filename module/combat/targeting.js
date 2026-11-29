@@ -24,21 +24,26 @@ export function computeEffectiveArmor(targetArmor = 0, armorPiercing = 0) {
 }
 
 /**
- * Net HP damage for a regular weapon hit after Armor and Armor Piercing.
+ * Net HP damage for a regular weapon hit after Armor and Armor Piercing
+ * (or bypassing armor completely on a Called Shot, Agent's Handbook p. 59).
  *
  * @param {object} params
  * @param {number} params.rawDamage
  * @param {number} [params.targetArmor]
  * @param {number} [params.armorPiercing]
+ * @param {boolean} [params.ignoreArmor]
  * @returns {{ rawDamage: number, effectiveArmor: number, netDamage: number }}
  */
 export function computeNetRegularDamage({
   rawDamage,
   targetArmor = 0,
   armorPiercing = 0,
+  ignoreArmor = false,
 }) {
   const cleanRaw = Math.max(0, Math.trunc(Number(rawDamage) || 0));
-  const effectiveArmor = computeEffectiveArmor(targetArmor, armorPiercing);
+  const effectiveArmor = ignoreArmor
+    ? 0
+    : computeEffectiveArmor(targetArmor, armorPiercing);
   const netDamage = Math.max(0, cleanRaw - effectiveArmor);
   return { rawDamage: cleanRaw, effectiveArmor, netDamage };
 }
@@ -93,6 +98,7 @@ export function computeLethalityOutcome({
   targetType = "agent",
   targetArmor = 0,
   armorPiercing = 0,
+  ignoreArmor = false,
 }) {
   const { die1, die2, rawSum } = splitLethalityD100(rollTotal);
   const cleanBase = Math.max(0, Math.trunc(Number(baseLethality) || 0));
@@ -102,7 +108,9 @@ export function computeLethalityOutcome({
     doubledBase + (Math.trunc(Number(modifier)) || 0),
   );
   const nonLethalTotal = isCritical ? rawSum * 2 : rawSum;
-  const effectiveArmor = computeEffectiveArmor(targetArmor, armorPiercing);
+  const effectiveArmor = ignoreArmor
+    ? 0
+    : computeEffectiveArmor(targetArmor, armorPiercing);
 
   if (targetType === "vehicle") {
     const netDamage = Math.max(0, doubledBase - effectiveArmor);
@@ -266,6 +274,7 @@ export async function applyDamagePayloadToTargets(
         const liveArmor =
           Number(actor.system?.health?.protection ?? snap.armor ?? 0) || 0;
         const armorPiercing = Number(payload.armorPiercing) || 0;
+        const ignoreArmor = Boolean(payload.ignoreArmor);
 
         let newHp = currentHp;
         let lineHtml = "";
@@ -279,6 +288,7 @@ export async function applyDamagePayloadToTargets(
             targetType: actor.type,
             targetArmor: liveArmor,
             armorPiercing,
+            ignoreArmor,
           });
 
           if (outcome.isLethalSuccess) {
@@ -291,28 +301,43 @@ export async function applyDamagePayloadToTargets(
           } else {
             const dealt = outcome.netDamage ?? 0;
             newHp = Math.max(0, currentHp - dealt);
-            lineHtml = game.i18n.format("DG.Combat.AppliedDamageLine", {
-              name: foundry.utils.escapeHTML(name),
-              damage: dealt,
-              armor: outcome.effectiveArmor,
-              hp: newHp,
-              maxHp,
-            });
+            lineHtml = ignoreArmor
+              ? game.i18n.format("DG.Combat.AppliedDamageBypassArmorLine", {
+                  name: foundry.utils.escapeHTML(name),
+                  damage: dealt,
+                  hp: newHp,
+                  maxHp,
+                })
+              : game.i18n.format("DG.Combat.AppliedDamageLine", {
+                  name: foundry.utils.escapeHTML(name),
+                  damage: dealt,
+                  armor: outcome.effectiveArmor,
+                  hp: newHp,
+                  maxHp,
+                });
           }
         } else {
           const { effectiveArmor, netDamage } = computeNetRegularDamage({
             rawDamage: payload.rawDamage,
             targetArmor: liveArmor,
             armorPiercing,
+            ignoreArmor,
           });
           newHp = Math.max(0, currentHp - netDamage);
-          lineHtml = game.i18n.format("DG.Combat.AppliedDamageLine", {
-            name: foundry.utils.escapeHTML(name),
-            damage: netDamage,
-            armor: effectiveArmor,
-            hp: newHp,
-            maxHp,
-          });
+          lineHtml = ignoreArmor
+            ? game.i18n.format("DG.Combat.AppliedDamageBypassArmorLine", {
+                name: foundry.utils.escapeHTML(name),
+                damage: netDamage,
+                hp: newHp,
+                maxHp,
+              })
+            : game.i18n.format("DG.Combat.AppliedDamageLine", {
+                name: foundry.utils.escapeHTML(name),
+                damage: netDamage,
+                armor: effectiveArmor,
+                hp: newHp,
+                maxHp,
+              });
         }
 
         const updatePatch = { "system.health.value": newHp };

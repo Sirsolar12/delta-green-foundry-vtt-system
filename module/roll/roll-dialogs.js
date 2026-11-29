@@ -1,5 +1,12 @@
 import { showDgDialog } from "../applications/dg-dialog.js";
+import { getRollTargetDisplayClassFromModifier } from "../active-effect/runtime/derived.js";
 import DGUtils from "../utils/utility-functions.js";
+import {
+  computePreviewEffectiveTarget,
+  getTacticalChipsForRoll,
+  summarizeTacticalSelection,
+  toggleTacticalChipSelection,
+} from "./tactical-modifiers.js";
 
 const { renderTemplate } = foundry.applications.handlebars;
 
@@ -22,6 +29,12 @@ const QUICK_MODIFIER_PRESETS = [
     mod: -20,
     label: "−20",
     explanationKey: "DG.ModifySkillRollDialogue.ModifierHarder",
+  },
+  {
+    action: "modZero",
+    mod: 0,
+    label: "0",
+    explanationKey: "DG.Tactical.ModifierUnmodified",
   },
   {
     action: "modPlus20",
@@ -49,10 +62,21 @@ function readMessageMode(dialog) {
  * @param {object} options
  * @param {string} options.label
  * @param {number} options.target
+ * @param {string} [options.targetDisplayClass]
  * @param {boolean} [options.hideTarget]
  * @param {number} [options.defaultModifier]
  * @param {Actor|null} [options.actor]
- * @returns {Promise<{ targetModifier: number, messageMode?: string }|void>}
+ * @param {string} [options.rollType]
+ * @param {string} [options.key]
+ * @param {Item|null} [options.item]
+ * @param {number} [options.preDialogModifier]
+ * @param {boolean} [options.allowOver99]
+ * @returns {Promise<{
+ *   targetModifier: number,
+ *   messageMode?: string,
+ *   tacticalFactors?: Array<{ id: string, label: string, mod: number, ignoreArmor: boolean }>,
+ *   ignoreArmor?: boolean
+ * }|void>}
  */
 export async function showPercentileRollModifyDialog({
   label,
@@ -61,29 +85,68 @@ export async function showPercentileRollModifyDialog({
   hideTarget = false,
   defaultModifier = 20,
   actor = null,
+  rollType = "skill",
+  key = "",
+  item = null,
+  preDialogModifier = 0,
+  allowOver99 = false,
 }) {
+  const isLethality = rollType === "lethality";
+  const tacticalChips = getTacticalChipsForRoll({
+    rollType,
+    key,
+    item,
+    actor,
+  });
+
   const quickModifiers = QUICK_MODIFIER_PRESETS.map((preset) => ({
     ...preset,
-    explanation: game.i18n.localize(preset.explanationKey),
+    explanation: DGUtils.localizeWithFallback(
+      preset.explanationKey,
+      preset.label,
+    ),
   }));
+
+  const initialEffectiveTarget = computePreviewEffectiveTarget({
+    baseTarget: target,
+    preDialogModifier,
+    dialogModifier: defaultModifier,
+    allowOver99,
+    isLethality,
+  });
 
   const content = await renderTemplate(PERCENTILE_ROLL_DIALOG_TEMPLATE, {
     data: {
       label,
       originalTarget: target,
+      initialEffectiveTarget,
+      showLivePreview: !hideTarget,
       targetDisplayClass,
       targetModifier: defaultModifier,
       hideTarget,
     },
+    tacticalChips,
     quickModifiers,
   });
 
-  /** @type {{ targetModifier: number, messageMode?: string } | null} */
+  /** @type {Set<string>} */
+  let selectedChipIds = new Set();
+  let hasTouchedManualInput = false;
+  let manualOffset = Number(defaultModifier) || 0;
+
+  /**
+   * @type {{
+   *   targetModifier: number,
+   *   messageMode?: string,
+   *   tacticalFactors?: Array<{ id: string, label: string, mod: number, ignoreArmor: boolean }>,
+   *   ignoreArmor?: boolean
+   * } | null}
+   */
   let dialogResult = null;
 
   /**
    * @param {DialogV2} dialog
-   * @param {{ targetModifier: number, messageMode?: string }} result
+   * @param {object} result
    */
   const resolveAndClose = async (dialog, result) => {
     dialogResult = result;
@@ -102,6 +165,8 @@ export async function showPercentileRollModifyDialog({
       resolveAndClose(dialog, {
         targetModifier: mod,
         messageMode: readMessageMode(dialog),
+        tacticalFactors: [],
+        ignoreArmor: false,
       }),
   }));
 
@@ -109,12 +174,112 @@ export async function showPercentileRollModifyDialog({
     modifier: "modify-roll",
     content,
     form: { closeOnSubmit: false },
-    position: { width: 420 },
+    position: { width: 460 },
     window: {
       title: DGUtils.localizeWithFallback(
         "DG.ModifySkillRollDialogue.Title",
         "Modify Roll",
       ),
+    },
+    onRender: (dialog) => {
+      const root = dialog.element;
+      if (!root) return;
+
+      const modifierInput = root.querySelector("[name='targetModifier']");
+      const liveEffectiveEl = root.querySelector(
+        "[data-live-effective-target]",
+      );
+      const bypassArmorEl = root.querySelector("[data-live-bypass-armor]");
+      const resetBtn = root.querySelector("[data-reset-modifier='true']");
+      const chipButtons = root.querySelectorAll(".dg-tactical-chip");
+
+      const syncPreviewState = () => {
+        const { chipModifierTotal, ignoreArmor } = summarizeTacticalSelection(
+          selectedChipIds,
+          tacticalChips,
+        );
+
+        chipButtons.forEach((btn) => {
+          const isActive = selectedChipIds.has(btn.dataset.chipId);
+          btn.classList.toggle("is-active", isActive);
+          btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+
+        bypassArmorEl?.classList.toggle("hidden", !ignoreArmor);
+
+        const currentDialogMod =
+          Number(modifierInput?.value ?? chipModifierTotal + manualOffset) || 0;
+
+        if (liveEffectiveEl) {
+          const preview = computePreviewEffectiveTarget({
+            baseTarget: target,
+            preDialogModifier,
+            dialogModifier: currentDialogMod,
+            allowOver99,
+            isLethality,
+          });
+          liveEffectiveEl.textContent = `${preview}%`;
+          const totalDelta =
+            (Number(preDialogModifier) || 0) + currentDialogMod;
+          liveEffectiveEl.classList.remove(
+            "ae-mod-increase",
+            "ae-mod-decrease",
+          );
+          const modClass = getRollTargetDisplayClassFromModifier(totalDelta);
+          if (modClass) liveEffectiveEl.classList.add(modClass);
+        }
+      };
+
+      chipButtons.forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          event.preventDefault();
+          const { chipId } = btn.dataset;
+          if (!chipId) return;
+
+          if (!hasTouchedManualInput && selectedChipIds.size === 0) {
+            manualOffset = 0;
+          }
+
+          selectedChipIds = toggleTacticalChipSelection(
+            selectedChipIds,
+            chipId,
+            tacticalChips,
+          );
+
+          const { chipModifierTotal } = summarizeTacticalSelection(
+            selectedChipIds,
+            tacticalChips,
+          );
+          if (modifierInput) {
+            modifierInput.value = String(chipModifierTotal + manualOffset);
+          }
+          syncPreviewState();
+        });
+      });
+
+      modifierInput?.addEventListener("input", () => {
+        hasTouchedManualInput = true;
+        const { chipModifierTotal } = summarizeTacticalSelection(
+          selectedChipIds,
+          tacticalChips,
+        );
+        const typed = Number(modifierInput.value);
+        if (!Number.isNaN(typed)) {
+          manualOffset = typed - chipModifierTotal;
+        }
+        syncPreviewState();
+      });
+
+      resetBtn?.addEventListener("click", (event) => {
+        event.preventDefault();
+        selectedChipIds = new Set();
+        hasTouchedManualInput = true;
+        manualOffset = 0;
+        if (modifierInput) modifierInput.value = "0";
+        syncPreviewState();
+      });
+
+      syncPreviewState();
     },
     close: () => dialogResult,
     buttons: [
@@ -140,7 +305,12 @@ export async function showPercentileRollModifyDialog({
             return false;
           }
 
-          if (actor != null) {
+          const { selectedFactors, ignoreArmor } = summarizeTacticalSelection(
+            selectedChipIds,
+            tacticalChips,
+          );
+
+          if (actor != null && selectedFactors.length === 0) {
             await actor.update({
               "system.settings.rolling.defaultPercentileModifier":
                 targetModifier,
@@ -150,6 +320,8 @@ export async function showPercentileRollModifyDialog({
           return resolveAndClose(dialog, {
             targetModifier,
             messageMode: readMessageMode(dialog),
+            tacticalFactors: selectedFactors,
+            ignoreArmor,
           });
         },
       },
