@@ -47,7 +47,8 @@ export function clampPercentileRollTarget(
   if (!numericModifier || !Number.isFinite(numericBase)) return numericBase;
 
   let target = Math.round(numericBase + numericModifier);
-  target = Math.max(1, target);
+  const minTarget = numericBase <= 0 ? 0 : 1;
+  target = Math.max(minTarget, target);
   if (!allowOver99) {
     target = Math.min(target, 99);
   }

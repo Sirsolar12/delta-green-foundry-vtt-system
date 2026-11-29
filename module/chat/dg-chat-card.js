@@ -26,11 +26,11 @@ export function resolveDGTokenDocument(token, scene = null) {
   const sceneId =
     typeof scene === "string"
       ? scene
-      : scene?.id ?? token.parent?.id ?? canvas.scene?.id;
-  const sceneDoc = sceneId ? game.scenes.get(sceneId) : canvas.scene;
+      : scene?.id ?? token.parent?.id ?? canvas?.scene?.id;
+  const sceneDoc = sceneId ? game.scenes?.get(sceneId) : canvas?.scene ?? null;
   return (
-    sceneDoc?.tokens.get(tokenId) ??
-    canvas.tokens.get(tokenId)?.document ??
+    sceneDoc?.tokens?.get(tokenId) ??
+    canvas?.tokens?.get(tokenId)?.document ??
     null
   );
 }
@@ -49,7 +49,7 @@ export function getDGSpeaker({
   scene = null,
 } = {}) {
   const tokenDoc = resolveDGTokenDocument(token, scene);
-  const sceneDoc = scene ?? tokenDoc?.parent ?? canvas.scene ?? null;
+  const sceneDoc = scene ?? tokenDoc?.parent ?? canvas?.scene ?? null;
   const activeCoverAlias = String(
     actor?.system?.biography?.activeAlias ?? "",
   ).trim();
@@ -266,7 +266,7 @@ export function enrichDGChatCardMessage(message, element) {
  */
 function getDGChatCardIdentity(speaker, authorId = game.user.id) {
   const speakerName = getDGChatSpeakerName(speaker);
-  const authorName = game.users.get(authorId)?.name ?? "";
+  const authorName = game.users?.get(authorId)?.name ?? "";
   return {
     speakerName,
     authorName,
@@ -499,7 +499,12 @@ export async function createDGChatMessage({
   content,
   messageMode,
   flags = {},
+  rolls = [],
 }) {
+  const rollPayload =
+    Array.isArray(rolls) && rolls.length > 0
+      ? { rolls, sound: CONFIG?.sounds?.dice }
+      : {};
   const header = normalizeChatCardHeader({ title, subtitle, label, rollLabel });
   if (!header.rollLabel) {
     return ChatMessage.create({
@@ -507,6 +512,7 @@ export async function createDGChatMessage({
       content,
       messageMode: messageMode ?? game.settings.get("core", "messageMode"),
       flags,
+      ...rollPayload,
     });
   }
 
@@ -525,5 +531,6 @@ export async function createDGChatMessage({
     content: wrappedContent,
     messageMode: messageMode ?? game.settings.get("core", "messageMode"),
     flags: foundry.utils.mergeObject({ [DG.ID]: { chatCard: true } }, flags),
+    ...rollPayload,
   });
 }

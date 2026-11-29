@@ -1,12 +1,17 @@
-const Attacks = {
-  damage: "damage",
-  armorPiercing: "armor piercing",
-  lethality: "lethality",
-};
+const DAMAGE_TOKENS = new Set(["damage", "урон"]);
+const LETHALITY_TOKENS = new Set(["lethality", "летальность"]);
+const SINGLE_TOKEN_AP = new Set(["бронебойность", "бб"]);
+const TWO_TOKEN_AP = new Set(["armor piercing", "бронепробиваемость"]);
 
 function capitalize(string) {
+  if (!string) return "";
   const [firstChar, ...rest] = string;
   return [firstChar.toUpperCase(), ...rest].join("");
+}
+
+function normalizeDiceFormula(formula) {
+  if (!formula) return formula;
+  return formula.replace(/(\d+)к(\d+)/gi, "$1d$2");
 }
 
 function extractLethalitiesImpl(tokens, accumulator, attackTemplate) {
@@ -34,7 +39,7 @@ function extractAttacksImpl(tokens, accumulatedAttacks, incompleteAttack) {
   const partialAttack = incompleteAttack;
   const [attackName, maybeAttackDetail, ...rest] = tokens;
 
-  if (attackName === Attacks.lethality) {
+  if (LETHALITY_TOKENS.has(attackName)) {
     const [lethalityAttacks, remainingTokens] = extractLethalities(
       [maybeAttackDetail, ...rest],
       partialAttack,
@@ -52,13 +57,13 @@ function extractAttacksImpl(tokens, accumulatedAttacks, incompleteAttack) {
     );
   }
 
-  if (attackName === Attacks.damage) {
-    partialAttack.damage = maybeAttackDetail;
+  if (DAMAGE_TOKENS.has(attackName)) {
+    partialAttack.damage = normalizeDiceFormula(maybeAttackDetail);
     return extractAttacksImpl(rest, accumulatedAttacks, partialAttack);
   }
 
   const maybeArmorPiercing = [attackName, maybeAttackDetail].join(" ");
-  if (maybeArmorPiercing === Attacks.armorPiercing) {
+  if (TWO_TOKEN_AP.has(maybeArmorPiercing)) {
     return extractAttacksImpl(
       [maybeArmorPiercing, ...rest],
       accumulatedAttacks,
@@ -67,7 +72,7 @@ function extractAttacksImpl(tokens, accumulatedAttacks, incompleteAttack) {
   }
 
   const skillModifier = parseInt(maybeAttackDetail);
-  if (attackName === Attacks.armorPiercing) {
+  if (TWO_TOKEN_AP.has(attackName) || SINGLE_TOKEN_AP.has(attackName)) {
     partialAttack.armorPiercing = skillModifier;
     return extractAttacksImpl(rest, accumulatedAttacks, partialAttack);
   }
@@ -94,7 +99,10 @@ function extractAttacksImpl(tokens, accumulatedAttacks, incompleteAttack) {
 
 export function ExtractAttacks(tokens) {
   const simplifiedTokens = tokens
-    .filter((token) => token.replaceAll(/\(|\)/g, "") !== "or")
+    .filter((token) => {
+      const cleaned = token.replaceAll(/\(|\)/g, "");
+      return cleaned !== "or" && cleaned !== "или";
+    })
     .filter((token) => token !== ",");
   return extractAttacksImpl(simplifiedTokens, [], { name: [] });
 }

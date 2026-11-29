@@ -16,7 +16,7 @@ export const STANDARD_LOADOUTS = Object.freeze([
       { pack: "deltagreen.equipment", match: /тактический фонарь|фонар/i },
       {
         pack: "deltagreen.equipment",
-        match: /защищённый смартфон|спутниковый|телефон|рация/i,
+        match: /зашифрованная тактическая рация|спутниковый телефон/i,
       },
       {
         pack: "deltagreen.equipment",
@@ -30,11 +30,11 @@ export const STANDARD_LOADOUTS = Object.freeze([
     descriptionKey: "DG.Loadouts.SwatTacticalDesc",
     queries: [
       { pack: "deltagreen.firearms", match: /лёгкая винтовка|карабин|m4/i },
-      { pack: "deltagreen.firearms", match: /дробовик/i },
+      { pack: "deltagreen.firearms", match: /дробовик \(дробь\)/i },
       { pack: "deltagreen.firearms", match: /средний пистолет|glock/i },
       {
         pack: "deltagreen.hand-to-hand-weapons",
-        match: /большой нож|боевой нож/i,
+        match: /боевой кинжал|большой нож|боевой нож/i,
       },
       { pack: "deltagreen.heavy-weapons", match: /светошумовая|слезоточивый/i },
       { pack: "deltagreen.armor", match: /тактический бронежилет/i },
@@ -52,7 +52,7 @@ export const STANDARD_LOADOUTS = Object.freeze([
       { pack: "deltagreen.firearms", match: /средний пистолет|glock/i },
       {
         pack: "deltagreen.hand-to-hand-weapons",
-        match: /большой нож|боевой нож/i,
+        match: /боевой кинжал|большой нож|боевой нож/i,
       },
       {
         pack: "deltagreen.heavy-weapons",
@@ -61,9 +61,12 @@ export const STANDARD_LOADOUTS = Object.freeze([
       { pack: "deltagreen.heavy-weapons", match: /светошумовая/i },
       { pack: "deltagreen.armor", match: /тактический бронежилет/i },
       { pack: "deltagreen.armor", match: /кевларовый шлем/i },
-      { pack: "deltagreen.equipment", match: /прибор ночного видения|пнв/i },
+      {
+        pack: "deltagreen.equipment",
+        match: /очки ночного видения|прибор ночного видения|пнв|pvs-14/i,
+      },
       { pack: "deltagreen.equipment", match: /отмыч|набор взлома/i },
-      { pack: "deltagreen.equipment", match: /gps|компас/i },
+      { pack: "deltagreen.equipment", match: /gps-навигатор|компас/i },
     ],
   },
   {
@@ -77,7 +80,7 @@ export const STANDARD_LOADOUTS = Object.freeze([
         match: /дубинка|электрошокер|перцов/i,
       },
       { pack: "deltagreen.hand-to-hand-weapons", match: /нож/i },
-      { pack: "deltagreen.armor", match: /усиленный кевлар|кевларовый жилет/i },
+      { pack: "deltagreen.armor", match: /усиленный кевларовый жилет/i },
       { pack: "deltagreen.equipment", match: /наручники/i },
       { pack: "deltagreen.equipment", match: /тактический фонарь|фонар/i },
       {

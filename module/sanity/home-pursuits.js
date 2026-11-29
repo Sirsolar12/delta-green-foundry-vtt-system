@@ -48,10 +48,13 @@ export function computeHomeSanityChange({
  */
 export function evaluateHomeD100(total, target) {
   const roll = Math.trunc(Number(total) || 100);
-  const tgt = Math.max(1, Math.trunc(Number(target) || 1));
-  const isSuccess = roll === 1 || (roll <= tgt && roll < 100);
+  const parsedTarget = Number(target);
+  const tgt = Number.isFinite(parsedTarget)
+    ? Math.max(0, Math.trunc(parsedTarget))
+    : 0;
+  const isSuccess = roll !== 100 && roll <= tgt;
   const isDoubles = roll > 1 && roll < 100 && roll % 11 === 0;
-  const isCritical = roll === 1 || roll === 100 || isDoubles;
+  const isCritical = (roll === 1 && isSuccess) || roll === 100 || isDoubles;
   return { isSuccess, isCritical };
 }
 
@@ -101,12 +104,14 @@ export async function executeHomePursuit(actor, form) {
     if (isSuccess) {
       const gain = await rollFormulaTotal("1d6");
       if (bond) {
-        const nextScore = Math.min(maxBond, bond.system.score + gain);
+        const prevScore = Number(bond.system.score) || 0;
+        const nextScore = Math.min(maxBond, prevScore + gain);
+        const appliedGain = Math.max(0, nextScore - prevScore);
         await bond.update({ "system.score": nextScore });
         lines.push(
           `<p>${game.i18n.format("DG.Home.Chat.BondImproved", {
             bond: foundry.utils.escapeHTML(bond.name),
-            delta: nextScore - bond.system.score + gain > 0 ? gain : 0,
+            delta: appliedGain,
             score: nextScore,
           })}</p>`,
         );
@@ -152,12 +157,14 @@ export async function executeHomePursuit(actor, form) {
         })}</p>`,
       );
     } else if (bond) {
-      const nextScore = Math.min(maxBond, bond.system.score + 1);
+      const prevScore = Number(bond.system.score) || 0;
+      const nextScore = Math.min(maxBond, prevScore + 1);
+      const appliedGain = Math.max(0, nextScore - prevScore);
       await bond.update({ "system.score": nextScore });
       lines.push(
         `<p>${game.i18n.format("DG.Home.Chat.BondImproved", {
           bond: foundry.utils.escapeHTML(bond.name),
-          delta: 1,
+          delta: appliedGain,
           score: nextScore,
         })}</p>`,
       );

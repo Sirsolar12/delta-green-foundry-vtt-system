@@ -343,8 +343,9 @@ Hooks.on("preCreateCombatant", (combatant, data) => {
   applyCombatantAutoDexInitiative(combatant, data);
 });
 
-Hooks.on("renderGamePause", function (_, html, options) {
-  if (options.cssClass !== "paused") return;
+Hooks.on("renderGamePause", function (_, html, context, options) {
+  const isPaused = context?.paused ?? options?.cssClass === "paused";
+  if (!isPaused) return;
 
   try {
     if (!game.settings.get(DG.ID, "customPauseIcon")) return;
@@ -357,8 +358,9 @@ Hooks.on("renderGamePause", function (_, html, options) {
       return;
     }
 
-    html.querySelector("figcaption").textContent = gamePausedOverrideText;
-    html.querySelector("img").classList.remove("fa-spin"); // I don't like the logo spinning personally
+    const caption = html?.querySelector?.("figcaption");
+    if (caption) caption.textContent = gamePausedOverrideText;
+    html?.querySelector?.("img")?.classList?.remove("fa-spin"); // I don't like the logo spinning personally
   } catch {
     // noop
   }

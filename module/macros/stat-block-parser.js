@@ -1,14 +1,21 @@
 import { ExtractAttacks } from "./extract-attacks.js";
 
-const SKILL_SECTION = "skills:";
-const ATTACKS_SECTION = "attacks:";
+const SKILL_SECTIONS = new Set(["skills:", "навыки:", "умения:"]);
+const ATTACKS_SECTIONS = new Set(["attacks:", "атаки:"]);
 const COMMA = ",";
 const ENTRY_END = ".";
-const BREAKING = "breaking";
 // Make assumption that the following sections
 // always end in the same token
-const ARMOR_AND_EQUIPMENT_SECTION = "equipment:";
-const DISORDERS_AND_ADAPTATIONS_SECTION = "adaptations:";
+const ARMOR_AND_EQUIPMENT_SECTIONS = new Set([
+  "equipment:",
+  "снаряжение:",
+  "экипировка:",
+]);
+const DISORDERS_AND_ADAPTATIONS_SECTIONS = new Set([
+  "adaptations:",
+  "адаптации:",
+  "расстройства:",
+]);
 
 export const States = {
   BeginStatblock: "begin-statblock",
@@ -21,28 +28,38 @@ export const States = {
   Unknown: "unknown",
 };
 
-const Attributes = {
-  str: "STR",
-  dex: "DEX",
-  con: "CON",
-  int: "INT",
-  pow: "POW",
-  cha: "CHA",
-  hp: "HP",
-  wp: "WP",
-  san: "SAN",
+const ATTRIBUTE_ALIASES = {
+  str: "str",
+  сил: "str",
+  dex: "dex",
+  лов: "dex",
+  con: "con",
+  тел: "con",
+  вын: "con",
+  int: "int",
+  инт: "int",
+  pow: "pow",
+  вол: "pow",
+  cha: "cha",
+  хар: "cha",
+  hp: "hp",
+  оз: "hp",
+  хп: "hp",
+  wp: "wp",
+  ов: "wp",
+  св: "wp",
+  san: "san",
+  ор: "san",
+  рассудок: "san",
 };
 
-const OptionalAttributes = {
-  breaking: "breaking",
-  point: "point",
-  breaking_point: "breaking_point",
-};
+const BREAKING_FIRST_TOKENS = new Set(["breaking", "точка"]);
+const BREAKING_SECOND_TOKENS = new Set(["point", "надлома", "слома"]);
 
 const EXTRANEOUS_CHARACTERS = /%/g;
 const COMMA_MATCHER = /(.+),/;
 const SECTION_TERMINATOR = /(.+)\./;
-const ARMOR_MATCHER = /armou?r/g;
+const ARMOR_MATCHER = /^\(?(?:armou?r|броня|защита)$/;
 
 export function tokenize(stream) {
   return stream
@@ -76,7 +93,7 @@ export function groupEntriesUntilNextSection(tokens) {
       return [];
     }
     const cleanedToken = token.replaceAll(/\(|\)/g, "");
-    if (cleanedToken === "or") {
+    if (cleanedToken === "or" || cleanedToken === "или") {
       return accum;
     }
 
@@ -87,57 +104,56 @@ export function groupEntriesUntilNextSection(tokens) {
   return [groups, rest];
 }
 
-const attributeKeys = Object.keys(Attributes);
+const EXPECTED_ATTRIBUTE_KEYS = new Set(Object.values(ATTRIBUTE_ALIASES));
 export function determineNextState(token) {
-  if (attributeKeys.indexOf(token) >= 0) {
+  if (ATTRIBUTE_ALIASES[token]) {
     return States.AttributePairs;
   }
 
-  switch (token) {
-    case ENTRY_END:
-      return States.EndEntry;
-    case SKILL_SECTION:
-      return States.SkillPairs;
-    case ATTACKS_SECTION:
-      return States.Attacks;
-    case DISORDERS_AND_ADAPTATIONS_SECTION:
-      return States.DisordersAndAdaptations;
-    case ARMOR_AND_EQUIPMENT_SECTION:
-      return States.ArmorAndEquipment;
-    default:
-      return States.Unknown;
+  if (token === ENTRY_END) return States.EndEntry;
+  if (SKILL_SECTIONS.has(token)) return States.SkillPairs;
+  if (ATTACKS_SECTIONS.has(token)) return States.Attacks;
+  if (DISORDERS_AND_ADAPTATIONS_SECTIONS.has(token)) {
+    return States.DisordersAndAdaptations;
   }
+  if (ARMOR_AND_EQUIPMENT_SECTIONS.has(token)) {
+    return States.ArmorAndEquipment;
+  }
+  return States.Unknown;
 }
 
 function extractAttributesImpl(tokens, accumulator) {
-  if (tokens === []) {
+  if (tokens.length === 0) {
     return [accumulator, tokens];
   }
 
   const [attr, rawValue, ...rest] = tokens;
   const value = parseInt(rawValue);
 
-  if (attr === OptionalAttributes.breaking) {
+  if (BREAKING_FIRST_TOKENS.has(attr)) {
     return extractAttributesImpl([rawValue, ...rest], accumulator);
   }
 
-  if (attr === OptionalAttributes.point) {
-    accumulator[OptionalAttributes.breaking_point] = value;
+  if (BREAKING_SECOND_TOKENS.has(attr)) {
+    accumulator.breaking_point = value;
     return extractAttributesImpl(rest, accumulator);
   }
 
   const currentKeys = new Set(Object.keys(accumulator));
-  const expectedKeys = new Set(Object.keys(Attributes));
-  if (currentKeys.intersection(expectedKeys).size === expectedKeys.size) {
+  if (
+    currentKeys.intersection(EXPECTED_ATTRIBUTE_KEYS).size ===
+    EXPECTED_ATTRIBUTE_KEYS.size
+  ) {
     delete accumulator.incomplete;
     return [accumulator, tokens];
   }
 
-  if (Attributes[attr] == null || Number.isNaN(value)) {
+  const canonicalAttr = ATTRIBUTE_ALIASES[attr];
+  if (!canonicalAttr || Number.isNaN(value)) {
     return [accumulator, tokens];
   }
 
-  accumulator[attr] = value;
+  accumulator[canonicalAttr] = value;
   return extractAttributesImpl(rest, accumulator);
 }
 
@@ -246,8 +262,18 @@ function extractDisordersAndAdaptationsImpl(
     return adaptationsAccum;
   }
 
-  if (adaptationNameAccum[0] === "adapted" && adaptationNameAccum[1] === "to") {
-    const adaptations = [...adaptationsAccum.adaptations, maybeAdaptation];
+  if (
+    (adaptationNameAccum[0] === "adapted" && adaptationNameAccum[1] === "to") ||
+    ((adaptationNameAccum[0] === "адаптирован" ||
+      adaptationNameAccum[0] === "адаптирована") &&
+      adaptationNameAccum[1] === "к")
+  ) {
+    let normalizedAdaptation = maybeAdaptation;
+    if (/^насили/.test(maybeAdaptation)) normalizedAdaptation = "violence";
+    else if (/^беспомощн/.test(maybeAdaptation)) {
+      normalizedAdaptation = "helplessness";
+    }
+    const adaptations = [...adaptationsAccum.adaptations, normalizedAdaptation];
     return extractDisordersAndAdaptationsImpl(
       rest,
       { ...adaptationsAccum, adaptations },

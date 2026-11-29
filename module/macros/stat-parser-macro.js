@@ -6,284 +6,318 @@ const NPC = "npc";
 const UNNATURAL = "unnatural";
 const NPCLIKE = [NPC, UNNATURAL];
 
-/**
- * Defines the list of skills within Delta Green.
- *
- * Definitions:
- * - Label:
- *    The label that is displayed (and localized) to the end user
- * - key:
- *    The key that is used to assign the skill on the character sheet
- * - typed:
- *    Included on skills broader skills that have additional context, such
- *    as Art, Craft or Science.
- * - npcOnly:
- *    Included on skils that are not available to Agents (i.e. Flying)
- * - alternativeSpellings:
- *    A list of one or more alternative ways the label could be spelled, such as
- *    regional spellings (Archeology vs Archaeology). __NOTE__: For compound words
- *    (i.e. Unarmed Combat, Melee Weapons) this list should include a lowercase spelling
- *    of that ability (i.e. "unarmed combat")
- *
- * The skill map is structured as follows:
- *
- * ```{
- *  Label or "Compound Label": {
- *    key: string (required)
- *    alternativeSpellings: List<String> (optional)
- *    typed: boolean (optional)
- *    npcOnly: boolean (optional)
- *  }
- * }
- *
- * */
 const SKILL_MAP = {
   Accounting: {
     key: "accounting",
+    alternativeSpellings: ["бухгалтерия"],
   },
   Alertness: {
     key: "alertness",
+    alternativeSpellings: ["бдительность", "внимательность"],
   },
   Anthropology: {
     key: "anthropology",
+    alternativeSpellings: ["антропология"],
   },
   Archeology: {
     key: "archeology",
-    alternativeSpellings: ["archaeology"],
+    alternativeSpellings: ["archaeology", "археология"],
   },
   Art: {
     key: "art",
+    group: "Art",
+    alternativeSpellings: ["искусство"],
     typed: true,
   },
   Artillery: {
     key: "artillery",
+    alternativeSpellings: ["артиллерия"],
   },
   Athletics: {
     key: "athletics",
+    alternativeSpellings: ["атлетика"],
   },
   Bureaucracy: {
     key: "bureaucracy",
+    alternativeSpellings: ["бюрократия"],
   },
   Craft: {
     key: "craft",
+    group: "Craft",
+    alternativeSpellings: ["ремесло"],
     typed: true,
   },
   "Computer Science": {
     key: "computer_science",
-    alternativeSpellings: ["computer science"],
+    alternativeSpellings: [
+      "computer science",
+      "информатика",
+      "компьютеры",
+      "хакерство",
+    ],
   },
   Criminology: {
     key: "criminology",
+    alternativeSpellings: ["криминология"],
   },
   Demolitions: {
     key: "demolitions",
+    alternativeSpellings: ["подрывное дело", "взрывное дело"],
   },
   Disguise: {
     key: "disguise",
+    alternativeSpellings: ["маскировка"],
   },
   Dodge: {
     key: "dodge",
+    alternativeSpellings: ["уклонение"],
   },
   Drive: {
     key: "drive",
-    alternativeSpellings: ["driving"],
+    alternativeSpellings: ["driving", "вождение", "автовождение"],
   },
   Firearms: {
     key: "firearms",
+    alternativeSpellings: ["огнестрельное оружие", "стрельба"],
   },
   "First Aid": {
     key: "first_aid",
-    alternativeSpellings: ["first aid"],
+    alternativeSpellings: ["first aid", "первая помощь"],
   },
   Flight: {
     key: "flight",
+    alternativeSpellings: ["полёт", "полет"],
     npcOnly: true,
   },
   "Foreign Language": {
-    key: "foreign_langauge",
-    alternativeSpellings: ["foreign language"],
+    key: "foreign_language",
+    group: "ForeignLanguage",
+    alternativeSpellings: [
+      "foreign language",
+      "foreign_langauge",
+      "иностранный язык",
+      "язык",
+    ],
     typed: true,
   },
   Forensics: {
     key: "forensics",
+    alternativeSpellings: ["криминалистика", "судмедэкспертиза"],
   },
   "Heavy Machinery": {
-    key: "heavy_machinery",
-    alternativeSpellings: ["heavy machinery"],
+    key: "heavy_machiner",
+    alternativeSpellings: [
+      "heavy machinery",
+      "тяжёлая техника",
+      "тяжелая техника",
+    ],
   },
   "Heavy Weapons": {
     key: "heavy_weapons",
-    alternativeSpellings: ["heavy weapons"],
+    alternativeSpellings: ["heavy weapons", "тяжёлое оружие", "тяжелое оружие"],
   },
   History: {
     key: "history",
+    alternativeSpellings: ["история"],
   },
   HUMINT: {
     key: "humint",
+    alternativeSpellings: ["агентурная разведка", "проницательность"],
   },
   Law: {
     key: "law",
+    alternativeSpellings: ["юриспруденция", "право"],
   },
   Medicine: {
     key: "medicine",
+    alternativeSpellings: ["медицина"],
   },
   "Melee Weapons": {
     key: "melee_weapons",
-    alternativeSpellings: ["melee weapons"],
+    alternativeSpellings: [
+      "melee weapons",
+      "оружие ближнего боя",
+      "холодное оружие",
+      "ближний бой",
+    ],
   },
   "Military Science": {
     key: "military_science",
-    alternativeSpellings: ["military science"],
+    group: "MilitaryScience",
+    alternativeSpellings: ["military science", "военная наука"],
     typed: true,
   },
   "Native Language": {
     key: "native_language",
-    alternativeSpellings: ["native language"],
+    group: "Other",
+    alternativeSpellings: ["native language", "родной язык"],
     typed: true,
   },
   Navigate: {
     key: "navigate",
+    alternativeSpellings: ["навигация", "ориентирование"],
   },
   Occult: {
     key: "occult",
+    alternativeSpellings: ["оккультизм"],
   },
   Persuade: {
     key: "persuade",
+    alternativeSpellings: ["убеждение"],
   },
   Pilot: {
     key: "pilot",
+    group: "Pilot",
+    alternativeSpellings: ["пилотирование"],
     typed: true,
   },
   Pharmacy: {
     key: "pharmacy",
+    alternativeSpellings: ["фармацевтика"],
   },
-  Psychotheraphy: {
+  Psychotherapy: {
     key: "psychotherapy",
+    alternativeSpellings: ["psychotheraphy", "психотерапия"],
   },
   Ride: {
     key: "ride",
+    alternativeSpellings: ["верховая езда"],
   },
   Science: {
     key: "science",
+    group: "Science",
+    alternativeSpellings: ["наука"],
     typed: true,
+  },
+  Search: {
+    key: "search",
+    alternativeSpellings: ["поиск", "обыск"],
   },
   SIGINT: {
     key: "sigint",
+    alternativeSpellings: ["радиоэлектронная разведка", "рэр"],
   },
   Stealth: {
     key: "stealth",
+    alternativeSpellings: ["скрытность"],
   },
   Surgery: {
     key: "surgery",
+    alternativeSpellings: ["хирургия"],
   },
   Survival: {
     key: "survival",
+    alternativeSpellings: ["выживание"],
   },
   Swim: {
     key: "swim",
+    alternativeSpellings: ["плавание"],
   },
   "Unarmed Combat": {
     key: "unarmed_combat",
-    alternativeSpellings: ["unarmed combat"],
+    alternativeSpellings: ["unarmed combat", "рукопашный бой"],
   },
   Unnatural: {
     key: "unnatural",
+    alternativeSpellings: ["сверхъестественное", "неестественное"],
   },
 };
 
 function findSkillScore({ key, alternativeSpellings }, skills) {
-  if (skills[key]) return skills[key];
-  if (alternativeSpellings === undefined) return null;
+  if (skills[key] != null) return skills[key];
+  if (!alternativeSpellings) return null;
 
   for (let i = 0; i < alternativeSpellings.length; i++) {
     const alternateName = alternativeSpellings[i];
-    if (skills[alternateName]) return skills[alternateName];
+    if (skills[alternateName] != null) return skills[alternateName];
   }
 
   return null;
 }
 
-/**
- *
- * @param {Object} skillDefinition - Map containing key (string) and alternativeSpellings (list)
- * @param {Object} skills - Map of character skills
- * @returns List of typed Skill names that match the skill definition
- */
 function findRelevantTypedSkills({ key, alternativeSpellings }, skills) {
-  return Object.keys(skills).filter((skill) => {
-    if (skill.includes(key)) return true;
-    return (alternativeSpellings || []).some((altSpelling) =>
-      skill.includes(altSpelling),
-    );
-  });
+  const prefixes = [key, ...(alternativeSpellings || [])];
+  return Object.keys(skills).filter((skill) =>
+    prefixes.some(
+      (prefix) =>
+        skill === prefix ||
+        skill.startsWith(`${prefix} `) ||
+        skill.startsWith(`${prefix}(`),
+    ),
+  );
 }
 
-function normalizeTypedSkill(name) {
-  name.replace(/\s+/, "_").replace(/\(|\)/, "");
-}
-
-function GetNotesFromInput(inputText) {
-  const matchStr = "(?:ATTACKS:[\\S\\s]*?\\.\\n)([\\S\\s]*)";
-  const re = new RegExp(matchStr, "gi");
-  const results = inputText.match(re);
-  let notes = "";
-
-  try {
-    if (results != null && results.length > 0) {
-      let output = "";
-
-      const lines = results[0].split(/\r?\n/);
-
-      for (let i = 0; i < lines.length; i++) {
-        output += `${lines[i]}<br>`;
-      }
-
-      notes = output;
+function extractTypedSubLabel(rawSkillName, { key, alternativeSpellings }) {
+  const parenMatch = rawSkillName.match(/\(([^)]+)\)/);
+  if (parenMatch) return parenMatch[1].trim();
+  const prefixes = [key, ...(alternativeSpellings || [])];
+  for (const prefix of prefixes) {
+    if (rawSkillName.startsWith(`${prefix} `)) {
+      return rawSkillName.slice(prefix.length).trim();
     }
-  } catch (ex) {
-    console.log("GetNotesFromInput Error");
-    console.log(ex);
   }
-
-  return [notes];
+  return rawSkillName.trim();
 }
 
-async function RegexParseNpcStatBlock(inputStr, actorType) {
+function normalizeTypedSkill(name, index = 0) {
+  const cleaned = String(name || "")
+    .trim()
+    .replace(/[()]/g, "")
+    .replace(/\s+/g, "_")
+    .replace(/[^a-zA-Z0-9_а-яА-ЯёЁ]/g, "");
+  return cleaned || `typed_${index}`;
+}
+
+export function GetNotesFromInput(inputText) {
+  const re = /(?:ATTACKS:|АТАКИ:)[\S\s]*?\.\r?\n([\S\s]*)/i;
+  const match = String(inputText || "").match(re);
+  if (!match || !match[1]) return "";
+
+  return match[1]
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => `${line}<br>`)
+    .join("");
+}
+
+/**
+ * Pure builder converting a raw English or Russian Delta Green stat block into
+ * Foundry v14 TypeDataModel-compliant actor + embedded item payloads.
+ *
+ * @param {string} inputStr
+ * @param {"npc"|"unnatural"|"agent"} [actorType]
+ */
+export function buildActorDataFromStatBlock(inputStr, actorType = "npc") {
   const actorData = {};
   const isNpcLike = NPCLIKE.includes(actorType);
-  const statBlock = ParseStatBlock(inputStr);
+  const statBlock = ParseStatBlock(String(inputStr || ""));
 
+  const rawName = Array.isArray(statBlock.name)
+    ? statBlock.name.join(" ")
+    : String(statBlock.name || "").trim();
+
+  actorData.name = rawName || "NPC";
   actorData.type = actorType;
-  actorData.system = {};
-  actorData.system.statistics = {};
-  actorData.system.skills = {};
-  actorData.system.typedSkills = {};
-  actorData.system.physical = {};
-
-  actorData.system.health = { value: 10, min: 0, max: 10 };
-  actorData.system.wp = { value: 10, min: 0, max: 10 };
-
-  actorData.name = statBlock.name;
-  actorData.system.physical = {
-    description: "",
+  actorData.system = {
+    statistics: {},
+    skills: {},
+    typedSkills: {},
+    physical: isNpcLike
+      ? { description: "" }
+      : { description: "", wounds: "", firstAidAttempted: false },
+    health: { value: 10, min: 0, max: 10 },
+    wp: { value: 10, min: 0, max: 10 },
   };
 
-  if (!isNpcLike) {
-    actorData.system.physical = {
-      ...actorData.system.physical,
-      wounds: "",
-      firstAidAttempted: false,
-    };
-  }
-
-  const { attributes } = statBlock;
+  const attributes = statBlock.attributes || {};
   Object.entries(attributes).forEach(([key, value]) => {
-    if (isNpcLike && NPC_ATTRIBUTES.includes(key) === false) {
+    if (key === "incomplete" || key === "breaking_point") return;
+
+    if (!NPC_ATTRIBUTES.includes(key)) {
       actorData.system.statistics[key] = {
         value,
         distinguishing_feature: "",
       };
-
       return;
     }
 
@@ -293,17 +327,17 @@ async function RegexParseNpcStatBlock(inputStr, actorType) {
         min: 0,
         max: value,
       };
-
       return;
     }
 
     if (key === "san") {
+      const powVal = Number(attributes.pow) || 10;
+      const defaultBp = Math.max(0, value - powVal);
       actorData.system.sanity = {
         value,
-        currentBreakingPoint: attributes.breaking_point,
-        max: attributes.pow * 5,
+        currentBreakingPoint: attributes.breaking_point ?? defaultBp,
+        max: Math.max(value, powVal * 5),
       };
-
       return;
     }
 
@@ -311,32 +345,54 @@ async function RegexParseNpcStatBlock(inputStr, actorType) {
       actorData.system.wp = {
         value,
         min: 0,
-        max: attributes.pow,
+        max: Number(attributes.pow) || value,
       };
     }
   });
 
-  const { skills } = statBlock;
+  if (Array.isArray(statBlock.adaptations) && actorData.system.sanity) {
+    actorData.system.sanity.adaptations = {
+      violence: {
+        incident1: statBlock.adaptations.includes("violence"),
+        incident2: statBlock.adaptations.includes("violence"),
+        incident3: statBlock.adaptations.includes("violence"),
+      },
+      helplessness: {
+        incident1: statBlock.adaptations.includes("helplessness"),
+        incident2: statBlock.adaptations.includes("helplessness"),
+        incident3: statBlock.adaptations.includes("helplessness"),
+      },
+    };
+  }
+
+  const skills = statBlock.skills || {};
+  const matchedRawKeys = new Set();
+  let typedIdx = 0;
+
   Object.entries(SKILL_MAP).forEach(([label, skillInfo]) => {
     if (skillInfo.npcOnly && !isNpcLike) return;
 
-    const proficiency = findSkillScore(skillInfo, skills);
-    if (!proficiency) return;
     if (skillInfo.typed) {
       findRelevantTypedSkills(skillInfo, skills).forEach((skillName) => {
-        const typedSkillKey = normalizeTypedSkill(skillName);
-        const typedSkillProficiency = findSkillScore(
-          { key: skillName },
-          skills,
-        );
+        matchedRawKeys.add(skillName);
+        const typedSkillKey = normalizeTypedSkill(skillName, typedIdx);
+        typedIdx += 1;
+        const subLabel = extractTypedSubLabel(skillName, skillInfo);
         actorData.system.typedSkills[typedSkillKey] = {
-          label: skillName,
-          proficiency: typedSkillProficiency,
+          label: subLabel,
+          group: skillInfo.group || "Other",
+          proficiency: skills[skillName],
           failure: false,
         };
       });
-
       return;
+    }
+
+    const proficiency = findSkillScore(skillInfo, skills);
+    if (proficiency == null) return;
+    matchedRawKeys.add(skillInfo.key);
+    for (const alt of skillInfo.alternativeSpellings || []) {
+      matchedRawKeys.add(alt);
     }
 
     actorData.system.skills[skillInfo.key] = {
@@ -346,47 +402,77 @@ async function RegexParseNpcStatBlock(inputStr, actorType) {
     };
   });
 
+  // Preserve any custom/creature skills as typedSkills under "Other"
+  for (const [rawKey, score] of Object.entries(skills)) {
+    if (!matchedRawKeys.has(rawKey) && typeof score === "number") {
+      const typedSkillKey = normalizeTypedSkill(rawKey, typedIdx);
+      typedIdx += 1;
+      actorData.system.typedSkills[typedSkillKey] = {
+        label: rawKey,
+        group: "Other",
+        proficiency: score,
+        failure: false,
+      };
+    }
+  }
+
   if (actorType === "npc" || actorType === "unnatural") {
     actorData.system.notes = GetNotesFromInput(inputStr);
   }
+
+  return { actorData, statBlock };
+}
+
+export async function RegexParseNpcStatBlock(inputStr, actorType) {
+  const { actorData, statBlock } = buildActorDataFromStatBlock(
+    inputStr,
+    actorType,
+  );
 
   const [newActor] = await Actor.createDocuments([actorData]);
   const { armor, attacks } = statBlock;
 
   if (armor) {
-    await newActor.AddArmorItemToSheet(armor.name, "", armor.value, true);
+    await newActor.AddArmorItemToSheet(
+      armor.name || "Armor",
+      "",
+      Number(armor.value) || 0,
+      true,
+      "Standard",
+    );
   }
 
-  (attacks || []).forEach(async (attack) => {
-    const { name, skillModifier, damage, armorPiercing, lethality } = attack;
-    const [description, attackSkill, killRadius, expense] = [
-      "",
-      "custom",
-      "N/A",
-      "N/A",
-    ];
-    const [range, skillMod] = [0, 0];
-    const skillTarget = skillModifier;
-    const equipped = true;
-    const isLethal = damage === undefined && lethality !== undefined;
-    await newActor.AddWeaponItemToSheet(
+  for (const attack of attacks || []) {
+    const {
       name,
-      description,
+      skillModifier = 50,
+      damage = "",
+      armorPiercing = 0,
+      lethality = 0,
+      notes = "",
+    } = attack;
+    const isLethal = !damage && Boolean(lethality);
+    // eslint-disable-next-line no-await-in-loop
+    await newActor.AddWeaponItemToSheet(
+      name || "Attack",
+      notes,
       damage,
-      attackSkill,
-      skillMod,
-      skillTarget,
+      "custom",
+      0,
+      skillModifier,
       armorPiercing,
       lethality,
       isLethal,
-      range,
-      killRadius,
-      expense,
-      equipped,
+      "10M",
+      "N/A",
+      "",
+      "Standard",
+      true,
     );
-  });
+  }
 
   newActor.sheet.render(true);
+  return newActor;
 }
 
 async function GetUserInput() {

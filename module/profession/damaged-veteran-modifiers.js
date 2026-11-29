@@ -51,12 +51,16 @@ function buildOccultSanityStatUpdate(actor, options) {
   };
 
   if (options.chaDelta) {
-    updateData["system.statistics.cha.value"] =
-      getChaRating(actor) + options.chaDelta;
+    updateData["system.statistics.cha.value"] = Math.max(
+      1,
+      getChaRating(actor) + options.chaDelta,
+    );
   }
   if (options.powDelta) {
-    updateData["system.statistics.pow.value"] =
-      getPowRating(actor) + options.powDelta;
+    updateData["system.statistics.pow.value"] = Math.max(
+      1,
+      getPowRating(actor) + options.powDelta,
+    );
   }
 
   return updateData;

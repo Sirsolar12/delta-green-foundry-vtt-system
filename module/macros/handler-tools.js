@@ -18,10 +18,14 @@
  */
 export function resolveOpposedD100({ rollA, targetA, rollB, targetB }) {
   function classify(roll, target) {
-    if (roll === 1) return { isSuccess: true, isCritical: true, tier: 3 };
+    const parsedTarget = Number(target);
+    const tgt = Number.isFinite(parsedTarget)
+      ? Math.max(0, Math.trunc(parsedTarget))
+      : 0;
     if (roll === 100) return { isSuccess: false, isCritical: true, tier: 0 };
-    const isSuccess = roll <= target;
-    const isCritical = roll % 11 === 0;
+    const isSuccess = roll <= tgt;
+    const isCritical =
+      (roll === 1 && isSuccess) || (roll > 1 && roll < 100 && roll % 11 === 0);
     let tier = 1;
     if (isSuccess && isCritical) tier = 3;
     else if (isSuccess) tier = 2;

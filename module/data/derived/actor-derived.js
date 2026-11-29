@@ -173,8 +173,18 @@ export function computeAgentBreakingPoint(actor, veteranPath) {
     return Math.max(0, sanity - pow);
   }
 
-  const fullStartingSan = pow * 5;
-  return Math.max(0, fullStartingSan - pow);
+  // Captivity reduces POW by 3 without reducing starting SAN (Agent's Handbook p. 38),
+  // so reconstruct pre-captivity POW from starting SAN (+5 for the Captivity SAN penalty).
+  const initialPow =
+    veteranPath === "captivity"
+      ? Math.max(
+          pow,
+          Math.round(((Number(actor.system.sanity.value) || 0) + 5) / 5),
+        )
+      : pow;
+
+  const fullStartingSan = initialPow * 5;
+  return Math.max(0, fullStartingSan - initialPow);
 }
 
 /**
