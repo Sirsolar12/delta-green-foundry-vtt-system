@@ -12,8 +12,85 @@
     "disorderCured": false,
     "acuteEpisode": false
   },
-  "effects": [],
-  "flags": {},
+  "effects": [
+    {
+      "_id": "DsrEff1841nHy5mu",
+      "name": "Обострение: Расстройство сна",
+      "img": "systems/deltagreen/assets/icons/cowled.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.sanity",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Источник:</strong> Насилие или Сверхъестественное (стр. 71–72).</p><p>Каждый раз, когда агент пытается уснуть, он проходит проверку <strong>ОР</strong>. При провале его будят кошмары и паника: он не способен отдохнуть и не восстанавливает Очки Воли в течение 24 часов, рискуя быстро впасть в <strong>Истощение</strong> (стр. 47).</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [
+        "dg-acute-episode"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "disorderEffect": true,
+          "disorderId": "sleepDisorder"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.2",
+        "createdTime": 1785001000000,
+        "modifiedTime": 1785001000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!41nHy5muxdsWw4PP.DsrEff1841nHy5mu"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "disorderMeta": {
+        "disorderId": "sleepDisorder",
+        "badge": "−20% все",
+        "triggerSources": [
+          "violence",
+          "unnatural"
+        ],
+        "triggerTags": [
+          "sleep"
+        ]
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",

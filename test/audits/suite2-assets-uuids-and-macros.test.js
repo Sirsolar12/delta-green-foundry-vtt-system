@@ -164,6 +164,8 @@ describe("Suite 2: Assets, CSS url(...), @UUID Compendium Links, & Handler Macro
       deltagreen: {
         openCellGroupRollDialog: async () =>
           createdMessages.push({ tool: "groupRoll" }),
+        openHandlerSanityPromptDialog: async () =>
+          createdMessages.push({ tool: "sanityPrompt" }),
         postCellStatusSummary: async () =>
           createdMessages.push({ tool: "cell" }),
         openChaseResolutionDialog: async () =>

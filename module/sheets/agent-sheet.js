@@ -32,6 +32,11 @@ import { showRequisitionDialog } from "../gear/requisition.js";
 import { showMedicalCareDialog } from "../medical/medical-automation.js";
 import { showHomePursuitDialog } from "../sanity/home-pursuits.js";
 import {
+  ensureMotivationDisorderEffect,
+  postDisorderTriggerPrompt,
+  rollDisorderTriggerCheck,
+} from "../sanity/disorder-automation.js";
+import {
   applyPermanentAdaptationCost,
   showApplySanityLossDialog,
   showRepressInsanityDialog,
@@ -61,6 +66,7 @@ export default class DGAgentSheet extends DGActorSheet {
         return this.render();
       },
       toggleAcuteEpisode: DGAgentSheet._toggleAcuteEpisode,
+      rollDisorderTrigger: DGAgentSheet._rollDisorderTrigger,
       exhaustAgent: DGAgentSheet._exhaustAgent,
       restAgent: DGAgentSheet._restAgent,
       takeStimulants: DGAgentSheet._takeStimulants,
@@ -352,9 +358,29 @@ export default class DGAgentSheet extends DGActorSheet {
       target.closest("[data-item-id]")?.dataset?.itemId;
     const item = this.actor.items.get(itemId);
     if (!item || item.type !== "motivation") return;
+    const nextAcute = !item.system.acuteEpisode;
+    if (nextAcute && item.system.crossedOut && !item.system.disorderCured) {
+      await ensureMotivationDisorderEffect(item);
+    }
     await item.update({
-      "system.acuteEpisode": !item.system.acuteEpisode,
+      "system.acuteEpisode": nextAcute,
     });
+  }
+
+  /**
+   * Roll a 1-click Disorder Trigger SAN check from the Psychological tab.
+   *
+   * @param {PointerEvent} event
+   * @param {HTMLElement} target
+   */
+  static async _rollDisorderTrigger(event, target) {
+    event.preventDefault();
+    const itemId =
+      target.dataset.itemId ??
+      target.closest("[data-item-id]")?.dataset?.itemId;
+    const item = this.actor.items.get(itemId);
+    if (!item || item.type !== "motivation") return;
+    await rollDisorderTriggerCheck(this.actor, item);
   }
 
   /**
@@ -688,6 +714,13 @@ export default class DGAgentSheet extends DGActorSheet {
           max: maxWp,
         }),
       },
+    });
+
+    // If the Agent suffers from a dormant Sleep Disorder, automatically post its trigger prompt!
+    await postDisorderTriggerPrompt(actor, {
+      source: "general",
+      triggerTag: "sleep",
+      sanLoss: 0,
     });
   }
 

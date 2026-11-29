@@ -12,8 +12,81 @@
     "disorderCured": false,
     "acuteEpisode": false
   },
-  "effects": [],
-  "flags": {},
+  "effects": [
+    {
+      "_id": "DsrEff17gA0MbJCa",
+      "name": "Обострение: Посттравматическое стрессовое расстройство (ПТСР)",
+      "img": "systems/deltagreen/assets/icons/cowled.svg",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "disabled": false,
+      "start": null,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p><strong>Источник:</strong> Насилие (стр. 71).</p><p>Навязчивые флешбэки, ночные кошмары и эмоциональное оцепенение после смертельной опасности. При <strong>Обострении</strong> агент либо бурно и агрессивно реагирует на мнимую угрозу, видимую только ему, либо замыкается в себе со штрафом <strong>−20% ко всем навыкам</strong>.</p>",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [
+        "dg-acute-episode"
+      ],
+      "sort": 0,
+      "flags": {
+        "deltagreen": {
+          "disorderEffect": true,
+          "disorderId": "ptsd"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "deltagreen",
+        "systemVersion": "2.1.0-ru.2",
+        "createdTime": 1785001000000,
+        "modifiedTime": 1785001000000,
+        "lastModifiedBy": "961R6wJiqwnS0zD3",
+        "exportSource": null,
+        "compendiumSource": null,
+        "duplicateSource": null
+      },
+      "_key": "!items.effects!gA0MbJCaqd6HIpeg.DsrEff17gA0MbJCa"
+    }
+  ],
+  "flags": {
+    "deltagreen": {
+      "disorderMeta": {
+        "disorderId": "ptsd",
+        "badge": "−20%",
+        "triggerSources": [
+          "violence"
+        ],
+        "triggerTags": [
+          "violence",
+          "gore",
+          "loud_noise",
+          "trauma_reminder"
+        ]
+      }
+    }
+  },
   "_stats": {
     "coreVersion": "14.364",
     "systemId": "deltagreen",

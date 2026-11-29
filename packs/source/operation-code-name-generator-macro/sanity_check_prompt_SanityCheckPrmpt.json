@@ -1,0 +1,27 @@
+{
+  "name": "Запросить проверку ОР (Куратор → Игроки)",
+  "type": "script",
+  "author": "961R6wJiqwnS0zD3",
+  "img": "systems/deltagreen/assets/icons/cowled.svg",
+  "scope": "global",
+  "command": "await game.deltagreen.openHandlerSanityPromptDialog();",
+  "folder": null,
+  "sort": 250,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.364",
+    "systemId": "deltagreen",
+    "systemVersion": "2.1.0-ru.11",
+    "createdTime": 1785002500000,
+    "modifiedTime": 1785002500000,
+    "lastModifiedBy": "961R6wJiqwnS0zD3",
+    "exportSource": null,
+    "compendiumSource": null,
+    "duplicateSource": null
+  },
+  "_id": "SanityCheckPrmpt",
+  "_key": "!macros!SanityCheckPrmpt"
+}

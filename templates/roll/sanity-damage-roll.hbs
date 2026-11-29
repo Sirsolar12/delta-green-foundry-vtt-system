@@ -31,6 +31,7 @@
     <button type="button"
             data-action="apply-san-loss"
             data-san-loss="{{lowResult}}"
+            data-san-source="{{#if sanitySource}}{{sanitySource}}{{else}}general{{/if}}"
             data-actor-uuid="{{actorUuid}}">
       <i class="fas fa-brain"></i> {{localize 'DG.Mental.ApplyLowSanLoss'}} (−{{lowResult}})
     </button>
@@ -38,6 +39,7 @@
             class="dg-damage-apply-actions__override"
             data-action="apply-san-loss"
             data-san-loss="{{highResult}}"
+            data-san-source="{{#if sanitySource}}{{sanitySource}}{{else}}general{{/if}}"
             data-actor-uuid="{{actorUuid}}">
       <i class="fas fa-skull"></i> {{localize 'DG.Mental.ApplyHighSanLoss'}} (−{{highResult}})
     </button>

@@ -22,6 +22,7 @@ import {
 } from "../combat/weapon-effects.js";
 import { showDamageOrLethalityChoiceDialog } from "../roll/roll-dialogs.js";
 import { createDGRollFromDataset, processDGRoll } from "../roll/roll.js";
+import { openHandlerSanityPromptDialog } from "../sanity/sanity-automation.js";
 
 const SUPPORTED_HUD_ACTOR_TYPES = new Set(["agent", "npc", "unnatural"]);
 
@@ -645,6 +646,18 @@ export function registerCombatMiniHudHooks() {
       visible: Boolean(game?.user?.isGM),
       onChange: () => {
         openHazardRegionBuilder();
+      },
+    });
+
+    addTool("tokens", {
+      name: "dgSanityCheckPrompt",
+      title: "DG.SanityPrompt.SceneControlTitle",
+      icon: "fa-solid fa-brain",
+      order: 100,
+      button: true,
+      visible: Boolean(game?.user?.isGM),
+      onChange: () => {
+        openHandlerSanityPromptDialog();
       },
     });
 

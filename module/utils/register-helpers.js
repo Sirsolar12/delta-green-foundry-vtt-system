@@ -11,6 +11,7 @@ import {
   parseGearUsesState,
 } from "../gear/gear-automation.js";
 import { getDisorderLabel } from "../profession/disorders.js";
+import { getDisorderMechanic } from "../sanity/disorder-mechanics.js";
 import DGUtils from "./utility-functions.js";
 
 /**
@@ -213,5 +214,9 @@ export default function registerHandlebarsHelpers() {
 
   Handlebars.registerHelper("dgGearSkillBonusBadge", (item) => {
     return formatGearSkillBonusBadge(item);
+  });
+
+  Handlebars.registerHelper("dgDisorderBadge", (rawDisorder) => {
+    return getDisorderMechanic(rawDisorder)?.badge ?? "";
   });
 }

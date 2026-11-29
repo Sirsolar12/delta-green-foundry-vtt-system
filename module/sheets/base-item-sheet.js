@@ -3,6 +3,7 @@ import {
   getDisorderLabel,
   isKnownDisorderId,
 } from "../profession/disorders.js";
+import { ensureMotivationDisorderEffect } from "../sanity/disorder-automation.js";
 import DGSheetMixin from "./base-sheet.js";
 import EffectsTabMixin from "./mixins/effects-tab-mixin.js";
 import ProfessionItemMixin from "./mixins/profession-item-mixin.js";
@@ -318,5 +319,17 @@ export default class DGItemSheet extends ItemSheetBase {
     event.preventDefault();
     const revealed = !this.item.system.revealed;
     this.item.update({ "system.revealed": revealed });
+  }
+
+  /** @override */
+  async _processSubmitData(event, form, submitData, options) {
+    await super._processSubmitData(event, form, submitData, options);
+    if (
+      this.item?.type === "motivation" &&
+      this.item.system?.crossedOut &&
+      this.item.system?.disorder
+    ) {
+      await ensureMotivationDisorderEffect(this.item);
+    }
   }
 }

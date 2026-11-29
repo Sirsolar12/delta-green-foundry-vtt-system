@@ -1,11 +1,38 @@
 /* eslint-disable import/prefer-default-export */
 import { placeBlastMeasuredTemplate } from "../combat/blast-template.js";
+import { toggleActorCondition } from "../combat/conditions.js";
 import { applyHazardEffectToActor } from "../combat/hazard-regions.js";
 import { setWeaponJammed } from "../combat/range-and-aim.js";
 import { applyDamagePayloadToTargets } from "../combat/targeting.js";
 import { parseWeaponAmmoState } from "../combat/weapon-ammo.js";
 import { applyWeaponEffectsFromItem } from "../combat/weapon-effects.js";
-import { showApplySanityLossDialog } from "../sanity/sanity-automation.js";
+import {
+  activateDisorderAcuteEpisode,
+  rollDisorderTriggerCheck,
+} from "../sanity/disorder-automation.js";
+import {
+  applySanityLossToAgent,
+  resolveSanityPromptForActor,
+  showApplySanityLossDialog,
+  showRepressInsanityDialog,
+} from "../sanity/sanity-automation.js";
+
+async function resolveAgentForChatAction(btnWithAction, message) {
+  let targetActor = null;
+  if (btnWithAction.dataset?.actorUuid) {
+    targetActor = await foundry.utils.fromUuid(btnWithAction.dataset.actorUuid);
+    if (targetActor?.actor) targetActor = targetActor.actor;
+  }
+  if (!targetActor || targetActor.type !== "agent") {
+    targetActor =
+      message?.speakerActor?.type === "agent"
+        ? message.speakerActor
+        : canvas?.tokens?.controlled?.find((t) => t.actor?.type === "agent")
+            ?.actor ??
+          (game.user?.character?.type === "agent" ? game.user.character : null);
+  }
+  return targetActor?.type === "agent" ? targetActor : null;
+}
 
 export async function handleInlineActions(btnWithAction, messageId) {
   const action = btnWithAction.dataset?.action;
@@ -211,23 +238,43 @@ export async function handleInlineActions(btnWithAction, messageId) {
     return;
   }
 
-  if (action === "apply-san-loss") {
-    let targetActor = null;
-    if (btnWithAction.dataset.actorUuid) {
-      targetActor = await foundry.utils.fromUuid(
-        btnWithAction.dataset.actorUuid,
+  if (action === "sanity-prompt-roll") {
+    const promptData = message.getFlag("deltagreen", "sanityPrompt") ?? {};
+    const targetActor = await resolveAgentForChatAction(btnWithAction, message);
+    if (!targetActor) {
+      ui.notifications.warn(
+        game.i18n.localize("DG.Mental.NoAgentForSanLossWarning"),
       );
+      return;
     }
-    if (!targetActor || targetActor.type !== "agent") {
-      targetActor =
-        message.speakerActor?.type === "agent"
-          ? message.speakerActor
-          : canvas?.tokens?.controlled?.find((t) => t.actor?.type === "agent")
-              ?.actor ??
-            (game.user?.character?.type === "agent"
-              ? game.user.character
-              : null);
+    if (targetActor.isOwner === false && !game.user?.isGM) {
+      ui.notifications.warn(
+        game.i18n.localize("DG.SanityPrompt.NotOwnerWarning"),
+      );
+      return;
     }
+    await resolveSanityPromptForActor(targetActor, promptData);
+    return;
+  }
+
+  if (action === "apply-san-loss-direct") {
+    const targetActor = await resolveAgentForChatAction(btnWithAction, message);
+    if (!targetActor) {
+      ui.notifications.warn(
+        game.i18n.localize("DG.Mental.NoAgentForSanLossWarning"),
+      );
+      return;
+    }
+    await applySanityLossToAgent(targetActor, {
+      rawSanLoss: Number(btnWithAction.dataset.sanLoss) || 0,
+      source: btnWithAction.dataset.sanSource || "general",
+      triggerTag: btnWithAction.dataset.triggerTag || "",
+    });
+    return;
+  }
+
+  if (action === "apply-san-loss") {
+    const targetActor = await resolveAgentForChatAction(btnWithAction, message);
     if (!targetActor) {
       ui.notifications.warn(
         game.i18n.localize("DG.Mental.NoAgentForSanLossWarning"),
@@ -236,7 +283,57 @@ export async function handleInlineActions(btnWithAction, messageId) {
     }
     await showApplySanityLossDialog(targetActor, {
       sanLoss: Number(btnWithAction.dataset.sanLoss) || 0,
+      source: btnWithAction.dataset.sanSource || "general",
+      triggerTag: btnWithAction.dataset.triggerTag || "",
     });
+    return;
+  }
+
+  if (
+    action === "disorder-trigger-roll" ||
+    action === "disorder-activate-episode"
+  ) {
+    const targetActor = await resolveAgentForChatAction(btnWithAction, message);
+    if (!targetActor) {
+      ui.notifications.warn(
+        game.i18n.localize("DG.Mental.NoAgentForSanLossWarning"),
+      );
+      return;
+    }
+    const { itemId } = btnWithAction.dataset;
+    const motivation = targetActor.items?.get?.(itemId);
+    if (!motivation) return;
+    if (action === "disorder-trigger-roll") {
+      await rollDisorderTriggerCheck(targetActor, motivation);
+    } else {
+      await activateDisorderAcuteEpisode(targetActor, motivation);
+    }
+    return;
+  }
+
+  if (action === "repress-acute-episode") {
+    const targetActor = await resolveAgentForChatAction(btnWithAction, message);
+    if (!targetActor) {
+      ui.notifications.warn(
+        game.i18n.localize("DG.Mental.NoAgentForSanLossWarning"),
+      );
+      return;
+    }
+    await showRepressInsanityDialog(targetActor);
+    return;
+  }
+
+  if (action === "apply-insanity-reaction") {
+    const targetActor = await resolveAgentForChatAction(btnWithAction, message);
+    const { conditionId } = btnWithAction.dataset;
+    if (!targetActor || !conditionId) return;
+    await toggleActorCondition(targetActor, conditionId, { active: true });
+    return;
+  }
+
+  if (action === "browse-disorders-pack") {
+    const pack = game.packs?.get?.("deltagreen.disorders");
+    if (pack?.render) pack.render(true);
     return;
   }
 

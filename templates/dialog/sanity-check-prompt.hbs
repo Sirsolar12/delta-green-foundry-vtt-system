@@ -1,0 +1,76 @@
+<div class="dg-dialog-content dg-sanity-prompt-dialog">
+  <div class="form-group">
+    <label>{{localize "DG.SanityPrompt.PresetLabel"}}</label>
+    <select name="presetId">
+      <option value="">{{localize "DG.SanityPrompt.PresetCustom"}}</option>
+      {{#each presets as |preset|}}
+      <option value="{{preset.id}}">{{preset.label}} ({{preset.onSuccess}} / {{preset.onFailure}})</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.Mental.SanLossSourceLabel"}}</label>
+    <select name="source">
+      {{#each sources as |src|}}
+      <option value="{{src.id}}" {{#if (eq src.id ../initialSource)}}selected{{/if}}>{{src.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.SanityPrompt.LossFormulaLabel"}}</label>
+    <div class="flexrow" style="gap: 6px; align-items: center;">
+      <input type="text"
+             name="onSuccess"
+             value="{{#if initialSuccess}}{{initialSuccess}}{{else}}0{{/if}}"
+             placeholder="0" />
+      <span style="flex: 0 0 auto; font-weight: bold;">/</span>
+      <input type="text"
+             name="onFailure"
+             value="{{#if initialFailure}}{{initialFailure}}{{else}}1D6{{/if}}"
+             placeholder="1D6" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.SanityPrompt.TriggerTagLabel"}}</label>
+    <select name="triggerTag">
+      {{#each triggerTags as |tag|}}
+      <option value="{{tag.id}}" {{#if (eq tag.id ../initialTriggerTag)}}selected{{/if}}>{{tag.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.SanityPrompt.FlavorLabel"}}</label>
+    <input type="text"
+           name="flavor"
+           value="{{initialFlavor}}"
+           placeholder="{{localize 'DG.SanityPrompt.FlavorPlaceholder'}}" />
+  </div>
+
+  {{#if agents.length}}
+  <fieldset class="dg-sanity-prompt-agents">
+    <legend>{{localize "DG.SanityPrompt.TargetAgentsLabel"}}</legend>
+    <div class="dg-sanity-prompt-agent-list">
+      {{#each agents as |ag|}}
+      <label class="dg-sanity-prompt-agent-row">
+        <input type="checkbox"
+               name="agentIds"
+               value="{{ag.id}}"
+               {{#if ag.selected}}checked{{/if}} />
+        <span><b>{{ag.name}}</b> ({{localize "DG.Attributes.SAN"}}: {{ag.san}} | {{localize "DG.Mental.BreakingPoint"}}: {{ag.bp}})</span>
+      </label>
+      {{/each}}
+    </div>
+  </fieldset>
+  {{/if}}
+
+  <div class="form-group">
+    <label class="checkbox">
+      <input type="checkbox" name="whisperTargets" />
+      {{localize "DG.SanityPrompt.WhisperTargets"}}
+    </label>
+  </div>
+</div>

@@ -169,6 +169,7 @@ describe("Suite 1: DOM Template Rendering, Sheet Actions, & Schema Wiring", () =
     hbs.registerHelper("keepSanityPrivate", () => false);
     hbs.registerHelper("playerHasGamemasterPrivileges", () => true);
     hbs.registerHelper("dgDisorderLabel", (v) => String(v ?? ""));
+    hbs.registerHelper("dgDisorderBadge", () => "−20% к проверкам");
     hbs.registerHelper("dgWeaponAmmoState", () => ({
       hasAmmo: true,
       current: 15,

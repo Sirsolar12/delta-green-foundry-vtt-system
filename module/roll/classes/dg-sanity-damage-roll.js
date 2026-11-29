@@ -29,6 +29,9 @@ export class DGSanityDamageRoll extends DGRoll {
       highDie.formula
     }</b>`;
 
+    const sanitySource =
+      this.options?.source ||
+      (this.actor?.type === "unnatural" ? "unnatural" : "general");
     const html = await renderTemplate(
       "systems/deltagreen/templates/roll/sanity-damage-roll.hbs",
       {
@@ -38,7 +41,8 @@ export class DGSanityDamageRoll extends DGRoll {
         highFaces: highDie.faces,
         lowResult,
         highResult,
-        actorUuid: this.actor?.uuid ?? "",
+        sanitySource,
+        actorUuid: this.actor?.type === "agent" ? this.actor.uuid ?? "" : "",
       },
     );
 

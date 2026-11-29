@@ -5,6 +5,7 @@ import {
 } from "./constants.js";
 import { applyBonusSkillPicks } from "./catalog.js";
 import { formatProfessionSkillKey } from "./keys.js";
+import { buildDisorderTransferEffectData } from "../sanity/disorder-mechanics.js";
 
 function getPowRating(actor) {
   return (
@@ -169,6 +170,7 @@ async function applyThingsMan(actor, veteranResult) {
         crossedOut: true,
         disorder: veteranResult.disorder,
       },
+      effects: [buildDisorderTransferEffectData(veteranResult.disorder)],
     },
   ]);
 }

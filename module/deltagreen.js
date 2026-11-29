@@ -72,6 +72,10 @@ import {
   refreshCombatMiniHud,
   registerCombatMiniHudHooks,
 } from "./applications/combat-mini-hud.js";
+import {
+  openHandlerSanityPromptDialog,
+  postHandlerSanityPrompt,
+} from "./sanity/sanity-automation.js";
 
 const { DocumentSheetConfig } = foundry.applications.apps;
 
@@ -126,6 +130,8 @@ Hooks.once("init", async () => {
     triggerHazardRegionPrompt,
     refreshCombatMiniHud,
     toggleActorCondition,
+    openHandlerSanityPromptDialog,
+    postHandlerSanityPrompt,
   };
 
   /**

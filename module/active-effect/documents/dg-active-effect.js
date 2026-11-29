@@ -17,7 +17,7 @@ function resolveTransferItem(effect) {
  * @param {Item} item
  * @returns {{ inactive: boolean, reasonKey: string|null }}
  */
-function getTransferSuppressionState(item) {
+export function getTransferSuppressionState(item) {
   switch (item.type) {
     case "weapon":
     case "armor":
@@ -30,7 +30,13 @@ function getTransferSuppressionState(item) {
       }
       return { inactive: false, reasonKey: null };
     case "motivation":
-      if (item.system.acuteEpisode !== true) {
+      if (item.system.disorderCured === true) {
+        return {
+          inactive: true,
+          reasonKey: "DG.ActiveEffects.SuppressedDisorderCured",
+        };
+      }
+      if (!item.system.crossedOut || item.system.acuteEpisode !== true) {
         return {
           inactive: true,
           reasonKey: "DG.ActiveEffects.SuppressedAcuteEpisode",
