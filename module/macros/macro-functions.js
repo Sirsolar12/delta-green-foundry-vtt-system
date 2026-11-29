@@ -1,5 +1,15 @@
-import { getTokenFromChatSpeaker } from "../chat/dg-chat-card.js";
+import {
+  getDGRollToken,
+  getTokenFromChatSpeaker,
+} from "../chat/dg-chat-card.js";
+import { isWeaponJammed } from "../combat/range-and-aim.js";
+import {
+  adjustWeaponAmmo,
+  parseWeaponAmmoState,
+} from "../combat/weapon-ammo.js";
+import DG from "../config/index.js";
 import * as DGRolls from "../roll/roll.js";
+import { isRollableWeaponDamage } from "../utils/register-helpers.js";
 
 const { fromUuid } = foundry.utils;
 
@@ -33,15 +43,13 @@ export async function createDeltaGreenMacro(data, slot) {
 
   let command = "";
   if (item.type !== "weapon") {
-    // this should just open the item sheet for this item
-    command = `(await fromUuid("${data.uuid}")).sheet.render(true)`;
+    command = `(await fromUuid("${data.uuid}")).sheet.render({ force: true })`;
   } else {
     command =
-      "// If a damage roll on a successful attack should not be automatically rolled, change the last argument from 'true' to 'false':";
-    command += `\ngame.deltagreen.rollSkillTestAndDamageForOwnedItem("${data.uuid}", true);`;
+      "// If a damage roll on a successful attack should not be automatically rolled, change the second argument from 'true' to 'false':";
+    command += `\ngame.deltagreen.rollSkillTestAndDamageForOwnedItem("${data.uuid}", true, typeof event !== "undefined" ? event : undefined);`;
   }
 
-  // Create the weapon macro command
   const macro = await Macro.create({
     name: item.name,
     type: "script",
@@ -55,9 +63,8 @@ export async function createDeltaGreenMacro(data, slot) {
 }
 
 /**
- * Create a Macro from an Item drop.
- * Get an existing item macro if one exists, otherwise create a new one.
- * @param {string} itemName
+ * Trigger an owned item's damage/lethality roll by ID or name.
+ * @param {string} itemId
  * @return {Promise}
  */
 export async function rollItemMacro(itemId) {
@@ -72,8 +79,6 @@ export async function rollItemMacro(itemId) {
     );
 
   let item = actor ? actor.items.find((i) => i._id === itemId) : null;
-
-  // for backwards compatibility with older macros, where I unwisely set it to use name instead of id
   if (!item) {
     item = actor ? actor.items.find((i) => i.name === itemId) : null;
   }
@@ -83,13 +88,12 @@ export async function rollItemMacro(itemId) {
       game.i18n.format("DG.Macros.NoItemNamed", { name: itemId }),
     );
 
-  // Trigger the item roll
-  const r = await item.roll();
-
-  return r;
+  return item.roll({
+    event: typeof window !== "undefined" ? window.event ?? {} : {},
+  });
 }
 
-export function rollItemSkillCheckMacro(itemId) {
+export async function rollItemSkillCheckMacro(itemId, explicitEvent) {
   const speaker = ChatMessage.getSpeaker();
   let actor;
   if (speaker.token) actor = game.actors.tokens[speaker.token];
@@ -101,8 +105,6 @@ export function rollItemSkillCheckMacro(itemId) {
     );
 
   let item = actor ? actor.items.find((i) => i._id === itemId) : null;
-
-  // for backwards compatibility with older macros, where I unwisely set it to use name instead of id
   if (!item) {
     item = actor ? actor.items.find((i) => i.name === itemId) : null;
   }
@@ -112,17 +114,42 @@ export function rollItemSkillCheckMacro(itemId) {
       game.i18n.format("DG.Macros.NoItemId", { id: itemId }),
     );
 
+  if (isWeaponJammed(item)) {
+    return ui.notifications.warn(
+      game.i18n.format("DG.Combat.WeaponIsJammedWarning", { name: item.name }),
+    );
+  }
+
+  let shouldDeductAmmo = false;
+  if (item.type === "weapon" && game.settings?.get(DG.ID, "trackWeaponAmmo")) {
+    const ammoState = parseWeaponAmmoState(item);
+    if (ammoState.hasAmmo) {
+      if (ammoState.current <= 0) {
+        return ui.notifications.warn(
+          game.i18n.format("DG.Combat.OutOfAmmoWarning", { name: item.name }),
+        );
+      }
+      shouldDeductAmmo = true;
+    }
+  }
+
   const skillName = item.system.skill.toString();
-  const token = getTokenFromChatSpeaker(speaker);
+  const token = getTokenFromChatSpeaker(speaker) ?? getDGRollToken(actor);
   const roll = new DGRolls.DGPercentileRoll(
     "1D100",
     {},
     { rollType: "weapon", key: skillName, actor, item, token },
   );
-  return actor.sheet.processRoll({}, roll);
+  const resolvedEvent =
+    explicitEvent ?? (typeof window !== "undefined" ? window.event ?? {} : {});
+  const rolled = await DGRolls.processDGRoll(resolvedEvent, roll);
+  if (rolled && shouldDeductAmmo) {
+    await adjustWeaponAmmo(item, -1);
+  }
+  return rolled;
 }
 
-export function rollSkillMacro(skillName) {
+export function rollSkillMacro(skillName, explicitEvent) {
   const speaker = ChatMessage.getSpeaker();
   let actor;
   if (speaker.token) actor = game.actors.tokens[speaker.token];
@@ -138,24 +165,31 @@ export function rollSkillMacro(skillName) {
   if (!skill)
     return ui.notifications.warn(game.i18n.localize("DG.Macros.BadSkill"));
 
-  const token = getTokenFromChatSpeaker(speaker);
+  const token = getTokenFromChatSpeaker(speaker) ?? getDGRollToken(actor);
   const roll = new DGRolls.DGPercentileRoll(
     "1D100",
     {},
     { rollType: "skill", key: skillName, actor, token },
   );
-  return actor.sheet.processRoll({}, roll);
+  const resolvedEvent =
+    explicitEvent ?? (typeof window !== "undefined" ? window.event ?? {} : {});
+  return DGRolls.processDGRoll(resolvedEvent, roll);
 }
 
 /**
- * Roll a skill check for an item that is owned by a specific actor.
- * @param {*} itemId
- * @param {*} actorId
- * @returns {null|Boolean}
+ * Roll a weapon skill check (with full ammo tracking, hotkeys, tactical calculator,
+ * range modifiers, and aiming consumption) for an owned weapon item, optionally rolling
+ * damage/lethality automatically on hit.
+ *
+ * @param {string} itemUuId
+ * @param {boolean} [rollDamageOnSuccess=true]
+ * @param {Event|object} [explicitEvent]
+ * @returns {Promise<null|boolean>}
  */
 export async function rollSkillTestAndDamageForOwnedItem(
   itemUuId,
-  rollDamageOnSuccess,
+  rollDamageOnSuccess = true,
+  explicitEvent = undefined,
 ) {
   let item;
 
@@ -163,35 +197,74 @@ export async function rollSkillTestAndDamageForOwnedItem(
     item = await fromUuid(itemUuId);
 
     if (item == null) {
-      return ui.notifications.warn(game.i18n.localize("DG.Macros.InvalidItem"));
+      ui.notifications.warn(game.i18n.localize("DG.Macros.InvalidItem"));
+      return null;
     }
 
     if (item.type !== "weapon") {
-      return ui.notifications.warn(game.i18n.localize("DG.Macros.WeaponsOnly"));
+      ui.notifications.warn(game.i18n.localize("DG.Macros.WeaponsOnly"));
+      return null;
     }
   } catch {
-    return ui.notifications.warn(game.i18n.localize("DG.Macros.InvalidItem"));
+    ui.notifications.warn(game.i18n.localize("DG.Macros.InvalidItem"));
+    return null;
   }
 
+  if (isWeaponJammed(item)) {
+    ui.notifications.warn(
+      game.i18n.format("DG.Combat.WeaponIsJammedWarning", { name: item.name }),
+    );
+    return null;
+  }
+
+  let shouldDeductAmmo = false;
+  if (game.settings?.get(DG.ID, "trackWeaponAmmo")) {
+    const ammoState = parseWeaponAmmoState(item);
+    if (ammoState.hasAmmo) {
+      if (ammoState.current <= 0) {
+        ui.notifications.warn(
+          game.i18n.format("DG.Combat.OutOfAmmoWarning", { name: item.name }),
+        );
+        return null;
+      }
+      shouldDeductAmmo = true;
+    }
+  }
+
+  const actor = item.parent ?? null;
   const speaker = ChatMessage.getSpeaker();
-  const token = getTokenFromChatSpeaker(speaker);
+  const token = getTokenFromChatSpeaker(speaker) ?? getDGRollToken(actor);
   const rollOptions = {
     rollType: "weapon",
     key: item.system.skill,
-    actor: item.parent,
-    specialTrainingName: null, // Only applies to Special Training Rolls
+    actor,
+    specialTrainingName: null,
     item,
     token,
   };
 
   const roll = new DGRolls.DGPercentileRoll("1D100", {}, rollOptions);
+  const resolvedEvent =
+    explicitEvent ?? (typeof window !== "undefined" ? window.event ?? {} : {});
 
-  await roll.evaluate();
+  const rolled = await DGRolls.processDGRoll(resolvedEvent, roll);
+  if (!rolled) return null;
 
-  roll.toChat();
+  if (shouldDeductAmmo) {
+    await adjustWeaponAmmo(item, -1);
+  }
 
   if (roll.isSuccess && rollDamageOnSuccess) {
-    item.roll({ critical: roll.isCritical });
+    const hasRegularDamage = isRollableWeaponDamage(item.system.damage);
+    const hasLethality =
+      Number.isFinite(Number(item.system.lethality)) &&
+      Number(item.system.lethality) > 0;
+    await item.roll({
+      lethal: !hasRegularDamage && hasLethality,
+      critical: roll.isCritical,
+      ignoreArmor: roll.ignoreArmor,
+      targets: roll.targets,
+    });
   }
 
   return roll.isSuccess;

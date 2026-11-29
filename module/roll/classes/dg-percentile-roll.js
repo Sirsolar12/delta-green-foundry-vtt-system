@@ -13,7 +13,9 @@ import {
 import { formatProfessionSkillLabel } from "../../profession/index.js";
 import { buildRollTargetDisplayHtml } from "../../utils/roll-target-tooltip.js";
 import { parseKillRadiusMeters } from "../../combat/blast-template.js";
+import { resolveAutomaticWeaponRange } from "../../combat/range-and-aim.js";
 import { captureCurrentTargets } from "../../combat/targeting.js";
+import { parseWeaponAmmoState } from "../../combat/weapon-ammo.js";
 import { DGRoll } from "./dg-roll.js";
 
 const { renderTemplate } = foundry.applications.handlebars;
@@ -47,6 +49,8 @@ export class DGPercentileRoll extends DGRoll {
       ? options.tacticalFactors
       : [];
     this.ignoreArmor = Boolean(options?.ignoreArmor);
+    this.consumedAiming = false;
+    this.autoRangeInfo = null;
 
     // Set roll info for Skill, Stat, Typed Skill, and non-custom Weapon Percentile rolls.
     const { target, localizedKey, skillPath } = this.getRollInfoFromKey();
@@ -66,11 +70,17 @@ export class DGPercentileRoll extends DGRoll {
           this.target = this.item.system.customSkillTarget;
           this.localizedKey = game.i18n.localize("DG.ItemWindow.Custom");
         }
-        // Add a the weapon's internal modifier.
-        this.modifier += this.item.system.skillModifier;
+        // Add the weapon's internal modifier safely.
+        this.modifier += Number(this.item?.system?.skillModifier) || 0;
         this.targets = options?.targets?.length
           ? options.targets
           : captureCurrentTargets();
+        this.autoRangeInfo = resolveAutomaticWeaponRange({
+          item: this.item,
+          key: this.key,
+          token: options?.token ?? null,
+          targets: this.targets,
+        });
         break;
       case "sanity":
         this.target = this.actor.system.sanity.value;
@@ -112,15 +122,14 @@ export class DGPercentileRoll extends DGRoll {
       hideSanTarget = true;
     }
 
-    let customModifierTarget = 20;
+    let customModifierTarget = 0;
 
     if (this.actor != null) {
-      try {
-        customModifierTarget = parseInt(
-          this.actor.system.settings.rolling.defaultPercentileModifier,
-        );
-      } catch {
-        // do nothing
+      const configuredDefault = Number(
+        this.actor.system?.settings?.rolling?.defaultPercentileModifier,
+      );
+      if (Number.isFinite(configuredDefault)) {
+        customModifierTarget = configuredDefault;
       }
     }
 
@@ -142,6 +151,7 @@ export class DGPercentileRoll extends DGRoll {
       item: this.item,
       preDialogModifier,
       allowOver99: this.target > 99 && this.type === "stat",
+      autoRangeInfo: this.autoRangeInfo,
     });
   }
 
@@ -188,16 +198,32 @@ export class DGPercentileRoll extends DGRoll {
       resultString = `${game.i18n.localize("DG.Roll.Failure")}`;
     }
 
+    const baseSkillProficiency = this.skillPath
+      ? Number(
+          foundry.utils.getProperty(
+            this.actor,
+            `${this.skillPath}.proficiency`,
+          ),
+        ) || 0
+      : 0;
     const failureMark =
       this.actor?.type === "agent" &&
       !this.isSuccess &&
       this.skillPath &&
+      baseSkillProficiency >= 1 &&
       this.key !== "unnatural" &&
+      this.key !== "ritual" &&
       !foundry.utils.getProperty(this.actor, `${this.skillPath}.failure`) &&
       game.settings.get(DG.ID, "skillFailure");
 
     const successfulAttack = Boolean(this.isSuccess && this.type === "weapon");
     const isCriticalAttack = Boolean(successfulAttack && this.isCritical);
+    const isCriticalFumble = Boolean(
+      this.type === "weapon" && !this.isSuccess && this.isCritical,
+    );
+    const hasWeaponAmmo = Boolean(
+      this.type === "weapon" && parseWeaponAmmoState(this.item).hasAmmo,
+    );
     const baseLethality = Number(this.item?.system?.lethality) || 0;
     const displayLethality = isCriticalAttack
       ? Math.min(100, baseLethality * 2)
@@ -212,12 +238,21 @@ export class DGPercentileRoll extends DGRoll {
       const sign = mod > 0 ? "+" : "−";
       return {
         label: factor.label,
-        formattedMod: `${sign}${Math.abs(mod)}%`,
+        formattedMod: mod === 0 ? "0%" : `${sign}${Math.abs(mod)}%`,
         isBonus: mod > 0,
         isPenalty: mod < 0,
         ignoreArmor: Boolean(factor.ignoreArmor),
       };
     });
+    if (this.consumedAiming) {
+      tacticalBadges.unshift({
+        label: game.i18n.localize("DG.Combat.AimingConsumedBadge"),
+        formattedMod: "+20%",
+        isBonus: true,
+        isPenalty: false,
+        ignoreArmor: false,
+      });
+    }
 
     const html = await renderTemplate(
       "systems/deltagreen/templates/roll/percentile-roll.hbs",
@@ -227,8 +262,11 @@ export class DGPercentileRoll extends DGRoll {
         formula: this.formula,
         total: this.total,
         item: this.item,
+        actorUuid: this.actor?.uuid ?? "",
         successfulAttack,
         isCriticalAttack,
+        isCriticalFumble,
+        hasWeaponAmmo,
         ignoreArmor: Boolean(this.ignoreArmor),
         displayLethality,
         blastRadiusMeters,
@@ -244,7 +282,9 @@ export class DGPercentileRoll extends DGRoll {
     if (this.type === "weapon") {
       extraFlags.attackContext = {
         itemUuid: this.item?.uuid ?? null,
+        actorUuid: this.actor?.uuid ?? null,
         isCritical: isCriticalAttack,
+        isCriticalFumble,
         ignoreArmor: Boolean(this.ignoreArmor),
         targets,
         armorPiercing: Number(this.item?.system?.armorPiercing) || 0,

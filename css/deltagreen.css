@@ -1,0 +1,3614 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Didact+Gothic&family=PT+Serif:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap");
+/* Clean mechanical Cyrillic + Latin typewriter */
+@font-face {
+  font-family: "atwriter";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/tt2020/TT2020Base-Regular.woff2") format("woff2");
+}
+/* Compact technical Cyrillic + Latin monospace (also fallback for SpecialElite symbols) */
+@font-face {
+  font-family: "AnonymousPro";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "AnonymousPro";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "AnonymousPro";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "AnonymousPro";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-BoldItalic.woff2") format("woff2");
+}
+@font-face {
+  font-family: TypeWriterCondensed;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: TypeWriterCondensed;
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: TypeWriterCondensed;
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/anonymous-pro/AnonymousPro-Bold.woff2") format("woff2");
+}
+/* Cowboy theme: vintage ink-ribbon Cyrillic + Latin typewriter (TT2020 Style E / B) */
+@font-face {
+  font-family: "SpecialElite";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/tt2020/TT2020StyleE-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "SpecialElite";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("../assets/font/tt2020/TT2020StyleE-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "SpecialElite";
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/tt2020/TT2020StyleB-Regular.woff2") format("woff2");
+}
+/* Program & Outlaw themes: clinical agency grotesque with full Cyrillic & true italic (IBM Plex Sans) */
+@font-face {
+  font-family: "PublicSans";
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/font/ibm-plex-sans/IBMPlexSans-Variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "PublicSans";
+  font-weight: 100 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../assets/font/ibm-plex-sans/IBMPlexSans-Italic-Variable.woff2") format("woff2");
+}
+/* Color tokens — near-black ink and dark surfaces (avoid pure #000) */
+:root {
+  --dg-ink: #212121;
+  --dg-surface-dark: #1a1a1a;
+  --dg-surface-dark-hover: #2a2a2a;
+  --dg-on-dark: #f5f5f0;
+  --dg-border-grey: rgb(122, 121, 113);
+}
+
+/* Character Sheet Style Options */
+.window-content.outlaw-style,
+.window-content.cowboy-style {
+  background: url("../assets/img/StainedPlainPaper10b.webp") !important;
+  background-size: 100% !important;
+}
+
+.window-content.program-style {
+  background: url("../assets/img/StainedPlainPaper10a.webp") !important;
+  background-size: 100% !important;
+}
+
+.cowboy-style {
+  font-family: "SpecialElite", "AnonymousPro", monospace !important;
+  font-variant-ligatures: contextual;
+}
+
+.outlaw-style,
+.program-style {
+  font-family: "PublicSans", sans-serif !important;
+}
+
+.outlaw-style .tabs [data-action=tab],
+.cowboy-style .tabs [data-action=tab] {
+  background: rgba(173, 151, 101, 0.3);
+}
+
+.program-style .tabs [data-action=tab] {
+  background: rgba(138, 136, 133, 0.3);
+}
+
+.old-paper-background {
+  background: url("../assets/img/StainedPlainPaper10.webp") !important;
+}
+
+.default-parchment-background {
+  background: url("/ui/parchment.jpg") repeat !important;
+}
+
+.typewriter-condensed-font {
+  font-family: "TypeWriterCondensed", "AnonymousPro", monospace !important;
+}
+
+.martel-font {
+  font-family: "PT Serif", "Martel", Georgia, serif !important;
+}
+
+.signika-font {
+  font-family: "PublicSans", "Signika", sans-serif !important;
+}
+
+.atwriter-font {
+  font-family: "atwriter", "AnonymousPro", monospace !important;
+}
+
+.special-elite-font {
+  font-family: "SpecialElite", "AnonymousPro", monospace !important;
+  font-variant-ligatures: contextual;
+}
+
+.public-sans-font {
+  font-family: "PublicSans", sans-serif !important;
+}
+
+.rollable:hover,
+.rollable:focus {
+  color: var(--dg-ink);
+  text-shadow: 0 0 5px #374e13;
+  cursor: pointer;
+}
+
+button.rollable.inline-roll {
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--dg-ink);
+  line-height: inherit;
+  vertical-align: baseline;
+  text-align: inherit;
+  box-sizing: border-box;
+}
+button.rollable.inline-roll > i {
+  color: inherit;
+}
+
+.not-rollable {
+  color: #999999;
+}
+
+input.breaking-point-hit {
+  color: rgb(255, 255, 255);
+  background-color: rgb(117, 0, 0);
+  font-weight: bold;
+}
+
+.dg-red {
+  color: rgb(117, 0, 0);
+}
+
+.bottom-margin-5px {
+  margin-bottom: 5px !important;
+}
+
+.grid-1col {
+  display: grid;
+  grid-column: span 1/span 1;
+  gap: 3px;
+}
+
+.grid,
+.grid-2col {
+  display: grid;
+  grid-column: span 2/span 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0px 0;
+  padding: 0;
+}
+
+.grid-3col {
+  grid-column: span 3/span 3;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4col {
+  grid-column: span 4/span 4;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-5col {
+  grid-column: span 5/span 5;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.grid-6col {
+  grid-column: span 6/span 6;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.grid-7col {
+  grid-column: span 7/span 7;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.grid-8col {
+  grid-column: span 8/span 8;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.grid-9col {
+  grid-column: span 9/span 9;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.grid-10col {
+  grid-column: span 10/span 10;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+.grid-11col {
+  grid-column: span 11/span 11;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+
+.grid-12col {
+  grid-column: span 12/span 12;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+/* grid-6col historically used 5 columns — preserve behavior */
+.grid-6col {
+  grid-column: span 5/span 5;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* If the user wishes to sort skills by column, we need to
+explicitly define a number of rows, rather than columns. */
+.grid-13row {
+  grid-template-rows: repeat(13, minmax(0, auto)) !important;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important;
+  grid-auto-flow: column !important;
+}
+
+.flex-group-center,
+.flex-group-left,
+.flex-group-right {
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  text-align: center;
+  padding: 2px;
+}
+
+.flex-thin-border {
+  border: 1px solid #999;
+  border-radius: 2px;
+  border-left-color: darkslategray;
+  border-left-width: 4px;
+}
+
+/* Make sure Special Training boxes are the same height
+   as all other skill boxes */
+.flex-thin-border.special-training-box {
+  min-height: 27px;
+}
+
+.flex-mid-border {
+  border: 1.5px solid rgb(0, 0, 0);
+  border-radius: 2px;
+}
+
+.flex-group-left {
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0;
+}
+
+.flex-group-right {
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.flex-center {
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.flex-between {
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+}
+
+.horizontal-flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-left {
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* TinyMCE iframe (legacy); theme is not available inside the iframe — keep Special Elite. */
+.tox .tox-editor-container,
+.tox .tox-edit-area {
+  font-family: "SpecialElite", "AnonymousPro", monospace !important;
+  font-variant-ligatures: contextual;
+}
+
+.cowboy-style .editor-host .editor .editor-content,
+.cowboy-style .editor-host prose-mirror .editor-content,
+.cowboy-style .editor-host prose-mirror .editor-content .ProseMirror,
+.cowboy-style .editor-host .tox,
+.cowboy-style .editor-host .tox-tinymce,
+.cowboy-style .editor-host .tox .tox-edit-area {
+  font-family: "SpecialElite", "AnonymousPro", monospace !important;
+  font-variant-ligatures: contextual;
+}
+
+.outlaw-style .editor-host .editor .editor-content,
+.outlaw-style .editor-host prose-mirror .editor-content,
+.outlaw-style .editor-host prose-mirror .editor-content .ProseMirror,
+.outlaw-style .editor-host .tox,
+.outlaw-style .editor-host .tox-tinymce,
+.outlaw-style .editor-host .tox .tox-edit-area,
+.program-style .editor-host .editor .editor-content,
+.program-style .editor-host prose-mirror .editor-content,
+.program-style .editor-host prose-mirror .editor-content .ProseMirror,
+.program-style .editor-host .tox,
+.program-style .editor-host .tox-tinymce,
+.program-style .editor-host .tox .tox-edit-area {
+  font-family: "PublicSans", sans-serif !important;
+}
+
+/* Parchment/light sheet bodies: override Foundry v14 .application light text and heading typography. */
+/* Global styles */
+.deltagreen section.window-content {
+  scrollbar-color: #215112 #111 !important;
+  padding: 0.5rem;
+  color: var(--dg-ink);
+}
+.deltagreen section.window-content input[type=checkbox]:checked::before,
+.deltagreen section.window-content input[type=radio]:checked::before {
+  color: var(--dg-ink);
+}
+.deltagreen section.window-content label.checkbox > input[type=radio] {
+  --checkbox-background-color: var(--dg-ink);
+}
+.deltagreen section.window-content input[type=text],
+.deltagreen section.window-content input[type=number],
+.deltagreen section.window-content input[type=password] {
+  height: unset;
+  line-height: 1.5rem;
+}
+.deltagreen section.window-content :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+.deltagreen section.window-content .resource-label,
+.deltagreen section.window-content .standard-form .form-group > label,
+.deltagreen section.window-content .form-group > label {
+  color: inherit;
+}
+
+.deltagreen .sheet-header {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 400px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  justify-content: flex-start;
+  margin-bottom: 8px;
+}
+
+.deltagreen .sheet-header .profile-img {
+  height: 100px;
+  flex: 0 0 100px;
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 100px;
+  cursor: var(--cursor-pointer); /* Variable name from Foundry */
+  border: 1px solid var(--dg-ink);
+  margin-right: 5px;
+}
+
+.deltagreen .sheet-header .header-fields {
+  -webkit-box-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+}
+
+.deltagreen .sheet-header h1.charname {
+  height: 55px;
+  font-family: inherit;
+  font-size: 2rem;
+  padding: 0px;
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+.deltagreen .sheet-header h1.charname input {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.deltagreen .resource-label {
+  font-weight: bold;
+}
+
+.sheet nav.sheet-tabs {
+  border-bottom: transparent !important;
+  border-top: transparent !important;
+}
+
+.deltagreen .tabs {
+  height: 1.5rem;
+  line-height: 1.5rem;
+  text-align: center;
+  vertical-align: middle;
+  margin-bottom: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+.deltagreen .tabs [data-action=tab] {
+  font-weight: bold;
+  color: inherit;
+  vertical-align: middle !important;
+  height: inherit;
+  line-height: inherit;
+  padding-inline: 5px;
+  border-radius: 5px 5px 0px 0px;
+  border-color: var(--dg-ink);
+  border: gray;
+  border-width: 1px 1px 0px 1px;
+  border-style: solid;
+}
+
+.deltagreen .tabs [data-action=tab].active {
+  text-shadow: none;
+  border-color: var(--dg-ink);
+  border-width: 2px 2px 0px 2px;
+  border-style: solid;
+}
+
+.deltagreen .tab {
+  height: 100%;
+  overflow-y: auto;
+  border-color: var(--dg-ink);
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 3px;
+  padding: 5px;
+}
+
+.deltagreen .program-style .tabs [data-action=tab].active {
+  background-color: var(--dg-surface-dark);
+  color: var(--dg-on-dark);
+}
+
+.deltagreen .cowboy-style .tabs [data-action=tab].active {
+  background-color: rgba(156, 115, 18, 0.3);
+  color: var(--dg-ink);
+}
+
+.deltagreen .items-list .item-name.items-list-name-col {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.deltagreen .items-list {
+  list-style: none;
+  /*margin: 7px 0; */
+  padding: 0;
+  overflow-y: auto;
+}
+
+.deltagreen .items-list .item-header {
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.deltagreen .items-list .item {
+  min-height: 30px;
+  line-height: 24px;
+  padding: 3px 0;
+  border-bottom: 1px solid #bbb;
+}
+
+.deltagreen .items-list .item .item-image {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 24px;
+  flex: 0 0 24px;
+  margin-right: 5px;
+}
+
+.deltagreen .items-list .item .item-bond-damage {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 24px;
+  flex: 0 0 24px;
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+}
+
+/* Bond list columns. Header cells and row cells share these classes so the
+   columns stay aligned. */
+.deltagreen .bonds-list .bond-col-name {
+  flex: 1 1 30%;
+  min-width: 0;
+}
+
+.deltagreen .bonds-list .bond-col-relationship {
+  flex: 1 1 25%;
+  min-width: 0;
+}
+
+/* Score sits in the middle of the row, between the text columns and the
+   edit/delete controls, which stay pinned to the right. */
+.deltagreen .bonds-list .bond-col-score {
+  flex: 2 1 90px;
+  justify-content: center;
+  text-align: center;
+}
+
+.deltagreen .bonds-list .bond-score-adjust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.deltagreen .bonds-list .bond-score-value {
+  min-width: 2ch;
+  text-align: center;
+}
+
+.deltagreen .bonds-list .bond-score-sep {
+  opacity: 0.5;
+}
+
+/* Read-only maximum shown after the score as a greyed-out box. */
+.deltagreen .bonds-list .bond-score-max {
+  min-width: 2ch;
+  padding: 0 4px;
+  text-align: center;
+  border: 1px solid var(--color-form-hint, rgba(0, 0, 0, 0.3));
+  border-radius: 2.5px;
+  background-color: rgba(0, 0, 0, 0.1);
+  color: var(--color-form-hint);
+}
+
+.deltagreen .bonds-list .bond-score-step {
+  cursor: var(--cursor-pointer); /* Variable name from Foundry */
+  opacity: 0.75;
+}
+
+.deltagreen .bonds-list .bond-score-step:hover {
+  opacity: 1;
+}
+
+.deltagreen .bonds-list .bond-score-step.disabled {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.deltagreen .items-list .item img {
+  display: block;
+}
+
+.deltagreen .items-list .item-name {
+  display: flex;
+  align-content: center;
+  word-wrap: break-word;
+  margin: 0;
+}
+
+.deltagreen .items-list .item-controls {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 96px;
+  flex: 0 0 96px;
+  text-align: right;
+}
+
+.deltagreen .skill-and-training-controls {
+  flex: 0 0 35px;
+}
+
+.deltagreen .action-pill,
+.deltagreen button.action-pill {
+  padding: 2px;
+  border-radius: 2.5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  background-color: rgba(0, 0, 0, 0.185);
+  color: inherit;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.deltagreen button.action-pill {
+  appearance: none;
+}
+
+.deltagreen[id^=dg-settings] .window-content > div.flexcol {
+  gap: 1rem;
+}
+.deltagreen[id^=dg-settings] .form-group label {
+  flex: unset;
+}
+
+.deltagreen[id^=dg-settings] section.window-content {
+  color: var(--color-text-primary);
+}
+.deltagreen[id^=dg-settings] section.window-content .form-group > label {
+  color: var(--color-form-label);
+}
+.deltagreen[id^=dg-settings] section.window-content .hint {
+  color: var(--color-form-hint);
+}
+.deltagreen[id^=dg-settings] section.window-content input[type=checkbox]:checked::before,
+.deltagreen[id^=dg-settings] section.window-content input[type=radio]:checked::before {
+  color: var(--color-text-primary);
+}
+
+a.btn-tiny {
+  height: 26px;
+  margin-left: 5px;
+  margin-right: 5px;
+  font-size: 13px;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  padding-right: 5px;
+  padding-left: 5px;
+  text-decoration: none;
+  background-color: #eeeeee;
+  color: #333333;
+  border-radius: 4px;
+  line-height: 25px;
+  border: 1px solid #333333;
+  min-width: 20px;
+  text-align: center;
+}
+
+span.left-aligned-label {
+  justify-content: left;
+  margin-left: 5px;
+}
+
+span.max-attribute-value-label {
+  border: 1px solid var(--dg-border-grey);
+  border-radius: 3px;
+  padding-top: 3px;
+  padding-bottom: 1px;
+  padding-left: 3px;
+  padding-right: 3px;
+  height: 26px;
+}
+
+.deltagreen .skill-label {
+  margin: 2px;
+  align-content: flex-start;
+}
+
+.deltagreen .skill-type-label {
+  margin: 2px;
+}
+
+input.percentile-skill-input {
+  flex: 0 0 40px;
+  margin: 0 5px;
+  height: 1.2rem;
+  align-self: center;
+  text-align: center;
+}
+
+input.checkbox-skill-input {
+  flex: 0 0 20px;
+  line-height: 10px;
+  width: 1px;
+}
+
+input.checkbox-skill-input:disabled {
+  visibility: hidden;
+}
+
+/* AE-backed inputs: overlay shows effective value; focus reveals base value for editing */
+.deltagreen .ae-input-host {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 40px;
+  margin: 0 5px;
+  height: auto;
+  align-self: center;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.deltagreen .ae-input-host input {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  margin: 0;
+}
+
+/* Typography + inset come from the input (mirrored in JS); only layer + AE colors here */
+.deltagreen .ae-input-host .ae-input-display {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: none;
+  background: transparent;
+}
+
+.deltagreen .stats .physical-stats-outer-grid-3col .ae-input-host--stat {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  flex: none;
+  margin: 1px;
+  height: auto;
+  align-self: auto;
+  box-sizing: border-box;
+}
+
+.deltagreen .stats .ae-input-host--stat input {
+  width: 100%;
+  margin: 0;
+}
+
+.deltagreen .left-bar .stats .agent-left-bar-stat-grid {
+  grid-template-columns: auto 1fr;
+}
+
+/* Hide input text only when an AE overlay is showing the effective value */
+.deltagreen .ae-input-host:has(.ae-input-display):not(:focus-within) input {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+}
+
+.deltagreen .ae-input-host:has(.ae-input-display):focus-within input {
+  color: var(--input-text-color);
+  -webkit-text-fill-color: var(--input-text-color);
+  caret-color: auto;
+}
+
+.deltagreen .ae-input-host:focus-within .ae-input-display {
+  display: none;
+}
+
+.deltagreen .ae-input-host .ae-input-display.ae-mod-increase {
+  color: #00a82d;
+}
+
+.deltagreen .ae-input-host .ae-input-display.ae-mod-decrease {
+  color: #ff8a8a;
+}
+
+.deltagreen .sheet-header .header-top {
+  margin-bottom: 5px;
+}
+
+.deltagreen .sheet-header .charname input {
+  /* font-family: "SpecialElite", sans-serif; */
+}
+
+.deltagreen .sheet-header h2.profession {
+  font-family: inherit;
+  font-size: 1.5rem;
+  border-bottom: 0;
+  margin-top: 5px;
+  margin-bottom: 0;
+}
+
+.deltagreen .sheet-header h2.profession input {
+  width: 100%;
+  height: 40px;
+  margin: 0;
+}
+
+div .simple-centered-flex-div {
+  display: flex;
+  align-items: center;
+}
+
+div input.fill-remaining-space {
+  flex: 1;
+  margin: 1px;
+  text-align: left;
+}
+
+div span.bio-grid-label {
+  margin: 1px;
+  text-align: left;
+}
+
+.bio-grid-2col {
+  display: grid;
+  grid-template-columns: 100px auto;
+  align-items: center;
+  padding-bottom: 10px;
+  row-gap: 10px;
+}
+
+.bio-grid-top-border {
+  border-top: 0px solid #aaa;
+  padding-top: 10px;
+}
+
+.bio-grid-5col {
+  display: grid;
+  grid-template-columns: 100px 100px 20px 120px auto;
+  align-items: center;
+  padding-bottom: 10px;
+}
+
+.bonds-grid-3col {
+  display: grid;
+  grid-template-columns: auto 50px max-content;
+  align-items: center;
+  padding-bottom: 10px;
+}
+
+.centered {
+  text-align: center !important;
+}
+
+.breaking-point-grid-3col {
+  display: grid;
+  grid-template-columns: 20% 70px 65px;
+  border-top: 0px solid #aaa;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #aaa;
+  align-content: center;
+  justify-content: left;
+  align-items: center;
+  padding-bottom: 10px;
+  padding-top: 10px;
+}
+
+.adaptation-grid-5col {
+  display: grid;
+  grid-template-columns: 30% 50px 50px 50px 200px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  align-content: center;
+  justify-content: left;
+  align-items: center;
+  padding-bottom: 5px;
+  border-bottom: 0px solid #aaa;
+}
+
+.adapted-label {
+  font-weight: bold;
+  font-style: italic;
+  color: rgb(139, 0, 0);
+}
+
+.weapon-grid-2col {
+  display: grid;
+  grid-template-columns: 48% 48%;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  justify-content: left;
+  align-items: flex-end;
+  padding: 0px;
+  column-gap: 4%;
+}
+
+.centered-item-property {
+  text-align: center;
+}
+
+.bolded-label {
+  font-weight: bold;
+}
+
+.resource .labeled-resource-checkbox {
+  vertical-align: middle;
+  margin-bottom: 0;
+}
+
+.resource .first-aid-label {
+  vertical-align: bottom;
+}
+
+div .motivation-section {
+  border-bottom: 1px solid #aaa;
+  margin-bottom: 10px;
+}
+
+div .bottom-left-justified-resource {
+  vertical-align: bottom;
+  text-align: left;
+}
+
+div .first-aid-received-section {
+  display: grid;
+  grid-template-columns: 40% 70px;
+  border-bottom: 1px solid #aaa;
+  margin-bottom: 10px;
+}
+
+div .exhausted-section {
+  display: grid;
+  grid-template-columns: 40% 70px;
+  border-bottom: 1px solid #aaa;
+  margin-bottom: 10px;
+}
+
+.exhausted-section input[type=number] {
+  width: 75px;
+  color: rgb(139, 0, 0);
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--dg-border-grey);
+  border-radius: 3px;
+  margin-left: 10px;
+  margin-bottom: 5px;
+}
+
+.resource .exhaustion-label {
+  vertical-align: middle;
+}
+
+.bonds-section-header {
+  /* border-top: 1px solid #AAA; */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+textarea.wounds {
+  resize: none;
+  height: 100px;
+  width: 100%;
+}
+
+.resource-inner-grid-3col {
+  display: grid;
+  grid-template-columns: 35% 30% 35%;
+  align-items: center;
+  text-align: center;
+}
+
+.resource-outer-grid-1col {
+  display: grid;
+  grid-template-columns: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--dg-ink);
+  padding: 5px;
+  grid-gap: 3px;
+  text-align: center;
+  border-radius: 2px;
+}
+
+div.max-resource-value {
+  border: 1px solid var(--dg-border-grey);
+  border-radius: 3px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.physical-stats-outer-grid-3col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5px;
+  grid-gap: 5px;
+}
+
+.physical-stats-and-feature {
+  border-radius: 2px;
+  border: 1.5px solid var(--dg-ink);
+}
+
+.attributes-wrapper {
+  margin-block-end: 12px;
+}
+
+div.horizontal-bar-section-divider,
+div.horizontal-bar-section-divider.skills-header,
+div.horizontal-bar-section-header {
+  box-sizing: border-box;
+  margin-bottom: 3px;
+  background: var(--dg-surface-dark);
+  color: var(--dg-on-dark);
+  border-radius: 3px;
+  line-height: 1.2;
+  min-height: 30px;
+  height: auto;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+div.horizontal-bar-section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+div.horizontal-bar-section-divider.skills-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+/* Agent sheet: only the title — center in a single column (not grid column 2 of 3). */
+div.horizontal-bar-section-divider.skills-header:not(:has(.toggle-untrained)) {
+  grid-template-columns: 1fr;
+}
+
+.horizontal-bar-section-divider .skills-header-title {
+  grid-column: 2;
+  margin: 0;
+  line-height: 1.2;
+}
+
+div.horizontal-bar-section-divider.skills-header:not(:has(.toggle-untrained)) .skills-header-title {
+  grid-column: 1;
+  justify-self: center;
+}
+
+.horizontal-bar-section-divider .toggle-untrained {
+  grid-column: 3;
+  padding-right: 0.5rem;
+  justify-self: end;
+  align-self: center;
+  line-height: 1.2;
+}
+
+.deltagreen .editor-host {
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ProseMirror: compact when toggled off; expand to fill tab space while editing. */
+.deltagreen .editor-host prose-mirror {
+  --min-height: 5rem;
+  flex: 0 0 auto;
+}
+
+.deltagreen:not(.item) .editor-host prose-mirror:not(.active) {
+  height: auto !important;
+}
+
+.deltagreen .editor-host prose-mirror.active {
+  --min-height: 12rem;
+  flex: 1 1 auto;
+  min-height: 12rem;
+}
+
+.deltagreen .editor-host prose-mirror.active .editor-container {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Actor sheets: compact description when not editing. */
+.deltagreen:not(.item) .editor-host prose-mirror:not(.active) .editor-content {
+  position: relative;
+  inset: unset;
+  overflow: visible;
+  min-height: 2.5rem;
+}
+
+/* Let the description block consume remaining tab height while editing. */
+.deltagreen:not(.item) .tab:has(.notes-wrapper prose-mirror.active) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.deltagreen:not(.item) .tab:has(.notes-wrapper prose-mirror.active) .notes-wrapper,
+.deltagreen:not(.item) .tab:has(.notes-wrapper prose-mirror.active) .notes-wrapper .editor-host {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Item sheets: description fills space below header (view and edit). */
+.deltagreen.item form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.deltagreen.item .window-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.deltagreen.item [data-application-part=header],
+.deltagreen.item [data-application-part=tabs] {
+  flex: 0 0 auto;
+}
+
+/* Item tab bodies — flex only when .active; do not override core display:none on inactive tabs. */
+.deltagreen.item .tab[data-tab][data-application-part].active {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Profession skills tab: outer panel flexes; inner region scrolls (see description tab). */
+.deltagreen.item .tab.profession-skills.active,
+.deltagreen.item .tab[data-application-part=skills].active {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.deltagreen.item .tab.profession-skills .profession-skills-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.deltagreen.item .tab[data-application-part=description].active.top-div-border,
+.deltagreen.item .tab[data-application-part=handler].active > .tab.top-div-border {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.deltagreen.item .tab.top-div-border > .editor-host,
+.deltagreen.item .tab[data-application-part=description].active > .editor-host {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.deltagreen.item .tab.top-div-border .editor-host prose-mirror {
+  flex: 1 1 auto;
+  min-height: 5rem;
+}
+
+.deltagreen.item .tab.top-div-border .editor-host prose-mirror:not(.active) .editor-content {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  min-height: unset;
+}
+
+.deltagreen.item .tab.top-div-border .editor-host prose-mirror.active {
+  min-height: 5rem;
+}
+
+/* Core uses display:block on hover for prose-mirror toggles, which breaks flex icon centering. */
+.deltagreen prose-mirror:hover button.toggle:enabled {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+.deltagreen prose-mirror button.toggle > i {
+  margin: 0;
+  line-height: 1;
+}
+
+/* Secret dossier blocks (#470) */
+.deltagreen section.secret {
+  display: block;
+  margin: 0.5rem 0;
+  padding: 0.45rem 0.65rem;
+  border-left: 3px solid #7a1c1c;
+  background: rgba(122, 28, 28, 0.08);
+  border-radius: 2px;
+}
+
+.deltagreen section.secret.revealed {
+  border-left-color: #2f6b3a;
+  background: rgba(47, 107, 58, 0.08);
+}
+
+.deltagreen section.secret button.reveal {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+}
+
+/*
+  Item sheets (ApplicationV2): Foundry .application uses light --color-text-primary,
+  but DG window-content uses light parchment backgrounds. Reset ink, headings, labels,
+  and form fields here so new item tabs stay readable without per-type patches.
+*/
+.deltagreen.item .window-content {
+  color: var(--dg-ink);
+  scrollbar-color: #215112 #111 !important;
+}
+.deltagreen.item .window-content input[type=checkbox]:checked::before,
+.deltagreen.item .window-content input[type=radio]:checked::before {
+  color: var(--dg-ink);
+}
+.deltagreen.item .window-content label.checkbox > input[type=radio] {
+  --checkbox-background-color: var(--dg-ink);
+}
+.deltagreen.item .window-content input[type=text],
+.deltagreen.item .window-content input[type=number],
+.deltagreen.item .window-content input[type=password] {
+  height: unset;
+  line-height: 1.5rem;
+}
+.deltagreen.item .window-content select {
+  height: unset;
+  line-height: 1.5rem;
+}
+.deltagreen.item .window-content :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+.deltagreen.item .window-content .resource-label,
+.deltagreen.item .window-content .standard-form .form-group > label,
+.deltagreen.item .window-content .form-group > label {
+  color: inherit;
+}
+.deltagreen.item .window-content input[type=text],
+.deltagreen.item .window-content input[type=number],
+.deltagreen.item .window-content input[type=password],
+.deltagreen.item .window-content select {
+  background-color: rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--dg-border-grey);
+  border-radius: 3px;
+  color: inherit;
+}
+
+/*
+  Item Sheet Common CSS
+*/
+.item-img {
+  -webkit-box-flex: 0;
+  -ms-flex: 0 0 100px;
+  flex: 0 0 100px;
+  height: 100px;
+  border: 0px solid var(--dg-ink);
+}
+
+input.item-sheet-short-input {
+  width: 75px;
+  margin-right: 5px;
+  margin-left: 5px;
+  text-align: center !important;
+}
+
+.item-grid-button-row {
+  vertical-align: middle !important;
+  line-height: inherit;
+  padding: 5px 0px 0px 10px;
+}
+
+/*
+  Bonds Item Sheet
+*/
+.bond-sheet-grid-2col {
+  display: grid;
+  grid-template-columns: 25% 75%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  grid-gap: 5px;
+  padding-left: 5px;
+}
+
+.bond-sheet-horizontal-grid-2col {
+  display: grid;
+  grid-template-columns: 150px auto;
+  align-items: center;
+  text-align: left;
+  column-gap: 10px;
+  row-gap: 10px;
+  padding-bottom: 10px;
+  padding-right: 5px;
+}
+
+/*
+  Motivation Item Sheet
+*/
+.motivation-sheet-horizontal-grid-2col {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  padding-left: 5px;
+  padding-bottom: 10px;
+  grid-gap: 5px;
+}
+
+/*
+  Armor Item Sheet
+*/
+.armor-sheet-grid-2col {
+  display: grid;
+  grid-template-columns: 25% 75%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  grid-gap: 5px;
+  padding-bottom: 10px;
+  padding-left: 5px;
+}
+
+.armor-sheet-horizontal-grid-2col {
+  display: grid;
+  grid-template-columns: 100px auto;
+  align-items: center;
+  text-align: left;
+  column-gap: 10px;
+  row-gap: 10px;
+  padding-bottom: 10px;
+  padding-right: 5px;
+}
+
+.armor-sheet-secondary-grid-2col {
+  display: grid;
+  grid-template-columns: 25% 75%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  grid-gap: 5px;
+  justify-content: left;
+  text-align: left;
+  padding-bottom: 10px;
+}
+
+/*
+  Gear Item Sheet
+*/
+.gear-sheet-grid-2col {
+  display: grid;
+  grid-template-columns: 25% 75%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  grid-gap: 5px;
+  padding-left: 5px;
+}
+
+.gear-sheet-horizontal-grid-2col {
+  display: grid;
+  grid-template-columns: 100px auto;
+  align-items: center;
+  text-align: left;
+  column-gap: 10px;
+  row-gap: 10px;
+  padding-bottom: 10px;
+  padding-right: 5px;
+}
+
+/*
+  Weapon Item Sheet
+*/
+.weapon-sheet-grid-2col {
+  display: grid;
+  grid-template-columns: 25% 75%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  grid-gap: 5px;
+  padding-left: 5px;
+}
+
+.weapon-sheet-horizontal-grid-2col {
+  display: grid;
+  grid-template-columns: 100px auto;
+  align-items: center;
+  text-align: left;
+  column-gap: 10px;
+  row-gap: 10px;
+  padding-bottom: 10px;
+  padding-right: 5px;
+}
+
+.weapon-sheet-horizontal-grid-2col .resource-label {
+  display: flex;
+  align-items: center;
+  min-height: 1.5rem;
+  margin: 0;
+}
+
+.weapon-sheet-horizontal-grid-2col input[type=text],
+.weapon-sheet-horizontal-grid-2col select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  line-height: 1.5rem;
+}
+
+.weapon-sheet-header {
+  margin-bottom: 12px;
+}
+
+/* One grid row per stat pair so left/right labels share the same baseline. */
+.weapon-sheet-stats-grid {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, auto) minmax(9rem, 1.35fr) minmax(5.5rem, auto) minmax(9rem, 1.35fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 10px;
+  padding: 0 2px 10px;
+  text-align: left;
+}
+
+.weapon-sheet-stats-grid .resource-label {
+  display: flex;
+  align-items: center;
+  min-height: var(--weapon-sheet-control-height, 1.75rem);
+  margin: 0;
+}
+
+.weapon-sheet-stats-grid input[type=text],
+.weapon-sheet-stats-grid select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  height: var(--weapon-sheet-control-height, 1.75rem);
+  min-height: var(--weapon-sheet-control-height, 1.75rem);
+  line-height: 1.5rem;
+  padding: 0 6px;
+}
+
+.weapon-sheet-stats-grid select.weapon-sheet-skill-select {
+  min-width: 9rem;
+}
+
+.weapon-sheet-stats-grid .labeled-resource-checkbox {
+  justify-self: start;
+  align-self: center;
+  margin: 0;
+}
+
+.weapon-sheet-stats-pad {
+  display: block;
+  min-height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/*
+  Tome Item Sheet
+*/
+.tome-sheet-horizontal-grid-2col {
+  display: grid;
+  grid-template-columns: 100px auto;
+  align-items: center;
+  text-align: left;
+  column-gap: 10px;
+  row-gap: 10px;
+  padding-bottom: 10px;
+  padding-right: 5px;
+}
+
+.tome-sheet-handler-info-horizontal-grid-2col {
+  display: grid;
+  grid-template-columns: max-content auto;
+  align-items: center;
+  text-align: left;
+  column-gap: 10px;
+  row-gap: 10px;
+  padding-bottom: 10px;
+  padding-right: 5px;
+}
+
+/*
+  Unnatural Character Sheet Specific Classes
+*/
+.unnatural-notes-section {
+  display: grid;
+  grid-template-columns: 100%;
+  align-items: left;
+  justify-content: left;
+  border: 1px solid #999;
+  padding: 5px;
+  grid-gap: 3px;
+  text-align: left;
+}
+
+.skill-util-buttons {
+  margin: 5px;
+}
+.skill-util-buttons .typed-skill-add {
+  margin-right: 5px;
+}
+
+a[data-action=applySkillImprovements] {
+  float: right;
+}
+
+.yellow-king {
+  color: #a0912f;
+}
+
+.yellow-sign {
+  font-weight: bold;
+  text-shadow: 1px 1px #313a00;
+}
+
+.yellow-king-rotate1 {
+  transform: rotate(3deg);
+}
+
+.yellow-king-rotate4 {
+  transform: rotate(4deg);
+}
+
+.yellow-king-rotate2 {
+  transform: rotate(-1deg);
+}
+
+.yellow-king-rotate3 {
+  transform: rotate(5deg);
+}
+
+.yellow-king-grid-9col {
+  display: grid;
+  grid-template-columns: max-content 5px max-content max-content 20px max-content max-content 10px 35px;
+  align-items: center;
+  padding-bottom: 10px;
+}
+
+.yellow-king-grid-5col {
+  display: grid;
+  grid-template-columns: min-content 275px 20px min-content auto;
+  align-items: center;
+  padding-bottom: 10px;
+}
+
+.yellow-king-label {
+  margin-right: 10px;
+}
+
+.yellow-king input,
+.yellow-king select,
+.yellow-king textarea {
+  color: #a0912f;
+  font-weight: bold;
+}
+
+.yellow-king textarea:focus,
+.yellow-king input:focus {
+  color: #a0912f;
+}
+
+.top-div-border {
+  border-top: 1px solid #aaa;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  padding-top: 10px;
+}
+
+.stat-block-input {
+  min-height: 300px;
+  resize: none;
+}
+
+.weapon-name-flexcontainer {
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row;
+  column-gap: 10px;
+}
+
+.weapon-name-flexitem {
+  flex: content;
+  align-self: flex-start;
+  text-align: left;
+}
+
+.armor-piercing-chat-card-img {
+  border-radius: 10%;
+  height: 20px !important;
+  width: 20px !important;
+  margin: 0px;
+  vertical-align: text-bottom;
+}
+
+/*
+  Custom UI Styling Elements
+*/
+:root :not(.no-theme) {
+  --color-shadow-primary: #374e13;
+  --color-shadow-highlight: #406539;
+  --color-border-highlight: #406539;
+  --color-border-highlight-alt: #374e13;
+  --color-underline-header: #406539;
+  --color-text-dark-header: #406539;
+  scrollbar-color: var(--color-text-dark-header) #111;
+}
+
+#pause img {
+  content: url(../assets/img/DG_Pause_Icon.webp);
+}
+
+#interface:not(.no-theme) * {
+  --color-shadow-primary: #215112 !important;
+  --color-shadow-highlight: #215112 !important;
+  --color-border-highlight: #215112 !important;
+  --color-border-highlight-alt: #215112 !important;
+  --color-underline-header: #215112 !important;
+  --color-text-dark-header: #215112 !important;
+  scrollbar-color: var(--color-text-dark-header) #111 !important;
+}
+
+#interface:not(.theme-light) * {
+  --control-border-color: #215112;
+  --control-hover-border-color: #215112;
+}
+
+/* The logo is defunct as of v13 */
+#logo {
+  content: url("../assets/img/Delta_Green_Logo.webp");
+  width: 90px;
+  height: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.ae-mod-increase {
+  color: #00a82d;
+}
+
+.ae-mod-decrease {
+  color: #e00000;
+}
+
+/* Stats/skills: dark input chrome — brighter red (overlays keep inherited weight) */
+.deltagreen input.ae-mod-decrease,
+.deltagreen input.centered.ae-mod-decrease,
+.deltagreen input.percentile-skill-input.ae-mod-decrease,
+.deltagreen .ae-input-host .ae-input-display.ae-mod-decrease {
+  color: #ff8a8a;
+  -webkit-text-fill-color: #ff8a8a;
+}
+
+.deltagreen input.ae-mod-decrease,
+.deltagreen input.centered.ae-mod-decrease,
+.deltagreen input.percentile-skill-input.ae-mod-decrease {
+  font-weight: bold;
+}
+
+.deltagreen input.percentile-skill-input.ae-mod-increase,
+.deltagreen input.centered.ae-mod-increase {
+  color: #00a82d;
+  -webkit-text-fill-color: #00a82d;
+  font-weight: bold;
+}
+
+.deltagreen .max-resource-value.ae-mod-increase > div,
+.deltagreen .max-resource-value.ae-mod-decrease > div {
+  font-weight: bold;
+}
+
+table.dg-roll-target-tooltip {
+  margin-top: 0.25em;
+  border-collapse: collapse;
+}
+
+table.dg-roll-target-tooltip td {
+  padding: 1px 6px 1px 0;
+  vertical-align: top;
+}
+
+table.dg-roll-target-tooltip td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* DG form inputs use line-height 1.5rem with height unset — match that box size on cowboy. */
+/* SpecialElite sits visually high in compact centered cells vs Public Sans */
+.deltagreen .window-content.cowboy-style .resource-inner-grid-3col input {
+  box-sizing: border-box;
+  height: 1.75rem;
+  min-height: 1.75rem;
+  padding: 3px 1px 1px;
+  line-height: calc(1.75rem - 3px - 2px);
+  width: 1.75rem;
+}
+.deltagreen .window-content.cowboy-style .max-resource-value > div {
+  transform: translateY(1px);
+}
+.deltagreen .window-content.cowboy-style input.percentile-skill-input {
+  box-sizing: border-box;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  padding: 2px 1px 1px;
+  line-height: calc(1.5rem - 2px - 2px);
+  flex: 0 0 40px;
+  width: 40px;
+  max-width: 40px;
+}
+.deltagreen .window-content.cowboy-style .physical-stats-outer-grid-3col input.centered,
+.deltagreen .window-content.cowboy-style .physical-stats-outer-grid-2col input.centered,
+.deltagreen .window-content.cowboy-style .stats .ae-input-host--stat input,
+.deltagreen .window-content.cowboy-style .edit-stats-value-row input.centered {
+  box-sizing: border-box;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  padding: 2px 1px 1px;
+  line-height: calc(1.5rem - 2px - 2px);
+}
+.deltagreen .window-content.cowboy-style .breaking-point-inline .breaking-point-input,
+.deltagreen .window-content.cowboy-style input.breaking-point-input.centered {
+  box-sizing: border-box;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  padding: 2px 1px 1px;
+  line-height: calc(1.5rem - 2px - 2px);
+  width: 2.5rem;
+  min-width: 2.5rem;
+  max-width: 2.5rem;
+}
+.deltagreen .window-content.cowboy-style .exhausted-section input[type=number] {
+  box-sizing: border-box;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  padding: 2px 1px 1px;
+  line-height: calc(1.5rem - 2px - 2px);
+  width: 75px;
+}
+.deltagreen .window-content.cowboy-style .scenario-information-corruption-row input[type=number] {
+  box-sizing: border-box;
+  height: 1.5rem;
+  min-height: 1.5rem;
+  padding: 2px 1px 1px;
+  line-height: calc(1.5rem - 2px - 2px);
+  width: 2.5rem;
+  min-width: 2.5rem;
+}
+
+/* Delta Green stylized chat cards */
+.chat-message.dg-chat-card-message > .message-header {
+  display: none;
+}
+
+.deltagreen.chat-card.dg-chat-card {
+  border: 2px solid var(--dg-ink);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.deltagreen.chat-card.dg-chat-card.cowboy-style {
+  font-family: "SpecialElite", "AnonymousPro", monospace;
+  font-variant-ligatures: contextual;
+}
+
+.deltagreen.chat-card.dg-chat-card.outlaw-style,
+.deltagreen.chat-card.dg-chat-card.program-style {
+  font-family: "PublicSans", sans-serif;
+}
+
+.dg-chat-card__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  background: var(--dg-surface-dark);
+  color: var(--dg-on-dark);
+  padding: 6px 8px;
+}
+
+.dg-chat-card__portrait-slot,
+.dg-chat-card__icon-slot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  aspect-ratio: 1/1;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.dg-chat-card__portrait,
+.dg-chat-card__icon.dg-chat-card__portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.dg-chat-card__identity {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.dg-chat-card__speaker {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--dg-on-dark);
+}
+
+.dg-chat-card__author {
+  font-size: 0.75rem;
+  color: var(--dg-on-dark);
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+.dg-chat-card__metadata {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--dg-on-dark);
+  opacity: 0.85;
+  text-align: right;
+}
+.dg-chat-card__metadata time {
+  color: inherit;
+}
+
+.dg-chat-card__roll-label {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  border-bottom: 1px solid var(--dg-ink);
+}
+
+.dg-chat-card__roll-label .dg-chat-card__target-info,
+.dg-chat-card__roll-label .dg-chat-card__wp-change {
+  cursor: help;
+}
+
+.dg-chat-card__roll-label .dg-chat-card__ae-indicator {
+  margin-left: 0.2em;
+  font-size: 0.85em;
+  vertical-align: baseline;
+}
+.dg-chat-card__roll-label .dg-chat-card__ae-indicator + .dg-chat-card__ae-indicator {
+  margin-left: 0.05em;
+}
+
+.dg-chat-card__roll-label .dg-chat-card__armor-piercing {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.dg-chat-card__roll-label .dg-chat-card__armor-piercing img {
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.dg-chat-card__body {
+  border-color: var(--dg-ink);
+  border-width: 0;
+  border-style: solid;
+  border-radius: 0;
+  padding: 5px;
+  background: inherit;
+}
+
+.dg-chat-card__body .dice-roll {
+  margin-top: 0.5em;
+}
+
+.dg-result-actions {
+  display: flex;
+  flex-direction: column;
+  order: 98;
+  margin: 0.5em 0;
+}
+
+.dg-result-actions button {
+  margin-top: 0.5em;
+}
+
+.rollback-section {
+  order: 99;
+  display: flex;
+  margin-top: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.rollback-section > i {
+  margin: 5px;
+}
+
+[data-action=rollback-skill-failure-state] {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  min-height: unset;
+  width: 20px;
+  height: 20px;
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+.strike {
+  text-decoration: line-through;
+}
+
+.roll-stats-chat-table {
+  width: auto;
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+/* Override Foundry row striping; alternate per cell in reading order (checkerboard in 3 cols) */
+.dg-chat-card__body .roll-stats-chat-table tbody tr {
+  background-color: transparent;
+}
+
+.dg-chat-card__body .roll-stats-chat-table td {
+  padding: 0.35rem 1rem;
+  text-align: center;
+  font-weight: bold;
+  font-size: var(--font-size-16, 1rem);
+  border: 1px solid var(--color-border-light-2, rgba(255, 255, 255, 0.2));
+}
+
+.dg-chat-card__body .roll-stats-chat-table td.roll-stats-chat-value--a {
+  background-color: var(--table-row-color-odd, transparent);
+}
+
+.dg-chat-card__body .roll-stats-chat-table td.roll-stats-chat-value--b {
+  background-color: var(--table-row-color-even, rgba(255, 255, 255, 0.1));
+}
+
+.dg-chat-card__body .roll-stats-chat-table .roll-stats-chat-value {
+  min-width: 2rem;
+}
+
+/* Viewer-role visibility helpers (#238) */
+.dg-chat-card.dg-viewer-is-player .dg-gm-only {
+  display: none !important;
+}
+
+.dg-chat-card.dg-viewer-is-gm .dg-player-only {
+  display: none !important;
+}
+
+/* Combat targeting & critical badges (#446, #447) */
+.dg-crit-tag {
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.dg-bypass-armor-tag {
+  color: #8b1e1e;
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.dg-tactical-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.dg-tactical-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dg-tactical-badge.is-bonus {
+  color: #1b5e20;
+  border-color: rgba(46, 125, 50, 0.4);
+  background: rgba(46, 125, 50, 0.12);
+}
+
+.dg-tactical-badge.is-penalty {
+  color: #8b1e1e;
+  border-color: rgba(183, 28, 28, 0.4);
+  background: rgba(183, 28, 28, 0.1);
+}
+
+.dg-target-chip__bypass {
+  font-weight: 700;
+  color: #8b1e1e;
+  font-size: 0.72rem;
+}
+
+.dg-target-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 3px 6px;
+  margin-bottom: 5px;
+  font-size: 0.76rem;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 3px;
+}
+
+.dg-target-strip__label {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.dg-target-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.dg-target-chip__name {
+  font-weight: 600;
+}
+
+.dg-target-chip__net {
+  font-weight: 700;
+  color: #8b1e1e;
+}
+
+.dg-target-chip__lethal {
+  font-weight: 700;
+  color: #b71c1c;
+}
+
+.dg-damage-apply-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+.dg-damage-apply-actions button {
+  font-size: 0.8rem;
+  padding: 3px 6px;
+}
+
+.dg-fumble-box {
+  margin-top: 6px;
+  padding: 5px 7px;
+  border-left: 3px solid #b71c1c;
+  border-radius: 3px;
+  background: rgba(183, 28, 28, 0.08);
+  font-size: 0.78rem;
+}
+
+.dg-fumble-box__title {
+  font-weight: 700;
+  color: #b71c1c;
+  margin-bottom: 2px;
+}
+
+.dg-fumble-box__hint {
+  margin: 0 0 5px;
+  font-size: 0.73rem;
+  line-height: 1.3;
+  opacity: 0.9;
+}
+
+.dg-fumble-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dg-fumble-actions button {
+  flex: 1 1 auto;
+  font-size: 0.74rem;
+  padding: 2px 6px;
+}
+
+.dg-applied-damage-list {
+  margin: 4px 6px;
+  padding-left: 16px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.dg-sanity-alert {
+  margin: 4px 0;
+  padding: 4px 8px;
+  border-left: 3px solid #7a1c1c;
+  background: rgba(139, 30, 30, 0.1);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.dg-sanity-alert--bp {
+  border-left-color: #8a5a00;
+  background: rgba(180, 120, 0, 0.12);
+}
+
+.dg-sanity-alert--zero {
+  border-left-color: #4a0000;
+  background: rgba(90, 0, 0, 0.18);
+}
+
+.agent-sheet {
+  --dg-agent-section-gap: 8px;
+  --dg-agent-list-row-border: 1px solid rgba(33, 33, 33, 0.25);
+  --weapons-col-damage-trail: 60px;
+}
+.agent-sheet .window-content {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 8px;
+  width: 100%;
+  height: 100%;
+}
+.agent-sheet .left-bar {
+  grid-column: 1;
+  grid-row: 1/-1;
+  padding: 3px;
+}
+.agent-sheet {
+  /* DG global form inputs use height: unset; restore Foundry sizing in the header. */
+}
+.agent-sheet .left-bar .header-name-fields > input {
+  height: var(--input-height);
+  line-height: var(--input-height);
+}
+.agent-sheet .left-bar .header-name-fields > input + input {
+  margin-top: 2px;
+}
+.agent-sheet .left-bar .header-name-fields > input.profession-subname-display[readonly] {
+  cursor: pointer;
+  --input-background-color: rgba(0, 0, 0, 0.1);
+  --input-border-color: var(--color-dark-6);
+  --input-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1);
+  --input-text-color: inherit;
+}
+.agent-sheet .left-bar .header-name-fields > input.profession-subname-display[readonly]:hover {
+  --input-background-color: rgba(0, 0, 0, 0.12);
+}
+.agent-sheet .stats-wrapper {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.agent-sheet .mb-8 {
+  margin-bottom: 8px;
+}
+.agent-sheet .luck {
+  display: flex;
+  justify-content: center;
+}
+.agent-sheet .luck .bolded-label {
+  text-align: center;
+}
+.agent-sheet {
+  /* Override core nav.tabs gap/space-evenly and v1-compat space-around so tabs can overlap */
+}
+.agent-sheet .window-content > nav.sheet-tabs {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-bottom: 0;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.agent-sheet .tabs [data-action=tab] {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  text-align: center;
+  margin-left: -5px;
+  padding-inline: 3px;
+  font-size: 11px;
+  overflow: visible;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), -1px 0 2px rgba(0, 0, 0, 0.1), 1px 0 2px rgba(0, 0, 0, 0.1);
+}
+.agent-sheet .tabs [data-action=tab] > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agent-sheet .tabs [data-action=tab]:first-child {
+  margin-left: 0;
+}
+.agent-sheet .tabs [data-action=tab]:nth-child(1) {
+  z-index: 1;
+}
+.agent-sheet .tabs [data-action=tab]:nth-child(2) {
+  z-index: 2;
+}
+.agent-sheet .tabs [data-action=tab]:nth-child(3) {
+  z-index: 3;
+}
+.agent-sheet .tabs [data-action=tab]:nth-child(4) {
+  z-index: 4;
+}
+.agent-sheet .tabs [data-action=tab]:nth-child(5) {
+  z-index: 5;
+}
+.agent-sheet .tabs [data-action=tab]:nth-child(6) {
+  z-index: 6;
+}
+.agent-sheet .tabs [data-action=tab]:nth-child(7) {
+  z-index: 7;
+}
+.agent-sheet {
+  /* Opaque tab fills so stacked borders only show on the tab in front (all themes) */
+}
+.agent-sheet .window-content.program-style {
+  --dg-agent-tab-inactive-bg: rgb(186, 184, 181);
+  --dg-agent-tab-active-bg: var(--dg-surface-dark);
+  --dg-agent-tab-active-color: var(--dg-on-dark);
+}
+.agent-sheet .window-content.cowboy-style,
+.agent-sheet .window-content.outlaw-style {
+  --dg-agent-tab-inactive-bg: rgb(210, 190, 150);
+  --dg-agent-tab-active-bg: rgb(194, 168, 110);
+  --dg-agent-tab-active-color: var(--dg-ink);
+}
+.agent-sheet .window-content .tabs [data-action=tab]:not(.active) {
+  background: var(--dg-agent-tab-inactive-bg);
+}
+.agent-sheet .window-content .tabs [data-action=tab].active {
+  background: var(--dg-agent-tab-active-bg);
+  color: var(--dg-agent-tab-active-color);
+}
+.agent-sheet .window-content > [data-application-part=rightBar],
+.agent-sheet .window-content > .right-bar {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding-right: 0;
+  margin-right: 0;
+}
+.agent-sheet .right-bar {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.agent-sheet .right-bar > .tab {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+}
+.agent-sheet {
+  /* Match V1: flat top edge on panel; active tab overlaps the panel top border */
+}
+.agent-sheet .right-bar > .tab.active {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.agent-sheet .right-bar > .tab:not(.active) {
+  display: none;
+}
+.agent-sheet .right-bar > .tab.skills.active {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.agent-sheet .right-bar > .tab.skills.active .skills-tab-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.agent-sheet .right-bar > .tab.skills.active .skills-tab-footer {
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.agent-sheet .right-bar > .tab.skills.active .skills-tab-footer .skill-util-buttons {
+  margin-bottom: 0;
+}
+.agent-sheet .tabs [data-action=tab].active {
+  z-index: 10;
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), -2px 0 5px rgba(0, 0, 0, 0.14), 2px 0 5px rgba(0, 0, 0, 0.14);
+}
+.agent-sheet .profile-img {
+  width: 100%;
+  height: 194px;
+  object-fit: contain;
+  object-position: center top;
+}
+.agent-sheet .physical-stats-outer-grid-3col {
+  display: contents;
+}
+.agent-sheet .physical-stats-outer-grid-3col,
+.agent-sheet .resources {
+  font-size: 12px;
+}
+.agent-sheet .resources {
+  margin-bottom: 8px;
+}
+.agent-sheet .resources .resource-inner-grid-3col {
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  column-gap: 2px;
+}
+.agent-sheet .resources .resource-inner-grid-3col input {
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 1px;
+  line-height: calc(1.75rem - 4px);
+}
+.agent-sheet .resources .resource-inner-grid-3col .max-resource-value {
+  box-sizing: border-box;
+  width: 1.7rem;
+  height: 1.75rem;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+}
+.agent-sheet .breaking-point-inline {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  column-gap: 6px;
+  border: none;
+  padding: 0;
+  background: none;
+}
+.agent-sheet .breaking-point-inline .breaking-point-label {
+  margin: 0;
+  white-space: nowrap;
+  justify-self: start;
+}
+.agent-sheet .breaking-point-inline .breaking-point-input {
+  width: 2.5rem;
+  min-width: 2.5rem;
+  max-width: 2.5rem;
+  padding: 1px;
+  text-align: center;
+  font-size: 12px;
+  justify-self: end;
+}
+.agent-sheet .breaking-point-inline .breaking-point-input:disabled {
+  filter: invert(100%);
+  background: none;
+  border: 1px solid var(--dg-border-grey);
+}
+.agent-sheet .breaking-point-inline .fa-refresh {
+  text-decoration: none;
+  font-size: 12px;
+  justify-self: end;
+}
+.agent-sheet .exhausted-section.resource {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 4px;
+  border: none;
+  margin-bottom: 8px;
+  padding: 0;
+  background: none;
+}
+.agent-sheet .exhausted-section.resource .exhaustion-label {
+  justify-self: start;
+}
+.agent-sheet .exhausted-section.resource .labeled-resource-checkbox,
+.agent-sheet .exhausted-section.resource input[type=number] {
+  justify-self: end;
+}
+.agent-sheet .stats input {
+  margin: 1px;
+}
+.agent-sheet .stats .ae-input-host--stat input {
+  margin: 0;
+}
+.agent-sheet .skill-util-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 5px 0;
+  box-sizing: border-box;
+}
+.agent-sheet .skill-util-buttons .skill-util-buttons-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+.agent-sheet .skill-util-buttons .skill-util-buttons-row .action-pill {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+.agent-sheet .skill-util-buttons .skill-util-buttons-row .typed-skill-add {
+  margin-right: 0;
+}
+.agent-sheet .skill-util-buttons .skill-util-buttons-row--full .action-pill {
+  flex: 1 1 100%;
+  width: 100%;
+}
+.agent-sheet .skill-util-buttons a[data-action=applySkillImprovements] {
+  float: none;
+}
+.agent-sheet .custom-skill-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.35rem;
+  height: auto;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  padding: 2px 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.agent-sheet.custom-skills-edit-mode .custom-skills-edit-toggle {
+  background-color: rgba(0, 0, 0, 0.45);
+  outline: 1px solid var(--dg-ink);
+}
+.agent-sheet.custom-skills-edit-mode .program-style .custom-skills-edit-toggle {
+  background-color: var(--dg-surface-dark);
+  color: var(--dg-on-dark);
+}
+.agent-sheet .agent-skills-columns {
+  align-items: start;
+  --agent-skill-row-gap: 3px;
+}
+.agent-sheet .agent-skills-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--agent-skill-row-gap);
+  min-width: 0;
+  /* Prevent flex column from shrinking skill rows below min-height */
+}
+.agent-sheet .agent-skills-column > .skill-row,
+.agent-sheet .agent-skills-column > .item.skill-row {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 100%;
+}
+.agent-sheet .tab.skills .skill-row,
+.agent-sheet .tab.skills .skill-row > .flexrow {
+  flex-wrap: nowrap;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.agent-sheet {
+  /* Fixed skills: one flexrow row — stop Foundry .flexrow > * { flex: 1 } from widening inputs */
+}
+.agent-sheet .tab.skills .flexrow.skill-row > .skill-label {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.2;
+}
+.agent-sheet .tab.skills .flexrow.skill-row > .percentile-skill-input {
+  flex: 0 0 40px;
+  width: 40px;
+  max-width: 40px;
+}
+.agent-sheet .tab.skills .flexrow.skill-row > .checkbox-skill-input {
+  flex: 0 0 20px;
+  width: 20px;
+  max-width: 20px;
+}
+.agent-sheet .tab.skills .dg-skill-calc-btn {
+  flex: 0 0 16px;
+  width: 16px;
+  text-align: center;
+  font-size: 0.72rem;
+  opacity: 0.35;
+  cursor: pointer;
+}
+.agent-sheet .tab.skills .dg-skill-calc-btn:hover {
+  opacity: 1;
+}
+.agent-sheet .tab.skills .skill-row:hover .dg-skill-calc-btn {
+  opacity: 0.78;
+}
+.agent-sheet {
+  /* Typed skills: label grows, controls stay fixed width */
+}
+.agent-sheet .tab.skills .typed-skill-row > .flexrow > .skill-label {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.2;
+}
+.agent-sheet .tab.skills .typed-skill-row > .flexrow > .custom-skill-controls-slot {
+  flex: 0 0 70px;
+  width: 70px;
+  max-width: 70px;
+}
+.agent-sheet .custom-skill-controls-slot {
+  position: relative;
+  display: flex;
+  flex: 0 0 70px;
+  min-width: 70px;
+  min-height: 1.2rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+.agent-sheet .custom-skill-play-controls {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 1.2rem;
+}
+.agent-sheet .custom-skill-controls-slot .custom-skill-edit-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  margin: 0;
+}
+.agent-sheet .special-training-box .custom-skill-edit-controls {
+  position: static;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+}
+.agent-sheet:not(.custom-skills-edit-mode) .custom-skill-edit-controls {
+  display: none;
+}
+.agent-sheet.custom-skills-edit-mode .custom-skill-play-controls {
+  visibility: hidden;
+  pointer-events: none;
+}
+.agent-sheet .special-training-columns {
+  margin-bottom: 4px;
+}
+.agent-sheet .skill-and-training-controls {
+  display: flex;
+  flex-direction: row;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+.agent-sheet .scenario-information-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 8px;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 10px;
+}
+.agent-sheet .scenario-information-left,
+.agent-sheet .scenario-information-right {
+  min-width: 0;
+}
+.agent-sheet .scenario-information-left.bio-grid-2col {
+  grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr);
+  padding-bottom: 0;
+}
+.agent-sheet .scenario-information-corruption {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 10px;
+}
+.agent-sheet .scenario-information-yellow-sign-row {
+  display: grid;
+  grid-template-columns: max-content max-content max-content;
+  column-gap: 8px;
+  align-items: center;
+  flex: none;
+  width: fit-content;
+  max-width: 100%;
+}
+.agent-sheet .scenario-information-corruption-row {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 8px;
+  align-items: center;
+  flex: none;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+}
+.agent-sheet .scenario-information-yellow-sign-row > *,
+.agent-sheet .scenario-information-corruption-row > * {
+  flex: none;
+}
+.agent-sheet .scenario-information-corruption-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  flex: none;
+  white-space: nowrap;
+}
+.agent-sheet .scenario-information-corruption-label > .yellow-king {
+  flex: none;
+  display: inline-block;
+}
+.agent-sheet .scenario-information-corruption-row input[type=number] {
+  width: 2.5rem;
+  min-width: 2.5rem;
+}
+.agent-sheet .adaptation-grid-4col {
+  display: grid;
+  grid-template-columns: 1fr 25px 25px 25px;
+  align-content: center;
+  align-items: center;
+  row-gap: 0;
+  margin-bottom: 0;
+}
+.agent-sheet .adaptation-grid-4col > label {
+  justify-self: start;
+}
+.agent-sheet .adaptation-grid-4col > input.labeled-resource-checkbox {
+  justify-self: end;
+}
+.agent-sheet .adaptation-grid-4col .adapted-label-slot {
+  grid-column: 1/-1;
+  min-height: 1.35em;
+}
+.agent-sheet .adaptation-grid-4col .adapted-label-slot .adapted-label {
+  display: block;
+  margin: 0;
+}
+.agent-sheet .adaptation-block {
+  border: 1px solid var(--dg-ink);
+  padding: 3px;
+}
+.agent-sheet .left-bar-tabs {
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.agent-sheet .left-bar-section-divider {
+  margin: 8px 0;
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  height: 0;
+}
+.agent-sheet .left-bar-section-heading {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  font-style: normal;
+  line-height: 1.2;
+  text-align: left;
+  color: inherit;
+}
+.agent-sheet .left-bar-tab-panels .tab:not(.active) {
+  display: none;
+}
+.agent-sheet .left-bar-rest-sanity-panels {
+  display: grid;
+}
+.agent-sheet .left-bar-rest-sanity-panels > .tab {
+  grid-area: 1/1;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.agent-sheet .left-bar-rest-sanity-panels > .tab:not(.active) {
+  display: block;
+  visibility: hidden;
+  pointer-events: none;
+}
+.agent-sheet .left-bar-rest-sanity-panels > .tab.active {
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 1;
+}
+.agent-sheet .left-bar-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.agent-sheet .left-bar-action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 8px;
+  text-align: center;
+  line-height: 1.25;
+  padding: 4px 6px;
+}
+.agent-sheet .left-bar-action-stack .left-bar-action-pill {
+  margin-bottom: 0;
+}
+.agent-sheet .left-bar-action-stack .left-bar-action-pill[data-action=takeStimulants] {
+  margin-bottom: 5px;
+}
+.agent-sheet .exhausted-section.resource input.is-inactive {
+  color: #888;
+  background-color: rgba(0, 0, 0, 0.04);
+  border-color: #bbb;
+}
+.agent-sheet .suppress-exhaustion.resource {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  margin-bottom: 8px;
+}
+.agent-sheet .suppress-exhaustion.resource label.is-crossed-out {
+  color: #888;
+  text-decoration: line-through;
+}
+.agent-sheet .suppress-exhaustion.resource input:disabled {
+  opacity: 0.45;
+}
+.agent-sheet {
+  /* Shared tab helpers */
+}
+.agent-sheet .agent-tab-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.55);
+}
+.agent-sheet .is-crossed-out {
+  color: #888;
+  text-decoration: line-through;
+}
+.agent-sheet .items-list .item {
+  border-bottom: var(--dg-agent-list-row-border);
+}
+.agent-sheet .effects-list .effect {
+  border-bottom: var(--dg-agent-list-row-border);
+}
+.agent-sheet {
+  /* Combat tab */
+}
+.agent-sheet .tab.combat > div + div {
+  margin-top: var(--dg-agent-section-gap);
+}
+.agent-sheet .tab.combat .first-aid-inline {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  margin-bottom: var(--dg-agent-section-gap);
+  border: none;
+  padding: 0;
+  background: none;
+}
+.agent-sheet .tab.combat .first-aid-inline .first-aid-label {
+  margin: 0;
+  justify-self: start;
+}
+.agent-sheet .tab.combat .first-aid-inline .labeled-resource-checkbox {
+  justify-self: end;
+}
+.agent-sheet .tab.combat .wounds-block .bolded-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 12px;
+}
+.agent-sheet .tab.combat .wounds-block .wounds {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 5rem;
+  margin: 0;
+  padding: 4px 6px;
+  resize: vertical;
+  border: 1px solid var(--dg-ink);
+  border-radius: 3px;
+  font-size: 12px;
+}
+.agent-sheet .tab.combat .items-list .item-header,
+.agent-sheet .tab.combat .items-list .item:not(.item-header) {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(0, calc(4.25rem + var(--weapons-col-damage-trail))) minmax(0, 5.75rem) 96px;
+  align-items: center;
+  column-gap: 10px;
+}
+.agent-sheet .tab.combat .items-list.weapons-items-list .item-header,
+.agent-sheet .tab.combat .items-list.weapons-items-list .item:not(.item-header) {
+  grid-template-columns: 24px minmax(0, 1fr) minmax(0, calc(4rem + var(--weapons-col-damage-trail))) minmax(0, 3.25rem) minmax(0, 6.25rem) 76px;
+  column-gap: 6px;
+}
+.agent-sheet .tab.combat .items-list .weapons-col-damage,
+.agent-sheet .tab.combat .items-list .weapons-col-armor-piercing,
+.agent-sheet .tab.combat .items-list .weapons-col-ammo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+.agent-sheet .tab.combat .items-list .weapons-col-damage {
+  padding: 0 calc(2px + var(--weapons-col-damage-trail)) 0 2px;
+}
+.agent-sheet .tab.combat .items-list .weapons-col-armor-piercing {
+  padding: 0 2px;
+}
+.agent-sheet .tab.combat .items-list .weapons-col-damage[data-action=roll],
+.agent-sheet .tab.gear .items-list .weapons-col-damage[data-action=roll] {
+  cursor: pointer;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  gap: 0.15em;
+}
+.agent-sheet .tab.combat .items-list .item:not(.item-header) > .flexrow {
+  display: contents;
+}
+.agent-sheet .tab.combat .items-list .weapon-icon-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.agent-sheet .dg-weapon-name-cell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.agent-sheet .dg-open-calc-btn {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  border-radius: 3px;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  background: rgba(128, 128, 128, 0.1);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.agent-sheet .dg-open-calc-btn:hover {
+  opacity: 1;
+  background: rgba(128, 128, 128, 0.22);
+}
+.agent-sheet .dg-weapon-jammed-btn {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 3px;
+  border: 1px solid #b71c1c;
+  background: rgba(183, 28, 28, 0.16);
+  color: #b71c1c;
+  cursor: pointer;
+}
+.agent-sheet .dg-weapon-jammed-btn:hover {
+  background: rgba(183, 28, 28, 0.28);
+}
+.agent-sheet .tab.combat .items-list .item:not(.item-header) .item-image {
+  margin-right: 0;
+}
+.agent-sheet .tab.combat .items-list .item-header .item-image,
+.agent-sheet .tab.combat .items-list .item-header > span:not(.centered-item-property):not(.item-controls) {
+  min-width: 0;
+}
+.agent-sheet {
+  /* Psychological tab */
+}
+.agent-sheet .tab.motivations > div + div {
+  margin-top: var(--dg-agent-section-gap);
+}
+.agent-sheet .tab.motivations .items-list .item-header .acute-episode-col,
+.agent-sheet .tab.motivations .items-list .item .acute-episode-col {
+  flex: 0 0 7.75rem;
+  min-width: 7.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+}
+.agent-sheet .tab.motivations .items-list .item-header .acute-episode-col input[type=checkbox],
+.agent-sheet .tab.motivations .items-list .item .acute-episode-col input[type=checkbox] {
+  margin: 0;
+}
+.agent-sheet {
+  /* Equipment tab */
+}
+.agent-sheet .tab.gear > div + div {
+  margin-top: var(--dg-agent-section-gap);
+}
+.agent-sheet .tab.gear .items-list .weapons-col-damage {
+  flex: 0 0 calc(4.25rem + var(--weapons-col-damage-trail));
+  max-width: calc(4.25rem + var(--weapons-col-damage-trail));
+}
+.agent-sheet .tab.gear .items-list .weapons-col-armor-piercing {
+  flex: 0 0 5.75rem;
+  max-width: 5.75rem;
+}
+.agent-sheet .tab.gear .items-list .weapons-col-damage,
+.agent-sheet .tab.gear .items-list .weapons-col-armor-piercing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+.agent-sheet .tab.gear .items-list .weapons-col-damage {
+  padding: 0 calc(2px + var(--weapons-col-damage-trail)) 0 2px;
+}
+.agent-sheet .tab.gear .items-list .weapons-col-armor-piercing {
+  padding: 0 2px;
+}
+.agent-sheet {
+  /* Personal tab */
+}
+.agent-sheet .tab.personal .bio-grid-2col,
+.agent-sheet .tab.personal .bio-grid-5col {
+  grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr);
+  row-gap: 6px;
+  padding-bottom: var(--dg-agent-section-gap);
+  font-size: 12px;
+}
+.agent-sheet .tab.personal .bio-grid-2col span,
+.agent-sheet .tab.personal .bio-grid-2col .bio-grid-label,
+.agent-sheet .tab.personal .bio-grid-5col span,
+.agent-sheet .tab.personal .bio-grid-5col .bio-grid-label {
+  margin: 1px;
+}
+.agent-sheet .tab.personal .bio-grid-2col input.fill-remaining-space,
+.agent-sheet .tab.personal .bio-grid-5col input.fill-remaining-space {
+  margin: 1px;
+}
+.agent-sheet .tab.personal .bio-grid-5col {
+  grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr) 20px minmax(4rem, max-content) minmax(0, 1fr);
+}
+.agent-sheet .tab.personal .notes-wrapper {
+  margin-top: var(--dg-agent-section-gap);
+}
+.agent-sheet {
+  /* Effects tab */
+}
+.agent-sheet .tab.effects .effect-add {
+  margin-bottom: var(--dg-agent-section-gap);
+}
+.agent-sheet .tab.effects .effect-add .action-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+}
+.agent-sheet .tab.effects .effect-header {
+  box-sizing: border-box;
+  margin-top: var(--dg-agent-section-gap);
+  margin-bottom: 3px;
+  padding: 6px 8px;
+  background: var(--dg-surface-dark);
+  color: var(--dg-on-dark);
+  border: 0;
+  border-radius: 3px;
+  min-height: 30px;
+  font-weight: bold;
+  line-height: 1.2;
+  text-align: center;
+}
+.agent-sheet .tab.effects .effect-header:first-of-type {
+  margin-top: 0;
+}
+.agent-sheet .tab.effects .effect-header .effect-source,
+.agent-sheet .tab.effects .effect-header .effect-controls {
+  display: none;
+}
+.agent-sheet .tab.effects .effect-header .effect-label {
+  flex: 1 1 100%;
+  text-align: center;
+}
+.agent-sheet .tab.effects .effects-list .effect {
+  min-height: 30px;
+  padding: 3px 0;
+}
+.agent-sheet {
+  /* Agent name row, operational aliases & masked Unnatural (#164, #238) */
+}
+.agent-sheet .agent-name-row,
+.agent-sheet .profession-subname-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+.agent-sheet .alias-cycle-btn,
+.agent-sheet .profession-browse-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.agent-sheet .alias-cycle-btn:hover,
+.agent-sheet .profession-browse-btn:hover {
+  opacity: 1;
+}
+.agent-sheet .alias-cycle-btn--active {
+  opacity: 1;
+  color: #2f6b3a;
+}
+.agent-sheet .active-alias-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #2f6b3a;
+  padding: 1px 4px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.agent-sheet .percentile-skill-masked {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  opacity: 0.7;
+  cursor: help;
+  user-select: none;
+}
+.agent-sheet .agent-aliases-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.agent-sheet .agent-aliases-add-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.agent-sheet .alias-action-btn {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.agent-sheet .agent-aliases-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.agent-sheet .agent-alias-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--dg-border-grey, #777);
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+.agent-sheet .agent-alias-chip--active {
+  border-color: #2f6b3a;
+  background: rgba(47, 107, 58, 0.12);
+  font-weight: 600;
+}
+.agent-sheet .agent-alias-chip__activate {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.agent-sheet .agent-alias-chip__remove {
+  opacity: 0.65;
+}
+.agent-sheet .agent-alias-chip__remove:hover {
+  opacity: 1;
+}
+.agent-sheet .dg-left-bar-mental-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+.agent-sheet .dg-left-bar-mental-actions .action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  font-size: 0.76rem;
+  padding: 3px 6px;
+}
+.agent-sheet .dg-adaptation-roll-btn {
+  margin-left: 4px;
+  opacity: 0.8;
+}
+.agent-sheet .dg-adaptation-roll-btn:hover {
+  opacity: 1;
+}
+.agent-sheet .dg-disorder-cured-tag {
+  font-size: 0.78rem;
+  font-style: italic;
+  opacity: 0.8;
+  margin-left: 4px;
+}
+
+.dg-weapon-ammo-counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+.dg-weapon-ammo-counter .dg-weapon-ammo-step,
+.dg-weapon-ammo-counter .dg-weapon-ammo-reload {
+  padding: 0 3px;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.dg-weapon-ammo-counter .dg-weapon-ammo-step:hover,
+.dg-weapon-ammo-counter .dg-weapon-ammo-reload:hover {
+  opacity: 1;
+}
+.dg-weapon-ammo-counter .dg-weapon-ammo-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.dg-weapon-ammo-counter .dg-weapon-ammo-value.is-empty {
+  color: #b71c1c;
+}
+
+.stats-wrapper {
+  position: relative;
+}
+
+/* Edit icon */
+.stats-edit-btn {
+  position: absolute;
+  top: 50%;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-border-dark, #444);
+  color: var(--dg-on-dark);
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  transform: translateY(-50%) scale(1);
+}
+
+/* Show on hover of whole stats block */
+.stats-wrapper:hover .stats-edit-btn {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.05);
+}
+
+/* Hover feedback */
+.stats-edit-btn:hover {
+  background: var(--color-border-highlight, #c9a227);
+}
+
+.physical-stats-outer-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5px;
+  grid-gap: 5px;
+}
+
+/* Active Effects */
+.deltagreen .tab.effects {
+  padding: 5px;
+}
+
+.deltagreen.item .tab[data-application-part=effects].active {
+  overflow-y: auto;
+}
+
+.deltagreen .effects-transfer-hint {
+  font-size: var(--font-size-12);
+  font-style: italic;
+  margin: 0 0 8px;
+}
+
+.deltagreen .effect-add {
+  margin-bottom: 8px;
+}
+
+.deltagreen .effect-add .action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  text-align: center;
+  padding-inline: 6px;
+}
+
+.deltagreen .effect-header {
+  font-weight: bold;
+  border-bottom: 1px solid #999;
+  margin-top: 8px;
+  padding-bottom: 2px;
+  gap: 4px;
+}
+
+.deltagreen .effects-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.deltagreen .effects-list .effect {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(0, 6rem) auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  border-bottom: 1px solid #ccc;
+  min-width: 0;
+}
+
+.deltagreen .effects-list .effect-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deltagreen .effects-list .effect-icon {
+  width: 24px;
+  height: 24px;
+  border: none;
+}
+
+.deltagreen .effects-list .effect.suppressed-effect {
+  opacity: 0.55;
+}
+
+.deltagreen .effects-list .effect.disabled-effect {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.deltagreen .effects-list .effect-source {
+  font-size: var(--font-size-12);
+  max-width: 8rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deltagreen .effects-list .effect-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.deltagreen .effects-list .effect-empty {
+  font-style: italic;
+  padding: 6px;
+}
+
+.deltagreen .motivations .acute-episode-col {
+  flex: 0 0 7.75rem;
+  min-width: 7.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+}
+.deltagreen .motivations .acute-episode-col input[type=checkbox] {
+  margin: 0;
+}
+
+.deltagreen .motivations li.acute-episode-active {
+  background: rgba(180, 0, 0, 0.08);
+}
+
+.deltagreen .active-effect-config .dg-effect-key-select {
+  width: 100%;
+  max-width: 14rem;
+}
+
+/* Profession item sheet */
+.deltagreen .profession-sheet-grid-2col {
+  display: grid;
+  grid-template-columns: 25% 75%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  grid-gap: 5px;
+  padding-left: 5px;
+}
+
+.deltagreen .profession-sheet-horizontal-grid-2col {
+  display: grid;
+  grid-template-columns: 150px auto;
+  align-items: center;
+  text-align: left;
+  column-gap: 10px;
+  row-gap: 10px;
+  padding-bottom: 10px;
+  padding-right: 5px;
+}
+
+.deltagreen.item .tab.profession-skills .profession-skills-scroll {
+  padding: 0 0.5rem 0.5rem;
+}
+
+.deltagreen .tab.profession-skills .profession-skills-section + .profession-skills-section {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-light-2, rgba(0, 0, 0, 0.15));
+}
+
+.deltagreen .tab.profession-skills .profession-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--color-border-light-2, rgba(0, 0, 0, 0.15));
+}
+
+.deltagreen .tab.profession-skills .profession-section-title {
+  margin: 0;
+  font-size: var(--font-size-14, 0.875rem);
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.deltagreen .tab.profession-skills .profession-section-add {
+  background-color: var(--dg-surface-dark);
+  color: var(--dg-on-dark);
+  border: 1px solid var(--dg-surface-dark);
+  font-weight: bold;
+}
+.deltagreen .tab.profession-skills .profession-section-add:hover:not(:disabled) {
+  background-color: var(--dg-surface-dark-hover);
+  color: var(--dg-on-dark);
+  border-color: var(--dg-surface-dark-hover);
+}
+.deltagreen .tab.profession-skills .profession-section-add {
+  flex: 0 0 auto;
+  padding: 0.2rem 0.5rem;
+  font-size: var(--font-size-12, 0.75rem);
+  line-height: 1.3;
+}
+
+.deltagreen .tab.profession-skills .profession-section-config {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.deltagreen .tab.profession-skills .profession-section-config .resource-label {
+  margin: 0;
+}
+
+.deltagreen .tab.profession-skills .profession-skill-list-columns-header {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: var(--font-size-12, 0.75rem);
+  font-weight: bold;
+}
+
+.deltagreen .tab.profession-skills .profession-skill-col-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1.5rem;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.deltagreen .tab.profession-skills .profession-skill-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.2rem 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.deltagreen .tab.profession-skills .profession-skill-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1.5rem;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+  min-height: 27px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.deltagreen .tab.profession-skills .profession-skill-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deltagreen .tab.profession-skills .profession-skill-rating {
+  text-align: right;
+  min-width: 2.5rem;
+}
+
+.deltagreen .tab.profession-skills .profession-skill-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  line-height: 1;
+  cursor: pointer;
+}
+.deltagreen .tab.profession-skills .profession-skill-remove:hover:not(:disabled) {
+  background-color: var(--dg-surface-dark);
+  color: var(--dg-on-dark);
+  border: 1px solid var(--dg-surface-dark);
+  font-weight: bold;
+}
+.deltagreen .tab.profession-skills .profession-skill-remove:hover:not(:disabled):hover:not(:disabled) {
+  background-color: var(--dg-surface-dark-hover);
+  color: var(--dg-on-dark);
+  border-color: var(--dg-surface-dark-hover);
+}
+.deltagreen .tab.profession-skills .profession-skill-remove:hover:not(:disabled) {
+  opacity: 1;
+}
+
+.dg-info-dialog-content .dg-info-heading {
+  margin: 0 0 0.75rem;
+  border-bottom: none;
+  text-align: center;
+}
+.dg-info-dialog-content p {
+  margin: 0.5rem 0;
+  font-size: var(--font-size-13);
+  line-height: 1.4;
+}
+.dg-info-dialog-content .dg-info-footnote {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-light-tertiary, rgba(0, 0, 0, 0.2));
+}

@@ -1,5 +1,6 @@
 import DG from "../config/index.js";
 import { parseKillRadiusMeters } from "../combat/blast-template.js";
+import { isWeaponJammed } from "../combat/range-and-aim.js";
 import { parseWeaponAmmoState } from "../combat/weapon-ammo.js";
 import { getDisorderLabel } from "../profession/disorders.js";
 import DGUtils from "./utility-functions.js";
@@ -184,5 +185,9 @@ export default function registerHandlebarsHelpers() {
     const hasLethality =
       Number.isFinite(Number(lethality)) && Number(lethality) > 0;
     return hasDamage && hasLethality;
+  });
+
+  Handlebars.registerHelper("dgIsWeaponJammed", (item) => {
+    return isWeaponJammed(item);
   });
 }

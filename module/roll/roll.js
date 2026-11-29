@@ -4,6 +4,7 @@ import { DGLethalityRoll } from "./classes/dg-lethality-roll.js";
 import { DGDamageRoll } from "./classes/dg-damage-roll.js";
 import { DGSanityDamageRoll } from "./classes/dg-sanity-damage-roll.js";
 import appendMeleeDamageBonus from "./melee-damage.js";
+import { consumeAimingAfterAttack } from "../combat/range-and-aim.js";
 import { captureCurrentTargets } from "../combat/targeting.js";
 import DGUtils from "../utils/utility-functions.js";
 
@@ -113,14 +114,22 @@ export async function processDGRoll(event, roll) {
   const ctrlOrMeta = Boolean(event?.ctrlKey || event?.metaKey);
   const altKey = Boolean(event?.altKey);
   const isRightClick =
-    event?.which === 3 || event?.button === 2 || event?.type === "contextmenu";
+    !ctrlOrMeta &&
+    (event?.which === 3 ||
+      event?.button === 2 ||
+      event?.type === "contextmenu");
+  const openCalculatorExplicit = Boolean(event?.openCalculator);
+  const alwaysShowDialog =
+    !ctrlOrMeta &&
+    !altKey &&
+    Boolean(game.settings?.get?.("deltagreen", "alwaysShowRollDialog"));
 
   if (roll instanceof DGPercentileRoll && roll.blockedRollMessage) {
     ui.notifications.warn(roll.blockedRollMessage, { localize: true });
     return false;
   }
 
-  if (shiftKey || isRightClick) {
+  if (shiftKey || isRightClick || openCalculatorExplicit || alwaysShowDialog) {
     if (!(roll instanceof DGSanityDamageRoll)) {
       const dialogData = await roll.showDialog();
       if (!dialogData) return false;
@@ -141,6 +150,29 @@ export async function processDGRoll(event, roll) {
       }
     }
   } else if (roll instanceof DGPercentileRoll) {
+    if (roll.autoRangeInfo) {
+      if (roll.autoRangeInfo.outOfMaxRange) {
+        ui.notifications.warn(
+          game.i18n.format("DG.Combat.OutOfMaxRangeWarning", {
+            distance: roll.autoRangeInfo.distanceMeters,
+            maxRange: roll.autoRangeInfo.baseRangeMeters * 5,
+          }),
+        );
+      }
+      if (roll.autoRangeInfo.mod !== 0 || roll.autoRangeInfo.tier === "base") {
+        roll.modifier += roll.autoRangeInfo.mod;
+        roll.tacticalFactors = [
+          ...(roll.tacticalFactors ?? []),
+          {
+            id: roll.autoRangeInfo.chipId ?? "auto_range_base",
+            label: roll.autoRangeInfo.summaryLabel,
+            mod: roll.autoRangeInfo.mod,
+            ignoreArmor: false,
+          },
+        ];
+      }
+    }
+
     if (ctrlOrMeta && !altKey) {
       roll.modifier += 20;
       roll.tacticalFactors = [
@@ -173,6 +205,9 @@ export async function processDGRoll(event, roll) {
   }
 
   await roll.evaluate();
+  if (roll instanceof DGPercentileRoll && roll.type === "weapon") {
+    roll.consumedAiming = await consumeAimingAfterAttack(roll.actor);
+  }
   await roll.toChat();
   return true;
 }

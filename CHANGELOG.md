@@ -1,5 +1,25 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.7 - 2026-11-28
+
+### **Release Packaging Fix & Playtest Hotfixes (Sections 1, 2 & 7):**
+
+- **Synchronized Release Manifest, Compiled CSS & `release/deltagreen.zip` (`release/system.json`, `release/deltagreen.zip`, `build/build-release.sh`, `.gitignore`):**
+  - Tracked compiled `css/*.css` in Git and added `npm run build:release` (`build/build-release.sh`) so `release/deltagreen.zip` is always rebuilt with compiled CSS, LevelDB compendium `packs/`, and `release/system.json` copied to root `system.json` inside the archive.
+  - Added automated release parity verification in Jest so `release/system.json` and `release/deltagreen.zip` can never drift out of sync when installing via the GitHub raw manifest URL.
+- **Section 1 — UI, Weapon Row Controls, Hotbar Ammo & Fast-Roll Fixes (`templates/actor/partials/*`, `module/sheets/mixins/*`, `module/macros/macro-functions.js`, `module/settings.js`, `scss/deltagreen/_agent-sheet.scss`):**
+  - Scoped `.weapons-items-list` to a dedicated 6-column CSS grid (preserving Armor's 5-column grid), fixed Handlebars `data-item-id` resolution and `||` fallback in `item-list-mixin.js`, updated item sheet opening to Foundry v14 `render({ force: true })`, and made weapon icons clickable to edit alongside the `✏` control.
+  - Routed Hotbar weapon macros (`rollSkillTestAndDamageForOwnedItem`, `rollItemSkillCheckMacro`) through `processDGRoll`, jam/empty-ammo checks, `-1` ammo deduction (`adjustWeaponAmmo`), and `{ critical, ignoreArmor, targets }` forwarding.
+  - Bound modifier-click (`Ctrl/Cmd+Click`, `Alt+Click`, `Shift+Click`) listeners in capture phase so Foundry v14 `ApplicationV2` / canvas `Alt` highlight never swallows fast roll hotkeys, added visible 1-click `fa-sliders` Tactical Calculator triggers on weapon and skill rows, and added client setting `alwaysShowRollDialog`.
+  - Enabled `skillFailure` automatic skill-failure checkmark by default (`default: true`, _Agent's Handbook_ p. 29) while preventing untrained `0%` skills from earning experience checkmarks, and aligned left-bar Sanity buttons (`left-bar-sanity-tab.html`) with `.left-bar-action-stack`.
+- **Section 2 — Combat Automation: Aiming, Target Distance, Health Statuses & Fumble Complications (`module/combat/range-and-aim.js`, `module/medical/health-status-sync.js`, `module/roll/*`, `module/chat/inline.js`, `templates/roll/percentile-roll.hbs`):**
+  - Automatically consumes active `dg-aiming` (`+20%`) after firing/attacking with a weapon.
+  - Measures token-to-target distance against `weapon.system.range` (_Agent's Handbook_ p. 54: `≤ 3 m` `+20%`, `≤ 1×` `0%`, `≤ 2×` `−20%`, `≤ 5×` `−40%`, `> 5×` out-of-range alert), preselecting the matching chip in the Tactical Calculator and applying it automatically on direct attacks.
+  - Automatically toggles `dead` (`overlay: true`) at `HP <= 0` and `unconscious` at `1..2 HP` for `agent` and `npc` actors on sheet edits and damage application.
+  - Added 1-click Handler complication buttons on critical weapon fumbles (`Jam Weapon` with sheet `Clear Jam` badge, `Empty Magazine`, and `Exposed / Pinned −20%`).
+- **Section 7 — Distinct Default Actor Icons (`assets/icons/actor-*.svg`, `module/actor/actor.js`, `module/medical/health-status-sync.js`):**
+  - Added distinct thematic default SVG icons for newly created `agent`, `npc`, `unnatural`, and `vehicle` actors and their prototype tokens when Foundry's generic mystery-man icon is used.
+
 ## Version 2.1.0-ru.6 - 2026-11-28
 
 ### **QoL Enhancements & Combat Automation:**

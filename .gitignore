@@ -32,6 +32,5 @@ deltagreen.lock
 # Ignore npm modules
 node_modules
 
-# Sass build output (source lives in scss/)
-css/*.css
+# Sass source maps (compiled css/*.css is tracked for out-of-the-box Foundry installs)
 css/*.css.map

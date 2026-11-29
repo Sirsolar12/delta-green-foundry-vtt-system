@@ -1,4 +1,5 @@
 import { getDGRollToken } from "../../chat/dg-chat-card.js";
+import { isWeaponJammed } from "../../combat/range-and-aim.js";
 import {
   adjustWeaponAmmo,
   parseWeaponAmmoState,
@@ -11,19 +12,51 @@ import { createDGRollFromDataset, processDGRoll } from "../../roll/roll.js";
 export default function RollSheetMixin(Base) {
   return class extends Base {
     /**
-     * Listens for right click events on the actor sheet and executes a regular roll,
-     * or luck roll, depending on the action.
+     * Bind right-click and modifier-click (`Shift`, `Ctrl/Cmd`, `Alt`) listeners in capture phase
+     * so Foundry v14 `ApplicationV2` / canvas `Alt` highlight never swallows fast roll hotkeys.
      *
      * @returns {void}
      */
     _setRightClickListeners() {
       const { element } = this;
+      if (!element) return;
+
+      element.addEventListener(
+        "click",
+        (event) => {
+          if (event.button !== 0) return;
+          if (
+            !event.shiftKey &&
+            !event.ctrlKey &&
+            !event.metaKey &&
+            !event.altKey
+          ) {
+            return;
+          }
+          const target = event.target.closest(
+            "[data-action='roll'],[data-action='rollLuck']",
+          );
+          if (!target) return;
+
+          event.preventDefault();
+          event.stopPropagation();
+
+          if (target.dataset.action === "rollLuck") {
+            this.constructor._onRollLuck.call(this, event, target);
+            return;
+          }
+          this.constructor._onRoll.call(this, event, target);
+        },
+        true,
+      );
+
       element.addEventListener("contextmenu", (event) => {
-        event.preventDefault();
         const target = event.target.closest(
           "[data-action='roll'],[data-action='rollLuck']",
         );
         if (!target) return;
+        event.preventDefault();
+        event.stopPropagation();
 
         if (target.dataset.action === "rollLuck") {
           this.constructor._onRollLuck.call(this, event, target);
@@ -38,11 +71,12 @@ export default function RollSheetMixin(Base) {
      * Handle clickable rolls.
      *
      * @param {Event} event   The originating click event
+     * @param {HTMLElement} target
      * @async
      * @private
      */
     static async _onRoll(event, target) {
-      if (event.which === 2) return;
+      if (event?.which === 2 || event?.button === 1) return;
 
       if (target.classList.contains("not-rollable")) {
         if (target.dataset.rolltype === "stat") {
@@ -55,22 +89,29 @@ export default function RollSheetMixin(Base) {
       const rollDataset = { ...target.dataset };
       let shouldDeductWeaponAmmo = false;
 
-      if (
-        rollDataset.rolltype === "weapon" &&
-        item?.type === "weapon" &&
-        game.settings?.get(DG.ID, "trackWeaponAmmo")
-      ) {
-        const ammoState = parseWeaponAmmoState(item);
-        if (ammoState.hasAmmo) {
-          if (ammoState.current <= 0) {
-            ui.notifications.warn(
-              game.i18n.format("DG.Combat.OutOfAmmoWarning", {
-                name: item.name,
-              }),
-            );
-            return;
+      if (rollDataset.rolltype === "weapon" && item?.type === "weapon") {
+        if (isWeaponJammed(item)) {
+          ui.notifications.warn(
+            game.i18n.format("DG.Combat.WeaponIsJammedWarning", {
+              name: item.name,
+            }),
+          );
+          return;
+        }
+
+        if (game.settings?.get(DG.ID, "trackWeaponAmmo")) {
+          const ammoState = parseWeaponAmmoState(item);
+          if (ammoState.hasAmmo) {
+            if (ammoState.current <= 0) {
+              ui.notifications.warn(
+                game.i18n.format("DG.Combat.OutOfAmmoWarning", {
+                  name: item.name,
+                }),
+              );
+              return;
+            }
+            shouldDeductWeaponAmmo = true;
           }
-          shouldDeductWeaponAmmo = true;
         }
       }
 
@@ -82,6 +123,17 @@ export default function RollSheetMixin(Base) {
         rollDataset.rolltype = choice;
       }
 
+      const effectiveEvent =
+        target.dataset.openCalculator === "true"
+          ? {
+              shiftKey: true,
+              openCalculator: true,
+              ctrlKey: Boolean(event?.ctrlKey),
+              metaKey: Boolean(event?.metaKey),
+              altKey: Boolean(event?.altKey),
+            }
+          : event;
+
       const roll = createDGRollFromDataset(rollDataset, {
         actor: this.actor,
         item,
@@ -89,14 +141,19 @@ export default function RollSheetMixin(Base) {
         sanityDamageSource: "actor",
         token: getDGRollToken(this.actor, this.token),
       });
-      const rolled = await this.processRoll(event, roll);
+      const rolled = await this.processRoll(effectiveEvent, roll);
       if (rolled && shouldDeductWeaponAmmo) {
         await adjustWeaponAmmo(item, -1);
       }
     }
 
-    static async _onRollLuck(event) {
-      if (event.which === 2) return;
+    static async _onRollLuck(event, target) {
+      if (event?.which === 2 || event?.button === 1) return;
+
+      const effectiveEvent =
+        target?.dataset?.openCalculator === "true"
+          ? { shiftKey: true, openCalculator: true }
+          : event;
 
       const roll = createDGRollFromDataset(
         { rolltype: "luck", key: "luck" },
@@ -105,7 +162,7 @@ export default function RollSheetMixin(Base) {
           token: getDGRollToken(this.actor, this.token),
         },
       );
-      await this.processRoll(event, roll);
+      await this.processRoll(effectiveEvent, roll);
     }
 
     /**

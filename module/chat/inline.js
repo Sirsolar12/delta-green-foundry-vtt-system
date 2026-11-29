@@ -1,6 +1,8 @@
 /* eslint-disable import/prefer-default-export */
 import { placeBlastMeasuredTemplate } from "../combat/blast-template.js";
+import { setWeaponJammed } from "../combat/range-and-aim.js";
 import { applyDamagePayloadToTargets } from "../combat/targeting.js";
+import { parseWeaponAmmoState } from "../combat/weapon-ammo.js";
 import { showApplySanityLossDialog } from "../sanity/sanity-automation.js";
 
 export async function handleInlineActions(btnWithAction, messageId) {
@@ -13,6 +15,57 @@ export async function handleInlineActions(btnWithAction, messageId) {
       radiusMeters: Number(btnWithAction.dataset.radius) || 0,
       weaponName: btnWithAction.dataset.weaponName || "",
     });
+    return;
+  }
+
+  if (action === "fumble-jam" || action === "fumble-empty-ammo") {
+    const attackCtx = message.getFlag("deltagreen", "attackContext") ?? {};
+    const itemUuid = btnWithAction.dataset.itemUuid || attackCtx.itemUuid;
+    const item = itemUuid ? await foundry.utils.fromUuid(itemUuid) : null;
+    if (!item) return;
+
+    if (action === "fumble-jam") {
+      await setWeaponJammed(item, true);
+      ui.notifications.warn(
+        game.i18n.format("DG.Combat.WeaponJammedNotification", {
+          name: item.name,
+        }),
+      );
+    } else {
+      const ammoState = parseWeaponAmmoState(item);
+      if (ammoState.hasAmmo) {
+        await item.update({
+          "flags.deltagreen.ammoState": {
+            current: 0,
+            max: ammoState.max,
+          },
+        });
+        ui.notifications.warn(
+          game.i18n.format("DG.Combat.WeaponEmptiedNotification", {
+            name: item.name,
+          }),
+        );
+      }
+    }
+    return;
+  }
+
+  if (action === "fumble-expose") {
+    const attackCtx = message.getFlag("deltagreen", "attackContext") ?? {};
+    const actorUuid = btnWithAction.dataset.actorUuid || attackCtx.actorUuid;
+    const targetActor =
+      (actorUuid ? await foundry.utils.fromUuid(actorUuid) : null) ??
+      message.speakerActor ??
+      null;
+    if (!targetActor || typeof targetActor.toggleStatusEffect !== "function") {
+      return;
+    }
+    await targetActor.toggleStatusEffect("dg-pinned", { active: true });
+    ui.notifications.warn(
+      game.i18n.format("DG.Combat.FumbleExposedNotification", {
+        name: targetActor.name,
+      }),
+    );
     return;
   }
 

@@ -3,7 +3,7 @@
         <span>{{localize 'DG.Gear.Weapons'}}</span>
     </div>
 
-    <ol class="items-list">
+    <ol class="items-list weapons-items-list">
         <li class="item flexrow item-header">
             <div class="item-image">
                 {{#if actor.system.settings.sorting.weaponSortAlphabetical }}
@@ -27,6 +27,7 @@
             </span>
             <span class="centered-item-property weapons-col-damage">{{localize 'DG.Gear.DamageOrLethality'}}</span>
             <span class="centered-item-property weapons-col-armor-piercing">{{localize 'DG.Gear.ArmorPiercing'}}</span>
+            <span class="centered-item-property weapons-col-ammo">{{localize 'DG.Gear.Ammo'}}</span>
             <div class="item-controls">
                 <a class="item-control action-pill"
                    data-action="itemAction"
@@ -39,11 +40,16 @@
         {{#each actor.weapons as |item id| }}
             <li class="item flexrow" data-item-id="{{item._id}}">
                 <div class="flexrow">
-                    <img class="item-image weapon-name-flexitem"
-                         src="{{item.img}}"
-                         width="24"
-                         height="24" />
-                    <span>
+                    <a class="weapon-icon-edit"
+                       data-action="itemAction"
+                       data-action-type="edit"
+                       title="{{localize 'DG.Generic.EditItem'}}">
+                        <img class="item-image weapon-name-flexitem"
+                             src="{{item.img}}"
+                             width="24"
+                             height="24" />
+                    </a>
+                    <span class="dg-weapon-name-cell">
                         <button type="button"
                                 class="rollable inline-roll"
                                 data-action="roll"
@@ -54,6 +60,24 @@
                             <span style="display: inline;" class="item-name">{{item.name}}</span>
                             <i class="fas fa-dice" aria-hidden="true"></i>
                         </button>
+                        <button type="button"
+                                class="dg-open-calc-btn"
+                                data-action="roll"
+                                data-open-calculator="true"
+                                data-iid="{{item._id}}"
+                                data-rolltype="weapon"
+                                data-key="{{item.system.skill}}"
+                                title="{{localize 'DG.Tactical.OpenCalculatorTooltip'}}">
+                            <i class="fas fa-sliders" aria-hidden="true"></i>
+                        </button>
+                        {{#if (dgIsWeaponJammed item) }}
+                            <button type="button"
+                                    class="dg-weapon-jammed-btn"
+                                    data-action="clearWeaponJam"
+                                    title="{{localize 'DG.Combat.ClearJamTooltip'}}">
+                                <i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> {{localize 'DG.Combat.JammedShort'}}
+                            </button>
+                        {{/if}}
                     </span>
                 </div>
 
@@ -107,34 +131,34 @@
 
                 <span class="centered-item-property weapons-col-armor-piercing">{{item.system.armorPiercing}}</span>
 
-                {{#with (dgWeaponAmmoState item) as |ammoState|}}
-                    {{#if ammoState.hasAmmo}}
-                        <span class="dg-weapon-ammo-counter" title="{{localize 'DG.Gear.Ammo'}}">
-                            <a class="dg-weapon-ammo-step"
-                               data-action="adjustWeaponAmmo"
-                               data-item-id="{{../item._id}}"
-                               data-delta="-1">−</a>
-                            <span class="dg-weapon-ammo-value {{#if_eq ammoState.current 0}}is-empty{{/if_eq}}">{{ammoState.display}}</span>
-                            <a class="dg-weapon-ammo-step"
-                               data-action="adjustWeaponAmmo"
-                               data-item-id="{{../item._id}}"
-                               data-delta="1">+</a>
-                            <a class="dg-weapon-ammo-reload"
-                               data-action="reloadWeaponAmmo"
-                               data-item-id="{{../item._id}}"
-                               title="{{localize 'DG.Combat.ReloadWeapon'}}">
-                                <i class="fas fa-rotate-right"></i>
-                            </a>
-                        </span>
-                    {{/if}}
-                {{/with}}
+                <span class="centered-item-property weapons-col-ammo">
+                    {{#with (dgWeaponAmmoState item) as |ammoState|}}
+                        {{#if ammoState.hasAmmo}}
+                            <span class="dg-weapon-ammo-counter" title="{{localize 'DG.Gear.Ammo'}}">
+                                <a class="dg-weapon-ammo-step"
+                                   data-action="adjustWeaponAmmo"
+                                   data-delta="-1">−</a>
+                                <span class="dg-weapon-ammo-value {{#if_eq ammoState.current 0}}is-empty{{/if_eq}}">{{ammoState.display}}</span>
+                                <a class="dg-weapon-ammo-step"
+                                   data-action="adjustWeaponAmmo"
+                                   data-delta="1">+</a>
+                                <a class="dg-weapon-ammo-reload"
+                                   data-action="reloadWeaponAmmo"
+                                   title="{{localize 'DG.Combat.ReloadWeapon'}}">
+                                    <i class="fas fa-rotate-right"></i>
+                                </a>
+                            </span>
+                        {{else}}
+                            —
+                        {{/if}}
+                    {{/with}}
+                </span>
 
                 <div class="item-controls">
                     {{#with (dgBlastRadiusMeters item.system.killRadius) as |blastRadius|}}
                         {{#if blastRadius}}
                             <a class="item-control"
                                data-action="placeWeaponBlastTemplate"
-                               data-item-id="{{../item._id}}"
                                data-radius="{{blastRadius}}"
                                title="{{localize 'DG.Combat.PlaceBlastTemplate'}} ({{blastRadius}} м)">
                                 <i class="fas fa-explosion"></i>
