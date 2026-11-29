@@ -1,5 +1,21 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.8 - 2026-11-28
+
+### **Section 3 — Compact Combat Mini-HUD, Blast Region Deduplication, Weapon On-Hit/AoE Effects & Hazard Scene Regions:**
+
+- **Compact Tactical Combat Mini-HUD (`module/applications/combat-mini-hud.js`, `templates/hud/combat-mini-hud.hbs`, `scss/deltagreen/_combat-mini-hud.scss`, `module/settings.js`):**
+  - Added a draggable, collapsible Foundry v14 `ApplicationV2` Combat Mini-HUD (`enableCombatMiniHud` client setting + Scene Control toggle) bound to the controlled character token or assigned character.
+  - Displays live HP / WP / SAN / Armor badges, 1-click Aiming (`+20%`) and Pinned (`−20%`) toggles, Dodge, Unarmed, SAN, and Luck checks, plus an equipped weapons strip with instant attacks, Tactical Calculator (`fa-sliders`), Damage/Lethality rolls, live ammo + 1-click reload, jam clearing, blast template placement, and 1-click weapon effect application.
+- **Blast Region Deduplication & AoE Token Auto-Targeting (`module/combat/blast-template.js`, `templates/roll/*.hbs`, `module/chat/inline.js`, `module/sheets/mixins/item-list-mixin.js`):**
+  - Placing a circular blast `Region` now removes any previously placed blast `Region` from the same weapon (`sourceItemUuid` / `weaponName`), ensuring at most 1 active blast template per weapon on the scene without deleting templates if placement is canceled.
+  - Automatically detects and targets tokens inside the blast radius (`getTokensInBlastRegion`) and reports the number of caught targets.
+- **Weapon On-Hit / AoE Non-Transfer Active Effects & NPC/Unnatural `rollTarget` Support (`module/combat/weapon-effects.js`, `module/data/actor/base/character.js`, `module/active-effect/*`, `packs/source/{firearms,heavy-weapons}`):**
+  - Promoted `rollTarget` (`allSkills`, `sanity`, `statistics`) to `CharacterData` so Active Effect roll modifiers apply across `agent`, `npc`, and `unnatural` actors.
+  - Added non-transfer (`transfer: false`) Active Effects to compendium special/less-lethal weapons (Nonlethal Shotgun, CED Taser, OC Pepper Spray, M84 Flashbang, CS Tear Gas Grenade, M18 Smoke Grenade) and wired 1-click `apply-weapon-effects` buttons on weapon rows, Mini-HUD, and attack chat cards (resolving targeted tokens or blast-caught tokens and refreshing existing effects without duplicate stacking).
+- **Environmental Hazard Scene Region Builder (`module/combat/hazard-regions.js`, `templates/dialog/hazard-region-builder.hbs`, `templates/chat/hazard-prompt-card.hbs`, `module/chat/inline.js`):**
+  - Added an interactive Handler builder (via Scene Controls and Mini-HUD) for Foundry v14 `Scene Region` environmental hazards (Fire, Thick Smoke, CS Chemical Cloud, Ionizing Radiation, Corrosive Acid, and Unnatural Terror SAN Zones) with `executeScript` behaviors on `tokenEnter` and `tokenTurnStart` that post 1-click resistance, damage/lethality, zone-penalty, and Sanity check cards to chat.
+
 ## Version 2.1.0-ru.7 - 2026-11-28
 
 ### **Release Packaging Fix & Playtest Hotfixes (Sections 1, 2 & 7):**

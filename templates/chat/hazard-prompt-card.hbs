@@ -1,0 +1,42 @@
+<div class="dg-hazard-card">
+  <div class="dg-hazard-card__header">
+    <i class="fas fa-biohazard" aria-hidden="true"></i>
+    <strong>{{hazardName}}</strong>
+    <span class="dg-hazard-card__trigger">{{triggerLabel}}</span>
+  </div>
+  <p class="dg-hazard-card__subject">
+    <strong>{{actorName}}</strong> — {{description}}
+  </p>
+  <div class="dg-result-actions dg-hazard-card__actions">
+    {{#if saveStat}}
+      <button type="button"
+              data-action="hazard-roll-save"
+              data-actor-uuid="{{actorUuid}}"
+              data-save-stat="{{saveStat}}">
+        <i class="fas fa-shield-heart" aria-hidden="true"></i> {{saveLabel}}
+      </button>
+    {{/if}}
+    {{#if hasDamageOrLethality}}
+      <button type="button"
+              data-action="hazard-roll-damage"
+              data-actor-uuid="{{actorUuid}}">
+        <i class="fas fa-fire-flame-curved" aria-hidden="true"></i> {{damageButtonLabel}}
+      </button>
+    {{/if}}
+    {{#if hasEffectPenalty}}
+      <button type="button"
+              data-action="hazard-apply-effect"
+              data-actor-uuid="{{actorUuid}}">
+        <i class="fas fa-smog" aria-hidden="true"></i> {{localize "DG.HazardRegion.ApplyZonePenalty"}} ({{effectPenalty}}%)
+      </button>
+    {{/if}}
+    {{#if sanLoss}}
+      <button type="button"
+              data-action="hazard-roll-san"
+              data-actor-uuid="{{actorUuid}}"
+              data-san-loss="{{sanLoss}}">
+        <i class="fas fa-brain" aria-hidden="true"></i> {{localize "DG.HazardRegion.RollSanity"}} ({{sanLoss}})
+      </button>
+    {{/if}}
+  </div>
+</div>

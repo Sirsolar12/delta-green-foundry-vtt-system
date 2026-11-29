@@ -71,12 +71,12 @@ function attachRollTargetDisplay(entry, modifier) {
 }
 
 /**
- * Sheet display for agent roll-target Active Effects (skills, stats x5, SAN).
+ * Sheet display for character roll-target Active Effects (skills, stats x5, SAN).
  * @param {Actor} actor
  * @returns {void}
  */
 export function prepareAgentRollTargetDisplay(actor) {
-  if (actor.type !== "agent") return;
+  if (!["agent", "npc", "unnatural"].includes(actor.type)) return;
 
   const { system } = actor;
   const { rollTarget } = system;
@@ -94,7 +94,9 @@ export function prepareAgentRollTargetDisplay(actor) {
     attachRollTargetDisplay(skill, allSkillsMod);
   }
 
-  attachRollTargetDisplay(system.sanity, sanityMod);
+  if (system.sanity) {
+    attachRollTargetDisplay(system.sanity, sanityMod);
+  }
 
   for (const stat of Object.values(system.statistics ?? {})) {
     attachRollTargetDisplay(stat, statisticsMod);
@@ -160,16 +162,27 @@ export function prepareAgentActiveEffectDisplay(actor) {
  * @returns {void}
  */
 export function refreshDerivedAfterActiveEffects(actor) {
-  if (actor.type !== "agent") return;
+  if (!["agent", "npc", "unnatural"].includes(actor.type)) return;
 
   const { system } = actor;
 
   const sourceStatistics = actor._source?.system?.statistics;
   prepareStatisticsX5(system.statistics, sourceStatistics);
   prepareAgentRollTargetDisplay(actor);
-  applyAgentResourceMaxBonuses(system, sourceStatistics);
   setSkillTargetProficiencies(system.skills);
   setSkillTargetProficiencies(system.typedSkills);
+
+  if (actor.type !== "agent") {
+    if (system.statistics?.str) {
+      system.statistics.str.meleeDamageBonusFormula =
+        calculateMeleeDamageBonusFormula(
+          system.statistics.str.effectiveValue ?? system.statistics.str.value,
+        );
+    }
+    return;
+  }
+
+  applyAgentResourceMaxBonuses(system, sourceStatistics);
   prepareAgentSkillFlags(system.skills);
   clampSanityRitualValue(system.sanity);
   prepareBreakingPointHit(system.sanity);

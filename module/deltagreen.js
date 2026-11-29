@@ -60,6 +60,14 @@ import {
   createDGCombatClass,
 } from "./combat/dg-combat.js";
 import { registerDGStatusEffects } from "./combat/conditions.js";
+import {
+  openHazardRegionBuilder,
+  triggerHazardRegionPrompt,
+} from "./combat/hazard-regions.js";
+import {
+  refreshCombatMiniHud,
+  registerCombatMiniHudHooks,
+} from "./applications/combat-mini-hud.js";
 
 const { DocumentSheetConfig } = foundry.applications.apps;
 
@@ -110,6 +118,9 @@ Hooks.once("init", async () => {
     openCellGroupRollDialog,
     openChaseResolutionDialog,
     generateCoverLegendChat,
+    openHazardRegionBuilder,
+    triggerHazardRegionPrompt,
+    refreshCombatMiniHud,
   };
 
   /**
@@ -187,14 +198,17 @@ Hooks.once("init", async () => {
  * @param {ActiveEffect} effect
  * @returns {Actor|undefined}
  */
-function getAgentFromEffect(effect) {
+function getCharacterFromEffect(effect) {
   const { parent } = effect;
-  if (parent?.documentName === "Actor" && parent.type === "agent") {
+  if (
+    parent?.documentName === "Actor" &&
+    ["agent", "npc", "unnatural"].includes(parent.type)
+  ) {
     return parent;
   }
   if (parent?.documentName === "Item") {
     const { actor } = parent;
-    if (actor?.type === "agent") return actor;
+    if (["agent", "npc", "unnatural"].includes(actor?.type)) return actor;
   }
   return undefined;
 }
@@ -204,12 +218,15 @@ function getAgentFromEffect(effect) {
  * @returns {Promise<void>}
  */
 async function onAgentActiveEffectChange(effect) {
-  const actor = getAgentFromEffect(effect);
+  const actor = getCharacterFromEffect(effect);
   if (!actor) return;
   actor.reset();
+  if (actor.type !== "agent") return;
   if (game.user.isActiveGM) await pruneExpiredStimulantEffects(actor);
   await syncExhaustionEffect(actor);
 }
+
+registerCombatMiniHudHooks();
 
 Hooks.on("createActiveEffect", (effect) => {
   onAgentActiveEffectChange(effect);

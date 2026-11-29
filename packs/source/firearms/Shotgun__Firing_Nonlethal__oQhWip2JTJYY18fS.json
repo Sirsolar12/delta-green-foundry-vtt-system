@@ -4,7 +4,40 @@
   "type": "weapon",
   "flags": {},
   "img": "systems/deltagreen/assets/icons/sawed-off-shotgun.svg",
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dgEffNonlethal01",
+      "name": "Оглушён нелетальным выстрелом (−20%)",
+      "img": "systems/deltagreen/assets/icons/sawed-off-shotgun.svg",
+      "description": "<p>Цель оглушена ударом резиновой картечи / травматического снаряда (−20% ко всем навыкам и характеристикам).</p>",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 2,
+        "units": "rounds"
+      },
+      "statuses": ["dg-stunned"],
+      "system": {
+        "changes": [
+          {
+            "key": "system.rollTarget.allSkills",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          },
+          {
+            "key": "system.rollTarget.statistics",
+            "type": "add",
+            "value": "-20",
+            "phase": "final"
+          }
+        ]
+      },
+      "flags": {},
+      "sort": 0,
+      "_key": "!items.effects!oQhWip2JTJYY18fS.dgEffNonlethal01"
+    }
+  ],
   "_key": "!items!oQhWip2JTJYY18fS",
   "ownership": {
     "default": 0

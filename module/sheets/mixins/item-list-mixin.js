@@ -8,6 +8,7 @@ import {
   adjustWeaponAmmo,
   reloadWeaponAmmo,
 } from "../../combat/weapon-ammo.js";
+import { applyWeaponEffectsFromItem } from "../../combat/weapon-effects.js";
 
 /** @param {typeof foundry.applications.api.ApplicationV2} Base */
 export default function ItemListMixin(Base) {
@@ -358,7 +359,19 @@ export default function ItemListMixin(Base) {
       await placeBlastMeasuredTemplate({
         radiusMeters,
         weaponName: item?.name ?? "",
+        sourceItemUuid: item?.uuid ?? item?.id ?? null,
       });
+    }
+
+    static async _applyWeaponEffects(event, target) {
+      event.preventDefault();
+      event.stopPropagation();
+      const itemId =
+        target.dataset.itemId ||
+        target.closest("[data-item-id]")?.dataset?.itemId;
+      const item = this.actor.items.get(itemId);
+      if (item?.type !== "weapon") return;
+      await applyWeaponEffectsFromItem(item, { useBlastRegionTokens: true });
     }
   };
 }

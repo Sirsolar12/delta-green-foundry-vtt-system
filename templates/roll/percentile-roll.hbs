@@ -81,9 +81,18 @@
             {{#if blastRadiusMeters }}
                 <button type="button"
                         data-action="place-blast-template"
+                        data-item-uuid="{{item.uuid}}"
                         data-radius="{{blastRadiusMeters}}"
                         data-weapon-name="{{item.name}}">
                     <i class="fas fa-explosion"></i> {{localize 'DG.Combat.PlaceBlastTemplate'}} ({{blastRadiusMeters}} м)
+                </button>
+            {{/if}}
+            {{#if hasWeaponEffects }}
+                <button type="button"
+                        data-action="apply-weapon-effects"
+                        data-item-uuid="{{item.uuid}}"
+                        title="{{weaponEffectLabel}}">
+                    <i class="fas fa-bolt"></i> {{localize 'DG.Combat.ApplyWeaponEffects'}}
                 </button>
             {{/if}}
         </div>

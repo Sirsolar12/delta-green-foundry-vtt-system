@@ -2,6 +2,10 @@ import DG from "../config/index.js";
 import { parseKillRadiusMeters } from "../combat/blast-template.js";
 import { isWeaponJammed } from "../combat/range-and-aim.js";
 import { parseWeaponAmmoState } from "../combat/weapon-ammo.js";
+import {
+  formatWeaponEffectsLabel,
+  hasNonTransferWeaponEffects,
+} from "../combat/weapon-effects.js";
 import { getDisorderLabel } from "../profession/disorders.js";
 import DGUtils from "./utility-functions.js";
 
@@ -189,5 +193,13 @@ export default function registerHandlebarsHelpers() {
 
   Handlebars.registerHelper("dgIsWeaponJammed", (item) => {
     return isWeaponJammed(item);
+  });
+
+  Handlebars.registerHelper("dgHasWeaponEffects", (item) => {
+    return hasNonTransferWeaponEffects(item);
+  });
+
+  Handlebars.registerHelper("dgWeaponEffectsLabel", (item) => {
+    return formatWeaponEffectsLabel(item);
   });
 }

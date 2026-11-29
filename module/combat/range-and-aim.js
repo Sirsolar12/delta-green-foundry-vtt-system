@@ -268,6 +268,26 @@ export function resolveAutomaticWeaponRange({
 }
 
 /**
+ * Check whether an actor currently has a given status ID active (`actor.statuses` or `appliedEffects`/`effects`).
+ *
+ * @param {Actor|any} actor
+ * @param {string} statusId
+ * @returns {boolean}
+ */
+export function actorHasStatus(actor, statusId) {
+  if (!actor || !statusId) return false;
+  if (actor.statuses?.has?.(statusId)) return true;
+  return Array.from(actor.appliedEffects ?? actor.effects ?? []).some(
+    (eff) =>
+      !eff.disabled &&
+      !eff.isSuppressed &&
+      (eff.id === statusId ||
+        eff.statuses?.has?.(statusId) ||
+        (Array.isArray(eff.statuses) && eff.statuses.includes(statusId))),
+  );
+}
+
+/**
  * Automatically remove the `dg-aiming` (+20%) condition after an attack roll is executed
  * (*Agent's Handbook* p. 52: Aiming applies to the next attack roll).
  *

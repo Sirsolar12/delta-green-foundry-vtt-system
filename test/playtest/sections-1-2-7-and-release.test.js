@@ -375,6 +375,8 @@ describe("Section 1 — UI, Weapon Controls, Hotbar Ammo, Fast-Roll & Settings",
     hbs.registerHelper("hasWeaponLethality", () => false);
     hbs.registerHelper("hasWeaponDamageAndLethality", () => false);
     hbs.registerHelper("dgIsWeaponJammed", (item) => Boolean(item.jammed));
+    hbs.registerHelper("dgHasWeaponEffects", () => false);
+    hbs.registerHelper("dgWeaponEffectsLabel", () => "");
     hbs.registerHelper("dgWeaponAmmoState", () => ({
       hasAmmo: true,
       current: 14,

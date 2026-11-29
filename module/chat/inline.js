@@ -1,8 +1,10 @@
 /* eslint-disable import/prefer-default-export */
 import { placeBlastMeasuredTemplate } from "../combat/blast-template.js";
+import { applyHazardEffectToActor } from "../combat/hazard-regions.js";
 import { setWeaponJammed } from "../combat/range-and-aim.js";
 import { applyDamagePayloadToTargets } from "../combat/targeting.js";
 import { parseWeaponAmmoState } from "../combat/weapon-ammo.js";
+import { applyWeaponEffectsFromItem } from "../combat/weapon-effects.js";
 import { showApplySanityLossDialog } from "../sanity/sanity-automation.js";
 
 export async function handleInlineActions(btnWithAction, messageId) {
@@ -11,11 +13,151 @@ export async function handleInlineActions(btnWithAction, messageId) {
   if (!message) return;
 
   if (action === "place-blast-template") {
+    const attackCtx = message.getFlag("deltagreen", "attackContext") ?? {};
+    const sourceItemUuid =
+      btnWithAction.dataset.itemUuid || attackCtx.itemUuid || null;
     await placeBlastMeasuredTemplate({
       radiusMeters: Number(btnWithAction.dataset.radius) || 0,
       weaponName: btnWithAction.dataset.weaponName || "",
+      sourceItemUuid,
     });
     return;
+  }
+
+  if (action === "apply-weapon-effects") {
+    const attackCtx = message.getFlag("deltagreen", "attackContext") ?? {};
+    const itemUuid =
+      btnWithAction.dataset.itemUuid || attackCtx.itemUuid || null;
+    const item = itemUuid ? await foundry.utils.fromUuid(itemUuid) : null;
+    if (!item) return;
+
+    const fallbackActors = [];
+    for (const snap of attackCtx.targets ?? []) {
+      let resolvedActor = null;
+      if (snap?.tokenUuid) {
+        const tokDoc = await foundry.utils.fromUuid(snap.tokenUuid);
+        if (tokDoc?.actor) resolvedActor = tokDoc.actor;
+      }
+      if (!resolvedActor && snap?.actorUuid) {
+        resolvedActor = await foundry.utils.fromUuid(snap.actorUuid);
+      }
+      if (resolvedActor) fallbackActors.push(resolvedActor);
+    }
+    await applyWeaponEffectsFromItem(item, {
+      useBlastRegionTokens: true,
+      fallbackActors,
+    });
+    return;
+  }
+
+  if (
+    action === "hazard-roll-save" ||
+    action === "hazard-roll-damage" ||
+    action === "hazard-apply-effect" ||
+    action === "hazard-roll-san"
+  ) {
+    const hazardPrompt = message.getFlag("deltagreen", "hazardPrompt") ?? {};
+    const actorUuid = btnWithAction.dataset.actorUuid || hazardPrompt.actorUuid;
+    const hazardActor = actorUuid
+      ? await foundry.utils.fromUuid(actorUuid)
+      : message.speakerActor ?? null;
+    if (!hazardActor) return;
+
+    if (action === "hazard-apply-effect") {
+      await applyHazardEffectToActor(hazardActor, hazardPrompt);
+      return;
+    }
+
+    const {
+      DGPercentileRoll,
+      DGDamageRoll,
+      DGLethalityRoll,
+      DGSanityDamageRoll,
+      processDGRoll,
+    } = await import("../roll/roll.js");
+
+    if (action === "hazard-roll-save") {
+      const saveStat = btnWithAction.dataset.saveStat || hazardPrompt.saveStat;
+      if (!saveStat) return;
+      const roll = new DGPercentileRoll(
+        "1D100",
+        {},
+        { rollType: "stat", key: saveStat, actor: hazardActor },
+      );
+      await processDGRoll({}, roll);
+      return;
+    }
+
+    if (action === "hazard-roll-san") {
+      const sanRoll = new DGPercentileRoll(
+        "1D100",
+        {},
+        { rollType: "sanity", key: "sanity", actor: hazardActor },
+      );
+      await processDGRoll({}, sanRoll);
+      const rawLoss = String(
+        btnWithAction.dataset.sanLoss || hazardPrompt.sanLoss || "",
+      ).trim();
+      if (rawLoss.includes("/")) {
+        const [succ, fail] = rawLoss.split("/").map((s) => s.trim() || "0");
+        const lossRoll = new DGSanityDamageRoll(
+          `{${succ}, ${fail}}`,
+          {},
+          { rollType: "sanity-damage", actor: hazardActor },
+        );
+        await processDGRoll({}, lossRoll);
+      }
+      return;
+    }
+
+    if (action === "hazard-roll-damage") {
+      const targetSnapshot = [
+        {
+          tokenUuid: hazardPrompt.tokenUuid || null,
+          actorUuid: hazardActor.uuid ?? null,
+          name: hazardActor.name,
+          img: hazardActor.img ?? "",
+          armor: 0,
+          actorType: hazardActor.type,
+        },
+      ];
+      const syntheticItem = {
+        name: hazardPrompt.name || "Hazard",
+        system: {
+          damage: hazardPrompt.damageFormula || "1D6",
+          lethality: Number(hazardPrompt.lethality) || 0,
+          armorPiercing: 99,
+          killRadius: "",
+        },
+      };
+      if (Number(hazardPrompt.lethality) > 0) {
+        const lethRoll = new DGLethalityRoll(
+          "1D100",
+          {},
+          {
+            rollType: "lethality",
+            item: syntheticItem,
+            actor: hazardActor,
+            targets: targetSnapshot,
+          },
+        );
+        await processDGRoll({}, lethRoll);
+      } else if (hazardPrompt.damageFormula) {
+        const dmgRoll = new DGDamageRoll(
+          hazardPrompt.damageFormula,
+          {},
+          {
+            rollType: "damage",
+            item: syntheticItem,
+            actor: hazardActor,
+            targets: targetSnapshot,
+            ignoreArmor: true,
+          },
+        );
+        await processDGRoll({}, dmgRoll);
+      }
+      return;
+    }
   }
 
   if (action === "fumble-jam" || action === "fumble-empty-ammo") {

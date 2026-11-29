@@ -1,0 +1,71 @@
+<div class="dg-hazard-builder">
+  <div class="form-group">
+    <label>{{localize "DG.HazardRegion.PresetLabel"}}</label>
+    <div class="form-fields">
+      <select name="presetId" data-hazard-preset-select>
+        {{#each presets as |p|}}
+          <option value="{{p.id}}" {{#if p.selected}}selected{{/if}}>{{p.label}}</option>
+        {{/each}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.HazardRegion.NameLabel"}}</label>
+    <div class="form-fields">
+      <input type="text" name="name" value="{{initial.name}}" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.HazardRegion.RadiusLabel"}}</label>
+    <div class="form-fields">
+      <input type="number" name="radiusMeters" value="{{initial.radiusMeters}}" min="1" max="200" step="1" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.HazardRegion.SaveStatLabel"}}</label>
+    <div class="form-fields">
+      <select name="saveStat">
+        <option value="" {{#if_eq initial.saveStat ""}}selected{{/if_eq}}>—</option>
+        <option value="con" {{#if_eq initial.saveStat "con"}}selected{{/if_eq}}>{{localize "DG.Attributes.con"}}×5</option>
+        <option value="dex" {{#if_eq initial.saveStat "dex"}}selected{{/if_eq}}>{{localize "DG.Attributes.dex"}}×5</option>
+        <option value="str" {{#if_eq initial.saveStat "str"}}selected{{/if_eq}}>{{localize "DG.Attributes.str"}}×5</option>
+        <option value="pow" {{#if_eq initial.saveStat "pow"}}selected{{/if_eq}}>{{localize "DG.Attributes.pow"}}×5</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.HazardRegion.DamageFormulaLabel"}}</label>
+    <div class="form-fields">
+      <input type="text" name="damageFormula" value="{{initial.damageFormula}}" placeholder="2D6" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.HazardRegion.LethalityLabel"}}</label>
+    <div class="form-fields">
+      <input type="number" name="lethality" value="{{initial.lethality}}" min="0" max="100" step="5" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.HazardRegion.PenaltyLabel"}}</label>
+    <div class="form-fields">
+      <select name="effectPenalty">
+        <option value="0" {{#if_eq initial.effectPenalty 0}}selected{{/if_eq}}>0%</option>
+        <option value="-20" {{#if_eq initial.effectPenalty -20}}selected{{/if_eq}}>−20%</option>
+        <option value="-40" {{#if_eq initial.effectPenalty -40}}selected{{/if_eq}}>−40%</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "DG.HazardRegion.SanLossLabel"}}</label>
+    <div class="form-fields">
+      <input type="text" name="sanLoss" value="{{initial.sanLoss}}" placeholder="0/1D6" />
+    </div>
+  </div>
+</div>

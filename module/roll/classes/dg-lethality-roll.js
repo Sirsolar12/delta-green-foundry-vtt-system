@@ -98,6 +98,7 @@ export class DGLethalityRoll extends DGPercentileRoll {
         ignoreArmor: this.ignoreArmor,
         damageLabel: game.i18n.localize("DG.Roll.Damage"),
         weaponName: this.item?.name ?? "",
+        weaponUuid: this.item?.uuid ?? "",
         blastRadiusMeters,
         targetPreviews,
         hasTargets: targetPreviews.length > 0,

@@ -179,6 +179,8 @@ describe("Suite 1: DOM Template Rendering, Sheet Actions, & Schema Wiring", () =
     hbs.registerHelper("dgIsWeaponJammed", (item) =>
       Boolean(item?.flags?.deltagreen?.jammed),
     );
+    hbs.registerHelper("dgHasWeaponEffects", () => false);
+    hbs.registerHelper("dgWeaponEffectsLabel", () => "");
     hbs.registerHelper("showImpossibleLandscapesContent", () => false);
     hbs.registerHelper("hasWeaponDamage", (d) =>
       Boolean(d && d !== "—" && d !== "N/A"),

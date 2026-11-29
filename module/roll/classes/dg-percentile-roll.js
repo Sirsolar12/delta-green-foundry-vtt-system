@@ -16,6 +16,10 @@ import { parseKillRadiusMeters } from "../../combat/blast-template.js";
 import { resolveAutomaticWeaponRange } from "../../combat/range-and-aim.js";
 import { captureCurrentTargets } from "../../combat/targeting.js";
 import { parseWeaponAmmoState } from "../../combat/weapon-ammo.js";
+import {
+  formatWeaponEffectsLabel,
+  hasNonTransferWeaponEffects,
+} from "../../combat/weapon-effects.js";
 import { DGRoll } from "./dg-roll.js";
 
 const { renderTemplate } = foundry.applications.handlebars;
@@ -233,6 +237,12 @@ export class DGPercentileRoll extends DGRoll {
       this.type === "weapon"
         ? parseKillRadiusMeters(this.item?.system?.killRadius)
         : null;
+    const hasWeaponEffects = Boolean(
+      this.type === "weapon" && hasNonTransferWeaponEffects(this.item),
+    );
+    const weaponEffectLabel = hasWeaponEffects
+      ? formatWeaponEffectsLabel(this.item)
+      : "";
     const tacticalBadges = (this.tacticalFactors ?? []).map((factor) => {
       const mod = Number(factor.mod) || 0;
       const sign = mod > 0 ? "+" : "−";
@@ -270,6 +280,8 @@ export class DGPercentileRoll extends DGRoll {
         ignoreArmor: Boolean(this.ignoreArmor),
         displayLethality,
         blastRadiusMeters,
+        hasWeaponEffects,
+        weaponEffectLabel,
         targets,
         hasTargets: targets.length > 0,
         tacticalBadges,
