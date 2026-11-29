@@ -32,6 +32,21 @@ import { openHandlerSanityPromptDialog } from "../sanity/sanity-automation.js";
 const SUPPORTED_HUD_ACTOR_TYPES = new Set(["agent", "npc", "unnatural"]);
 
 /**
+ * Return Called Shot modifier spec (`none`, `partial`, `heavy`) for the Combat Mini-HUD.
+ *
+ * @param {string} mode
+ */
+export function getCalledShotSpec(mode = "none") {
+  if (mode === "partial") {
+    return { id: "partial", mod: -20, ignoreArmor: true, badge: "−20%" };
+  }
+  if (mode === "heavy") {
+    return { id: "heavy", mod: -40, ignoreArmor: true, badge: "−40%" };
+  }
+  return { id: "none", mod: 0, ignoreArmor: false, badge: "" };
+}
+
+/**
  * Check whether a weapon's `damage` string represents a rollable formula.
  *
  * @param {string} damage
@@ -92,6 +107,7 @@ export function buildCombatMiniHudContext(
     token = null,
     collapsed = false,
     skillsExpanded = false,
+    calledShotMode = "none",
     isGM = false,
   } = {},
 ) {
@@ -248,6 +264,14 @@ export function buildCombatMiniHudContext(
   }
   quickSkills.sort((a, b) => a.label.localeCompare(b.label, "ru"));
 
+  const normalizedCalledShot =
+    calledShotMode === "partial" || calledShotMode === "heavy"
+      ? calledShotMode
+      : "none";
+  let calledShotBadge = "";
+  if (normalizedCalledShot === "partial") calledShotBadge = "−20%";
+  else if (normalizedCalledShot === "heavy") calledShotBadge = "−40%";
+
   return {
     actorUuid: actor.uuid ?? "",
     actorName: token?.name || actor.name,
@@ -262,6 +286,9 @@ export function buildCombatMiniHudContext(
     armorRating,
     isAiming: actorHasStatus(actor, "dg-aiming"),
     isPinned: actorHasStatus(actor, "dg-pinned"),
+    calledShotMode: normalizedCalledShot,
+    hasCalledShot: normalizedCalledShot !== "none",
+    calledShotBadge,
     hasDodge,
     dodgeTarget,
     hasUnarmed,
@@ -298,6 +325,7 @@ export function getCombatMiniHud() {
       super(options);
       this._collapsed = false;
       this._skillsExpanded = false;
+      this._calledShotMode = "none";
       this._skillFilter = "";
       this._customPos = null;
     }
@@ -315,6 +343,7 @@ export function getCombatMiniHud() {
         toggleCollapse: DGCombatMiniHud._onToggleCollapse,
         toggleSkillsDrawer: DGCombatMiniHud._onToggleSkillsDrawer,
         toggleStatus: DGCombatMiniHud._onToggleStatus,
+        hudCycleCalledShot: DGCombatMiniHud._onHudCycleCalledShot,
         hudRoll: DGCombatMiniHud._onHudRoll,
         hudRollLuck: DGCombatMiniHud._onHudRollLuck,
         hudOpenCalc: DGCombatMiniHud._onHudOpenCalc,
@@ -344,6 +373,7 @@ export function getCombatMiniHud() {
           token,
           collapsed: this._collapsed,
           skillsExpanded: this._skillsExpanded,
+          calledShotMode: this._calledShotMode,
           isGM: Boolean(game?.user?.isGM),
         }) ?? {}
       );
@@ -533,6 +563,18 @@ export function getCombatMiniHud() {
       if (this.rendered) this.render();
     }
 
+    static async _onHudCycleCalledShot(event) {
+      event.preventDefault();
+      if (this._calledShotMode === "none") {
+        this._calledShotMode = "partial";
+      } else if (this._calledShotMode === "heavy") {
+        this._calledShotMode = "none";
+      } else {
+        this._calledShotMode = "heavy";
+      }
+      if (this.rendered) this.render();
+    }
+
     static async _onToggleStatus(event, target) {
       event.preventDefault();
       const { actor } = this.subject;
@@ -640,9 +682,34 @@ export function getCombatMiniHud() {
         sanityDamageSource: "actor",
         token: getDGRollToken(actor, token?.document ?? token),
       });
+
+      const activeCalledShot =
+        rollDataset.rolltype === "weapon" ? this._calledShotMode : "none";
+      if (activeCalledShot === "partial" || activeCalledShot === "heavy") {
+        const csMod = activeCalledShot === "heavy" ? -40 : -20;
+        const csLabelKey =
+          activeCalledShot === "heavy"
+            ? "DG.Tactical.CalledShotHeavy"
+            : "DG.Tactical.CalledShotPartial";
+        roll.modifier = (Number(roll.modifier) || 0) + csMod;
+        roll.ignoreArmor = true;
+        roll.tacticalFactors = [
+          ...(roll.tacticalFactors ?? []),
+          {
+            id: `hud_called_shot_${activeCalledShot}`,
+            label: game.i18n.localize(csLabelKey),
+            mod: csMod,
+            ignoreArmor: true,
+          },
+        ];
+      }
+
       const rolled = await processDGRoll(effectiveEvent, roll);
       if (rolled && weaponAmmoCost > 0) {
         await adjustWeaponAmmo(item, -weaponAmmoCost);
+      }
+      if (rolled && activeCalledShot !== "none") {
+        this._calledShotMode = "none";
       }
       if (this.rendered) this.render();
     }

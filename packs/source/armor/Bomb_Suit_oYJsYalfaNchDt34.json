@@ -2,7 +2,13 @@
   "_id": "oYJsYalfaNchDt34",
   "name": "Костюм сапёра",
   "type": "armor",
-  "flags": {},
+  "flags": {
+    "deltagreen": {
+      "grantedTraits": {
+        "fireImmunity": true
+      }
+    }
+  },
   "img": "systems/deltagreen/assets/icons/space-suit.svg",
   "effects": [
     {

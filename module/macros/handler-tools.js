@@ -375,6 +375,12 @@ export async function openChaseResolutionDialog() {
           });
         },
       },
+      {
+        action: "tracker",
+        label: game.i18n.localize("DG.Chase.OpenTrackerBtn"),
+        icon: "fas fa-flag-checkered",
+        callback: async () => game.deltagreen?.openChaseTracker?.(),
+      },
     ],
   });
 }

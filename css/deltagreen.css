@@ -4573,3 +4573,250 @@ table.dg-roll-target-tooltip td:last-child {
   color: #fff;
   font-weight: 700;
 }
+
+/* v2.1.0-ru.13: Vehicle Crew Tab, Interactive Chase Tracker, Called Shot HUD & Tactical Chat Actions */
+.dg-mini-hud__weapon-called-shot {
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(160, 175, 160, 0.35);
+  background: rgba(25, 32, 28, 0.7);
+  color: inherit;
+  font-size: 11px;
+}
+.dg-mini-hud__weapon-called-shot.is-active {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.25);
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.dg-suppressive-zone-actions,
+.dg-melee-reaction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+.dg-suppressive-zone-actions .dg-inline-btn,
+.dg-melee-reaction-actions .dg-inline-btn {
+  flex: 1 1 auto;
+  font-size: 12px;
+  padding: 3px 8px;
+}
+
+/* Vehicle Crew & Tactical Bar */
+.dg-vehicle-specs-bar {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto auto;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border: 1px solid rgba(120, 130, 120, 0.35);
+  border-radius: 4px;
+}
+.dg-vehicle-specs-bar .dg-vehicle-spec-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dg-vehicle-specs-bar .dg-vehicle-spec-field label {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.dg-vehicle-specs-bar .dg-vehicle-spec-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(45, 75, 55, 0.16);
+  border: 1px solid rgba(70, 120, 85, 0.4);
+}
+.dg-vehicle-specs-bar .dg-vehicle-spec-badge span {
+  font-size: 10px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.dg-vehicle-specs-bar .dg-vehicle-spec-badge strong {
+  font-size: 14px;
+}
+
+.dg-vehicle-tactical-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.dg-vehicle-tactical-bar .dg-inline-btn {
+  flex: 1 1 auto;
+}
+
+.dg-vehicle-crew-dropzone {
+  min-height: 90px;
+  padding: 6px;
+  border: 1px dashed rgba(110, 135, 115, 0.55);
+  border-radius: 4px;
+}
+
+.dg-vehicle-crew-row {
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+}
+.dg-vehicle-crew-row .dg-vehicle-crew-hp {
+  font-size: 11px;
+  opacity: 0.8;
+  margin-left: 4px;
+}
+.dg-vehicle-crew-row .dg-vehicle-crew-stats {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.dg-vehicle-crew-row .dg-crew-role-pill {
+  cursor: pointer;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+.dg-vehicle-crew-row .dg-crew-role-pill.is-driver {
+  font-weight: 700;
+  border-color: #2f855a;
+}
+.dg-vehicle-crew-row .dg-crew-role-pill.is-gunner {
+  font-weight: 700;
+  border-color: #b7791f;
+}
+
+.dg-vehicle-crew-empty {
+  text-align: center;
+  padding: 18px 8px;
+}
+
+/* Interactive Chase Tracker */
+.dg-chase {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px;
+}
+.dg-chase__mode-row {
+  display: grid;
+  grid-template-columns: auto 1.4fr auto 1fr;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.dg-chase__status-banner {
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(110, 130, 115, 0.45);
+  margin-bottom: 6px;
+}
+.dg-chase__status-banner.is-pursuer_caught {
+  background: rgba(34, 139, 87, 0.22);
+  border-color: #2f855a;
+}
+.dg-chase__status-banner.is-quarry_escaped {
+  background: rgba(180, 110, 30, 0.22);
+  border-color: #d97706;
+}
+.dg-chase__track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dg-chase__pips {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+}
+.dg-chase__pip {
+  flex: 1 1 0;
+  text-align: center;
+  font-size: 11px;
+  padding: 4px 2px;
+  border-radius: 3px;
+  border: 1px solid rgba(125, 135, 125, 0.35);
+  opacity: 0.75;
+}
+.dg-chase__pip.is-zero {
+  font-weight: 700;
+}
+.dg-chase__pip.is-current {
+  opacity: 1;
+  font-weight: 800;
+  background: #2f6f4e;
+  color: #fff;
+  border-color: #48bb78;
+  transform: scale(1.06);
+}
+.dg-chase__track-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+.dg-chase__combatants {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dg-chase__side {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  border: 1px solid rgba(120, 130, 120, 0.35);
+  border-radius: 4px;
+}
+.dg-chase__side h4 {
+  margin: 0 0 2px;
+  font-size: 13px;
+}
+.dg-chase__target-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  gap: 4px;
+  align-items: center;
+  font-size: 11px;
+}
+.dg-chase__complication {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: rgba(217, 119, 6, 0.16);
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  font-size: 12px;
+}
+.dg-chase__actions {
+  display: flex;
+  gap: 6px;
+}
+.dg-chase__actions .dg-inline-btn {
+  flex: 1 1 auto;
+}
+.dg-chase__history {
+  max-height: 130px;
+  overflow-y: auto;
+  padding: 6px 8px;
+  border: 1px solid rgba(120, 130, 120, 0.3);
+  border-radius: 4px;
+}
+.dg-chase__history h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+}
+.dg-chase__log {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}

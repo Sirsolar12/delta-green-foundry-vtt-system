@@ -281,6 +281,191 @@ export function GetNotesFromInput(inputText) {
 }
 
 /**
+ * Extract SAN Loss (`0/1D6`, `1/1D8`, `1D4/1D20`, `1/1к8`) from EN or RU stat blocks.
+ *
+ * @param {string} inputText
+ * @returns {{ successLoss: string, failedLoss: string }|null}
+ */
+export function extractSanLossFromText(inputText = "") {
+  const txt = String(inputText || "");
+  const re =
+    /(?:san(?:ity)?\s*loss|(?:потеря|утрата)\s*(?:рассудка|ор)|(?:\bор))\s*:?\s*([0-9]+(?:[dк][0-9]+(?:\+[0-9]+)?)?)\s*\/\s*([0-9]+(?:[dк][0-9]+(?:\+[0-9]+)?)?)/iu;
+  const m = txt.match(re);
+  if (!m) return null;
+  const norm = (s) =>
+    String(s || "")
+      .replace(/к/giu, "D")
+      .toUpperCase();
+  return {
+    successLoss: norm(m[1]),
+    failedLoss: norm(m[2]),
+  };
+}
+
+/**
+ * Extract mechanical Delta Green traits & regeneration (`flags.deltagreen.traits`)
+ * from RU/EN stat block notes, armor descriptions, and abilities.
+ *
+ * @param {string} inputText
+ * @returns {Record<string, boolean|number>}
+ */
+export function extractTraitsFromText(inputText = "") {
+  const txt = String(inputText || "");
+  const traits = {};
+
+  if (
+    /огромн(?:ая|ый)?\s+цель|гигантск|колоссальн|huge\s+target|giant\s+scale/iu.test(
+      txt,
+    )
+  ) {
+    traits.hugeTarget = true;
+  }
+  if (
+    /(?:иммунитет|неуязвим\S*)\s+к\s+[^.!;]*?летальн|immune\s+to\s+[^.!;]*?lethality|no\s+lethality/iu.test(
+      txt,
+    )
+  ) {
+    traits.lethalityImmunity = true;
+  }
+  if (
+    /(?:неуязвим\S*|иммунитет)\s+(?:к|для)\s+[^.!;]*?(?:пуль|пулям|огнестрел)|immune\s+to\s+[^.!;]*?(?:bullets|firearms|gunfire)/iu.test(
+      txt,
+    )
+  ) {
+    traits.bulletImmunity = true;
+  }
+  if (
+    /пули\s+наносят\s+(?:минимум\s+|не\s+более\s+)?1|minimum\s+1\s+damage\s+from\s+(?:bullets|gunfire)|transdimensional|трансмерн/iu.test(
+      txt,
+    )
+  ) {
+    traits.bulletResistanceMin1 = true;
+  }
+  if (
+    /половин\S*\s+урон\S*\s+от\s+обычн|обычное\s+оружие\s+наносит\s+половин|half\s+damage\s+from\s+mundane/iu.test(
+      txt,
+    )
+  ) {
+    traits.mundaneHalfDamage = true;
+  }
+  if (
+    /(?:иммунитет|неуязвим\S*)\s+к\s+[^.!;]*?огн|огнестойк|immune\s+to\s+[^.!;]*?fire/iu.test(
+      txt,
+    )
+  ) {
+    traits.fireImmunity = true;
+  }
+  if (
+    /(?:иммунитет|неуязвим\S*)\s+к\s+[^.!;]*?газ|не\s+дышит|не\s+нуждается\s+в\s+дыхани|герметичн|immune\s+to\s+[^.!;]*?gas|does\s+not\s+breathe/iu.test(
+      txt,
+    )
+  ) {
+    traits.gasImmunity = true;
+  }
+  if (
+    /(?:иммунитет|неуязвим\S*)\s+к\s+[^.!;]*?(?:яд|токсин|болезн)|immune\s+to\s+[^.!;]*?(?:poison|toxins|disease)/iu.test(
+      txt,
+    )
+  ) {
+    traits.poisonImmunity = true;
+  }
+  if (
+    /(?:иммунитет|неуязвим\S*)\s+к\s+[^.!;]*?(?:шоку|страху|подавлен|оглушен|паник)|бесстрашн|immune\s+to\s+[^.!;]*?(?:stun|fear|pinning)/iu.test(
+      txt,
+    )
+  ) {
+    traits.stunFearImmunity = true;
+  }
+  if (
+    /(?:иммунитет|неуязвим\S*)\s+к\s+[^.!;]*?ослеплен|не\s+полагается\s+на\s+зрени|эхолокац|immune\s+to\s+[^.!;]*?blindness|echolocation/iu.test(
+      txt,
+    )
+  ) {
+    traits.blindImmunity = true;
+  }
+
+  const regenMatch = txt.match(
+    /(?:регенераци\S*\s*\+?(\d+)|восстанавливает\s+(\d+)\s*(?:оз|хп|hp)|regenerat\S*\s*\+?(\d+))/iu,
+  );
+  if (regenMatch) {
+    const regenVal =
+      Number(regenMatch[1] || regenMatch[2] || regenMatch[3]) || 0;
+    if (regenVal > 0) {
+      traits.regeneration = regenVal;
+    }
+  }
+
+  return traits;
+}
+
+/**
+ * Infer selective-fire profile (`fireModes`, `activeFireMode`, `killRadius`, `ammo`)
+ * for an imported weapon attack from its name, lethality, and notes.
+ *
+ * @param {object} attack
+ * @returns {{ fireModes: string, activeFireMode: string, killRadius: string, ammo: string }}
+ */
+export function inferAttackSelectiveFireProfile(attack = {}) {
+  const label = `${attack.name || ""} ${attack.notes || ""}`;
+  const hasLeth = Number(attack.lethality) > 0;
+
+  if (
+    /пулем[её]т|machine\s*gun|minigun|autocannon|автопушк|пкм|кпвт|дшк|m240|m249|m2hb/iu.test(
+      label,
+    )
+  ) {
+    return {
+      fireModes: "heavy_auto",
+      activeFireMode: hasLeth ? "burst10" : "single",
+      killRadius: hasLeth ? "2 м" : "",
+      ammo: "100/100",
+    };
+  }
+
+  if (
+    /автомат|карабин|штурмов|пистолет-пулем|assault\s*rifle|carbine|submachine|\bsmg\b|\bak-?\d*|\bак-?\d*|\bm4a?1?\b|\bmp5\b|\bhk416\b/iu.test(
+      label,
+    )
+  ) {
+    return {
+      fireModes: "auto",
+      activeFireMode: hasLeth ? "burst3" : "single",
+      killRadius: hasLeth ? "1 м" : "",
+      ammo: "30/30",
+    };
+  }
+
+  if (
+    /гранат|рпг|ракет|взрыв|мином[её]т|grenade|rocket|launcher|mortar|\bied\b/iu.test(
+      label,
+    )
+  ) {
+    return {
+      fireModes: "single",
+      activeFireMode: "single",
+      killRadius: "10 м",
+      ammo: "1/1",
+    };
+  }
+
+  if (/очеред|burst/iu.test(label)) {
+    return {
+      fireModes: "burst",
+      activeFireMode: "burst3",
+      killRadius: hasLeth ? "1 м" : "",
+      ammo: "30/30",
+    };
+  }
+
+  return {
+    fireModes: "single",
+    activeFireMode: "single",
+    killRadius: "",
+    ammo: "",
+  };
+}
+
+/**
  * Pure builder converting a raw English or Russian Delta Green stat block into
  * Foundry v14 TypeDataModel-compliant actor + embedded item payloads.
  *
@@ -420,17 +605,41 @@ export function buildActorDataFromStatBlock(inputStr, actorType = "npc") {
     actorData.system.notes = GetNotesFromInput(inputStr);
   }
 
-  return { actorData, statBlock };
+  const parsedSanLoss = extractSanLossFromText(inputStr);
+  if (parsedSanLoss && actorType === "unnatural") {
+    actorData.system.sanity = {
+      ...(actorData.system.sanity || {}),
+      successLoss: parsedSanLoss.successLoss,
+      failedLoss: parsedSanLoss.failedLoss,
+      notes: `${parsedSanLoss.successLoss}/${parsedSanLoss.failedLoss}`,
+    };
+  }
+
+  const parsedTraits = extractTraitsFromText(inputStr);
+  if (Object.keys(parsedTraits).length > 0) {
+    actorData.flags = {
+      deltagreen: {
+        traits: parsedTraits,
+      },
+    };
+  }
+
+  const attackProfiles = (statBlock.attacks || []).map((atk) => ({
+    ...atk,
+    ...inferAttackSelectiveFireProfile(atk),
+  }));
+
+  return { actorData, statBlock, attackProfiles };
 }
 
 export async function RegexParseNpcStatBlock(inputStr, actorType) {
-  const { actorData, statBlock } = buildActorDataFromStatBlock(
+  const { actorData, statBlock, attackProfiles } = buildActorDataFromStatBlock(
     inputStr,
     actorType,
   );
 
   const [newActor] = await Actor.createDocuments([actorData]);
-  const { armor, attacks } = statBlock;
+  const { armor } = statBlock;
 
   if (armor) {
     await newActor.AddArmorItemToSheet(
@@ -442,7 +651,7 @@ export async function RegexParseNpcStatBlock(inputStr, actorType) {
     );
   }
 
-  for (const attack of attacks || []) {
+  for (const attack of attackProfiles || []) {
     const {
       name,
       skillModifier = 50,
@@ -450,10 +659,14 @@ export async function RegexParseNpcStatBlock(inputStr, actorType) {
       armorPiercing = 0,
       lethality = 0,
       notes = "",
+      fireModes = "single",
+      activeFireMode = "single",
+      killRadius = "",
+      ammo = "",
     } = attack;
     const isLethal = !damage && Boolean(lethality);
     // eslint-disable-next-line no-await-in-loop
-    await newActor.AddWeaponItemToSheet(
+    const createdWpn = await newActor.AddWeaponItemToSheet(
       name || "Attack",
       notes,
       damage,
@@ -464,11 +677,18 @@ export async function RegexParseNpcStatBlock(inputStr, actorType) {
       lethality,
       isLethal,
       "10M",
-      "N/A",
-      "",
+      killRadius || "N/A",
+      ammo,
       "Standard",
       true,
     );
+    if (createdWpn?.update && fireModes !== "single") {
+      // eslint-disable-next-line no-await-in-loop
+      await createdWpn.update({
+        "system.fireModes": fireModes,
+        "system.activeFireMode": activeFireMode,
+      });
+    }
   }
 
   newActor.sheet.render(true);

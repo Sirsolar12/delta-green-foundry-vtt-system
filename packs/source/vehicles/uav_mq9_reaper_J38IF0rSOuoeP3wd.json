@@ -108,7 +108,14 @@
   "effects": [],
   "flags": {
     "deltagreen": {
-      "DefaultVehicleArmorAdded": true
+      "DefaultVehicleArmorAdded": true,
+      "traits": {
+        "hugeTarget": true,
+        "poisonImmunity": true,
+        "stunFearImmunity": true,
+        "gasImmunity": true,
+        "blindImmunity": true
+      }
     }
   },
   "_stats": {

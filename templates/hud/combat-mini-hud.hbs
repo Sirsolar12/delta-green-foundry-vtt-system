@@ -65,6 +65,12 @@
               title="{{localize 'DG.MiniHud.PinnedTooltip'}}">
         <i class="fas fa-person-shelter" aria-hidden="true"></i> {{localize "DG.MiniHud.PinnedShort"}}
       </button>
+      <button type="button"
+              class="dg-mini-hud__chip {{#if hasCalledShot}}is-active-penalty{{/if}}"
+              data-action="hudCycleCalledShot"
+              title="{{localize 'DG.MiniHud.CalledShotTooltip'}}">
+        <i class="fas fa-bullseye" aria-hidden="true"></i> {{localize "DG.MiniHud.CalledShotShort"}}{{#if calledShotBadge}} {{calledShotBadge}}{{/if}}
+      </button>
       {{#if hasDodge}}
         <button type="button"
                 class="dg-mini-hud__chip"

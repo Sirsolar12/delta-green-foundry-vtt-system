@@ -51,5 +51,12 @@
         </div>
 
     </div>
+    {{#if item.actor}}
+        <div class="dg-item-header-actions" style="margin-top:6px;">
+            <button type="button" class="dg-inline-btn" data-action="castRitual">
+                <i class="fas fa-dharmachakra"></i> {{localize 'DG.Hypergeometry.CastRitualBtn'}}
+            </button>
+        </div>
+    {{/if}}
 
 </header>

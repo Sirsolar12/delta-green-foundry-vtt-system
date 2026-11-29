@@ -1,5 +1,27 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.13 - 2026-11-28
+
+### **Compendium Preset Immunities, Suppressive Fire, Hypergeometry Automation, Vehicle Crew & Ramming Overhaul, Tactical Combat Maneuvers, Interactive Chase Tracker & Upgraded Stat Block Parser:**
+
+- **Preset Mechanical Immunities & Huge Target Rule Across Compendiums (`module/combat/{actor-traits.js,targeting.js}`, `packs/source/{equipment,armor,vehicles}/*.json`):**
+  - Added the `hugeTarget` capability (_Agent's Handbook_ pp. 60/95 — successful Lethality rolls deal doubled `2×2D10` fixed HP damage minus Armor rather than instant destruction) and defaulted `vehicle` Actors to `hugeTarget: true`.
+  - Pre-configured `flags.deltagreen.grantedTraits` across protective compendium gear & armor (`gas_mask_cbrn`, `hazmat_suit_level_a`, `scuba_rebreather`, `kit_epidemiologist_cdc`, `eod_bomb_suit`, `Bomb_Suit`, `nvg_goggles_pvs14`, `thermal_imager_flir`) and `flags.deltagreen.traits` + mounted machine-gun `fireModes` across all **15** compendium vehicles.
+- **Suppressive Fire & Burst Template Zone Actions (`module/combat/tactical-actions.js`, `module/roll/classes/dg-percentile-roll.js`, `templates/roll/percentile-roll.hbs`, `module/chat/inline.js`):**
+  - Burst (`burst3`/`burst5`/`burst10`), full-auto (`auto20`/`auto30`), and explosive attacks now expose **Place Blast Zone** and 1-click **Suppressive Pin (`−20%`, `dg-pinned`)** buttons on both hit and missed non-fumbled attack cards, automatically pinning unprotected tokens inside the Scene Region while respecting `stunFearImmunity`.
+- **Hypergeometry Automation (`tome` & `ritual`) & Constructor Expansion (`module/sanity/hypergeometry.js`, `module/applications/entity-builder.js`, `templates/dialog/entity-builder.hbs`, `module/sheets/{base-actor-sheet.js,base-item-sheet.js}`):**
+  - Added **Tome** (`occult_tome`) and **Ritual** (`hyper_ritual`) item archetypes to the 4-step Constructor Wizard (`openEntityBuilder`).
+  - Added 1-click **Study Tome** (`studyTome`: `1D100` Unnatural SAN check & loss, `+Unnatural%`, `+Occult%`, `99 − Unnatural` SAN cap, `revealed: true`) and **Perform Ritual** (`castRitual`: `99 − SAN` target modified by complexity & extra WP sacrifice, Forced Connection `−1 POW` option, WP/HP/SAN deduction, and rejection backlash) actions on Actor and Item sheets.
+- **Vehicle Sheet Overhaul — Crew, Effects, Maneuver, Ramming Lethality & Crash Trauma (`module/combat/vehicle-mechanics.js`, `module/sheets/vehicle-sheet.js`, `templates/actor/parts/vehicle-crew-tab.html`, `module/data/actor/vehicle.js`, `module/active-effect/effect-fields.js`):**
+  - Upgraded `DGVehicleSheet` with **Crew** (`driver` / `gunner` / `passenger` drag-and-drop & 1-click boarding synced with `flags.deltagreen.crew` and `system.passengers`) and **Effects** (`ActiveEffect`s, quick conditions, and mechanical traits) tabs, plus 1-click **Driver Maneuver**, auto-calculated **Ram (`Max HP + Armor %` Lethality)**, and **Crew Crash (`1D6` / `2D6` / `2D10`)** actions.
+- **Tactical Combat Maneuvers — Mini-HUD Called Shot & Opposed Melee Reactions (`module/applications/combat-mini-hud.js`, `templates/hud/combat-mini-hud.hbs`, `module/combat/tactical-actions.js`):**
+  - Added a 1-click cycling **Called Shot** toggle (`none` → `−20%` → `−40%`, `ignoreArmor: true`, auto-reset after firing) directly on weapon cards in the Combat Mini-HUD.
+  - Added 1-click **Dodge** (`melee-react-dodge`, tie-to-defender per _Agent's Handbook_ p. 53) and **Fight Back** (`melee-react-fight-back` + 1-click counter-damage roll) opposed `1D100` reaction buttons on melee attack chat cards.
+- **Interactive Chase Tracker (`module/applications/chase-tracker.js`, `templates/dialog/chase-tracker.hbs`, `module/deltagreen.js`, `module/macros/handler-tools.js`):**
+  - Built an interactive `ApplicationV2` Chase Tracker (`game.deltagreen.openChaseTracker()`) supporting Foot, Vehicle, Aerial/Watercraft, and Evade/Shadow modes, Actor auto-skill resolution, bidirectional progress bar (`±3 / ±5 / ±10` with `+1` normal and `+2` critical shifts), random pursuit complications, and Chat round logs.
+- **Upgraded Stat Block Parser (`module/macros/stat-parser-macro.js`):**
+  - Extended `buildActorDataFromStatBlock` and `RegexParseNpcStatBlock` to recognize EN/RU SAN Loss (`SAN LOSS: 1/1D8`, `ПОТЕРЯ РАССУДКА: 1/1к8`), infer weapon selective-fire profiles (`auto` / `heavy_auto` / `burst` + `killRadius` & `ammo`), and extract mechanical immunities, `hugeTarget`, and `regeneration` into `flags.deltagreen.traits`.
+
 ## Version 2.1.0-ru.12 - 2026-11-28
 
 ### **Live-Playtest Bugfixes & Tactical Enhancements (HUD Right-Click, Sleep Disorder, PPE Hazard Sync, Hotbar Skills, Selective Fire & Step-by-Step Constructors):**

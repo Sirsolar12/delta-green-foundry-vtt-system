@@ -78,15 +78,6 @@
                     {{localize 'DG.Messages.RollLethality'}}: {{displayLethality}}%{{#if isCriticalAttack}} ({{localize 'DG.Combat.CritMultiplierTag'}}){{/if}}{{#if ignoreArmor}} ({{localize 'DG.Combat.BypassArmorTag'}}){{/if}}
                 </button>
             {{/if}}
-            {{#if blastRadiusMeters }}
-                <button type="button"
-                        data-action="place-blast-template"
-                        data-item-uuid="{{item.uuid}}"
-                        data-radius="{{blastRadiusMeters}}"
-                        data-weapon-name="{{item.name}}">
-                    <i class="fas fa-explosion"></i> {{localize 'DG.Combat.PlaceBlastTemplate'}} ({{blastRadiusMeters}} м)
-                </button>
-            {{/if}}
             {{#if hasWeaponEffects }}
                 <button type="button"
                         data-action="apply-weapon-effects"
@@ -95,6 +86,40 @@
                     <i class="fas fa-bolt"></i> {{localize 'DG.Combat.ApplyWeaponEffects'}}
                 </button>
             {{/if}}
+        </div>
+    {{/if}}
+
+    {{#if showSuppressiveActions }}
+        <div class="dg-result-actions dg-suppressive-actions">
+            <button type="button"
+                    data-action="place-blast-template"
+                    data-item-uuid="{{item.uuid}}"
+                    data-radius="{{blastRadiusMeters}}"
+                    data-weapon-name="{{item.name}}">
+                <i class="fas fa-explosion"></i> {{localize 'DG.Combat.PlaceBlastTemplate'}} ({{blastRadiusMeters}} м)
+            </button>
+            <button type="button"
+                    data-action="apply-suppressive-pin"
+                    data-item-uuid="{{item.uuid}}"
+                    data-weapon-name="{{item.name}}"
+                    title="{{localize 'DG.Combat.SuppressivePinTooltip'}}">
+                <i class="fas fa-person-shelter"></i> {{localize 'DG.Combat.SuppressivePinBtn'}}
+            </button>
+        </div>
+    {{/if}}
+
+    {{#if showMeleeReactionBar }}
+        <div class="dg-result-actions dg-melee-reaction-actions">
+            <button type="button"
+                    data-action="melee-react-dodge"
+                    title="{{localize 'DG.Combat.MeleeReactDodgeTooltip'}}">
+                <i class="fas fa-person-running"></i> {{localize 'DG.Combat.MeleeReactDodgeBtn'}}
+            </button>
+            <button type="button"
+                    data-action="melee-react-fight-back"
+                    title="{{localize 'DG.Combat.MeleeReactFightBackTooltip'}}">
+                <i class="fas fa-hand-fist"></i> {{localize 'DG.Combat.MeleeReactFightBackBtn'}}
+            </button>
         </div>
     {{/if}}
 
