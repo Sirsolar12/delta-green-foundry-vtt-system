@@ -1,5 +1,19 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.14 - 2026-11-28
+
+### **Upgraded NPC Constructor — Random Tables, Smart Stat/Skill Allocators, Full Item Catalog & Batch Squad Spawning:**
+
+- **12 Archetypes, 4 Threat Tiers & Random Dossier Generator (`module/applications/{npc-generator-tables.js,entity-builder.js}`, `templates/dialog/entity-builder.hbs`):**
+  - Expanded NPC archetypes in `openEntityBuilder("npc")` from 5 to **12 roles** (`specops`, `patrol_guard`, `criminal`, `investigator`, `scientist`, `analyst_hacker`, `bureaucrat_diplomat`, `driver_pilot`, `journalist_informant`, `cultist`, `cult_priest`, `civilian`) across **4 threat tiers** (`civilian`, `regular`, `veteran`, `elite`).
+  - Added 1-click **Random by Role** and **Full Chaos** generators with per-section lock toggles (`🔒` on Dossier, Stats, Skills, and Loadout), gender-consistent cultural name pools (**Russian/CIS `"ru"` by default**, plus `"en"` and `"intl"`), optional tactical callsigns, cover occupations, and Handler secret/hook notes written directly to `system.notes`.
+- **Rapid Attribute Allocators, Distinguishing Features & Full 37-Skill + Specialization Support (`module/applications/{npc-generator-tables.js,entity-builder.js}`):**
+  - Added role-weighted **Smart `4D6kh3`**, sequential **Strict `4D6kh3`**, 72-point standard arrays (`13/13/12/12/11/11`, `15/14/13/12/10/8`, `17/15/12/10/10/8`), `⇄` stat shuffle, auto-generated **Distinguishing Features** (`≤ 8` / `≥ 13` written to `system.statistics.<stat>.distinguishing_feature`), and live `HP / WP / SAN / BP / Total` preview.
+  - Enabled adding/removing any of the **37 canonical Delta Green skills** plus typed specializations (`ForeignLanguage`, `Science`, `Pilot`, `MilitaryScience`, `Craft`, `Art`, `Other`).
+- **Unified Compendium + World Item Browser, Disorders, Hypergeometry & Batch Squad Spawning (`module/applications/builder-item-catalog.js`, `scss/deltagreen/_entity-builder.scss`):**
+  - Replaced hardcoded loadout checkboxes with a searchable, filterable two-column Item Catalog indexing all **6 system compendiums** (`firearms`, `hand-to-hand-weapons`, `heavy-weapons`, `armor`, `equipment`, `disorders`), built-in **Hypergeometry** (`tome` & `ritual`), and all **World Items** (`game.items`), complete with Foundry `Item` drag-and-drop, equipped toggles, stacked quantities (`×1..20`), and quick custom pocket clues/gear.
+  - Added Step 4 **Batch Squad Spawning (`1–5` NPCs)** (`createEntitiesFromWizardState`) with optional individual member variation (unique names, `±1..2` stats, `±5%` skills).
+
 ## Version 2.1.0-ru.13 - 2026-11-28
 
 ### **Compendium Preset Immunities, Suppressive Fire, Hypergeometry Automation, Vehicle Crew & Ramming Overhaul, Tactical Combat Maneuvers, Interactive Chase Tracker & Upgraded Stat Block Parser:**
