@@ -1,5 +1,18 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.15 - 2026-11-28
+
+### **NPC Constructor Follow-Up — Granular Individual Locks & Rerolls, Massively Expanded Built-In Pools & Self-Service Custom Pool Manager:**
+
+- **Granular Individual Locks (`🔒`), Individual Rerolls (`🎲`) & Strict Section Lock Enforcement (`module/applications/{entity-builder.js,npc-generator-tables.js,builder-item-catalog.js}`, `templates/dialog/entity-builder.hbs`):**
+  - Added individual `🔒` lock toggles and `🎲` single-item rerolls on every Dossier field (`name`, `profession`, `shortDescription`, `npcHook`), every Attribute (`str..cha`), every Distinguishing Feature (`str..cha`), every Standard Skill & Specialization row, and every Inventory Cart item (`row.locked`).
+  - Fixed section-level locks (`dossier`, `stats`, `skills`, `loadout`) and wired both section and individual locks across **every** generator/allocator action: `rollFullRandomNpc` (archetype & chaos), `rollRandomDossier`, `rollStatsSmart4d6`, `rollStatsStrict4d6`, `applyStandardStatArray`, `shuffleNpcStats`, `rollStatFeatures`, `rollArchetypeSkills`, `rollRandomNpcLoadout`, `clearNpcInventory`, Step 1 `selectPreset`, and Step 4 squad variation (`createVariedSquadMemberState`).
+- **Massively Expanded Built-In Random Pools (`module/applications/npc-generator-tables.js`):**
+  - Expanded Dossier & Feature tables across the board: **60** Handler secret hooks, **40** physical/behavioral appearance details, **228** Distinguishing Features (`16` high, `16` low, and `6` neutral traits per attribute across `STR–CHA`), **10–14** cover occupations and **8** role concepts per archetype (`12` archetypes), and **50–65** names/surnames/callsigns per bucket across `"ru"` (default), `"en"`, and `"intl"` pools.
+- **Self-Service Custom Pool Manager & 1-Click Quick Add (`module/applications/npc-pool-manager.js`, `templates/dialog/npc-pool-manager.hbs`, `module/settings.js`, `module/deltagreen.js`):**
+  - Added world setting `deltagreen.npcCustomGeneratorPools` and interactive `openNpcPoolManager()` (`📚 Свои пулы` in the NPC Constructor toolbar + `game.deltagreen.openNpcPoolManager()`) allowing GMs to browse all **34** pool categories, inspect built-in entries, add/edit multi-line custom entries, and import/export JSON pool packs.
+  - Added 1-click `+` quick-save buttons directly on Occupation, Concept/Appearance, Handler Hook, Distinguishing Feature, and Specialization inputs inside the NPC Constructor.
+
 ## Version 2.1.0-ru.14 - 2026-11-28
 
 ### **Upgraded NPC Constructor — Random Tables, Smart Stat/Skill Allocators, Full Item Catalog & Batch Squad Spawning:**

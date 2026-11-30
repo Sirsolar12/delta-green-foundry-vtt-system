@@ -407,4 +407,308 @@ describe("Section 10: Upgraded NPC Constructor — Random Tables, Stat Allocator
       `${st.name} #4`,
     ]);
   });
+
+  test("10.5 Built-in Dossier, Appearance, Hook, Name, Archetype & Distinguishing Feature pools are massively expanded and every loadout UUID resolves", async () => {
+    const {
+      NPC_NAME_POOLS,
+      NPC_APPEARANCE_DETAILS,
+      NPC_SECRET_HOOKS,
+      DISTINGUISHING_FEATURES_BY_STAT,
+      NPC_ARCHETYPE_PROFILES,
+    } = await import("../../module/applications/npc-generator-tables.js");
+    const { getBuilderCatalogSnapshotSync } = await import(
+      "../../module/applications/builder-item-catalog.js"
+    );
+
+    expect(NPC_SECRET_HOOKS.length).toBeGreaterThanOrEqual(55);
+    expect(NPC_APPEARANCE_DETAILS.length).toBeGreaterThanOrEqual(35);
+
+    expect(NPC_NAME_POOLS.ru.maleFirst.length).toBeGreaterThanOrEqual(50);
+    expect(NPC_NAME_POOLS.ru.maleLast.length).toBeGreaterThanOrEqual(50);
+    expect(NPC_NAME_POOLS.ru.femaleFirst.length).toBeGreaterThanOrEqual(45);
+    expect(NPC_NAME_POOLS.ru.femaleLast.length).toBeGreaterThanOrEqual(50);
+    expect(NPC_NAME_POOLS.ru.callsigns.length).toBeGreaterThanOrEqual(45);
+
+    let totalFeatureTraits = 0;
+    for (const statKey of ["str", "con", "dex", "int", "pow", "cha"]) {
+      const bucket = DISTINGUISHING_FEATURES_BY_STAT[statKey];
+      expect(bucket.high.length).toBeGreaterThanOrEqual(15);
+      expect(bucket.low.length).toBeGreaterThanOrEqual(15);
+      expect(bucket.neutral.length).toBeGreaterThanOrEqual(6);
+      totalFeatureTraits +=
+        bucket.high.length + bucket.low.length + bucket.neutral.length;
+    }
+    expect(totalFeatureTraits).toBeGreaterThanOrEqual(220);
+
+    const syncCatalog = getBuilderCatalogSnapshotSync();
+    const validUids = new Set(syncCatalog.map((c) => c.uid));
+
+    for (const arch of NPC_ARCHETYPE_PROFILES) {
+      expect(arch.occupations.length).toBeGreaterThanOrEqual(10);
+      expect(arch.concepts.length).toBeGreaterThanOrEqual(8);
+      for (const list of Object.values(arch.loadoutPool ?? {})) {
+        for (const uid of list) {
+          expect(validUids.has(uid)).toBe(true);
+        }
+      }
+    }
+  });
+
+  test("10.6 Granular Individual Locks & Section Locks strictly protect Dossier fields, Stats, Distinguishing Features, Skills, Cart Items, Presets & Squad Spawns", async () => {
+    const {
+      createInitialWizardState,
+      applyRollDossierToWizardState,
+      applyRollStatsToWizardState,
+      applyRollFeaturesToWizardState,
+      applyRollSkillsToWizardState,
+      applyRollLoadoutToWizardState,
+      applyClearLoadoutToWizardState,
+      applyFullRandomNpcToWizardState,
+      applySelectPresetToWizardState,
+      buildEntityPayloadsFromWizardState,
+    } = await import("../../module/applications/entity-builder.js");
+    const { loadUnifiedBuilderItemCatalog } = await import(
+      "../../module/applications/builder-item-catalog.js"
+    );
+
+    const catalog = await loadUnifiedBuilderItemCatalog();
+    const st = createInitialWizardState("npc", "specops");
+
+    // 1. Section Dossier Lock blocks both full dossier reroll and single-field reroll
+    st.name = "Илья «Север» Соболев";
+    st.npcHook = "Ключевой свидетель операции";
+    st.locks.dossier = true;
+    expect(applyRollDossierToWizardState(st)).toBe(false);
+    expect(applyRollDossierToWizardState(st, { field: "name" })).toBe(false);
+    expect(st.name).toBe("Илья «Север» Соболев");
+    expect(st.npcHook).toBe("Ключевой свидетель операции");
+    st.locks.dossier = false;
+
+    // 2. Individual Dossier Field Locks preserve locked fields while rerolling unlocked fields
+    st.locks.fields.name = true;
+    st.locks.fields.npcHook = true;
+    const prevProf = st.profession;
+    expect(applyRollDossierToWizardState(st)).toBe(true);
+    expect(st.name).toBe("Илья «Север» Соболев");
+    expect(st.npcHook).toBe("Ключевой свидетель операции");
+    expect(st.profession).not.toBe(prevProf);
+    // Single-field reroll on locked field returns false; on unlocked field updates ONLY that field
+    expect(applyRollDossierToWizardState(st, { field: "name" })).toBe(false);
+    const profAfterFull = st.profession;
+    expect(
+      applyRollDossierToWizardState(st, { field: "shortDescription" }),
+    ).toBe(true);
+    expect(st.profession).toBe(profAfterFull);
+
+    // 3. Individual Stat & Feature Locks across Smart 4D6, Array, Shuffle, Single Stat & Single Feature
+    st.stats = { str: 18, con: 14, dex: 15, int: 11, pow: 16, cha: 7 };
+    st.npcStatFeatures = {
+      str: "Кулаки-молоты",
+      con: "Не знает усталости",
+      dex: "Быстрая реакция",
+      int: "",
+      pow: "Несгибаемый взгляд Куратора",
+      cha: "Резкий голос",
+    };
+    st.locks.statValues.str = true;
+    st.locks.statValues.pow = true;
+    st.locks.statFeatures.cha = true;
+
+    expect(applyRollStatsToWizardState(st, { mode: "smart4d6" })).toBe(true);
+    expect(st.stats.str).toBe(18);
+    expect(st.stats.pow).toBe(16);
+    expect(st.npcStatFeatures.str).toBe("Кулаки-молоты");
+    expect(st.npcStatFeatures.pow).toBe("Несгибаемый взгляд Куратора");
+    expect(st.npcStatFeatures.cha).toBe("Резкий голос");
+
+    expect(
+      applyRollStatsToWizardState(st, { mode: "array", arrayId: "extreme" }),
+    ).toBe(true);
+    expect(st.stats.str).toBe(18);
+    expect(st.stats.pow).toBe(16);
+
+    expect(applyRollStatsToWizardState(st, { mode: "shuffle" })).toBe(true);
+    expect(st.stats.str).toBe(18);
+    expect(st.stats.pow).toBe(16);
+
+    // Single-feature reroll on a neutral (10) stat populates from the neutral feature pool!
+    st.stats.int = 10;
+    expect(applyRollFeaturesToWizardState(st, { singleStatKey: "int" })).toBe(
+      true,
+    );
+    expect(st.npcStatFeatures.int.length).toBeGreaterThan(3);
+    // Locked cha feature blocks single-feature reroll
+    expect(applyRollFeaturesToWizardState(st, { singleStatKey: "cha" })).toBe(
+      false,
+    );
+    expect(st.npcStatFeatures.cha).toBe("Резкий голос");
+
+    // 4. Individual Skill & Typed Skill Locks
+    st.npcSkills.firearms = 88;
+    st.locks.skillKeys.firearms = true;
+    st.npcTypedSkills = [
+      {
+        group: "ForeignLanguage",
+        label: "Норвежский",
+        proficiency: 75,
+        locked: true,
+      },
+    ];
+    expect(applyRollSkillsToWizardState(st)).toBe(true);
+    expect(st.npcSkills.firearms).toBe(88);
+    expect(
+      st.npcTypedSkills.some(
+        (t) => t.label === "Норвежский" && t.proficiency === 75 && t.locked,
+      ),
+    ).toBe(true);
+    expect(
+      applyRollSkillsToWizardState(st, { singleSkillKey: "firearms" }),
+    ).toBe(false);
+    expect(applyRollSkillsToWizardState(st, { singleTypedIndex: 0 })).toBe(
+      false,
+    );
+
+    // 5. Individual Cart Item Lock survives loadout reroll, inventory clear, Full Chaos, AND Preset switch!
+    const lockedItemRow = st.inventoryItems[0];
+    lockedItemRow.locked = true;
+    lockedItemRow.name = "Именной ПМ с глушителем";
+
+    expect(applyClearLoadoutToWizardState(st)).toBe(true);
+    expect(st.inventoryItems).toHaveLength(1);
+    expect(st.inventoryItems[0].name).toBe("Именной ПМ с глушителем");
+
+    expect(applyRollLoadoutToWizardState(st, catalog)).toBe(true);
+    expect(
+      st.inventoryItems.some(
+        (r) => r.name === "Именной ПМ с глушителем" && r.locked,
+      ),
+    ).toBe(true);
+
+    // Full Chaos roll preserves EVERY locked field, stat, feature, skill & cart item!
+    applyFullRandomNpcToWizardState(st, catalog, { isChaos: true });
+    expect(st.name).toBe("Илья «Север» Соболев");
+    expect(st.npcHook).toBe("Ключевой свидетель операции");
+    expect(st.stats.str).toBe(18);
+    expect(st.stats.pow).toBe(16);
+    expect(st.npcStatFeatures.cha).toBe("Резкий голос");
+    expect(st.npcSkills.firearms).toBe(88);
+    expect(
+      st.inventoryItems.some((r) => r.name === "Именной ПМ с глушителем"),
+    ).toBe(true);
+
+    // Switching Preset on Step 1 ALSO preserves locked elements!
+    const switched = applySelectPresetToWizardState(st, "scientist");
+    expect(switched.presetId).toBe("scientist");
+    expect(switched.name).toBe("Илья «Север» Соболев");
+    expect(switched.npcHook).toBe("Ключевой свидетель операции");
+    expect(switched.stats.str).toBe(18);
+    expect(switched.npcSkills.firearms).toBe(88);
+    expect(
+      switched.inventoryItems.some((r) => r.name === "Именной ПМ с глушителем"),
+    ).toBe(true);
+
+    // Squad spawning with individual variation honors locked statValues, locked hooks & locked skills!
+    switched.spawnCount = 3;
+    switched.varySquadMembers = true;
+    switched.locks.fields.name = false; // let squad members get distinct names while keeping hook/str/firearms locked!
+    const squadPayloads = buildEntityPayloadsFromWizardState(switched);
+    expect(squadPayloads).toHaveLength(3);
+    for (const p of squadPayloads) {
+      expect(p.data.system.statistics.str.value).toBe(18);
+      expect(p.data.system.skills.firearms.proficiency).toBe(88);
+      expect(p.data.system.notes).toContain("Ключевой свидетель операции");
+    }
+  });
+
+  test("10.7 Self-Service Custom Pool Extension persists, imports/exports JSON, and feeds live NPC generators", async () => {
+    const {
+      CUSTOM_POOL_CATEGORIES,
+      saveCustomGeneratorPools,
+      appendCustomPoolEntry,
+      setCustomPoolBucketFromText,
+      exportCustomPoolsJson,
+      importCustomPoolsJson,
+      getBuiltInPoolForKey,
+      rollSingleDossierField,
+      rollSingleDistinguishingFeature,
+      generateNpcSkillsForArchetype,
+    } = await import("../../module/applications/npc-generator-tables.js");
+    const { countTotalCustomPoolEntries } = await import(
+      "../../module/applications/npc-pool-manager.js"
+    );
+
+    let worldStoredPools = {};
+    global.game.settings = {
+      get: (_ns, key) =>
+        key === "npcCustomGeneratorPools" ? worldStoredPools : null,
+      set: async (_ns, key, val) => {
+        if (key === "npcCustomGeneratorPools") worldStoredPools = val;
+        return val;
+      },
+    };
+
+    await saveCustomGeneratorPools({});
+    expect(CUSTOM_POOL_CATEGORIES.length).toBeGreaterThanOrEqual(34);
+    expect(getBuiltInPoolForKey("dossier_hooks").length).toBeGreaterThanOrEqual(
+      55,
+    );
+
+    const addRes = await appendCustomPoolEntry(
+      "dossier_hooks",
+      "Уникальная зацепка Архангельского архива",
+    );
+    expect(addRes.added).toBe(true);
+    // Duplicate append is ignored cleanly
+    const dupRes = await appendCustomPoolEntry(
+      "dossier_hooks",
+      "Уникальная зацепка Архангельского архива",
+    );
+    expect(dupRes.added).toBe(false);
+
+    await setCustomPoolBucketFromText(
+      "features_str_high",
+      "Руки портового крановщика\nШрам от гарпуна на предплечье\nРуки портового крановщика",
+    );
+    expect(worldStoredPools.features_str_high).toEqual([
+      "Руки портового крановщика",
+      "Шрам от гарпуна на предплечье",
+    ]);
+
+    // Export & Import JSON merge
+    const exported = exportCustomPoolsJson();
+    expect(JSON.parse(exported).dossier_hooks).toContain(
+      "Уникальная зацепка Архангельского архива",
+    );
+
+    await importCustomPoolsJson(
+      JSON.stringify({
+        typed_skills: ["Science:Криобиология вечной мерзлоты"],
+      }),
+      { merge: true },
+    );
+    expect(countTotalCustomPoolEntries()).toBe(4);
+
+    // Verify custom entries sit at the end of merged pools (`rng = () => 0.9999` picks the last merged item!)
+    const pickedHook = rollSingleDossierField("npcHook", {
+      archetypeId: "investigator",
+      rng: () => 0.9999,
+    });
+    expect(pickedHook).toBe("Уникальная зацепка Архангельского архива");
+
+    const pickedFeat = rollSingleDistinguishingFeature("str", 16, {
+      rng: () => 0.9999,
+    });
+    expect(pickedFeat).toBe("Шрам от гарпуна на предплечье");
+
+    const skOut = generateNpcSkillsForArchetype({
+      archetypeId: "scientist",
+      tierId: "veteran",
+      rng: () => 0.79999, // < 0.8 typed trigger & picks near tail of combinedTypedPool
+    });
+    expect(Array.isArray(skOut.typedSkills)).toBe(true);
+
+    // Clean up custom pool state after test
+    await saveCustomGeneratorPools({});
+    delete global.game.settings;
+  });
 });

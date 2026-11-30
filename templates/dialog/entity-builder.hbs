@@ -67,6 +67,12 @@
                   title="{{localize 'DG.Builder.RollFullChaosHint'}}">
             <i class="fas fa-shuffle"></i> {{localize "DG.Builder.RollFullChaosBtn"}}
           </button>
+          <button type="button"
+                  class="dg-builder__dice-btn"
+                  data-action="openPoolManager"
+                  title="{{localize 'DG.Builder.OpenPoolManagerHint'}}">
+            <i class="fas fa-book"></i> {{localize "DG.Builder.OpenPoolManagerBtn"}}{{#if customPoolTotalCount}} (+{{customPoolTotalCount}}){{/if}}
+          </button>
         </div>
       </div>
 
@@ -150,16 +156,101 @@
 
         <div class="dg-builder__grid-2col">
           <label>{{localize "DG.Bonds.Name"}}</label>
-          <input type="text" name="name" value="{{state.name}}" />
+          <div class="dg-builder__field-with-tools">
+            <input type="text" name="name" value="{{state.name}}" />
+            <button type="button"
+                    class="dg-builder__mini-lock {{#if state.locks.fields.name}}is-locked{{/if}} {{#if state.locks.dossier}}is-section-locked{{/if}}"
+                    data-action="toggleFieldLock"
+                    data-field="name"
+                    title="{{localize 'DG.Builder.LockFieldHint'}}">
+              <i class="fas {{#if state.locks.fields.name}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+            </button>
+            <button type="button"
+                    class="dg-builder__mini-dice"
+                    data-action="rollSingleDossierField"
+                    data-field="name"
+                    title="{{localize 'DG.Builder.RollFieldHint'}}">
+              <i class="fas fa-dice"></i>
+            </button>
+          </div>
 
           <label>{{localize "DG.CV.OccupationLabel"}}</label>
-          <input type="text" name="profession" value="{{state.profession}}" />
+          <div class="dg-builder__field-with-tools">
+            <input type="text" name="profession" value="{{state.profession}}" />
+            <button type="button"
+                    class="dg-builder__mini-lock {{#if state.locks.fields.profession}}is-locked{{/if}} {{#if state.locks.dossier}}is-section-locked{{/if}}"
+                    data-action="toggleFieldLock"
+                    data-field="profession"
+                    title="{{localize 'DG.Builder.LockFieldHint'}}">
+              <i class="fas {{#if state.locks.fields.profession}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+            </button>
+            <button type="button"
+                    class="dg-builder__mini-dice"
+                    data-action="rollSingleDossierField"
+                    data-field="profession"
+                    title="{{localize 'DG.Builder.RollFieldHint'}}">
+              <i class="fas fa-dice"></i>
+            </button>
+            <button type="button"
+                    class="dg-builder__mini-pool"
+                    data-action="quickSaveToPool"
+                    data-pool-source="profession"
+                    title="{{localize 'DG.Builder.QuickSaveToPoolHint'}}">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
 
           <label>{{localize "DG.Builder.ShortConcept"}}</label>
-          <input type="text" name="shortDescription" value="{{state.shortDescription}}" />
+          <div class="dg-builder__field-with-tools">
+            <input type="text" name="shortDescription" value="{{state.shortDescription}}" />
+            <button type="button"
+                    class="dg-builder__mini-lock {{#if state.locks.fields.shortDescription}}is-locked{{/if}} {{#if state.locks.dossier}}is-section-locked{{/if}}"
+                    data-action="toggleFieldLock"
+                    data-field="shortDescription"
+                    title="{{localize 'DG.Builder.LockFieldHint'}}">
+              <i class="fas {{#if state.locks.fields.shortDescription}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+            </button>
+            <button type="button"
+                    class="dg-builder__mini-dice"
+                    data-action="rollSingleDossierField"
+                    data-field="shortDescription"
+                    title="{{localize 'DG.Builder.RollFieldHint'}}">
+              <i class="fas fa-dice"></i>
+            </button>
+            <button type="button"
+                    class="dg-builder__mini-pool"
+                    data-action="quickSaveToPool"
+                    data-pool-source="shortDescription"
+                    title="{{localize 'DG.Builder.QuickSaveToPoolHint'}}">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
 
           <label>{{localize "DG.Builder.NpcHookLabel"}}</label>
-          <input type="text" name="npcHook" value="{{state.npcHook}}" placeholder="{{localize 'DG.Builder.NpcHookPlaceholder'}}" />
+          <div class="dg-builder__field-with-tools">
+            <input type="text" name="npcHook" value="{{state.npcHook}}" placeholder="{{localize 'DG.Builder.NpcHookPlaceholder'}}" />
+            <button type="button"
+                    class="dg-builder__mini-lock {{#if state.locks.fields.npcHook}}is-locked{{/if}} {{#if state.locks.dossier}}is-section-locked{{/if}}"
+                    data-action="toggleFieldLock"
+                    data-field="npcHook"
+                    title="{{localize 'DG.Builder.LockFieldHint'}}">
+              <i class="fas {{#if state.locks.fields.npcHook}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+            </button>
+            <button type="button"
+                    class="dg-builder__mini-dice"
+                    data-action="rollSingleDossierField"
+                    data-field="npcHook"
+                    title="{{localize 'DG.Builder.RollFieldHint'}}">
+              <i class="fas fa-dice"></i>
+            </button>
+            <button type="button"
+                    class="dg-builder__mini-pool"
+                    data-action="quickSaveToPool"
+                    data-pool-source="npcHook"
+                    title="{{localize 'DG.Builder.QuickSaveToPoolHint'}}">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
         </div>
 
         <div class="dg-builder__section-header" style="margin-top:10px;">
@@ -217,12 +308,48 @@
             <div class="dg-builder__npc-stat-line {{#if stRow.isNotable}}is-notable{{/if}}">
               <span class="dg-builder__npc-stat-name">{{stRow.label}}</span>
               <input type="number" name="stat_{{stRow.key}}" value="{{stRow.value}}" min="1" max="99" class="dg-builder__npc-stat-val" />
+              <button type="button"
+                      class="dg-builder__mini-lock {{#if stRow.statLocked}}is-locked{{/if}} {{#if ../state.locks.stats}}is-section-locked{{/if}}"
+                      data-action="toggleStatLock"
+                      data-stat-key="{{stRow.key}}"
+                      title="{{localize 'DG.Builder.LockStatHint'}}">
+                <i class="fas {{#if stRow.statLocked}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+              </button>
+              <button type="button"
+                      class="dg-builder__mini-dice"
+                      data-action="rollSingleNpcStat"
+                      data-stat-key="{{stRow.key}}"
+                      title="{{localize 'DG.Builder.RollStatHint'}}">
+                <i class="fas fa-dice"></i>
+              </button>
               <span class="dg-builder__npc-stat-x5">×5={{stRow.x5}}%</span>
               <input type="text"
                      name="statFeature_{{stRow.key}}"
                      value="{{stRow.feature}}"
                      placeholder="{{localize 'DG.Builder.DistinguishingFeaturePlaceholder'}}"
                      class="dg-builder__npc-stat-feat" />
+              <button type="button"
+                      class="dg-builder__mini-lock {{#if stRow.featureLocked}}is-locked{{/if}} {{#if ../state.locks.stats}}is-section-locked{{/if}}"
+                      data-action="toggleFeatureLock"
+                      data-stat-key="{{stRow.key}}"
+                      title="{{localize 'DG.Builder.LockFeatureHint'}}">
+                <i class="fas {{#if stRow.featureLocked}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+              </button>
+              <button type="button"
+                      class="dg-builder__mini-dice"
+                      data-action="rollSingleStatFeature"
+                      data-stat-key="{{stRow.key}}"
+                      title="{{localize 'DG.Builder.RollFeatureHint'}}">
+                <i class="fas fa-dice"></i>
+              </button>
+              <button type="button"
+                      class="dg-builder__mini-pool"
+                      data-action="quickSaveToPool"
+                      data-pool-source="feature"
+                      data-stat-key="{{stRow.key}}"
+                      title="{{localize 'DG.Builder.QuickSaveToPoolHint'}}">
+                <i class="fas fa-plus"></i>
+              </button>
             </div>
           {{/each}}
         </div>
@@ -497,10 +624,24 @@
 
         <div class="dg-builder__skills-grid">
           {{#each npcSkillRows as |row|}}
-            <div class="dg-builder__skill-field">
+            <div class="dg-builder__skill-field {{#if row.locked}}is-locked{{/if}}">
               <span class="dg-builder__skill-label" title="{{row.label}}">{{row.label}}</span>
               <div class="dg-builder__skill-controls">
                 <input type="number" name="npcSkill_{{row.key}}" value="{{row.value}}" min="0" max="99" />
+                <button type="button"
+                        class="dg-builder__mini-lock {{#if row.locked}}is-locked{{/if}} {{#if ../state.locks.skills}}is-section-locked{{/if}}"
+                        data-action="toggleSkillLock"
+                        data-skill-key="{{row.key}}"
+                        title="{{localize 'DG.Builder.LockSkillHint'}}">
+                  <i class="fas {{#if row.locked}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+                </button>
+                <button type="button"
+                        class="dg-builder__mini-dice"
+                        data-action="rollSingleNpcSkill"
+                        data-skill-key="{{row.key}}"
+                        title="{{localize 'DG.Builder.RollSkillHint'}}">
+                  <i class="fas fa-dice"></i>
+                </button>
                 <button type="button"
                         class="dg-builder__mini-del"
                         data-action="removeNpcSkill"
@@ -529,7 +670,7 @@
         {{#if npcTypedSkillRows.length}}
           <div class="dg-builder__typed-skills-list">
             {{#each npcTypedSkillRows as |ts|}}
-              <div class="dg-builder__inline-row">
+              <div class="dg-builder__inline-row {{#if ts.locked}}is-locked{{/if}}">
                 <select name="ntskill_group_{{ts.index}}">
                   {{#each ts.groupOptions as |gOpt|}}
                     <option value="{{gOpt.id}}" {{#if gOpt.selected}}selected{{/if}}>{{gOpt.label}}</option>
@@ -537,6 +678,28 @@
                 </select>
                 <input type="text" name="ntskill_label_{{ts.index}}" value="{{ts.label}}" placeholder="{{localize 'DG.Builder.TypedSkillPlaceholder'}}" />
                 <input type="number" name="ntskill_prof_{{ts.index}}" value="{{ts.proficiency}}" min="0" max="99" style="width:62px;" />
+                <button type="button"
+                        class="dg-builder__mini-lock {{#if ts.locked}}is-locked{{/if}} {{#if ../state.locks.skills}}is-section-locked{{/if}}"
+                        data-action="toggleTypedSkillLock"
+                        data-index="{{ts.index}}"
+                        title="{{localize 'DG.Builder.LockSkillHint'}}">
+                  <i class="fas {{#if ts.locked}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+                </button>
+                <button type="button"
+                        class="dg-builder__mini-dice"
+                        data-action="rollSingleTypedSkill"
+                        data-index="{{ts.index}}"
+                        title="{{localize 'DG.Builder.RollSkillHint'}}">
+                  <i class="fas fa-dice"></i>
+                </button>
+                <button type="button"
+                        class="dg-builder__mini-pool"
+                        data-action="quickSaveToPool"
+                        data-pool-source="typedSkill"
+                        data-index="{{ts.index}}"
+                        title="{{localize 'DG.Builder.QuickSaveToPoolHint'}}">
+                  <i class="fas fa-plus"></i>
+                </button>
                 <button type="button" class="dg-builder__icon-del" data-action="removeNpcTypedSkill" data-index="{{ts.index}}">
                   <i class="fas fa-trash"></i>
                 </button>
@@ -629,13 +792,20 @@
             </div>
             <div class="dg-builder-cart__list">
               {{#each inventoryItems as |row|}}
-                <div class="dg-builder-cart__row">
+                <div class="dg-builder-cart__row {{#if row.locked}}is-locked{{/if}}">
                   <img src="{{row.img}}" alt="" width="22" height="22" />
                   <div class="dg-builder-cart__info">
                     <div class="dg-builder-cart__name">{{row.name}}</div>
                     <div class="dg-builder-cart__meta">{{row.summary}}</div>
                   </div>
                   <div class="dg-builder-cart__actions">
+                    <button type="button"
+                            class="dg-builder__mini-lock {{#if row.locked}}is-locked{{/if}} {{#if ../state.locks.loadout}}is-section-locked{{/if}}"
+                            data-action="toggleInventoryItemLock"
+                            data-row-id="{{row.rowId}}"
+                            title="{{localize 'DG.Builder.LockCartItemHint'}}">
+                      <i class="fas {{#if row.locked}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+                    </button>
                     <button type="button"
                             class="dg-builder__equip-btn {{#if row.equipped}}is-equipped{{/if}}"
                             data-action="toggleInventoryEquipped"

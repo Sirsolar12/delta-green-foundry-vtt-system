@@ -22,6 +22,7 @@ export default async function preloadHandlebarsTemplates() {
     "systems/deltagreen/templates/dialog/hazard-region-builder.hbs",
     "systems/deltagreen/templates/dialog/sanity-check-prompt.hbs",
     "systems/deltagreen/templates/dialog/entity-builder.hbs",
+    "systems/deltagreen/templates/dialog/npc-pool-manager.hbs",
     "systems/deltagreen/templates/dialog/chase-tracker.hbs",
     "systems/deltagreen/templates/chat/hazard-prompt-card.hbs",
     "systems/deltagreen/templates/chat/sanity-prompt-card.hbs",
