@@ -386,6 +386,14 @@ export default function registerSystemSettings() {
     default: 0,
   });
 
+  game.settings.register(DG.ID, "npcCustomArchetypes", {
+    name: "NPC Custom Archetypes",
+    scope: "world",
+    config: false,
+    type: Array,
+    default: [],
+  });
+
   game.settings.register(DG.ID, "npcCustomGeneratorPools", {
     name: "NPC Custom Generator Pools",
     scope: "world",

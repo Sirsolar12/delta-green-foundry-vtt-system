@@ -1518,5 +1518,17 @@
   "DG.Builder.PoolCat.names_intl_maleLast": "Имена (INTL): Фамилии",
   "DG.Builder.PoolCat.names_intl_femaleFirst": "Имена (INTL): Женские имена",
   "DG.Builder.PoolCat.names_intl_callsigns": "Имена (INTL): Позывные",
-  "DG.Builder.PoolCat.typed_skills": "Навыки: Специализации (Группа:Название)"
+  "DG.Builder.PoolCat.typed_skills": "Навыки: Специализации (Группа:Название)",
+  "DG.Builder.PoolManager.ArchetypeScope": "Пул для архетипа",
+  "DG.Builder.PoolManager.GlobalScope": "Общие записи (для всех архетипов)",
+  "DG.Builder.PoolManager.ScopeHint": "Общие записи используются для всех архетипов; записи выбранного архетипа добавляются только для него. Встроенные таблицы остаются доступны.",
+  "DG.Builder.PoolManager.ArchetypeName": "Название своего архетипа",
+  "DG.Builder.PoolManager.ArchetypeNamePlaceholder": "Например, Полярный исследователь",
+  "DG.Builder.PoolManager.ArchetypeBase": "Основа характеристик, навыков и снаряжения",
+  "DG.Builder.PoolManager.CreateArchetype": "Создать",
+  "DG.Builder.PoolManager.RenameArchetype": "Переименовать",
+  "DG.Builder.PoolManager.DeleteArchetype": "Удалить архетип",
+  "DG.Builder.PoolManager.InvalidArchetype": "Введите название и выберите базовый архетип.",
+  "DG.Builder.PoolManager.ConfirmDeleteArchetype": "Удалить свой архетип и все его персональные пулы? Это действие нельзя отменить.",
+  "DG.Builder.PoolManager.DiscardChanges": "Изменения пула не сохранены. Отбросить их?"
 }

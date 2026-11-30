@@ -1,5 +1,10 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.16 - 2026-11-28
+
+- Added global and per-archetype NPC generator pools, including scoped quick saves and legacy pool compatibility.
+- Added custom NPC archetypes based on existing roles, with create, rename, delete, and JSON import/export.
+
 ## Version 2.1.0-ru.15 - 2026-11-28
 
 ### **NPC Constructor Follow-Up — Granular Individual Locks & Rerolls, Massively Expanded Built-In Pools & Self-Service Custom Pool Manager:**
