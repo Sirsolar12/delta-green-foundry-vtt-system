@@ -4592,16 +4592,16 @@ table.dg-roll-target-tooltip td:last-child {
 
 .dg-builder__npc-stats-table {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px 10px;
+  grid-template-columns: 1fr;
+  gap: 4px;
   margin: 6px 0;
 }
 
 .dg-builder__npc-stat-line {
   display: grid;
-  grid-template-columns: 52px 52px 54px 1fr;
+  grid-template-columns: 88px 52px 22px 22px 58px 1fr 22px 22px 22px;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   padding: 3px 6px;
   border-radius: 4px;
   border: 1px solid rgba(128, 128, 128, 0.28);
@@ -4609,6 +4609,56 @@ table.dg-roll-target-tooltip td:last-child {
 .dg-builder__npc-stat-line.is-notable {
   border-color: rgba(76, 175, 80, 0.55);
   background: rgba(46, 125, 50, 0.08);
+}
+
+.dg-builder__field-with-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dg-builder__field-with-tools input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dg-builder__mini-lock,
+.dg-builder__mini-dice,
+.dg-builder__mini-pool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font-size: 0.68rem;
+  border-radius: 3px;
+  border: 1px solid rgba(128, 128, 128, 0.38);
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.dg-builder__mini-lock:hover,
+.dg-builder__mini-dice:hover,
+.dg-builder__mini-pool:hover {
+  opacity: 1;
+  border-color: #66bb6a;
+}
+
+.dg-builder__mini-lock.is-locked {
+  opacity: 1;
+  background: rgba(245, 124, 0, 0.24);
+  border-color: #ffb74d;
+  color: #ffb74d;
+}
+.dg-builder__mini-lock.is-section-locked:not(.is-locked) {
+  opacity: 0.95;
+  border-color: rgba(255, 183, 77, 0.65);
+  color: rgba(255, 183, 77, 0.85);
+}
+
+.dg-builder__mini-pool:hover {
+  border-color: #4dd0e1;
+  color: #4dd0e1;
 }
 
 .dg-builder__npc-stat-name {
@@ -4669,7 +4719,7 @@ table.dg-roll-target-tooltip td:last-child {
 
 .dg-builder__skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px 8px;
   margin: 6px 0;
 }
@@ -4680,9 +4730,13 @@ table.dg-roll-target-tooltip td:last-child {
   justify-content: space-between;
   gap: 4px;
   font-size: 0.77rem;
-  padding: 2px 4px;
+  padding: 2px 5px;
   border-radius: 3px;
   border: 1px solid rgba(128, 128, 128, 0.22);
+}
+.dg-builder__skill-field.is-locked {
+  border-color: rgba(255, 183, 77, 0.55);
+  background: rgba(245, 124, 0, 0.08);
 }
 
 .dg-builder__skill-label {
@@ -4975,6 +5029,143 @@ table.dg-roll-target-tooltip td:last-child {
   border-color: #66bb6a;
   color: #fff;
   font-weight: 700;
+}
+
+.dg-builder-cart__row.is-locked,
+.dg-builder__inline-row.is-locked {
+  border-color: rgba(255, 183, 77, 0.55);
+  background: rgba(245, 124, 0, 0.08);
+}
+
+/* Custom Pool Manager Window */
+.dg-pool-mgr {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 8px;
+}
+
+.dg-pool-mgr__subtitle {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  opacity: 0.88;
+}
+
+.dg-pool-mgr__groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dg-builder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  cursor: pointer;
+}
+.dg-builder-btn.dg-builder-btn--sm {
+  padding: 3px 8px;
+  font-size: 0.76rem;
+}
+.dg-builder-btn.dg-builder-btn--primary, .dg-builder-btn.is-active {
+  background: #1b5e20;
+  border-color: #66bb6a;
+  color: #fff;
+}
+.dg-builder-btn.dg-builder-btn--danger:hover {
+  border-color: #ef5350;
+  color: #ef5350;
+}
+
+.dg-pool-mgr__selector-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.dg-pool-mgr__field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 320px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.dg-pool-mgr__counts {
+  display: flex;
+  gap: 10px;
+  font-size: 0.77rem;
+  padding-bottom: 4px;
+}
+
+.dg-pool-mgr__format-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.82;
+}
+
+.dg-pool-mgr__editor-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.dg-pool-mgr__editor-label textarea {
+  width: 100%;
+  min-height: 150px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  resize: vertical;
+}
+
+.dg-pool-mgr__builtin-preview {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 0.77rem;
+}
+.dg-pool-mgr__builtin-preview summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dg-pool-mgr__builtin-list {
+  max-height: 130px;
+  overflow-y: auto;
+  margin: 6px 0 2px;
+  padding-left: 18px;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.dg-pool-mgr__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.dg-pool-mgr__footer-left,
+.dg-pool-mgr__footer-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 /* v2.1.0-ru.13: Vehicle Crew Tab, Interactive Chase Tracker, Called Shot HUD & Tactical Chat Actions */

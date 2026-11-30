@@ -75,6 +75,7 @@ import {
   openActorTraitsDialog,
   openEntityBuilder,
 } from "./applications/entity-builder.js";
+import { openNpcPoolManager } from "./applications/npc-pool-manager.js";
 import { openChaseTracker } from "./applications/chase-tracker.js";
 import {
   refreshCombatMiniHud,
@@ -139,6 +140,7 @@ Hooks.once("init", async () => {
     syncActorRespiratoryHazardEffects,
     triggerHazardRegionPrompt,
     openEntityBuilder,
+    openNpcPoolManager,
     openActorTraitsDialog,
     openChaseTracker,
     refreshCombatMiniHud,

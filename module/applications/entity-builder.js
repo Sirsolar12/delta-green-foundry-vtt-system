@@ -6,15 +6,24 @@ import {
   NPC_NAME_POOLS,
   NPC_STAT_ARRAYS,
   getNpcArchetypeProfile,
+  roll4d6DropLowest,
   generateNpcStats,
   shuffleStatsObject,
   computeNpcDerivedPreview,
+  rollSingleDistinguishingFeature,
   generateDistinguishingFeatures,
+  rollSingleDossierField,
   generateNpcDossier,
   generateNpcSkillsForArchetype,
   rollRandomLoadoutUuids,
   createVariedSquadMemberState,
+  appendCustomPoolEntry,
+  getCustomGeneratorPools,
 } from "./npc-generator-tables.js";
+import {
+  countTotalCustomPoolEntries,
+  openNpcPoolManager,
+} from "./npc-pool-manager.js";
 import {
   BUILDER_CATALOG_CATEGORIES,
   loadUnifiedBuilderItemCatalog,
@@ -685,7 +694,10 @@ export function createInitialWizardState(
             athletics: 40,
             dodge: 40,
           },
-    npcTypedSkills: (chosen.typedSkills ?? []).map((t) => ({ ...t })),
+    npcTypedSkills: (chosen.typedSkills ?? []).map((t) => ({
+      ...t,
+      locked: Boolean(t.locked),
+    })),
     addNpcSkillKey: "athletics",
     inventoryItems,
     catalogQuery: "",
@@ -701,6 +713,29 @@ export function createInitialWizardState(
       stats: false,
       skills: false,
       loadout: false,
+      fields: {
+        name: false,
+        profession: false,
+        shortDescription: false,
+        npcHook: false,
+      },
+      statValues: {
+        str: false,
+        con: false,
+        dex: false,
+        int: false,
+        pow: false,
+        cha: false,
+      },
+      statFeatures: {
+        str: false,
+        con: false,
+        dex: false,
+        int: false,
+        pow: false,
+        cha: false,
+      },
+      skillKeys: {},
     },
     spawnCount: 1,
     varySquadMembers: true,
@@ -785,6 +820,454 @@ export function createInitialWizardState(
       ...(chosen.traits ?? {}),
     },
   };
+}
+
+/**
+ * Ensure `state.locks` has all section + individual lock maps initialized.
+ */
+export function ensureWizardLocks(state) {
+  if (!state.locks || typeof state.locks !== "object") {
+    state.locks = {};
+  }
+  state.locks.dossier = Boolean(state.locks.dossier);
+  state.locks.stats = Boolean(state.locks.stats);
+  state.locks.skills = Boolean(state.locks.skills);
+  state.locks.loadout = Boolean(state.locks.loadout);
+
+  state.locks.fields = {
+    name: false,
+    profession: false,
+    shortDescription: false,
+    npcHook: false,
+    ...(state.locks.fields ?? {}),
+  };
+  state.locks.statValues = {
+    str: false,
+    con: false,
+    dex: false,
+    int: false,
+    pow: false,
+    cha: false,
+    ...(state.locks.statValues ?? {}),
+  };
+  state.locks.statFeatures = {
+    str: false,
+    con: false,
+    dex: false,
+    int: false,
+    pow: false,
+    cha: false,
+    ...(state.locks.statFeatures ?? {}),
+  };
+  state.locks.skillKeys = { ...(state.locks.skillKeys ?? {}) };
+  return state.locks;
+}
+
+/**
+ * Roll Dossier (all unlocked fields, or a single unlocked field) while strictly honoring section & field locks.
+ *
+ * @returns {boolean} `true` if at least one field was updated, `false` if blocked by lock.
+ */
+export function applyRollDossierToWizardState(
+  state,
+  { field = null, rng = Math.random } = {},
+) {
+  const locks = ensureWizardLocks(state);
+  if (locks.dossier) return false;
+
+  const opts = {
+    archetypeId: state.presetId,
+    namePool: state.nameCulture || "ru",
+    withCallsign: Boolean(state.includeCallsign),
+    rng,
+  };
+
+  if (field) {
+    if (locks.fields[field]) return false;
+    const prev = state[field];
+    state[field] = rollSingleDossierField(field, {
+      ...opts,
+      avoidValue: prev,
+    });
+    return true;
+  }
+
+  if (
+    locks.fields.name &&
+    locks.fields.profession &&
+    locks.fields.shortDescription &&
+    locks.fields.npcHook
+  ) {
+    return false;
+  }
+
+  const dossier = generateNpcDossier({
+    ...opts,
+    currentDossier: {
+      name: state.name,
+      profession: state.profession,
+      shortDescription: state.shortDescription,
+      npcHook: state.npcHook,
+    },
+    lockedFields: locks.fields,
+  });
+  state.name = dossier.name;
+  state.profession = dossier.profession;
+  state.shortDescription = dossier.shortDescription;
+  state.npcHook = dossier.secretHook;
+  return true;
+}
+
+/**
+ * Roll or allocate NPC Statistics (all unlocked stats, or a single unlocked stat) while honoring section & stat/feature locks.
+ */
+export function applyRollStatsToWizardState(
+  state,
+  {
+    mode = "smart4d6",
+    arrayId = "balanced",
+    singleStatKey = null,
+    rng = Math.random,
+  } = {},
+) {
+  const locks = ensureWizardLocks(state);
+  if (locks.stats) return false;
+
+  const tier = NPC_THREAT_TIERS[state.threatTier] ?? NPC_THREAT_TIERS.regular;
+  const clampStat = (v) => Math.max(3, Math.min(18, Math.trunc(v)));
+
+  if (singleStatKey) {
+    if (locks.statValues[singleStatKey]) return false;
+    state.stats[singleStatKey] = clampStat(
+      roll4d6DropLowest(rng) + (tier.statDelta || 0),
+    );
+    if (!locks.statFeatures[singleStatKey]) {
+      state.npcStatFeatures[singleStatKey] = rollSingleDistinguishingFeature(
+        singleStatKey,
+        state.stats[singleStatKey],
+        {
+          rng,
+          avoidValue: state.npcStatFeatures[singleStatKey],
+          forceNonEmpty: false,
+        },
+      );
+    }
+    return true;
+  }
+
+  const allStatsLocked = ["str", "con", "dex", "int", "pow", "cha"].every((k) =>
+    Boolean(locks.statValues[k]),
+  );
+  if (allStatsLocked) return false;
+
+  if (mode === "shuffle") {
+    state.stats = shuffleStatsObject(state.stats, rng, locks.statValues);
+  } else {
+    state.stats = generateNpcStats({
+      mode,
+      arrayId,
+      archetypeId: state.presetId,
+      tierId: state.threatTier,
+      currentStats: state.stats,
+      lockedStats: locks.statValues,
+      rng,
+    });
+  }
+
+  const combinedFeatureLocks = {};
+  for (const k of ["str", "con", "dex", "int", "pow", "cha"]) {
+    combinedFeatureLocks[k] = Boolean(
+      locks.statFeatures[k] || locks.statValues[k],
+    );
+  }
+  state.npcStatFeatures = generateDistinguishingFeatures(state.stats, rng, {
+    currentFeatures: state.npcStatFeatures,
+    lockedFeatures: combinedFeatureLocks,
+  });
+  return true;
+}
+
+/**
+ * Roll Distinguishing Features (all unlocked features, or a single unlocked feature).
+ * When rolling a single feature explicitly, neutral (`9..12`) stats also receive a neutral trait!
+ */
+export function applyRollFeaturesToWizardState(
+  state,
+  { singleStatKey = null, rng = Math.random } = {},
+) {
+  const locks = ensureWizardLocks(state);
+  if (locks.stats) return false;
+
+  if (singleStatKey) {
+    if (locks.statFeatures[singleStatKey]) return false;
+    state.npcStatFeatures[singleStatKey] = rollSingleDistinguishingFeature(
+      singleStatKey,
+      state.stats[singleStatKey],
+      {
+        rng,
+        avoidValue: state.npcStatFeatures[singleStatKey],
+        forceNonEmpty: true,
+      },
+    );
+    return true;
+  }
+
+  const allFeatLocked = ["str", "con", "dex", "int", "pow", "cha"].every((k) =>
+    Boolean(locks.statFeatures[k]),
+  );
+  if (allFeatLocked) return false;
+
+  state.npcStatFeatures = generateDistinguishingFeatures(state.stats, rng, {
+    currentFeatures: state.npcStatFeatures,
+    lockedFeatures: locks.statFeatures,
+  });
+  return true;
+}
+
+/**
+ * Roll NPC Skills & Specializations (full unlocked set, single standard skill, or single typed skill).
+ */
+export function applyRollSkillsToWizardState(
+  state,
+  { singleSkillKey = null, singleTypedIndex = null, rng = Math.random } = {},
+) {
+  const locks = ensureWizardLocks(state);
+  if (locks.skills) return false;
+
+  const profile = getNpcArchetypeProfile(state.presetId);
+  const tier = NPC_THREAT_TIERS[state.threatTier] ?? NPC_THREAT_TIERS.regular;
+  const [cMin, cMax] = tier.coreRange;
+  const [sMin, sMax] = tier.secondaryRange;
+  const roundFive = (v, min = 20, max = 95) =>
+    Math.max(min, Math.min(max, Math.round(v / 5) * 5));
+
+  if (singleSkillKey) {
+    if (locks.skillKeys[singleSkillKey]) return false;
+    if (singleSkillKey === "unnatural") {
+      state.npcSkills.unnatural = 10 + Math.floor(rng() * 5) * 5;
+    } else {
+      const isCore = (profile.coreSkills ?? []).includes(singleSkillKey);
+      const [lo, hi] = isCore ? [cMin, cMax] : [sMin, sMax];
+      state.npcSkills[singleSkillKey] = roundFive(lo + rng() * (hi - lo));
+    }
+    return true;
+  }
+
+  if (singleTypedIndex !== null && singleTypedIndex !== undefined) {
+    const ts = state.npcTypedSkills?.[singleTypedIndex];
+    if (!ts || ts.locked) return false;
+    const customTyped = (getCustomGeneratorPools().typed_skills ?? [])
+      .map((entry) => {
+        const idx = entry.indexOf(":");
+        if (idx > 0) {
+          const g = entry.slice(0, idx).trim();
+          const lbl = entry.slice(idx + 1).trim();
+          return {
+            group: TYPED_SKILL_GROUPS.includes(g) ? g : "Other",
+            label: lbl,
+          };
+        }
+        return { group: "Other", label: entry };
+      })
+      .filter((x) => Boolean(x.label));
+    const pool = [...(profile.typedPool ?? []), ...customTyped];
+    if (pool.length) {
+      const candidates = pool.filter((p) => p.label !== ts.label);
+      const chosen = (candidates.length ? candidates : pool)[
+        Math.floor(rng() * (candidates.length || pool.length))
+      ];
+      ts.group = chosen.group;
+      ts.label = chosen.label;
+    }
+    ts.proficiency = roundFive(sMin + rng() * (sMax - sMin), 30, 85);
+    return true;
+  }
+
+  const skPack = generateNpcSkillsForArchetype({
+    archetypeId: state.presetId,
+    tierId: state.threatTier,
+    currentSkills: state.npcSkills,
+    lockedSkillKeys: locks.skillKeys,
+    currentTypedSkills: state.npcTypedSkills,
+    rng,
+  });
+  state.npcSkills = skPack.skills;
+  state.npcTypedSkills = skPack.typedSkills;
+  return true;
+}
+
+/**
+ * Roll NPC Loadout while preserving both section `loadout` lock and any individually locked cart items (`row.locked`).
+ */
+export function applyRollLoadoutToWizardState(
+  state,
+  catalog = [],
+  { rng = Math.random } = {},
+) {
+  const locks = ensureWizardLocks(state);
+  if (locks.loadout) return false;
+
+  const lockedRows = (state.inventoryItems ?? []).filter((r) =>
+    Boolean(r.locked),
+  );
+  const picks = rollRandomLoadoutUuids({
+    archetypeId: state.presetId,
+    tierId: state.threatTier,
+    includeDisorder: state.includeRandomDisorder,
+    includeHypergeometry: state.includeRandomHypergeometry,
+    rng,
+  });
+  state.inventoryItems = resolveLoadoutPicksToInventory(
+    picks,
+    catalog,
+    lockedRows,
+  );
+  return true;
+}
+
+/**
+ * Clear unlocked NPC inventory items while keeping section-locked or individually-locked cart rows intact.
+ */
+export function applyClearLoadoutToWizardState(state) {
+  const locks = ensureWizardLocks(state);
+  if (locks.loadout) return false;
+  state.inventoryItems = (state.inventoryItems ?? []).filter((r) =>
+    Boolean(r.locked),
+  );
+  return true;
+}
+
+/**
+ * Full random NPC roll (Archetype or Chaos mode) honoring every section AND individual lock.
+ */
+export function applyFullRandomNpcToWizardState(
+  state,
+  catalog = [],
+  { isChaos = false, rng = Math.random } = {},
+) {
+  ensureWizardLocks(state);
+  if (state.category !== "npc") return state;
+
+  if (isChaos) {
+    state.presetId =
+      NPC_ARCHETYPE_PROFILES[
+        Math.floor(rng() * NPC_ARCHETYPE_PROFILES.length)
+      ].id;
+    const tierIds = Object.keys(NPC_THREAT_TIERS);
+    state.threatTier = tierIds[Math.floor(rng() * tierIds.length)];
+  }
+
+  applyRollDossierToWizardState(state, { rng });
+  applyRollStatsToWizardState(state, { mode: "smart4d6", rng });
+  applyRollSkillsToWizardState(state, { rng });
+  applyRollLoadoutToWizardState(state, catalog, { rng });
+  return state;
+}
+
+/**
+ * Switch preset on Step 1 while strictly preserving all locked sections and individually locked fields/stats/skills/items!
+ */
+export function applySelectPresetToWizardState(prevState, newPresetId) {
+  const prevCulture = prevState.nameCulture || "ru";
+  const next = createInitialWizardState(prevState.category, newPresetId);
+  next.step = prevState.step || 1;
+
+  if (prevState.category !== "npc") {
+    return next;
+  }
+
+  const prevLocks = JSON.parse(JSON.stringify(ensureWizardLocks(prevState)));
+  next.locks = prevLocks;
+  next.nameCulture = prevCulture;
+
+  if (prevCulture !== "ru") {
+    const doss = generateNpcDossier({
+      archetypeId: newPresetId,
+      namePool: prevCulture,
+      withCallsign: next.includeCallsign,
+    });
+    next.name = doss.name;
+    next.profession = doss.profession;
+    next.shortDescription = doss.shortDescription;
+    next.npcHook = doss.secretHook;
+  }
+
+  if (prevLocks.dossier) {
+    next.name = prevState.name;
+    next.profession = prevState.profession;
+    next.shortDescription = prevState.shortDescription;
+    next.npcHook = prevState.npcHook;
+  } else {
+    for (const f of ["name", "profession", "shortDescription", "npcHook"]) {
+      if (prevLocks.fields[f]) {
+        next[f] = prevState[f];
+      }
+    }
+  }
+
+  if (prevLocks.stats) {
+    next.stats = { ...prevState.stats };
+    next.npcStatFeatures = { ...prevState.npcStatFeatures };
+  } else {
+    for (const k of ["str", "con", "dex", "int", "pow", "cha"]) {
+      if (prevLocks.statValues[k]) {
+        next.stats[k] = prevState.stats[k];
+        next.npcStatFeatures[k] = prevState.npcStatFeatures[k];
+      }
+      if (prevLocks.statFeatures[k]) {
+        next.npcStatFeatures[k] = prevState.npcStatFeatures[k];
+      }
+    }
+  }
+
+  if (prevLocks.skills) {
+    next.npcSkills = { ...prevState.npcSkills };
+    next.npcTypedSkills = (prevState.npcTypedSkills ?? []).map((t) => ({
+      ...t,
+    }));
+  } else {
+    for (const [sk, locked] of Object.entries(prevLocks.skillKeys)) {
+      if (locked && sk in (prevState.npcSkills ?? {})) {
+        next.npcSkills[sk] = prevState.npcSkills[sk];
+      }
+    }
+    const lockedTyped = (prevState.npcTypedSkills ?? [])
+      .filter((t) => Boolean(t.locked))
+      .map((t) => ({ ...t }));
+    if (lockedTyped.length > 0) {
+      const unlockedFresh = (next.npcTypedSkills ?? []).filter(
+        (nt) =>
+          !lockedTyped.some(
+            (lt) => lt.group === nt.group && lt.label === nt.label,
+          ),
+      );
+      next.npcTypedSkills = [...lockedTyped, ...unlockedFresh];
+    }
+  }
+
+  if (prevLocks.loadout) {
+    next.inventoryItems = (prevState.inventoryItems ?? []).map((r) => ({
+      ...r,
+      itemPayload: JSON.parse(JSON.stringify(r.itemPayload)),
+    }));
+  } else {
+    const lockedCart = (prevState.inventoryItems ?? [])
+      .filter((r) => Boolean(r.locked))
+      .map((r) => ({
+        ...r,
+        locked: true,
+        itemPayload: JSON.parse(JSON.stringify(r.itemPayload)),
+      }));
+    if (lockedCart.length > 0) {
+      const lockedUids = new Set(lockedCart.map((r) => r.uid));
+      const freshUnlocked = (next.inventoryItems ?? []).filter(
+        (r) => !lockedUids.has(r.uid),
+      );
+      next.inventoryItems = [...lockedCart, ...freshUnlocked];
+    }
+  }
+
+  return next;
 }
 
 /**
@@ -1778,7 +2261,7 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         resizable: true,
         contentClasses: ["standard-form"],
       },
-      position: { width: 820, height: 700 },
+      position: { width: 860, height: 720 },
       actions: {
         selectCategory: DGEntityBuilderApp._onSelectCategory,
         selectPreset: DGEntityBuilderApp._onSelectPreset,
@@ -1789,24 +2272,37 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         removeAttack: DGEntityBuilderApp._onRemoveAttack,
         addCustomSkill: DGEntityBuilderApp._onAddCustomSkill,
         removeCustomSkill: DGEntityBuilderApp._onRemoveCustomSkill,
-        // NPC Randomizer & Constructor Actions
+        // NPC Randomizer, Individual Locks, Rerolls & Custom Pool Actions
         rollFullRandomNpc: DGEntityBuilderApp._onRollFullRandomNpc,
+        openPoolManager: DGEntityBuilderApp._onOpenPoolManager,
+        quickSaveToPool: DGEntityBuilderApp._onQuickSaveToPool,
         toggleSectionLock: DGEntityBuilderApp._onToggleSectionLock,
+        toggleFieldLock: DGEntityBuilderApp._onToggleFieldLock,
         rollRandomDossier: DGEntityBuilderApp._onRollRandomDossier,
+        rollSingleDossierField: DGEntityBuilderApp._onRollSingleDossierField,
+        toggleStatLock: DGEntityBuilderApp._onToggleStatLock,
+        rollSingleNpcStat: DGEntityBuilderApp._onRollSingleNpcStat,
+        toggleFeatureLock: DGEntityBuilderApp._onToggleFeatureLock,
+        rollSingleStatFeature: DGEntityBuilderApp._onRollSingleStatFeature,
         rollStatsSmart4d6: DGEntityBuilderApp._onRollStatsSmart4d6,
         rollStatsStrict4d6: DGEntityBuilderApp._onRollStatsStrict4d6,
         applyStandardStatArray: DGEntityBuilderApp._onApplyStandardStatArray,
         shuffleNpcStats: DGEntityBuilderApp._onShuffleNpcStats,
         rollStatFeatures: DGEntityBuilderApp._onRollStatFeatures,
         rollArchetypeSkills: DGEntityBuilderApp._onRollArchetypeSkills,
+        toggleSkillLock: DGEntityBuilderApp._onToggleSkillLock,
+        rollSingleNpcSkill: DGEntityBuilderApp._onRollSingleNpcSkill,
         addNpcSkill: DGEntityBuilderApp._onAddNpcSkill,
         removeNpcSkill: DGEntityBuilderApp._onRemoveNpcSkill,
+        toggleTypedSkillLock: DGEntityBuilderApp._onToggleTypedSkillLock,
+        rollSingleTypedSkill: DGEntityBuilderApp._onRollSingleTypedSkill,
         addNpcTypedSkill: DGEntityBuilderApp._onAddNpcTypedSkill,
         removeNpcTypedSkill: DGEntityBuilderApp._onRemoveNpcTypedSkill,
         selectCatalogCategory: DGEntityBuilderApp._onSelectCatalogCategory,
         rollRandomNpcLoadout: DGEntityBuilderApp._onRollRandomNpcLoadout,
         clearNpcInventory: DGEntityBuilderApp._onClearNpcInventory,
         addCatalogItem: DGEntityBuilderApp._onAddCatalogItem,
+        toggleInventoryItemLock: DGEntityBuilderApp._onToggleInventoryItemLock,
         removeInventoryItem: DGEntityBuilderApp._onRemoveInventoryItem,
         adjustInventoryQty: DGEntityBuilderApp._onAdjustInventoryQty,
         toggleInventoryEquipped: DGEntityBuilderApp._onToggleInventoryEquipped,
@@ -2214,6 +2710,8 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         valuesText: arr.values.join("/"),
       }));
 
+      const locks = ensureWizardLocks(st);
+
       const npcDerived = computeNpcDerivedPreview(
         st.stats,
         st.npcSkills?.unnatural ?? 0,
@@ -2229,6 +2727,8 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
             x5: v * 5,
             feature: st.npcStatFeatures?.[key] || "",
             isNotable: v <= 8 || v >= 13,
+            statLocked: Boolean(locks.statValues?.[key]),
+            featureLocked: Boolean(locks.statFeatures?.[key]),
           };
         },
       );
@@ -2238,6 +2738,7 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
           key: k,
           label: game.i18n.localize(`DG.Skills.${k}`),
           value: v,
+          locked: Boolean(locks.skillKeys?.[k]),
         }))
         .sort((a, b) => a.label.localeCompare(b.label, "ru"));
 
@@ -2256,6 +2757,7 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         group: ts.group || "Other",
         label: ts.label || "",
         proficiency: Number(ts.proficiency) || 40,
+        locked: Boolean(ts.locked),
         groupOptions: TYPED_SKILL_GROUPS.map((g) => ({
           id: g,
           label: game.i18n.localize(`DG.TypeSkills.${g}`),
@@ -2359,6 +2861,7 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
           (acc, r) => acc + (Number(r.quantity) || 1),
           0,
         ),
+        customPoolTotalCount: countTotalCustomPoolEntries(),
         spawnCountOptions,
         isMultiSpawn: st.category === "npc" && Number(st.spawnCount) > 1,
         traitRows,
@@ -2366,6 +2869,12 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         showRegenField: st.category === "unnatural" || st.category === "npc",
         activeTraitsPreview,
       };
+    }
+
+    static _notifyLockedTarget() {
+      ui?.notifications?.info(
+        game.i18n.localize("DG.Builder.LockedSkipNotification"),
+      );
     }
 
     static _onSelectCategory(event, target) {
@@ -2379,27 +2888,82 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
 
     static _onSelectPreset(event, target) {
       event.preventDefault();
+      this._captureDomInputs();
       const { presetId } = target.dataset;
       if (!presetId) return;
-      const prevCulture = this.wizardState.nameCulture || "ru";
       this._catalogHydrated = false;
-      this.wizardState = createInitialWizardState(
-        this.wizardState.category,
+      this.wizardState = applySelectPresetToWizardState(
+        this.wizardState,
         presetId,
       );
-      if (this.wizardState.category === "npc") {
-        this.wizardState.nameCulture = prevCulture;
-        if (prevCulture !== "ru") {
-          const doss = generateNpcDossier({
-            archetypeId: presetId,
-            namePool: prevCulture,
-            withCallsign: this.wizardState.includeCallsign,
-          });
-          this.wizardState.name = doss.name;
-          this.wizardState.profession = doss.profession;
-          this.wizardState.shortDescription = doss.shortDescription;
-          this.wizardState.npcHook = doss.secretHook;
+      this.render();
+    }
+
+    static async _onOpenPoolManager(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const initialPoolKey = target.dataset.poolKey || "dossier_hooks";
+      await openNpcPoolManager({
+        initialPoolKey,
+        onSaved: () => {
+          this.render();
+        },
+      });
+    }
+
+    static async _onQuickSaveToPool(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      const source = target.dataset.poolSource;
+      let poolKey = "";
+      let entryText = "";
+
+      if (source === "profession") {
+        poolKey = "dossier_occupations_any";
+        entryText = st.profession;
+      } else if (source === "shortDescription") {
+        poolKey = "dossier_appearances";
+        entryText = st.shortDescription;
+      } else if (source === "npcHook") {
+        poolKey = "dossier_hooks";
+        entryText = st.npcHook;
+      } else if (source === "feature") {
+        const { statKey } = target.dataset;
+        if (statKey) {
+          const val = Number(st.stats?.[statKey]) || 10;
+          const band = val >= 13 ? "high" : val <= 8 ? "low" : "neutral";
+          poolKey = `features_${statKey}_${band}`;
+          entryText = st.npcStatFeatures?.[statKey] || "";
         }
+      } else if (source === "typedSkill") {
+        const idx = Number(target.dataset.index);
+        const ts = st.npcTypedSkills?.[idx];
+        if (ts && String(ts.label || "").trim()) {
+          poolKey = "typed_skills";
+          entryText = `${ts.group || "Other"}:${String(ts.label).trim()}`;
+        }
+      }
+
+      const clean = String(entryText || "").trim();
+      if (!poolKey || !clean) {
+        ui?.notifications?.warn(
+          game.i18n.localize("DG.Builder.QuickPoolEmptyWarning"),
+        );
+        return;
+      }
+
+      const res = await appendCustomPoolEntry(poolKey, clean);
+      if (res.added) {
+        ui?.notifications?.info(
+          game.i18n.format("DG.Builder.QuickPoolSavedToast", {
+            value: clean,
+          }),
+        );
+      } else {
+        ui?.notifications?.info(
+          game.i18n.localize("DG.Builder.QuickPoolAlreadyExistsToast"),
+        );
       }
       this.render();
     }
@@ -2407,9 +2971,81 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     static _onToggleSectionLock(event, target) {
       event.preventDefault();
       this._captureDomInputs();
+      const locks = ensureWizardLocks(this.wizardState);
       const { section } = target.dataset;
-      if (section && section in this.wizardState.locks) {
-        this.wizardState.locks[section] = !this.wizardState.locks[section];
+      if (
+        section &&
+        ["dossier", "stats", "skills", "loadout"].includes(section)
+      ) {
+        locks[section] = !locks[section];
+        this.render();
+      }
+    }
+
+    static _onToggleFieldLock(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const locks = ensureWizardLocks(this.wizardState);
+      const { field } = target.dataset;
+      if (field && field in locks.fields) {
+        locks.fields[field] = !locks.fields[field];
+        this.render();
+      }
+    }
+
+    static _onToggleStatLock(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const locks = ensureWizardLocks(this.wizardState);
+      const { statKey } = target.dataset;
+      if (statKey && statKey in locks.statValues) {
+        locks.statValues[statKey] = !locks.statValues[statKey];
+        this.render();
+      }
+    }
+
+    static _onToggleFeatureLock(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const locks = ensureWizardLocks(this.wizardState);
+      const { statKey } = target.dataset;
+      if (statKey && statKey in locks.statFeatures) {
+        locks.statFeatures[statKey] = !locks.statFeatures[statKey];
+        this.render();
+      }
+    }
+
+    static _onToggleSkillLock(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const locks = ensureWizardLocks(this.wizardState);
+      const { skillKey } = target.dataset;
+      if (skillKey) {
+        locks.skillKeys[skillKey] = !locks.skillKeys[skillKey];
+        this.render();
+      }
+    }
+
+    static _onToggleTypedSkillLock(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const idx = Number(target.dataset.index);
+      const ts = this.wizardState.npcTypedSkills?.[idx];
+      if (ts) {
+        ts.locked = !ts.locked;
+        this.render();
+      }
+    }
+
+    static _onToggleInventoryItemLock(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { rowId } = target.dataset;
+      const row = this.wizardState.inventoryItems.find(
+        (r) => r.rowId === rowId,
+      );
+      if (row) {
+        row.locked = !row.locked;
         this.render();
       }
     }
@@ -2419,145 +3055,166 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
       this._captureDomInputs();
       const st = this.wizardState;
       if (st.category !== "npc") return;
-
-      const isChaos = target.dataset.mode === "chaos";
-      if (isChaos) {
-        st.presetId =
-          NPC_ARCHETYPE_PROFILES[
-            Math.floor(Math.random() * NPC_ARCHETYPE_PROFILES.length)
-          ].id;
-        const tierIds = Object.keys(NPC_THREAT_TIERS);
-        st.threatTier = tierIds[Math.floor(Math.random() * tierIds.length)];
-      }
-
-      if (!st.locks.dossier) {
-        const dossier = generateNpcDossier({
-          archetypeId: st.presetId,
-          namePool: st.nameCulture || "ru",
-          withCallsign: st.includeCallsign,
-        });
-        st.name = dossier.name;
-        st.profession = dossier.profession;
-        st.shortDescription = dossier.shortDescription;
-        st.npcHook = dossier.secretHook;
-      }
-
-      if (!st.locks.stats) {
-        st.stats = generateNpcStats({
-          mode: "smart4d6",
-          archetypeId: st.presetId,
-          tierId: st.threatTier,
-        });
-        st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
-      }
-
-      if (!st.locks.skills) {
-        const skPack = generateNpcSkillsForArchetype({
-          archetypeId: st.presetId,
-          tierId: st.threatTier,
-        });
-        st.npcSkills = skPack.skills;
-        st.npcTypedSkills = skPack.typedSkills;
-      }
-
-      if (!st.locks.loadout) {
-        const catalog = await this._ensureCatalogLoaded();
-        const picks = rollRandomLoadoutUuids({
-          archetypeId: st.presetId,
-          tierId: st.threatTier,
-          includeDisorder: st.includeRandomDisorder,
-          includeHypergeometry: st.includeRandomHypergeometry,
-        });
-        st.inventoryItems = resolveLoadoutPicksToInventory(picks, catalog);
-      }
-
+      const catalog = await this._ensureCatalogLoaded();
+      applyFullRandomNpcToWizardState(st, catalog, {
+        isChaos: target.dataset.mode === "chaos",
+      });
       this.render();
     }
 
     static _onRollRandomDossier(event) {
       event.preventDefault();
       this._captureDomInputs();
-      const st = this.wizardState;
-      const dossier = generateNpcDossier({
-        archetypeId: st.presetId,
-        namePool: st.nameCulture || "ru",
-        withCallsign: st.includeCallsign,
-      });
-      st.name = dossier.name;
-      st.profession = dossier.profession;
-      st.shortDescription = dossier.shortDescription;
-      st.npcHook = dossier.secretHook;
+      if (!applyRollDossierToWizardState(this.wizardState)) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
+      this.render();
+    }
+
+    static _onRollSingleDossierField(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { field } = target.dataset;
+      if (!field) return;
+      if (!applyRollDossierToWizardState(this.wizardState, { field })) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
+      this.render();
+    }
+
+    static _onRollSingleNpcStat(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { statKey } = target.dataset;
+      if (!statKey) return;
+      if (
+        !applyRollStatsToWizardState(this.wizardState, {
+          singleStatKey: statKey,
+        })
+      ) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
+      this.render();
+    }
+
+    static _onRollSingleStatFeature(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { statKey } = target.dataset;
+      if (!statKey) return;
+      if (
+        !applyRollFeaturesToWizardState(this.wizardState, {
+          singleStatKey: statKey,
+        })
+      ) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.render();
     }
 
     static _onRollStatsSmart4d6(event) {
       event.preventDefault();
       this._captureDomInputs();
-      const st = this.wizardState;
-      st.stats = generateNpcStats({
-        mode: "smart4d6",
-        archetypeId: st.presetId,
-        tierId: st.threatTier,
-      });
-      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      if (
+        !applyRollStatsToWizardState(this.wizardState, { mode: "smart4d6" })
+      ) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.render();
     }
 
     static _onRollStatsStrict4d6(event) {
       event.preventDefault();
       this._captureDomInputs();
-      const st = this.wizardState;
-      st.stats = generateNpcStats({
-        mode: "strict4d6",
-        archetypeId: st.presetId,
-        tierId: st.threatTier,
-      });
-      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      if (
+        !applyRollStatsToWizardState(this.wizardState, { mode: "strict4d6" })
+      ) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.render();
     }
 
     static _onApplyStandardStatArray(event, target) {
       event.preventDefault();
       this._captureDomInputs();
-      const st = this.wizardState;
       const arrayId = target.dataset.arrayId || "balanced";
-      st.stats = generateNpcStats({
-        mode: "array",
-        arrayId,
-        archetypeId: st.presetId,
-        tierId: st.threatTier,
-      });
-      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      if (
+        !applyRollStatsToWizardState(this.wizardState, {
+          mode: "array",
+          arrayId,
+        })
+      ) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.render();
     }
 
     static _onShuffleNpcStats(event) {
       event.preventDefault();
       this._captureDomInputs();
-      const st = this.wizardState;
-      st.stats = shuffleStatsObject(st.stats);
-      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      if (!applyRollStatsToWizardState(this.wizardState, { mode: "shuffle" })) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.render();
     }
 
     static _onRollStatFeatures(event) {
       event.preventDefault();
       this._captureDomInputs();
-      const st = this.wizardState;
-      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      if (!applyRollFeaturesToWizardState(this.wizardState)) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.render();
     }
 
     static _onRollArchetypeSkills(event) {
       event.preventDefault();
       this._captureDomInputs();
-      const st = this.wizardState;
-      const skPack = generateNpcSkillsForArchetype({
-        archetypeId: st.presetId,
-        tierId: st.threatTier,
-      });
-      st.npcSkills = skPack.skills;
-      st.npcTypedSkills = skPack.typedSkills;
+      if (!applyRollSkillsToWizardState(this.wizardState)) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
+      this.render();
+    }
+
+    static _onRollSingleNpcSkill(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { skillKey } = target.dataset;
+      if (!skillKey) return;
+      if (
+        !applyRollSkillsToWizardState(this.wizardState, {
+          singleSkillKey: skillKey,
+        })
+      ) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
+      this.render();
+    }
+
+    static _onRollSingleTypedSkill(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const idx = Number(target.dataset.index);
+      if (!Number.isInteger(idx) || idx < 0) return;
+      if (
+        !applyRollSkillsToWizardState(this.wizardState, {
+          singleTypedIndex: idx,
+        })
+      ) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.render();
     }
 
@@ -2585,7 +3242,12 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     static _onRemoveNpcSkill(event, target) {
       event.preventDefault();
       this._captureDomInputs();
+      const locks = ensureWizardLocks(this.wizardState);
       const key = target.dataset.skillKey;
+      if (locks.skills || (key && locks.skillKeys[key])) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       if (key && key in this.wizardState.npcSkills) {
         delete this.wizardState.npcSkills[key];
         this.render();
@@ -2599,6 +3261,7 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         group: "ForeignLanguage",
         label: "Английский",
         proficiency: 50,
+        locked: false,
       });
       this.render();
     }
@@ -2606,8 +3269,13 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     static _onRemoveNpcTypedSkill(event, target) {
       event.preventDefault();
       this._captureDomInputs();
+      const locks = ensureWizardLocks(this.wizardState);
       const idx = Number(target.dataset.index);
       if (Number.isInteger(idx) && idx >= 0) {
+        if (locks.skills || this.wizardState.npcTypedSkills[idx]?.locked) {
+          DGEntityBuilderApp._notifyLockedTarget();
+          return;
+        }
         this.wizardState.npcTypedSkills.splice(idx, 1);
         this.render();
       }
@@ -2628,20 +3296,20 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
       this._captureDomInputs();
       const st = this.wizardState;
       const catalog = await this._ensureCatalogLoaded();
-      const picks = rollRandomLoadoutUuids({
-        archetypeId: st.presetId,
-        tierId: st.threatTier,
-        includeDisorder: st.includeRandomDisorder,
-        includeHypergeometry: st.includeRandomHypergeometry,
-      });
-      st.inventoryItems = resolveLoadoutPicksToInventory(picks, catalog);
+      if (!applyRollLoadoutToWizardState(st, catalog)) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.render();
     }
 
     static _onClearNpcInventory(event) {
       event.preventDefault();
       this._captureDomInputs();
-      this.wizardState.inventoryItems = [];
+      if (!applyClearLoadoutToWizardState(this.wizardState)) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.render();
     }
 
@@ -2668,7 +3336,15 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     static _onRemoveInventoryItem(event, target) {
       event.preventDefault();
       this._captureDomInputs();
+      const locks = ensureWizardLocks(this.wizardState);
       const { rowId } = target.dataset;
+      const row = this.wizardState.inventoryItems.find(
+        (r) => r.rowId === rowId,
+      );
+      if (locks.loadout || row?.locked) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
       this.wizardState.inventoryItems = this.wizardState.inventoryItems.filter(
         (r) => r.rowId !== rowId,
       );
@@ -2678,6 +3354,7 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     static _onAdjustInventoryQty(event, target) {
       event.preventDefault();
       this._captureDomInputs();
+      const locks = ensureWizardLocks(this.wizardState);
       const { rowId } = target.dataset;
       const delta = Number(target.dataset.delta) || 0;
       const row = this.wizardState.inventoryItems.find(
@@ -2686,6 +3363,10 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
       if (!row) return;
       const next = row.quantity + delta;
       if (next <= 0) {
+        if (locks.loadout || row.locked) {
+          DGEntityBuilderApp._notifyLockedTarget();
+          return;
+        }
         this.wizardState.inventoryItems =
           this.wizardState.inventoryItems.filter((r) => r.rowId !== rowId);
       } else {

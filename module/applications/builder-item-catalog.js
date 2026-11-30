@@ -2651,7 +2651,7 @@ let nextCartRowCounter = 1;
  */
 export function createInventoryCartRow(
   catalogEntry,
-  { quantity = 1, equipped = true } = {},
+  { quantity = 1, equipped = true, locked = false } = {},
 ) {
   nextCartRowCounter += 1;
   const payload = JSON.parse(JSON.stringify(catalogEntry.itemPayload));
@@ -2667,27 +2667,50 @@ export function createInventoryCartRow(
     summary: catalogEntry.summary || summarizeItemPayload(payload),
     quantity: Math.max(1, Math.min(20, Math.trunc(Number(quantity) || 1))),
     equipped: Boolean(equipped),
+    locked: Boolean(locked),
     itemPayload: payload,
   };
 }
 
 /**
- * Resolve a list of `{ uid, quantity, equipped }` loadout picks against a catalog array.
+ * Resolve a list of `{ uid, quantity, equipped }` loadout picks against a catalog array,
+ * preserving any locked existing cart rows without duplicating them.
  */
-export function resolveLoadoutPicksToInventory(picks = [], catalog = []) {
+export function resolveLoadoutPicksToInventory(
+  picks = [],
+  catalog = [],
+  existingLockedRows = [],
+) {
   const byUid = new Map(catalog.map((c) => [c.uid, c]));
   const rows = [];
   const seenUid = new Map();
+
+  for (const lockedRow of existingLockedRows) {
+    if (lockedRow) {
+      const cloned = {
+        ...lockedRow,
+        locked: true,
+        itemPayload: JSON.parse(JSON.stringify(lockedRow.itemPayload)),
+      };
+      rows.push(cloned);
+      if (cloned.uid) {
+        seenUid.set(cloned.uid, cloned);
+      }
+    }
+  }
 
   for (const pick of picks) {
     const entry = byUid.get(pick.uid);
     if (entry) {
       if (seenUid.has(pick.uid)) {
-        seenUid.get(pick.uid).quantity += Number(pick.quantity) || 1;
+        if (!seenUid.get(pick.uid).locked) {
+          seenUid.get(pick.uid).quantity += Number(pick.quantity) || 1;
+        }
       } else {
         const row = createInventoryCartRow(entry, {
           quantity: pick.quantity ?? 1,
           equipped: pick.equipped !== false,
+          locked: false,
         });
         seenUid.set(pick.uid, row);
         rows.push(row);

@@ -1,0 +1,76 @@
+<div class="dg-pool-mgr">
+  <header class="dg-pool-mgr__header">
+    <p class="dg-pool-mgr__subtitle">{{localize 'DG.Builder.PoolManager.Subtitle'}}</p>
+    <div class="dg-pool-mgr__groups">
+      {{#each groups}}
+        <button
+          type="button"
+          class="dg-builder-btn dg-builder-btn--sm {{#if this.active}}is-active dg-builder-btn--primary{{/if}}"
+          data-action="selectPoolGroup"
+          data-group="{{this.id}}"
+        >
+          {{this.label}}
+        </button>
+      {{/each}}
+    </div>
+  </header>
+
+  <div class="dg-pool-mgr__selector-row">
+    <label class="dg-pool-mgr__field">
+      <span>{{localize 'DG.Builder.PoolManager.SelectBucket'}}</span>
+      <select name="poolKey">
+        {{#each categoryOptions}}
+          <option value="{{this.key}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </label>
+    <div class="dg-pool-mgr__counts">
+      <span>{{localize 'DG.Builder.PoolManager.BuiltInCount'}}: <strong>{{builtInCount}}</strong></span>
+      <span>{{localize 'DG.Builder.PoolManager.CustomCount'}}: <strong>{{customCount}}</strong></span>
+      <span>{{localize 'DG.Builder.PoolManager.TotalCount'}}: <strong>{{totalCount}}</strong></span>
+    </div>
+  </div>
+
+  {{#if isTypedSkillsPool}}
+    <p class="dg-pool-mgr__format-hint">{{localize 'DG.Builder.PoolManager.TypedSkillFormatHint'}}</p>
+  {{else}}
+    <p class="dg-pool-mgr__format-hint">{{localize 'DG.Builder.PoolManager.OnePerLineHint'}}</p>
+  {{/if}}
+
+  <label class="dg-pool-mgr__editor-label">
+    <span>{{localize 'DG.Builder.PoolManager.CustomEntriesLabel'}}</span>
+    <textarea
+      name="customLines"
+      rows="9"
+      placeholder="{{localize 'DG.Builder.PoolManager.CustomEntriesPlaceholder'}}"
+    >{{customLinesText}}</textarea>
+  </label>
+
+  <details class="dg-pool-mgr__builtin-preview">
+    <summary>{{localize 'DG.Builder.PoolManager.PreviewBuiltIn'}} ({{builtInCount}})</summary>
+    <ul class="dg-pool-mgr__builtin-list">
+      {{#each builtInEntries}}
+        <li>{{this}}</li>
+      {{/each}}
+    </ul>
+  </details>
+
+  <footer class="dg-pool-mgr__footer">
+    <div class="dg-pool-mgr__footer-left">
+      <button type="button" class="dg-builder-btn dg-builder-btn--sm" data-action="exportPoolsJson">
+        <i class="fas fa-file-export"></i> {{localize 'DG.Builder.PoolManager.ExportBtn'}}
+      </button>
+      <button type="button" class="dg-builder-btn dg-builder-btn--sm" data-action="importPoolsJson">
+        <i class="fas fa-file-import"></i> {{localize 'DG.Builder.PoolManager.ImportBtn'}}
+      </button>
+      <button type="button" class="dg-builder-btn dg-builder-btn--sm dg-builder-btn--danger" data-action="clearPoolBucket">
+        <i class="fas fa-trash-alt"></i> {{localize 'DG.Builder.PoolManager.ClearBucketBtn'}}
+      </button>
+    </div>
+    <div class="dg-pool-mgr__footer-right">
+      <button type="button" class="dg-builder-btn dg-builder-btn--primary" data-action="savePoolBucket">
+        <i class="fas fa-save"></i> {{localize 'DG.Builder.PoolManager.SaveBucketBtn'}}
+      </button>
+    </div>
+  </footer>
+</div>

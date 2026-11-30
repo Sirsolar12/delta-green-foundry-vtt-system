@@ -385,4 +385,12 @@ export default function registerSystemSettings() {
     type: Number,
     default: 0,
   });
+
+  game.settings.register(DG.ID, "npcCustomGeneratorPools", {
+    name: "NPC Custom Generator Pools",
+    scope: "world",
+    config: false,
+    type: Object,
+    default: {},
+  });
 }
