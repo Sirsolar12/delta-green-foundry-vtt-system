@@ -1,5 +1,137 @@
 import DG, { BASE_TEMPLATE_PATH } from "../config/index.js";
 import { DG_TRAIT_CATALOG, formatTraitLabels } from "../combat/actor-traits.js";
+import {
+  NPC_ARCHETYPE_PROFILES,
+  NPC_THREAT_TIERS,
+  NPC_NAME_POOLS,
+  NPC_STAT_ARRAYS,
+  getNpcArchetypeProfile,
+  generateNpcStats,
+  shuffleStatsObject,
+  computeNpcDerivedPreview,
+  generateDistinguishingFeatures,
+  generateNpcDossier,
+  generateNpcSkillsForArchetype,
+  rollRandomLoadoutUuids,
+  createVariedSquadMemberState,
+} from "./npc-generator-tables.js";
+import {
+  BUILDER_CATALOG_CATEGORIES,
+  loadUnifiedBuilderItemCatalog,
+  getBuilderCatalogSnapshotSync,
+  filterBuilderCatalog,
+  createInventoryCartRow,
+  resolveLoadoutPicksToInventory,
+  normalizeDocumentToCatalogEntry,
+  summarizeItemPayload,
+} from "./builder-item-catalog.js";
+
+export const ALL_HUMAN_SKILL_KEYS = /** @type {const} */ ([
+  "accounting",
+  "alertness",
+  "anthropology",
+  "archeology",
+  "artillery",
+  "athletics",
+  "bureaucracy",
+  "computer_science",
+  "criminology",
+  "demolitions",
+  "disguise",
+  "dodge",
+  "drive",
+  "firearms",
+  "first_aid",
+  "forensics",
+  "heavy_machiner",
+  "heavy_weapons",
+  "history",
+  "humint",
+  "law",
+  "medicine",
+  "melee_weapons",
+  "navigate",
+  "occult",
+  "persuade",
+  "pharmacy",
+  "psychotherapy",
+  "ride",
+  "search",
+  "sigint",
+  "stealth",
+  "surgery",
+  "survival",
+  "swim",
+  "unarmed_combat",
+  "unnatural",
+]);
+
+export const TYPED_SKILL_GROUPS = /** @type {const} */ ([
+  "ForeignLanguage",
+  "Science",
+  "Pilot",
+  "MilitaryScience",
+  "Craft",
+  "Art",
+  "Other",
+]);
+
+const NPC_PRESET_LIST = NPC_ARCHETYPE_PROFILES.map((arch) => {
+  const defaultTier = arch.id === "civilian" ? "civilian" : "regular";
+  const defaultStats = generateNpcStats({
+    mode: "array",
+    arrayId: "balanced",
+    archetypeId: arch.id,
+    tierId: defaultTier,
+    rng: () => 0.99,
+  });
+  const defaultSkills = {};
+  for (const sk of arch.coreSkills ?? []) {
+    defaultSkills[sk] =
+      sk === "unnatural"
+        ? arch.id === "cult_priest"
+          ? 20
+          : 10
+        : arch.id === "civilian"
+        ? 40
+        : 60;
+  }
+  for (const sk of (arch.secondaryPool ?? []).slice(0, 3)) {
+    defaultSkills[sk] =
+      sk === "unnatural" ? 10 : arch.id === "civilian" ? 30 : 45;
+  }
+  return {
+    id: arch.id,
+    labelKey: arch.labelKey,
+    fallbackLabel: arch.fallbackLabel,
+    name: arch.defaultName || arch.fallbackLabel,
+    profession: arch.occupations?.[0] || "",
+    shortDescription: arch.concepts?.[0] || "",
+    stats: defaultStats,
+    skills: defaultSkills,
+    typedSkills: (arch.typedPool ?? []).slice(0, 1).map((t) => ({
+      group: t.group,
+      label: t.label,
+      proficiency: 50,
+    })),
+    loadout: {
+      carbineAuto: arch.id === "specops",
+      pistol: [
+        "specops",
+        "patrol_guard",
+        "criminal",
+        "investigator",
+        "cultist",
+      ].includes(arch.id),
+      shotgun: false,
+      ritualKnife: ["cultist", "cult_priest"].includes(arch.id),
+      kevlar: ["specops", "patrol_guard", "investigator"].includes(arch.id),
+      gasMask: ["specops", "scientist"].includes(arch.id),
+      ifak: ["specops", "scientist", "driver_pilot"].includes(arch.id),
+    },
+    traits: { regeneration: 0, ...(arch.traits ?? {}) },
+  };
+});
 
 export const ENTITY_BUILDER_PRESETS = /** @type {const} */ ({
   unnatural: [
@@ -197,133 +329,7 @@ export const ENTITY_BUILDER_PRESETS = /** @type {const} */ ({
       traits: { regeneration: 0 },
     },
   ],
-  npc: [
-    {
-      id: "specops",
-      labelKey: "DG.Builder.Presets.specops",
-      fallbackLabel: "Боец спецназа / ЧВК",
-      name: "Оперативник штурмовой группы",
-      profession: "Штурмовик спецподразделения",
-      shortDescription: "Подготовленный боец в тактической экипировке",
-      stats: { str: 13, con: 14, dex: 13, int: 11, pow: 12, cha: 10 },
-      skills: {
-        firearms: 65,
-        alertness: 60,
-        athletics: 55,
-        dodge: 50,
-        unarmed_combat: 55,
-        melee_weapons: 50,
-        stealth: 50,
-        first_aid: 40,
-      },
-      loadout: {
-        carbineAuto: true,
-        pistol: true,
-        shotgun: false,
-        kevlar: true,
-        gasMask: true,
-        ifak: true,
-      },
-      traits: { regeneration: 0 },
-    },
-    {
-      id: "cultist",
-      labelKey: "DG.Builder.Presets.cultist",
-      fallbackLabel: "Культист / Фанатик",
-      name: "Адепт культа",
-      profession: "Фанатик",
-      shortDescription: "Одержимый служитель запретного знания",
-      stats: { str: 11, con: 12, dex: 11, int: 12, pow: 13, cha: 11 },
-      skills: {
-        firearms: 40,
-        melee_weapons: 55,
-        occult: 65,
-        stealth: 45,
-        persuade: 45,
-        unnatural: 10,
-      },
-      loadout: {
-        carbineAuto: false,
-        pistol: true,
-        shotgun: false,
-        ritualKnife: true,
-        kevlar: false,
-        gasMask: false,
-        ifak: false,
-      },
-      traits: { stunFearImmunity: true, regeneration: 0 },
-    },
-    {
-      id: "investigator",
-      labelKey: "DG.Builder.Presets.investigator",
-      fallbackLabel: "Агент разведки / Детектив",
-      name: "Полевой агент",
-      profession: "Следователь",
-      shortDescription: "Опытный оперативник под прикрытием",
-      stats: { str: 11, con: 11, dex: 12, int: 14, pow: 13, cha: 13 },
-      skills: {
-        firearms: 55,
-        alertness: 65,
-        search: 65,
-        humint: 65,
-        persuade: 60,
-        criminology: 55,
-        stealth: 45,
-      },
-      loadout: {
-        carbineAuto: false,
-        pistol: true,
-        shotgun: false,
-        kevlar: true,
-        gasMask: false,
-        ifak: false,
-      },
-      traits: { regeneration: 0 },
-    },
-    {
-      id: "scientist",
-      labelKey: "DG.Builder.Presets.scientist",
-      fallbackLabel: "Учёный / ХБРЯ-специалист",
-      name: "Специалист биозащиты",
-      profession: "Эксперт ХБРЯ",
-      shortDescription: "Полевой исследователь в герметичном костюме",
-      stats: { str: 9, con: 11, dex: 11, int: 16, pow: 13, cha: 11 },
-      skills: {
-        first_aid: 60,
-        medicine: 65,
-        forensics: 65,
-        pharmacy: 55,
-        search: 55,
-        computer_science: 50,
-      },
-      loadout: {
-        carbineAuto: false,
-        pistol: false,
-        shotgun: false,
-        kevlar: false,
-        gasMask: true,
-        ifak: true,
-      },
-      traits: { poisonImmunity: true, regeneration: 0 },
-    },
-    {
-      id: "civilian",
-      labelKey: "DG.Builder.Presets.civilian",
-      fallbackLabel: "Гражданский свидетель",
-      name: "Местный житель",
-      profession: "Гражданский",
-      shortDescription: "Случайный очевидец операции",
-      stats: { str: 10, con: 10, dex: 10, int: 10, pow: 10, cha: 10 },
-      skills: {
-        alertness: 35,
-        dodge: 30,
-        drive: 40,
-        search: 35,
-      },
-      loadout: {},
-      traits: { regeneration: 0 },
-    },
-  ],
+  npc: NPC_PRESET_LIST,
   vehicle: [
     {
       id: "suv",
@@ -577,23 +583,91 @@ export function createInitialWizardState(
   const presets = ENTITY_BUILDER_PRESETS[validCategory];
   const chosen = presets.find((p) => p.id === presetId) ?? presets[0];
 
-  const base = {
+  const stats = {
+    str: chosen.stats?.str ?? 12,
+    con: chosen.stats?.con ?? 12,
+    dex: chosen.stats?.dex ?? 12,
+    int: chosen.stats?.int ?? 12,
+    pow: chosen.stats?.pow ?? 12,
+    cha: chosen.stats?.cha ?? 10,
+  };
+
+  let npcDossier = null;
+  let inventoryItems = [];
+  if (validCategory === "npc") {
+    npcDossier = generateNpcDossier({
+      archetypeId: chosen.id,
+      namePool: "ru",
+      withCallsign: chosen.id === "specops",
+    });
+    const syncCatalog = getBuilderCatalogSnapshotSync();
+    const arch = getNpcArchetypeProfile(chosen.id);
+    const lp = arch.loadoutPool ?? {};
+    const deterministicPicks = [];
+    if (lp.primary?.[0]) {
+      deterministicPicks.push({
+        uid: lp.primary[0],
+        quantity: 1,
+        equipped: true,
+      });
+    }
+    if (lp.sidearm?.[0]) {
+      deterministicPicks.push({
+        uid: lp.sidearm[0],
+        quantity: 1,
+        equipped: true,
+      });
+    }
+    if (!lp.primary?.[0] && lp.melee?.[0]) {
+      deterministicPicks.push({
+        uid: lp.melee[0],
+        quantity: 1,
+        equipped: true,
+      });
+    }
+    if (lp.armor?.[0] && chosen.id !== "civilian") {
+      deterministicPicks.push({
+        uid: lp.armor[0],
+        quantity: 1,
+        equipped: true,
+      });
+    }
+    for (const eqUid of (lp.gear ?? []).slice(0, 2)) {
+      deterministicPicks.push({ uid: eqUid, quantity: 1, equipped: true });
+    }
+    if (chosen.id === "cult_priest" && lp.hyper?.[0]) {
+      deterministicPicks.push({
+        uid: lp.hyper[0],
+        quantity: 1,
+        equipped: true,
+      });
+    }
+    inventoryItems = resolveLoadoutPicksToInventory(
+      deterministicPicks,
+      syncCatalog,
+    );
+  }
+
+  return {
     step: 1,
     category: validCategory,
     presetId: chosen.id,
-    name: chosen.name || "Новый объект",
-    profession: chosen.profession || "",
-    shortDescription: chosen.shortDescription || "",
+    threatTier: chosen.id === "civilian" ? "civilian" : "regular",
+    nameCulture: "ru",
+    includeCallsign: chosen.id === "specops",
+    name: npcDossier ? npcDossier.name : chosen.name || "Новый объект",
+    profession: npcDossier ? npcDossier.profession : chosen.profession || "",
+    shortDescription: npcDossier
+      ? npcDossier.shortDescription
+      : chosen.shortDescription || "",
+    npcHook: npcDossier ? npcDossier.secretHook : "",
     description: chosen.description || "",
     expense: chosen.expense || "Standard",
-    stats: {
-      str: chosen.stats?.str ?? 12,
-      con: chosen.stats?.con ?? 12,
-      dex: chosen.stats?.dex ?? 12,
-      int: chosen.stats?.int ?? 12,
-      pow: chosen.stats?.pow ?? 12,
-      cha: chosen.stats?.cha ?? 10,
-    },
+    stats,
+    npcStatFeatures:
+      validCategory === "npc"
+        ? generateDistinguishingFeatures(stats)
+        : { str: "", con: "", dex: "", int: "", pow: "", cha: "" },
     hp: chosen.hp ?? 14,
     wp: chosen.wp ?? 12,
     armor: chosen.armor ?? 0,
@@ -602,22 +676,34 @@ export function createInitialWizardState(
     sanFailure: chosen.sanFailure ?? "1D6",
     customSkills: (chosen.customSkills ?? []).map((s) => ({ ...s })),
     attacks: (chosen.attacks ?? []).map((a) => ({ ...a })),
-    npcSkills: {
-      firearms: 50,
-      alertness: 50,
-      athletics: 40,
-      dodge: 40,
-      unarmed_combat: 45,
-      melee_weapons: 40,
-      stealth: 40,
-      search: 45,
-      humint: 40,
-      persuade: 40,
-      first_aid: 30,
-      occult: 10,
-      unnatural: 0,
-      ...(chosen.skills ?? {}),
+    npcSkills:
+      validCategory === "npc"
+        ? { ...(chosen.skills ?? {}) }
+        : {
+            firearms: 50,
+            alertness: 50,
+            athletics: 40,
+            dodge: 40,
+          },
+    npcTypedSkills: (chosen.typedSkills ?? []).map((t) => ({ ...t })),
+    addNpcSkillKey: "athletics",
+    inventoryItems,
+    catalogQuery: "",
+    catalogCategory: "all",
+    catalogExpense: "all",
+    includeRandomDisorder:
+      chosen.id === "cultist" || chosen.id === "cult_priest",
+    includeRandomHypergeometry: chosen.id === "cult_priest",
+    quickCustomGearName: "",
+    quickCustomGearNotes: "",
+    locks: {
+      dossier: false,
+      stats: false,
+      skills: false,
+      loadout: false,
     },
+    spawnCount: 1,
+    varySquadMembers: true,
     loadout: {
       carbineAuto: false,
       pistol: false,
@@ -699,8 +785,6 @@ export function createInitialWizardState(
       ...(chosen.traits ?? {}),
     },
   };
-
-  return base;
 }
 
 /**
@@ -751,6 +835,171 @@ function buildOnHitWeaponEffect(spec, weaponName) {
       },
     },
   };
+}
+
+/**
+ * Serialize cart rows from `state.inventoryItems` into embedded Item data objects.
+ */
+function serializeNpcInventoryCart(inventoryItems = []) {
+  const items = [];
+  for (const row of inventoryItems.filter((r) => Boolean(r?.itemPayload))) {
+    const qty = Math.max(
+      1,
+      Math.min(20, Math.trunc(Number(row.quantity) || 1)),
+    );
+    const baseDoc = JSON.parse(JSON.stringify(row.itemPayload));
+    baseDoc.system = baseDoc.system || {};
+
+    if (["weapon", "armor", "gear"].includes(baseDoc.type)) {
+      baseDoc.system.equipped = Boolean(row.equipped);
+    }
+
+    if (baseDoc.type === "motivation" && baseDoc.system.disorder) {
+      baseDoc.system.crossedOut = true;
+      baseDoc.system.disorderCured = false;
+    }
+
+    if (qty > 1) {
+      const ammoStr = String(baseDoc.system.ammo || "").trim();
+      if (baseDoc.type === "weapon" && (ammoStr === "1" || ammoStr === "1/1")) {
+        baseDoc.name = `${baseDoc.name} (×${qty})`;
+        baseDoc.system.ammo = `${qty}/${qty}`;
+        items.push(baseDoc);
+      } else if (baseDoc.type === "gear") {
+        baseDoc.name = `${baseDoc.name} (×${qty})`;
+        if (Number(baseDoc.system.uses?.max) > 0) {
+          const scaledMax = Math.trunc(Number(baseDoc.system.uses.max)) * qty;
+          baseDoc.system.uses = { value: scaledMax, max: scaledMax };
+        }
+        items.push(baseDoc);
+      } else if (baseDoc.type === "weapon") {
+        for (let c = 0; c < Math.min(qty, 5); c += 1) {
+          items.push(JSON.parse(JSON.stringify(baseDoc)));
+        }
+      } else {
+        baseDoc.name = `${baseDoc.name} (×${qty})`;
+        items.push(baseDoc);
+      }
+    } else {
+      items.push(baseDoc);
+    }
+  }
+  return items;
+}
+
+/**
+ * Legacy fallback builder when `state.inventoryItems` is not provided/empty and `state.loadout` booleans are used.
+ */
+function serializeLegacyNpcLoadout(state) {
+  const items = [];
+  if (state.loadout?.carbineAuto) {
+    items.push({
+      name: "Штурмовой карабин (5,56 мм)",
+      type: "weapon",
+      img: "systems/deltagreen/assets/icons/ak47.svg",
+      system: {
+        skill: "firearms",
+        range: "100 м",
+        damage: "1D12",
+        armorPiercing: 3,
+        lethality: 10,
+        ammo: "30/30",
+        fireModes: "auto",
+        activeFireMode: "single",
+        equipped: true,
+      },
+    });
+  }
+  if (state.loadout?.pistol) {
+    items.push({
+      name: "Служебный пистолет (9 мм)",
+      type: "weapon",
+      img: "systems/deltagreen/assets/icons/glock.svg",
+      system: {
+        skill: "firearms",
+        range: "15 м",
+        damage: "1D10",
+        armorPiercing: 0,
+        lethality: 0,
+        ammo: "15/15",
+        fireModes: "single",
+        activeFireMode: "single",
+        equipped: true,
+      },
+    });
+  }
+  if (state.loadout?.shotgun) {
+    items.push({
+      name: "Дробовик 12 калибра",
+      type: "weapon",
+      img: "systems/deltagreen/assets/icons/shotgun.svg",
+      system: {
+        skill: "firearms",
+        range: "50 м",
+        damage: "2D8",
+        armorPiercing: 0,
+        lethality: 0,
+        ammo: "6/6",
+        fireModes: "single",
+        equipped: true,
+      },
+    });
+  }
+  if (state.loadout?.ritualKnife) {
+    items.push({
+      name: "Жертвенный клинок",
+      type: "weapon",
+      img: "systems/deltagreen/assets/icons/bowie-knife.svg",
+      system: {
+        skill: "melee_weapons",
+        range: "Ближний бой",
+        damage: "1D6+1",
+        armorPiercing: 3,
+        lethality: 0,
+        equipped: true,
+      },
+    });
+  }
+  if (state.loadout?.kevlar) {
+    items.push({
+      name: "Тактический бронежилет",
+      type: "armor",
+      img: "systems/deltagreen/assets/icons/tactical-body-armor.svg",
+      system: {
+        protection: Math.max(4, Math.trunc(Number(state.armor) || 0)),
+        equipped: true,
+      },
+    });
+  }
+  if (state.loadout?.gasMask) {
+    items.push({
+      name: "Противогаз (СИЗ)",
+      type: "gear",
+      img: "systems/deltagreen/assets/icons/gas-mask.svg",
+      system: {
+        equipped: true,
+        respiratoryProtection: true,
+      },
+    });
+  }
+  if (state.loadout?.ifak) {
+    items.push({
+      name: "Индивидуальная аптечка IFAK",
+      type: "gear",
+      img: "systems/deltagreen/assets/icons/first-aid-kit.svg",
+      system: {
+        equipped: true,
+        uses: { value: 2, max: 2 },
+        skillBonus: {
+          skill: "first_aid",
+          bonus: 20,
+          modifier: 20,
+          consumeUse: true,
+        },
+      },
+    });
+  }
+  return items;
 }
 
 /**
@@ -921,6 +1170,7 @@ export function buildEntityPayloadFromWizardState(state) {
     // `gear`
     const g = state.gear ?? {};
     const usesMax = Math.max(0, Math.trunc(Number(g.usesMax) || 0));
+    const modVal = g.skillBonusSkill ? Number(g.skillBonusMod) || 0 : 0;
     const bonusArmorEffects =
       Number(g.protectionBonus) > 0
         ? [
@@ -966,7 +1216,8 @@ export function buildEntityPayloadFromWizardState(state) {
           },
           skillBonus: {
             skill: String(g.skillBonusSkill || "").trim(),
-            modifier: g.skillBonusSkill ? Number(g.skillBonusMod) || 0 : 0,
+            bonus: modVal,
+            modifier: modVal,
             consumeUse: Boolean(g.consumeUseOnRoll),
           },
           respiratoryProtection: Boolean(
@@ -1050,7 +1301,12 @@ export function buildEntityPayloadFromWizardState(state) {
           equipped: true,
           expense: "Standard",
           uses: { value: 3, max: 3 },
-          skillBonus: { skill: "first_aid", modifier: 20, consumeUse: true },
+          skillBonus: {
+            skill: "first_aid",
+            bonus: 20,
+            modifier: 20,
+            consumeUse: true,
+          },
         },
       });
     }
@@ -1086,7 +1342,10 @@ export function buildEntityPayloadFromWizardState(state) {
   for (const k of ["str", "con", "dex", "int", "pow", "cha"]) {
     statistics[k] = {
       value: Math.max(1, Math.trunc(Number(state.stats?.[k]) || 10)),
-      distinguishing_feature: "",
+      distinguishing_feature:
+        state.category === "npc"
+          ? String(state.npcStatFeatures?.[k] || "").trim()
+          : "",
     };
   }
 
@@ -1099,122 +1358,67 @@ export function buildEntityPayloadFromWizardState(state) {
       }
     }
 
-    const items = [];
-    if (state.loadout?.carbineAuto) {
-      items.push({
-        name: "Штурмовой карабин (5,56 мм)",
-        type: "weapon",
-        img: "systems/deltagreen/assets/icons/ak47.svg",
-        system: {
-          skill: "firearms",
-          range: "100 м",
-          damage: "1D12",
-          armorPiercing: 3,
-          lethality: 10,
-          ammo: "30/30",
-          fireModes: "auto",
-          activeFireMode: "single",
-          equipped: true,
-        },
-      });
-    }
-    if (state.loadout?.pistol) {
-      items.push({
-        name: "Служебный пистолет (9 мм)",
-        type: "weapon",
-        img: "systems/deltagreen/assets/icons/glock.svg",
-        system: {
-          skill: "firearms",
-          range: "15 м",
-          damage: "1D10",
-          armorPiercing: 0,
-          lethality: 0,
-          ammo: "15/15",
-          fireModes: "single",
-          activeFireMode: "single",
-          equipped: true,
-        },
-      });
-    }
-    if (state.loadout?.shotgun) {
-      items.push({
-        name: "Дробовик 12 калибра",
-        type: "weapon",
-        img: "systems/deltagreen/assets/icons/shotgun.svg",
-        system: {
-          skill: "firearms",
-          range: "50 м",
-          damage: "2D8",
-          armorPiercing: 0,
-          lethality: 0,
-          ammo: "6/6",
-          fireModes: "single",
-          equipped: true,
-        },
-      });
-    }
-    if (state.loadout?.ritualKnife) {
-      items.push({
-        name: "Жертвенный клинок",
-        type: "weapon",
-        img: "systems/deltagreen/assets/icons/bowie-knife.svg",
-        system: {
-          skill: "melee_weapons",
-          range: "Ближний бой",
-          damage: "1D6+1",
-          armorPiercing: 3,
-          lethality: 0,
-          equipped: true,
-        },
-      });
-    }
+    const typedSkills = {};
+    (state.npcTypedSkills ?? []).forEach((ts, idx) => {
+      const label = String(ts?.label ?? "").trim();
+      const prof = Math.max(
+        0,
+        Math.min(99, Math.trunc(Number(ts?.proficiency) || 0)),
+      );
+      if (label && prof > 0) {
+        typedSkills[`tskill_${idx + 1}`] = {
+          label,
+          group: String(ts?.group || "Other").trim(),
+          proficiency: prof,
+          failureImprove: false,
+        };
+      }
+    });
+
+    const hasCartItems =
+      Array.isArray(state.inventoryItems) && state.inventoryItems.length > 0;
+    const items = hasCartItems
+      ? serializeNpcInventoryCart(state.inventoryItems)
+      : serializeLegacyNpcLoadout(state);
+
     const manualArmor = Math.max(0, Math.trunc(Number(state.armor) || 0));
-    const armorTotal = state.loadout?.kevlar
-      ? Math.max(manualArmor, 4)
-      : manualArmor;
-    if (armorTotal > 0) {
+    const hasArmorItem = items.some((it) => it.type === "armor");
+    if (manualArmor > 0 && !hasArmorItem) {
       items.push({
-        name: state.loadout?.kevlar
-          ? "Тактический бронежилет"
-          : "Защитная экипировка",
+        name: "Защитная экипировка",
         type: "armor",
         img: "systems/deltagreen/assets/icons/tactical-body-armor.svg",
         system: {
-          protection: armorTotal,
+          protection: manualArmor,
           equipped: true,
-        },
-      });
-    }
-    if (state.loadout?.gasMask) {
-      items.push({
-        name: "Противогаз (СИЗ)",
-        type: "gear",
-        img: "systems/deltagreen/assets/icons/gas-mask.svg",
-        system: {
-          equipped: true,
-          respiratoryProtection: true,
-        },
-      });
-    }
-    if (state.loadout?.ifak) {
-      items.push({
-        name: "Индивидуальная аптечка IFAK",
-        type: "gear",
-        img: "systems/deltagreen/assets/icons/first-aid-kit.svg",
-        system: {
-          equipped: true,
-          uses: { value: 2, max: 2 },
-          skillBonus: { skill: "first_aid", modifier: 20, consumeUse: true },
         },
       });
     }
 
-    const calcHp = Math.ceil((statistics.str.value + statistics.con.value) / 2);
-    const calcWp = statistics.pow.value;
-    const calcSan = Math.min(
-      99 - (skills.unnatural?.proficiency ?? 0),
-      statistics.pow.value * 5,
+    const derived = computeNpcDerivedPreview(
+      {
+        str: statistics.str.value,
+        con: statistics.con.value,
+        dex: statistics.dex.value,
+        int: statistics.int.value,
+        pow: statistics.pow.value,
+        cha: statistics.cha.value,
+      },
+      skills.unnatural?.proficiency ?? 0,
     );
+
+    const noteParts = [];
+    if (state.shortDescription) {
+      noteParts.push(`<p>${state.shortDescription}</p>`);
+    }
+    if (state.npcHook) {
+      noteParts.push(
+        `<p><strong>Зацепка / Секрет Куратора:</strong> ${state.npcHook}</p>`,
+      );
+    }
+    if (traitHtmlBlock) {
+      noteParts.push(traitHtmlBlock);
+    }
 
     return {
       documentType: "Actor",
@@ -1225,16 +1429,17 @@ export function buildEntityPayloadFromWizardState(state) {
         system: {
           shortDescription: state.shortDescription || "",
           biography: { profession: state.profession || "" },
-          notes: `<p>${state.shortDescription || ""}</p>${traitHtmlBlock}`,
+          notes: noteParts.join(""),
           statistics,
-          health: { value: calcHp, max: calcHp },
-          wp: { value: calcWp, max: calcWp },
+          health: { value: derived.hp, max: derived.hp },
+          wp: { value: derived.wp, max: derived.wp },
           sanity: {
-            value: calcSan,
-            max: 99 - (skills.unnatural?.proficiency ?? 0),
-            currentBreakingPoint: Math.max(0, calcSan - statistics.pow.value),
+            value: derived.san,
+            max: derived.sanMax,
+            currentBreakingPoint: derived.bp,
           },
           skills,
+          typedSkills,
           showUntrainedSkills: false,
         },
         items,
@@ -1355,7 +1560,90 @@ export function buildEntityPayloadFromWizardState(state) {
 }
 
 /**
- * Create the configured Actor or Item document in the Foundry world and optionally open its sheet.
+ * Build an array of 1..5 payloads from wizard state (supporting batch NPC squad spawning with individual variation).
+ *
+ * @param {object} state
+ * @param {object} [options]
+ * @param {() => number} [options.rng=Math.random]
+ * @returns {Array<{ documentType: "Actor"|"Item", data: object }>}
+ */
+export function buildEntityPayloadsFromWizardState(
+  state,
+  { rng = Math.random } = {},
+) {
+  const count =
+    state.category === "npc"
+      ? Math.max(1, Math.min(5, Math.trunc(Number(state.spawnCount) || 1)))
+      : 1;
+
+  if (count === 1) {
+    return [buildEntityPayloadFromWizardState(state)];
+  }
+
+  const payloads = [];
+  const usedNames = new Set();
+  for (let i = 0; i < count; i += 1) {
+    if (state.varySquadMembers !== false) {
+      if (i === 0) {
+        usedNames.add(state.name);
+        payloads.push(buildEntityPayloadFromWizardState(state));
+      } else {
+        const varied = createVariedSquadMemberState(state, i, {
+          rng,
+          usedNames,
+        });
+        payloads.push(buildEntityPayloadFromWizardState(varied));
+      }
+    } else {
+      const clonePayload = buildEntityPayloadFromWizardState(state);
+      clonePayload.data.name = `${clonePayload.data.name} #${i + 1}`;
+      payloads.push(clonePayload);
+    }
+  }
+  return payloads;
+}
+
+/**
+ * Create 1..5 Actor or Item documents in the Foundry world (supports batch squad spawning).
+ *
+ * @param {object} state
+ * @param {object} [options]
+ * @param {boolean} [options.renderSheet=true]
+ * @param {() => number} [options.rng=Math.random]
+ * @returns {Promise<Array<Actor|Item>>}
+ */
+export async function createEntitiesFromWizardState(
+  state,
+  { renderSheet = true, rng = Math.random } = {},
+) {
+  const payloads = buildEntityPayloadsFromWizardState(state, { rng });
+  if (!payloads.length) return [];
+
+  const { documentType } = payloads[0];
+  const DocCls =
+    foundry?.utils?.getDocumentClass?.(documentType) ??
+    globalThis[documentType];
+  if (!DocCls) return [];
+
+  let createdDocs = [];
+  if (payloads.length > 1 && typeof DocCls.createDocuments === "function") {
+    createdDocs = await DocCls.createDocuments(payloads.map((p) => p.data));
+  } else if (typeof DocCls.create === "function") {
+    for (const p of payloads) {
+      // eslint-disable-next-line no-await-in-loop
+      const doc = await DocCls.create(p.data);
+      if (doc) createdDocs.push(doc);
+    }
+  }
+
+  if (createdDocs[0] && renderSheet) {
+    createdDocs[0].sheet?.render(true);
+  }
+  return createdDocs;
+}
+
+/**
+ * Create a single configured Actor or Item document in the Foundry world and optionally open its sheet.
  *
  * @param {object} state
  * @param {object} [options]
@@ -1366,17 +1654,11 @@ export async function createEntityFromWizardState(
   state,
   { renderSheet = true } = {},
 ) {
-  const { documentType, data } = buildEntityPayloadFromWizardState(state);
-  const DocCls =
-    foundry?.utils?.getDocumentClass?.(documentType) ??
-    globalThis[documentType];
-  if (!DocCls?.create) return null;
-
-  const created = await DocCls.create(data);
-  if (created && renderSheet) {
-    created.sheet?.render(true);
-  }
-  return created;
+  const docs = await createEntitiesFromWizardState(
+    { ...state, spawnCount: 1 },
+    { renderSheet },
+  );
+  return docs[0] ?? null;
 }
 
 /**
@@ -1483,6 +1765,8 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     constructor(category) {
       super();
       this.wizardState = createInitialWizardState(category);
+      this._catalogCache = [];
+      this._catalogHydrated = false;
     }
 
     static DEFAULT_OPTIONS = {
@@ -1494,7 +1778,7 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         resizable: true,
         contentClasses: ["standard-form"],
       },
-      position: { width: 680, height: 640 },
+      position: { width: 820, height: 700 },
       actions: {
         selectCategory: DGEntityBuilderApp._onSelectCategory,
         selectPreset: DGEntityBuilderApp._onSelectPreset,
@@ -1505,6 +1789,28 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         removeAttack: DGEntityBuilderApp._onRemoveAttack,
         addCustomSkill: DGEntityBuilderApp._onAddCustomSkill,
         removeCustomSkill: DGEntityBuilderApp._onRemoveCustomSkill,
+        // NPC Randomizer & Constructor Actions
+        rollFullRandomNpc: DGEntityBuilderApp._onRollFullRandomNpc,
+        toggleSectionLock: DGEntityBuilderApp._onToggleSectionLock,
+        rollRandomDossier: DGEntityBuilderApp._onRollRandomDossier,
+        rollStatsSmart4d6: DGEntityBuilderApp._onRollStatsSmart4d6,
+        rollStatsStrict4d6: DGEntityBuilderApp._onRollStatsStrict4d6,
+        applyStandardStatArray: DGEntityBuilderApp._onApplyStandardStatArray,
+        shuffleNpcStats: DGEntityBuilderApp._onShuffleNpcStats,
+        rollStatFeatures: DGEntityBuilderApp._onRollStatFeatures,
+        rollArchetypeSkills: DGEntityBuilderApp._onRollArchetypeSkills,
+        addNpcSkill: DGEntityBuilderApp._onAddNpcSkill,
+        removeNpcSkill: DGEntityBuilderApp._onRemoveNpcSkill,
+        addNpcTypedSkill: DGEntityBuilderApp._onAddNpcTypedSkill,
+        removeNpcTypedSkill: DGEntityBuilderApp._onRemoveNpcTypedSkill,
+        selectCatalogCategory: DGEntityBuilderApp._onSelectCatalogCategory,
+        rollRandomNpcLoadout: DGEntityBuilderApp._onRollRandomNpcLoadout,
+        clearNpcInventory: DGEntityBuilderApp._onClearNpcInventory,
+        addCatalogItem: DGEntityBuilderApp._onAddCatalogItem,
+        removeInventoryItem: DGEntityBuilderApp._onRemoveInventoryItem,
+        adjustInventoryQty: DGEntityBuilderApp._onAdjustInventoryQty,
+        toggleInventoryEquipped: DGEntityBuilderApp._onToggleInventoryEquipped,
+        addQuickCustomGear: DGEntityBuilderApp._onAddQuickCustomGear,
         finishBuild: DGEntityBuilderApp._onFinishBuild,
       },
       form: {
@@ -1516,21 +1822,137 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     static PARTS = {
       builder: {
         template: `${BASE_TEMPLATE_PATH}/dialog/entity-builder.hbs`,
-        scrollable: [".dg-builder__body"],
+        scrollable: [
+          ".dg-builder__body",
+          ".dg-builder-catalog__list",
+          ".dg-builder-cart__list",
+        ],
       },
     };
+
+    async _ensureCatalogLoaded() {
+      this._catalogCache = await loadUnifiedBuilderItemCatalog();
+      if (!this._catalogHydrated && this.wizardState.category === "npc") {
+        this._catalogHydrated = true;
+        // Refresh initial fallback rows with full live compendium metadata if available
+        const byUid = new Map(this._catalogCache.map((c) => [c.uid, c]));
+        this.wizardState.inventoryItems = (
+          this.wizardState.inventoryItems ?? []
+        ).map((row) => {
+          const live = byUid.get(row.uid);
+          if (!live) return row;
+          return {
+            ...row,
+            name: live.name,
+            img: live.img,
+            summary: live.summary,
+            itemPayload: JSON.parse(JSON.stringify(live.itemPayload)),
+          };
+        });
+      }
+      return this._catalogCache;
+    }
 
     async _onRender(context, options) {
       await super._onRender(context, options);
       applyDialogTheme(this);
-      const itemTypeSel = this.element?.querySelector("[name='itemType']");
-      if (itemTypeSel && !itemTypeSel.dataset.dgBound) {
-        itemTypeSel.dataset.dgBound = "true";
-        itemTypeSel.addEventListener("change", () => {
+      const root = this.element;
+      if (!root) return;
+
+      const bindChangeRender = (selector) => {
+        const el = root.querySelector(selector);
+        if (el && !el.dataset.dgBound) {
+          el.dataset.dgBound = "true";
+          el.addEventListener("change", () => {
+            this._captureDomInputs();
+            this.render();
+          });
+        }
+      };
+
+      bindChangeRender("[name='itemType']");
+      bindChangeRender("[name='threatTier']");
+      bindChangeRender("[name='nameCulture']");
+      bindChangeRender("[name='catalogExpense']");
+      bindChangeRender("[name='spawnCount']");
+
+      // Live search input without losing cursor position
+      const searchInput = root.querySelector("[name='catalogQuery']");
+      if (searchInput && !searchInput.dataset.dgBound) {
+        searchInput.dataset.dgBound = "true";
+        if (this._refocusCatalogSearch) {
+          this._refocusCatalogSearch = false;
+          searchInput.focus();
+          const len = searchInput.value.length;
+          searchInput.setSelectionRange(len, len);
+        }
+        searchInput.addEventListener("input", () => {
           this._captureDomInputs();
+          this._refocusCatalogSearch = true;
           this.render();
         });
       }
+
+      // Live stat inputs -> refresh derived HP/WP/SAN/BP preview on change
+      for (const statKey of ["str", "con", "dex", "int", "pow", "cha"]) {
+        bindChangeRender(`[name='stat_${statKey}']`);
+      }
+
+      // Drag & Drop Foundry Items straight into the Step 3 NPC cart
+      const dropZone = root.querySelector(".dg-builder-loadout-split");
+      if (dropZone && !dropZone.dataset.dgDropBound) {
+        dropZone.dataset.dgDropBound = "true";
+        dropZone.addEventListener("dragover", (ev) => {
+          ev.preventDefault();
+          dropZone.classList.add("is-dragover");
+        });
+        dropZone.addEventListener("dragleave", () => {
+          dropZone.classList.remove("is-dragover");
+        });
+        dropZone.addEventListener("drop", async (ev) => {
+          ev.preventDefault();
+          dropZone.classList.remove("is-dragover");
+          await this._handleItemDrop(ev);
+        });
+      }
+    }
+
+    async _handleItemDrop(event) {
+      let data = null;
+      try {
+        const raw = event.dataTransfer?.getData("text/plain");
+        if (raw) data = JSON.parse(raw);
+      } catch (_err) {
+        return;
+      }
+      if (!data || data.type !== "Item") return;
+
+      let itemDoc = null;
+      try {
+        if (globalThis.Item?.implementation?.fromDropData) {
+          itemDoc = await Item.implementation.fromDropData(data);
+        } else if (data.uuid && typeof globalThis.fromUuid === "function") {
+          itemDoc = await globalThis.fromUuid(data.uuid);
+        }
+      } catch (_err) {
+        itemDoc = null;
+      }
+      if (!itemDoc) return;
+
+      this._captureDomInputs();
+      const entry = normalizeDocumentToCatalogEntry(itemDoc, {
+        category: "world",
+        isWorldItem: true,
+      });
+      const existing = this.wizardState.inventoryItems.find(
+        (r) => r.uid === entry.uid,
+      );
+      if (existing) {
+        existing.quantity = Math.min(20, existing.quantity + 1);
+      } else {
+        this.wizardState.inventoryItems.push(createInventoryCartRow(entry));
+      }
+      this.render();
     }
 
     _captureDomInputs() {
@@ -1548,6 +1970,12 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
       if (has("shortDescription")) {
         st.shortDescription = val("shortDescription") ?? st.shortDescription;
       }
+      if (has("npcHook")) st.npcHook = val("npcHook") ?? st.npcHook;
+      if (has("threatTier")) st.threatTier = val("threatTier") || st.threatTier;
+      if (has("nameCulture"))
+        st.nameCulture = val("nameCulture") || st.nameCulture;
+      if (has("includeCallsign")) st.includeCallsign = chk("includeCallsign");
+
       if (has("description"))
         st.description = val("description") ?? st.description;
       if (has("expense")) st.expense = val("expense") ?? st.expense;
@@ -1565,6 +1993,38 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
             Number(val(`stat_${statKey}`)) || st.stats[statKey],
           );
         }
+        if (has(`statFeature_${statKey}`)) {
+          st.npcStatFeatures[statKey] = val(`statFeature_${statKey}`) ?? "";
+        }
+      }
+
+      if (has("addNpcSkillKey")) {
+        st.addNpcSkillKey = val("addNpcSkillKey") || st.addNpcSkillKey;
+      }
+      if (has("catalogQuery")) st.catalogQuery = val("catalogQuery") ?? "";
+      if (has("catalogExpense")) {
+        st.catalogExpense = val("catalogExpense") || "all";
+      }
+      if (has("includeRandomDisorder")) {
+        st.includeRandomDisorder = chk("includeRandomDisorder");
+      }
+      if (has("includeRandomHypergeometry")) {
+        st.includeRandomHypergeometry = chk("includeRandomHypergeometry");
+      }
+      if (has("quickCustomGearName")) {
+        st.quickCustomGearName = val("quickCustomGearName") ?? "";
+      }
+      if (has("quickCustomGearNotes")) {
+        st.quickCustomGearNotes = val("quickCustomGearNotes") ?? "";
+      }
+      if (has("spawnCount")) {
+        st.spawnCount = Math.max(
+          1,
+          Math.min(5, Math.trunc(Number(val("spawnCount")) || 1)),
+        );
+      }
+      if (has("varySquadMembers")) {
+        st.varySquadMembers = chk("varySquadMembers");
       }
 
       if (has("itemType")) st.itemType = val("itemType") || st.itemType;
@@ -1654,6 +2114,21 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         }
       }
 
+      (st.npcTypedSkills ?? []).forEach((ts, idx) => {
+        if (has(`ntskill_group_${idx}`)) {
+          ts.group = val(`ntskill_group_${idx}`) || "Other";
+        }
+        if (has(`ntskill_label_${idx}`)) {
+          ts.label = val(`ntskill_label_${idx}`) ?? "";
+        }
+        if (has(`ntskill_prof_${idx}`)) {
+          ts.proficiency = Math.max(
+            0,
+            Math.min(99, Number(val(`ntskill_prof_${idx}`)) || 0),
+          );
+        }
+      });
+
       for (const lKey of Object.keys(st.loadout)) {
         if (has(`loadout_${lKey}`)) {
           st.loadout[lKey] = chk(`loadout_${lKey}`);
@@ -1703,13 +2178,136 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     async _prepareContext(options) {
       const base = await super._prepareContext(options);
       const st = this.wizardState;
+
+      let catalog = [];
+      if (st.category === "npc") {
+        catalog = await this._ensureCatalogLoaded();
+      }
+
+      const locOrFallback = (key, fallback) =>
+        game.i18n.localize(key) !== key ? game.i18n.localize(key) : fallback;
+
       const presets = (ENTITY_BUILDER_PRESETS[st.category] ?? []).map((p) => ({
         id: p.id,
-        label:
-          game.i18n.localize(p.labelKey) !== p.labelKey
-            ? game.i18n.localize(p.labelKey)
-            : p.fallbackLabel,
+        label: locOrFallback(p.labelKey, p.fallbackLabel),
         selected: p.id === st.presetId,
+      }));
+
+      const threatTiers = Object.values(NPC_THREAT_TIERS).map((t) => ({
+        id: t.id,
+        label: locOrFallback(`DG.Builder.ThreatTier.${t.id}`, t.id),
+        selected: t.id === st.threatTier,
+      }));
+
+      const cultureOptions = Object.keys(NPC_NAME_POOLS).map((id) => ({
+        id,
+        label: locOrFallback(`DG.Builder.NameCulture.${id}`, id),
+        selected: id === st.nameCulture,
+      }));
+
+      const standardArrays = Object.values(NPC_STAT_ARRAYS).map((arr) => ({
+        id: arr.id,
+        label: locOrFallback(
+          `DG.Builder.StatArrays.${arr.id}`,
+          arr.values.join("/"),
+        ),
+        valuesText: arr.values.join("/"),
+      }));
+
+      const npcDerived = computeNpcDerivedPreview(
+        st.stats,
+        st.npcSkills?.unnatural ?? 0,
+      );
+
+      const npcStatRows = ["str", "con", "dex", "int", "pow", "cha"].map(
+        (key) => {
+          const v = Number(st.stats?.[key]) || 10;
+          return {
+            key,
+            label: game.i18n.localize(`DG.Attributes.${key}`),
+            value: v,
+            x5: v * 5,
+            feature: st.npcStatFeatures?.[key] || "",
+            isNotable: v <= 8 || v >= 13,
+          };
+        },
+      );
+
+      const npcSkillRows = Object.entries(st.npcSkills)
+        .map(([k, v]) => ({
+          key: k,
+          label: game.i18n.localize(`DG.Skills.${k}`),
+          value: v,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label, "ru"));
+
+      const availableNpcSkills = ALL_HUMAN_SKILL_KEYS.filter(
+        (k) => !(k in st.npcSkills),
+      )
+        .map((k) => ({
+          key: k,
+          label: game.i18n.localize(`DG.Skills.${k}`),
+          selected: k === st.addNpcSkillKey,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label, "ru"));
+
+      const npcTypedSkillRows = (st.npcTypedSkills ?? []).map((ts, idx) => ({
+        index: idx,
+        group: ts.group || "Other",
+        label: ts.label || "",
+        proficiency: Number(ts.proficiency) || 40,
+        groupOptions: TYPED_SKILL_GROUPS.map((g) => ({
+          id: g,
+          label: game.i18n.localize(`DG.TypeSkills.${g}`),
+          selected: g === (ts.group || "Other"),
+        })),
+      }));
+
+      const catalogCategories = BUILDER_CATALOG_CATEGORIES.map((cat) => ({
+        id: cat,
+        label: locOrFallback(`DG.Builder.CatalogCats.${cat}`, cat),
+        active: cat === st.catalogCategory,
+      }));
+
+      const expenseOptions = [
+        {
+          id: "all",
+          label: locOrFallback("DG.Builder.ExpenseAll", "Любая стоимость"),
+        },
+        {
+          id: "Incidental",
+          label: game.i18n.localize("DG.Gear.Expense.Incidental"),
+        },
+        {
+          id: "Standard",
+          label: game.i18n.localize("DG.Gear.Expense.Standard"),
+        },
+        { id: "Unusual", label: game.i18n.localize("DG.Gear.Expense.Unusual") },
+        { id: "Major", label: game.i18n.localize("DG.Gear.Expense.Major") },
+        { id: "Extreme", label: game.i18n.localize("DG.Gear.Expense.Extreme") },
+      ].map((opt) => ({
+        ...opt,
+        selected: opt.id === st.catalogExpense,
+      }));
+
+      const filteredCatalog =
+        st.category === "npc"
+          ? filterBuilderCatalog(catalog, {
+              query: st.catalogQuery,
+              filterCategory: st.catalogCategory,
+              filterExpense: st.catalogExpense,
+            })
+          : [];
+
+      const cartUids = new Set((st.inventoryItems ?? []).map((r) => r.uid));
+      const catalogRows = filteredCatalog.map((entry) => ({
+        ...entry,
+        inCart: cartUids.has(entry.uid),
+      }));
+
+      const spawnCountOptions = [1, 2, 3, 4, 5].map((n) => ({
+        value: n,
+        selected: n === (Number(st.spawnCount) || 1),
       }));
 
       const applicableFilter =
@@ -1721,12 +2319,6 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         label: game.i18n.localize(t.labelKey),
         hint: game.i18n.localize(t.hintKey),
         checked: Boolean(st.traits[t.key]),
-      }));
-
-      const npcSkillRows = Object.entries(st.npcSkills).map(([k, v]) => ({
-        key: k,
-        label: game.i18n.localize(`DG.Skills.${k}`),
-        value: v,
       }));
 
       const activeTraitsPreview = formatTraitLabels(st.traits);
@@ -1749,10 +2341,29 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         isTomeItem: st.category === "item" && st.itemType === "tome",
         isRitualItem: st.category === "item" && st.itemType === "ritual",
         presets,
+        threatTiers,
+        cultureOptions,
+        standardArrays,
+        npcDerived,
+        npcStatRows,
+        npcSkillRows,
+        availableNpcSkills,
+        hasAvailableNpcSkills: availableNpcSkills.length > 0,
+        npcTypedSkillRows,
+        catalogCategories,
+        expenseOptions,
+        catalogRows,
+        catalogTotalCount: filteredCatalog.length,
+        inventoryItems: st.inventoryItems ?? [],
+        inventoryCount: (st.inventoryItems ?? []).reduce(
+          (acc, r) => acc + (Number(r.quantity) || 1),
+          0,
+        ),
+        spawnCountOptions,
+        isMultiSpawn: st.category === "npc" && Number(st.spawnCount) > 1,
         traitRows,
         hasTraitRows: traitRows.length > 0,
         showRegenField: st.category === "unnatural" || st.category === "npc",
-        npcSkillRows,
         activeTraitsPreview,
       };
     }
@@ -1761,6 +2372,7 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
       event.preventDefault();
       const cat = target.dataset.category;
       if (!cat || !ENTITY_BUILDER_PRESETS[cat]) return;
+      this._catalogHydrated = false;
       this.wizardState = createInitialWizardState(cat);
       this.render();
     }
@@ -1769,10 +2381,361 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
       event.preventDefault();
       const { presetId } = target.dataset;
       if (!presetId) return;
+      const prevCulture = this.wizardState.nameCulture || "ru";
+      this._catalogHydrated = false;
       this.wizardState = createInitialWizardState(
         this.wizardState.category,
         presetId,
       );
+      if (this.wizardState.category === "npc") {
+        this.wizardState.nameCulture = prevCulture;
+        if (prevCulture !== "ru") {
+          const doss = generateNpcDossier({
+            archetypeId: presetId,
+            namePool: prevCulture,
+            withCallsign: this.wizardState.includeCallsign,
+          });
+          this.wizardState.name = doss.name;
+          this.wizardState.profession = doss.profession;
+          this.wizardState.shortDescription = doss.shortDescription;
+          this.wizardState.npcHook = doss.secretHook;
+        }
+      }
+      this.render();
+    }
+
+    static _onToggleSectionLock(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { section } = target.dataset;
+      if (section && section in this.wizardState.locks) {
+        this.wizardState.locks[section] = !this.wizardState.locks[section];
+        this.render();
+      }
+    }
+
+    static async _onRollFullRandomNpc(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      if (st.category !== "npc") return;
+
+      const isChaos = target.dataset.mode === "chaos";
+      if (isChaos) {
+        st.presetId =
+          NPC_ARCHETYPE_PROFILES[
+            Math.floor(Math.random() * NPC_ARCHETYPE_PROFILES.length)
+          ].id;
+        const tierIds = Object.keys(NPC_THREAT_TIERS);
+        st.threatTier = tierIds[Math.floor(Math.random() * tierIds.length)];
+      }
+
+      if (!st.locks.dossier) {
+        const dossier = generateNpcDossier({
+          archetypeId: st.presetId,
+          namePool: st.nameCulture || "ru",
+          withCallsign: st.includeCallsign,
+        });
+        st.name = dossier.name;
+        st.profession = dossier.profession;
+        st.shortDescription = dossier.shortDescription;
+        st.npcHook = dossier.secretHook;
+      }
+
+      if (!st.locks.stats) {
+        st.stats = generateNpcStats({
+          mode: "smart4d6",
+          archetypeId: st.presetId,
+          tierId: st.threatTier,
+        });
+        st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      }
+
+      if (!st.locks.skills) {
+        const skPack = generateNpcSkillsForArchetype({
+          archetypeId: st.presetId,
+          tierId: st.threatTier,
+        });
+        st.npcSkills = skPack.skills;
+        st.npcTypedSkills = skPack.typedSkills;
+      }
+
+      if (!st.locks.loadout) {
+        const catalog = await this._ensureCatalogLoaded();
+        const picks = rollRandomLoadoutUuids({
+          archetypeId: st.presetId,
+          tierId: st.threatTier,
+          includeDisorder: st.includeRandomDisorder,
+          includeHypergeometry: st.includeRandomHypergeometry,
+        });
+        st.inventoryItems = resolveLoadoutPicksToInventory(picks, catalog);
+      }
+
+      this.render();
+    }
+
+    static _onRollRandomDossier(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      const dossier = generateNpcDossier({
+        archetypeId: st.presetId,
+        namePool: st.nameCulture || "ru",
+        withCallsign: st.includeCallsign,
+      });
+      st.name = dossier.name;
+      st.profession = dossier.profession;
+      st.shortDescription = dossier.shortDescription;
+      st.npcHook = dossier.secretHook;
+      this.render();
+    }
+
+    static _onRollStatsSmart4d6(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      st.stats = generateNpcStats({
+        mode: "smart4d6",
+        archetypeId: st.presetId,
+        tierId: st.threatTier,
+      });
+      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      this.render();
+    }
+
+    static _onRollStatsStrict4d6(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      st.stats = generateNpcStats({
+        mode: "strict4d6",
+        archetypeId: st.presetId,
+        tierId: st.threatTier,
+      });
+      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      this.render();
+    }
+
+    static _onApplyStandardStatArray(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      const arrayId = target.dataset.arrayId || "balanced";
+      st.stats = generateNpcStats({
+        mode: "array",
+        arrayId,
+        archetypeId: st.presetId,
+        tierId: st.threatTier,
+      });
+      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      this.render();
+    }
+
+    static _onShuffleNpcStats(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      st.stats = shuffleStatsObject(st.stats);
+      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      this.render();
+    }
+
+    static _onRollStatFeatures(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      st.npcStatFeatures = generateDistinguishingFeatures(st.stats);
+      this.render();
+    }
+
+    static _onRollArchetypeSkills(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      const skPack = generateNpcSkillsForArchetype({
+        archetypeId: st.presetId,
+        tierId: st.threatTier,
+      });
+      st.npcSkills = skPack.skills;
+      st.npcTypedSkills = skPack.typedSkills;
+      this.render();
+    }
+
+    static _onAddNpcSkill(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      const key = st.addNpcSkillKey;
+      if (key && ALL_HUMAN_SKILL_KEYS.includes(key) && !(key in st.npcSkills)) {
+        const tier =
+          NPC_THREAT_TIERS[st.threatTier] ?? NPC_THREAT_TIERS.regular;
+        const defaultVal =
+          Math.round(
+            (tier.secondaryRange[0] + tier.secondaryRange[1]) / 2 / 5,
+          ) * 5;
+        st.npcSkills[key] = defaultVal;
+        const remaining = ALL_HUMAN_SKILL_KEYS.find(
+          (k) => !(k in st.npcSkills),
+        );
+        if (remaining) st.addNpcSkillKey = remaining;
+        this.render();
+      }
+    }
+
+    static _onRemoveNpcSkill(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const key = target.dataset.skillKey;
+      if (key && key in this.wizardState.npcSkills) {
+        delete this.wizardState.npcSkills[key];
+        this.render();
+      }
+    }
+
+    static _onAddNpcTypedSkill(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      this.wizardState.npcTypedSkills.push({
+        group: "ForeignLanguage",
+        label: "Английский",
+        proficiency: 50,
+      });
+      this.render();
+    }
+
+    static _onRemoveNpcTypedSkill(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const idx = Number(target.dataset.index);
+      if (Number.isInteger(idx) && idx >= 0) {
+        this.wizardState.npcTypedSkills.splice(idx, 1);
+        this.render();
+      }
+    }
+
+    static _onSelectCatalogCategory(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const cat = target.dataset.catalogCategory;
+      if (cat && BUILDER_CATALOG_CATEGORIES.includes(cat)) {
+        this.wizardState.catalogCategory = cat;
+        this.render();
+      }
+    }
+
+    static async _onRollRandomNpcLoadout(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      const catalog = await this._ensureCatalogLoaded();
+      const picks = rollRandomLoadoutUuids({
+        archetypeId: st.presetId,
+        tierId: st.threatTier,
+        includeDisorder: st.includeRandomDisorder,
+        includeHypergeometry: st.includeRandomHypergeometry,
+      });
+      st.inventoryItems = resolveLoadoutPicksToInventory(picks, catalog);
+      this.render();
+    }
+
+    static _onClearNpcInventory(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      this.wizardState.inventoryItems = [];
+      this.render();
+    }
+
+    static async _onAddCatalogItem(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { uid } = target.dataset;
+      if (!uid) return;
+      const catalog = await this._ensureCatalogLoaded();
+      const entry = catalog.find((c) => c.uid === uid);
+      if (!entry) return;
+
+      const existing = this.wizardState.inventoryItems.find(
+        (r) => r.uid === uid,
+      );
+      if (existing) {
+        existing.quantity = Math.min(20, existing.quantity + 1);
+      } else {
+        this.wizardState.inventoryItems.push(createInventoryCartRow(entry));
+      }
+      this.render();
+    }
+
+    static _onRemoveInventoryItem(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { rowId } = target.dataset;
+      this.wizardState.inventoryItems = this.wizardState.inventoryItems.filter(
+        (r) => r.rowId !== rowId,
+      );
+      this.render();
+    }
+
+    static _onAdjustInventoryQty(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { rowId } = target.dataset;
+      const delta = Number(target.dataset.delta) || 0;
+      const row = this.wizardState.inventoryItems.find(
+        (r) => r.rowId === rowId,
+      );
+      if (!row) return;
+      const next = row.quantity + delta;
+      if (next <= 0) {
+        this.wizardState.inventoryItems =
+          this.wizardState.inventoryItems.filter((r) => r.rowId !== rowId);
+      } else {
+        row.quantity = Math.min(20, next);
+      }
+      this.render();
+    }
+
+    static _onToggleInventoryEquipped(event, target) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const { rowId } = target.dataset;
+      const row = this.wizardState.inventoryItems.find(
+        (r) => r.rowId === rowId,
+      );
+      if (row) {
+        row.equipped = !row.equipped;
+        this.render();
+      }
+    }
+
+    static _onAddQuickCustomGear(event) {
+      event.preventDefault();
+      this._captureDomInputs();
+      const st = this.wizardState;
+      const name = String(st.quickCustomGearName || "").trim();
+      if (!name) return;
+      const notes = String(st.quickCustomGearNotes || "").trim();
+      const customPayload = {
+        name,
+        type: "gear",
+        img: "systems/deltagreen/assets/icons/swap-bag-black-bg.svg",
+        system: {
+          description: notes ? `<p>${notes}</p>` : "",
+          expense: "Incidental",
+          equipped: true,
+        },
+      };
+      st.inventoryItems.push(
+        createInventoryCartRow({
+          uid: `custom:${Date.now()}:${name}`,
+          name,
+          type: "gear",
+          img: customPayload.img,
+          summary: notes || summarizeItemPayload(customPayload),
+          itemPayload: customPayload,
+        }),
+      );
+      st.quickCustomGearName = "";
+      st.quickCustomGearNotes = "";
       this.render();
     }
 
@@ -1849,15 +2812,25 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     static async _onFinishBuild(event) {
       event.preventDefault();
       this._captureDomInputs();
-      const created = await createEntityFromWizardState(this.wizardState, {
-        renderSheet: true,
-      });
-      if (created) {
-        ui?.notifications?.info(
-          game.i18n.format("DG.Builder.CreatedNotification", {
-            name: created.name,
-          }),
-        );
+      const createdList = await createEntitiesFromWizardState(
+        this.wizardState,
+        { renderSheet: true },
+      );
+      if (createdList.length > 0) {
+        if (createdList.length > 1) {
+          ui?.notifications?.info(
+            game.i18n.format("DG.Builder.SquadCreatedNotification", {
+              count: createdList.length,
+              names: createdList.map((d) => d.name).join(", "),
+            }),
+          );
+        } else {
+          ui?.notifications?.info(
+            game.i18n.format("DG.Builder.CreatedNotification", {
+              name: createdList[0].name,
+            }),
+          );
+        }
         await this.close();
       }
     }

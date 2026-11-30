@@ -26,6 +26,62 @@
     </button>
   </nav>
 
+  {{#if isNpc}}
+    <div class="dg-builder__npc-topbar">
+      <div class="dg-builder__npc-topbar-controls">
+        <label class="dg-builder__compact-select" title="{{localize 'DG.Builder.ThreatTierLabel'}}">
+          <span>{{localize "DG.Builder.ThreatTierShort"}}:</span>
+          <select name="threatTier">
+            {{#each threatTiers as |tier|}}
+              <option value="{{tier.id}}" {{#if tier.selected}}selected{{/if}}>{{tier.label}}</option>
+            {{/each}}
+          </select>
+        </label>
+
+        <label class="dg-builder__compact-select" title="{{localize 'DG.Builder.NameCultureLabel'}}">
+          <span>{{localize "DG.Builder.NameCultureShort"}}:</span>
+          <select name="nameCulture">
+            {{#each cultureOptions as |cult|}}
+              <option value="{{cult.id}}" {{#if cult.selected}}selected{{/if}}>{{cult.label}}</option>
+            {{/each}}
+          </select>
+        </label>
+
+        <label class="dg-builder__inline-chk" title="{{localize 'DG.Builder.CallsignHint'}}">
+          <input type="checkbox" name="includeCallsign" {{checked state.includeCallsign}} />
+          <span>{{localize "DG.Builder.IncludeCallsign"}}</span>
+        </label>
+
+        <div class="dg-builder__npc-topbar-btns">
+          <button type="button"
+                  class="dg-builder__dice-btn is-accent"
+                  data-action="rollFullRandomNpc"
+                  data-mode="archetype"
+                  title="{{localize 'DG.Builder.RollFullArchetypeHint'}}">
+            <i class="fas fa-dice"></i> {{localize "DG.Builder.RollFullArchetypeBtn"}}
+          </button>
+          <button type="button"
+                  class="dg-builder__dice-btn"
+                  data-action="rollFullRandomNpc"
+                  data-mode="chaos"
+                  title="{{localize 'DG.Builder.RollFullChaosHint'}}">
+            <i class="fas fa-shuffle"></i> {{localize "DG.Builder.RollFullChaosBtn"}}
+          </button>
+        </div>
+      </div>
+
+      <div class="dg-builder__npc-live-strip">
+        <span><strong>{{state.name}}</strong> ({{state.profession}})</span>
+        <span>
+          {{localize "DG.Attributes.HP"}}: <strong>{{npcDerived.hp}}</strong> ·
+          {{localize "DG.Attributes.WP"}}: <strong>{{npcDerived.wp}}</strong> ·
+          {{localize "DG.Attributes.SAN"}}: <strong>{{npcDerived.san}}</strong> ({{localize "DG.Builder.DerivedBP"}} {{npcDerived.bp}}) ·
+          {{localize "DG.Builder.CartCountShort"}}: <strong>{{inventoryCount}}</strong>
+        </span>
+      </div>
+    </div>
+  {{/if}}
+
   <section class="dg-builder__body">
     {{#if isStep1}}
       <h3 class="dg-builder__heading">{{localize "DG.Builder.ChooseCategory"}}</h3>
@@ -75,56 +131,154 @@
     {{/if}}
 
     {{#if isStep2}}
-      <h3 class="dg-builder__heading">{{localize "DG.Builder.Step2Tab"}}</h3>
-      <div class="dg-builder__grid-2col">
-        <label>{{localize "DG.Bonds.Name"}}</label>
-        <input type="text" name="name" value="{{state.name}}" />
-
-        {{#if isNpc}}
-          <label>{{localize "DG.CV.OccupationLabel"}}</label>
-          <input type="text" name="profession" value="{{state.profession}}" />
-        {{/if}}
-
-        {{#if isItem}}
-          <label>{{localize "DG.Builder.ItemSubtype"}}</label>
-          <select name="itemType">
-            <option {{#if_eq state.itemType "weapon"}}selected{{/if_eq}} value="weapon">{{localize "TYPES.Item.weapon"}}</option>
-            <option {{#if_eq state.itemType "armor"}}selected{{/if_eq}} value="armor">{{localize "TYPES.Item.armor"}}</option>
-            <option {{#if_eq state.itemType "gear"}}selected{{/if_eq}} value="gear">{{localize "TYPES.Item.gear"}}</option>
-            <option {{#if_eq state.itemType "tome"}}selected{{/if_eq}} value="tome">{{localize "TYPES.Item.tome"}}</option>
-            <option {{#if_eq state.itemType "ritual"}}selected{{/if_eq}} value="ritual">{{localize "TYPES.Item.ritual"}}</option>
-          </select>
-
-          <label>{{localize "DG.ItemWindow.Weapons.Expense"}}</label>
-          <select name="expense">
-            <option {{#if_eq state.expense "Incidental"}}selected{{/if_eq}} value="Incidental">{{localize "DG.Gear.Expense.Incidental"}}</option>
-            <option {{#if_eq state.expense "Standard"}}selected{{/if_eq}} value="Standard">{{localize "DG.Gear.Expense.Standard"}}</option>
-            <option {{#if_eq state.expense "Unusual"}}selected{{/if_eq}} value="Unusual">{{localize "DG.Gear.Expense.Unusual"}}</option>
-            <option {{#if_eq state.expense "Major"}}selected{{/if_eq}} value="Major">{{localize "DG.Gear.Expense.Major"}}</option>
-            <option {{#if_eq state.expense "Extreme"}}selected{{/if_eq}} value="Extreme">{{localize "DG.Gear.Expense.Extreme"}}</option>
-          </select>
-
-          <label>{{localize "DG.ItemWindow.Description"}}</label>
-          <input type="text" name="description" value="{{state.description}}" />
-        {{else}}
-          <label>{{localize "DG.Builder.ShortConcept"}}</label>
-          <input type="text" name="shortDescription" value="{{state.shortDescription}}" />
-        {{/if}}
-      </div>
-
-      {{#if (or isUnnatural isNpc)}}
-        <h4 class="dg-builder__subheading">{{localize "DG.Builder.StatsSection"}}</h4>
-        <div class="dg-builder__stats-row">
-          <label>{{localize "DG.Attributes.str"}} <input type="number" name="stat_str" value="{{state.stats.str}}" min="1" max="99" /></label>
-          <label>{{localize "DG.Attributes.con"}} <input type="number" name="stat_con" value="{{state.stats.con}}" min="1" max="99" /></label>
-          <label>{{localize "DG.Attributes.dex"}} <input type="number" name="stat_dex" value="{{state.stats.dex}}" min="1" max="99" /></label>
-          <label>{{localize "DG.Attributes.int"}} <input type="number" name="stat_int" value="{{state.stats.int}}" min="1" max="99" /></label>
-          <label>{{localize "DG.Attributes.pow"}} <input type="number" name="stat_pow" value="{{state.stats.pow}}" min="1" max="99" /></label>
-          <label>{{localize "DG.Attributes.cha"}} <input type="number" name="stat_cha" value="{{state.stats.cha}}" min="1" max="99" /></label>
+      {{#if isNpc}}
+        <div class="dg-builder__section-header">
+          <h3 class="dg-builder__heading">{{localize "DG.Builder.NpcDossierHeading"}}</h3>
+          <div class="dg-builder__toolbar-inline">
+            <button type="button"
+                    class="dg-builder__lock-btn {{#if state.locks.dossier}}is-locked{{/if}}"
+                    data-action="toggleSectionLock"
+                    data-section="dossier"
+                    title="{{localize 'DG.Builder.LockSectionHint'}}">
+              <i class="fas {{#if state.locks.dossier}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+            </button>
+            <button type="button" class="dg-builder__dice-btn" data-action="rollRandomDossier">
+              <i class="fas fa-dice"></i> {{localize "DG.Builder.RollDossierBtn"}}
+            </button>
+          </div>
         </div>
 
         <div class="dg-builder__grid-2col">
-          {{#if isUnnatural}}
+          <label>{{localize "DG.Bonds.Name"}}</label>
+          <input type="text" name="name" value="{{state.name}}" />
+
+          <label>{{localize "DG.CV.OccupationLabel"}}</label>
+          <input type="text" name="profession" value="{{state.profession}}" />
+
+          <label>{{localize "DG.Builder.ShortConcept"}}</label>
+          <input type="text" name="shortDescription" value="{{state.shortDescription}}" />
+
+          <label>{{localize "DG.Builder.NpcHookLabel"}}</label>
+          <input type="text" name="npcHook" value="{{state.npcHook}}" placeholder="{{localize 'DG.Builder.NpcHookPlaceholder'}}" />
+        </div>
+
+        <div class="dg-builder__section-header" style="margin-top:10px;">
+          <h4 class="dg-builder__heading">{{localize "DG.Builder.StatsSection"}}</h4>
+          <div class="dg-builder__toolbar-inline">
+            <button type="button"
+                    class="dg-builder__lock-btn {{#if state.locks.stats}}is-locked{{/if}}"
+                    data-action="toggleSectionLock"
+                    data-section="stats"
+                    title="{{localize 'DG.Builder.LockSectionHint'}}">
+              <i class="fas {{#if state.locks.stats}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+            </button>
+            <button type="button"
+                    class="dg-builder__dice-btn is-accent"
+                    data-action="rollStatsSmart4d6"
+                    title="{{localize 'DG.Builder.RollSmart4d6Hint'}}">
+              <i class="fas fa-dice-d6"></i> {{localize "DG.Builder.RollSmart4d6Btn"}}
+            </button>
+            <button type="button"
+                    class="dg-builder__dice-btn"
+                    data-action="rollStatsStrict4d6"
+                    title="{{localize 'DG.Builder.RollStrict4d6Hint'}}">
+              <i class="fas fa-dice"></i> {{localize "DG.Builder.RollStrict4d6Btn"}}
+            </button>
+            <button type="button"
+                    class="dg-builder__dice-btn"
+                    data-action="shuffleNpcStats"
+                    title="{{localize 'DG.Builder.ShuffleStatsHint'}}">
+              <i class="fas fa-right-left"></i> {{localize "DG.Builder.ShuffleStatsBtn"}}
+            </button>
+            <button type="button"
+                    class="dg-builder__dice-btn"
+                    data-action="rollStatFeatures"
+                    title="{{localize 'DG.Builder.RollStatFeaturesHint'}}">
+              <i class="fas fa-id-card"></i> {{localize "DG.Builder.RollStatFeaturesBtn"}}
+            </button>
+          </div>
+        </div>
+
+        <div class="dg-builder__array-bar">
+          <span class="dg-builder__array-label">{{localize "DG.Builder.StandardArraysLabel"}}:</span>
+          {{#each standardArrays as |arr|}}
+            <button type="button"
+                    class="dg-builder__pill-btn"
+                    data-action="applyStandardStatArray"
+                    data-array-id="{{arr.id}}"
+                    title="{{arr.valuesText}}">
+              {{arr.label}}
+            </button>
+          {{/each}}
+        </div>
+
+        <div class="dg-builder__npc-stats-table">
+          {{#each npcStatRows as |stRow|}}
+            <div class="dg-builder__npc-stat-line {{#if stRow.isNotable}}is-notable{{/if}}">
+              <span class="dg-builder__npc-stat-name">{{stRow.label}}</span>
+              <input type="number" name="stat_{{stRow.key}}" value="{{stRow.value}}" min="1" max="99" class="dg-builder__npc-stat-val" />
+              <span class="dg-builder__npc-stat-x5">×5={{stRow.x5}}%</span>
+              <input type="text"
+                     name="statFeature_{{stRow.key}}"
+                     value="{{stRow.feature}}"
+                     placeholder="{{localize 'DG.Builder.DistinguishingFeaturePlaceholder'}}"
+                     class="dg-builder__npc-stat-feat" />
+            </div>
+          {{/each}}
+        </div>
+
+        <div class="dg-builder__derived-banner">
+          <span>{{localize "DG.Builder.StatSumLabel"}}: <strong>{{npcDerived.statSum}}</strong></span>
+          <span>{{localize "DG.Attributes.HP"}}: <strong>{{npcDerived.hp}}</strong></span>
+          <span>{{localize "DG.Attributes.WP"}}: <strong>{{npcDerived.wp}}</strong></span>
+          <span>{{localize "DG.Attributes.SAN"}}: <strong>{{npcDerived.san}} / {{npcDerived.sanMax}}</strong></span>
+          <span>{{localize "DG.Builder.DerivedBPFull"}}: <strong>{{npcDerived.bp}}</strong></span>
+        </div>
+      {{else}}
+        <h3 class="dg-builder__heading">{{localize "DG.Builder.Step2Tab"}}</h3>
+        <div class="dg-builder__grid-2col">
+          <label>{{localize "DG.Bonds.Name"}}</label>
+          <input type="text" name="name" value="{{state.name}}" />
+
+          {{#if isItem}}
+            <label>{{localize "DG.Builder.ItemSubtype"}}</label>
+            <select name="itemType">
+              <option {{#if_eq state.itemType "weapon"}}selected{{/if_eq}} value="weapon">{{localize "TYPES.Item.weapon"}}</option>
+              <option {{#if_eq state.itemType "armor"}}selected{{/if_eq}} value="armor">{{localize "TYPES.Item.armor"}}</option>
+              <option {{#if_eq state.itemType "gear"}}selected{{/if_eq}} value="gear">{{localize "TYPES.Item.gear"}}</option>
+              <option {{#if_eq state.itemType "tome"}}selected{{/if_eq}} value="tome">{{localize "TYPES.Item.tome"}}</option>
+              <option {{#if_eq state.itemType "ritual"}}selected{{/if_eq}} value="ritual">{{localize "TYPES.Item.ritual"}}</option>
+            </select>
+
+            <label>{{localize "DG.ItemWindow.Weapons.Expense"}}</label>
+            <select name="expense">
+              <option {{#if_eq state.expense "Incidental"}}selected{{/if_eq}} value="Incidental">{{localize "DG.Gear.Expense.Incidental"}}</option>
+              <option {{#if_eq state.expense "Standard"}}selected{{/if_eq}} value="Standard">{{localize "DG.Gear.Expense.Standard"}}</option>
+              <option {{#if_eq state.expense "Unusual"}}selected{{/if_eq}} value="Unusual">{{localize "DG.Gear.Expense.Unusual"}}</option>
+              <option {{#if_eq state.expense "Major"}}selected{{/if_eq}} value="Major">{{localize "DG.Gear.Expense.Major"}}</option>
+              <option {{#if_eq state.expense "Extreme"}}selected{{/if_eq}} value="Extreme">{{localize "DG.Gear.Expense.Extreme"}}</option>
+            </select>
+
+            <label>{{localize "DG.ItemWindow.Description"}}</label>
+            <input type="text" name="description" value="{{state.description}}" />
+          {{else}}
+            <label>{{localize "DG.Builder.ShortConcept"}}</label>
+            <input type="text" name="shortDescription" value="{{state.shortDescription}}" />
+          {{/if}}
+        </div>
+
+        {{#if isUnnatural}}
+          <h4 class="dg-builder__subheading">{{localize "DG.Builder.StatsSection"}}</h4>
+          <div class="dg-builder__stats-row">
+            <label>{{localize "DG.Attributes.str"}} <input type="number" name="stat_str" value="{{state.stats.str}}" min="1" max="99" /></label>
+            <label>{{localize "DG.Attributes.con"}} <input type="number" name="stat_con" value="{{state.stats.con}}" min="1" max="99" /></label>
+            <label>{{localize "DG.Attributes.dex"}} <input type="number" name="stat_dex" value="{{state.stats.dex}}" min="1" max="99" /></label>
+            <label>{{localize "DG.Attributes.int"}} <input type="number" name="stat_int" value="{{state.stats.int}}" min="1" max="99" /></label>
+            <label>{{localize "DG.Attributes.pow"}} <input type="number" name="stat_pow" value="{{state.stats.pow}}" min="1" max="99" /></label>
+            <label>{{localize "DG.Attributes.cha"}} <input type="number" name="stat_cha" value="{{state.stats.cha}}" min="1" max="99" /></label>
+          </div>
+
+          <div class="dg-builder__grid-2col">
             <label>{{localize "DG.Attributes.HP"}}</label>
             <input type="number" name="hp" value="{{state.hp}}" min="1" max="500" />
             <label>{{localize "DG.Attributes.WP"}}</label>
@@ -135,10 +289,10 @@
               <span>/</span>
               <input type="text" name="sanFailure" value="{{state.sanFailure}}" placeholder="1D8" />
             </div>
-          {{/if}}
-          <label>{{localize "DG.Gear.ArmorRating"}}</label>
-          <input type="number" name="armor" value="{{state.armor}}" min="0" max="50" />
-        </div>
+            <label>{{localize "DG.Gear.ArmorRating"}}</label>
+            <input type="number" name="armor" value="{{state.armor}}" min="0" max="50" />
+          </div>
+        {{/if}}
       {{/if}}
 
       {{#if isVehicle}}
@@ -322,25 +476,211 @@
       {{/if}}
 
       {{#if isNpc}}
-        <h3 class="dg-builder__heading">{{localize "DG.Builder.NpcSkillsHeading"}}</h3>
+        <div class="dg-builder__section-header">
+          <h3 class="dg-builder__heading">{{localize "DG.Builder.NpcSkillsHeading"}}</h3>
+          <div class="dg-builder__toolbar-inline">
+            <button type="button"
+                    class="dg-builder__lock-btn {{#if state.locks.skills}}is-locked{{/if}}"
+                    data-action="toggleSectionLock"
+                    data-section="skills"
+                    title="{{localize 'DG.Builder.LockSectionHint'}}">
+              <i class="fas {{#if state.locks.skills}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+            </button>
+            <button type="button" class="dg-builder__dice-btn is-accent" data-action="rollArchetypeSkills">
+              <i class="fas fa-dice"></i> {{localize "DG.Builder.RollSkillsByRoleBtn"}}
+            </button>
+            <button type="button" class="dg-builder__dice-btn" data-action="addNpcTypedSkill">
+              <i class="fas fa-plus"></i> {{localize "DG.Builder.AddTypedSkillBtn"}}
+            </button>
+          </div>
+        </div>
+
         <div class="dg-builder__skills-grid">
           {{#each npcSkillRows as |row|}}
-            <label class="dg-builder__skill-field">
-              <span>{{row.label}}</span>
-              <input type="number" name="npcSkill_{{row.key}}" value="{{row.value}}" min="0" max="99" />
-            </label>
+            <div class="dg-builder__skill-field">
+              <span class="dg-builder__skill-label" title="{{row.label}}">{{row.label}}</span>
+              <div class="dg-builder__skill-controls">
+                <input type="number" name="npcSkill_{{row.key}}" value="{{row.value}}" min="0" max="99" />
+                <button type="button"
+                        class="dg-builder__mini-del"
+                        data-action="removeNpcSkill"
+                        data-skill-key="{{row.key}}"
+                        title="{{localize 'DG.Generic.DeleteItem'}}">
+                  <i class="fas fa-xmark"></i>
+                </button>
+              </div>
+            </div>
           {{/each}}
         </div>
 
-        <h3 class="dg-builder__heading">{{localize "DG.Builder.NpcLoadoutHeading"}}</h3>
-        <div class="dg-builder__checkbox-grid">
-          <label><input type="checkbox" name="loadout_carbineAuto" {{checked state.loadout.carbineAuto}} /> {{localize "DG.Builder.Loadout.carbineAuto"}}</label>
-          <label><input type="checkbox" name="loadout_pistol" {{checked state.loadout.pistol}} /> {{localize "DG.Builder.Loadout.pistol"}}</label>
-          <label><input type="checkbox" name="loadout_shotgun" {{checked state.loadout.shotgun}} /> {{localize "DG.Builder.Loadout.shotgun"}}</label>
-          <label><input type="checkbox" name="loadout_ritualKnife" {{checked state.loadout.ritualKnife}} /> {{localize "DG.Builder.Loadout.ritualKnife"}}</label>
-          <label><input type="checkbox" name="loadout_kevlar" {{checked state.loadout.kevlar}} /> {{localize "DG.Builder.Loadout.kevlar"}}</label>
-          <label><input type="checkbox" name="loadout_gasMask" {{checked state.loadout.gasMask}} /> {{localize "DG.Builder.Loadout.gasMask"}}</label>
-          <label><input type="checkbox" name="loadout_ifak" {{checked state.loadout.ifak}} /> {{localize "DG.Builder.Loadout.ifak"}}</label>
+        {{#if hasAvailableNpcSkills}}
+          <div class="dg-builder__add-skill-bar">
+            <select name="addNpcSkillKey">
+              {{#each availableNpcSkills as |sk|}}
+                <option value="{{sk.key}}" {{#if sk.selected}}selected{{/if}}>{{sk.label}}</option>
+              {{/each}}
+            </select>
+            <button type="button" class="dg-builder__dice-btn" data-action="addNpcSkill">
+              <i class="fas fa-plus"></i> {{localize "DG.Builder.AddStandardSkillBtn"}}
+            </button>
+          </div>
+        {{/if}}
+
+        {{#if npcTypedSkillRows.length}}
+          <div class="dg-builder__typed-skills-list">
+            {{#each npcTypedSkillRows as |ts|}}
+              <div class="dg-builder__inline-row">
+                <select name="ntskill_group_{{ts.index}}">
+                  {{#each ts.groupOptions as |gOpt|}}
+                    <option value="{{gOpt.id}}" {{#if gOpt.selected}}selected{{/if}}>{{gOpt.label}}</option>
+                  {{/each}}
+                </select>
+                <input type="text" name="ntskill_label_{{ts.index}}" value="{{ts.label}}" placeholder="{{localize 'DG.Builder.TypedSkillPlaceholder'}}" />
+                <input type="number" name="ntskill_prof_{{ts.index}}" value="{{ts.proficiency}}" min="0" max="99" style="width:62px;" />
+                <button type="button" class="dg-builder__icon-del" data-action="removeNpcTypedSkill" data-index="{{ts.index}}">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            {{/each}}
+          </div>
+        {{/if}}
+
+        <div class="dg-builder__section-header" style="margin-top:10px;">
+          <h3 class="dg-builder__heading">{{localize "DG.Builder.NpcLoadoutHeading"}}</h3>
+          <div class="dg-builder__toolbar-inline">
+            <label class="dg-builder__inline-chk" title="{{localize 'DG.Builder.RandomDisorderHint'}}">
+              <input type="checkbox" name="includeRandomDisorder" {{checked state.includeRandomDisorder}} />
+              <span>{{localize "DG.Builder.IncludeDisorderToggle"}}</span>
+            </label>
+            <label class="dg-builder__inline-chk" title="{{localize 'DG.Builder.RandomHypergeometryHint'}}">
+              <input type="checkbox" name="includeRandomHypergeometry" {{checked state.includeRandomHypergeometry}} />
+              <span>{{localize "DG.Builder.IncludeHypergeometryToggle"}}</span>
+            </label>
+            <button type="button"
+                    class="dg-builder__lock-btn {{#if state.locks.loadout}}is-locked{{/if}}"
+                    data-action="toggleSectionLock"
+                    data-section="loadout"
+                    title="{{localize 'DG.Builder.LockSectionHint'}}">
+              <i class="fas {{#if state.locks.loadout}}fa-lock{{else}}fa-lock-open{{/if}}"></i>
+            </button>
+            <button type="button" class="dg-builder__dice-btn is-accent" data-action="rollRandomNpcLoadout">
+              <i class="fas fa-dice"></i> {{localize "DG.Builder.RollLoadoutBtn"}}
+            </button>
+            <button type="button" class="dg-builder__dice-btn" data-action="clearNpcInventory">
+              <i class="fas fa-eraser"></i> {{localize "DG.Builder.ClearLoadoutBtn"}}
+            </button>
+          </div>
+        </div>
+
+        <div class="dg-builder-catalog__filters">
+          <div class="dg-builder-catalog__cats">
+            {{#each catalogCategories as |cat|}}
+              <button type="button"
+                      class="dg-builder__pill-btn {{#if cat.active}}is-active{{/if}}"
+                      data-action="selectCatalogCategory"
+                      data-catalog-category="{{cat.id}}">
+                {{cat.label}}
+              </button>
+            {{/each}}
+          </div>
+          <div class="dg-builder-catalog__search-row">
+            <input type="search"
+                   name="catalogQuery"
+                   value="{{state.catalogQuery}}"
+                   placeholder="{{localize 'DG.Builder.CatalogSearchPlaceholder'}}" />
+            <select name="catalogExpense">
+              {{#each expenseOptions as |exp|}}
+                <option value="{{exp.id}}" {{#if exp.selected}}selected{{/if}}>{{exp.label}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+
+        <div class="dg-builder-loadout-split">
+          <div class="dg-builder-catalog">
+            <div class="dg-builder-panel-title">
+              {{localize "DG.Builder.CatalogPanelTitle"}} ({{catalogTotalCount}})
+            </div>
+            <div class="dg-builder-catalog__list">
+              {{#each catalogRows as |item|}}
+                <div class="dg-builder-catalog__row {{#if item.inCart}}is-in-cart{{/if}}">
+                  <img src="{{item.img}}" alt="" width="22" height="22" />
+                  <div class="dg-builder-catalog__info">
+                    <div class="dg-builder-catalog__name">{{item.name}}</div>
+                    <div class="dg-builder-catalog__meta">{{item.summary}}</div>
+                  </div>
+                  <button type="button"
+                          class="dg-builder__add-item-btn"
+                          data-action="addCatalogItem"
+                          data-uid="{{item.uid}}"
+                          title="{{localize 'DG.Generic.AddButtonLabel'}}">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                </div>
+              {{else}}
+                <div class="dg-builder__empty-hint">{{localize "DG.Builder.CatalogEmptyHint"}}</div>
+              {{/each}}
+            </div>
+          </div>
+
+          <div class="dg-builder-cart">
+            <div class="dg-builder-panel-title">
+              {{localize "DG.Builder.CartPanelTitle"}} ({{inventoryCount}})
+            </div>
+            <div class="dg-builder-cart__list">
+              {{#each inventoryItems as |row|}}
+                <div class="dg-builder-cart__row">
+                  <img src="{{row.img}}" alt="" width="22" height="22" />
+                  <div class="dg-builder-cart__info">
+                    <div class="dg-builder-cart__name">{{row.name}}</div>
+                    <div class="dg-builder-cart__meta">{{row.summary}}</div>
+                  </div>
+                  <div class="dg-builder-cart__actions">
+                    <button type="button"
+                            class="dg-builder__equip-btn {{#if row.equipped}}is-equipped{{/if}}"
+                            data-action="toggleInventoryEquipped"
+                            data-row-id="{{row.rowId}}"
+                            title="{{localize 'DG.Builder.ToggleEquippedHint'}}">
+                      <i class="fas {{#if row.equipped}}fa-shield-halved{{else}}fa-briefcase{{/if}}"></i>
+                    </button>
+                    <button type="button"
+                            class="dg-builder__qty-btn"
+                            data-action="adjustInventoryQty"
+                            data-row-id="{{row.rowId}}"
+                            data-delta="-1">−</button>
+                    <span class="dg-builder-cart__qty">×{{row.quantity}}</span>
+                    <button type="button"
+                            class="dg-builder__qty-btn"
+                            data-action="adjustInventoryQty"
+                            data-row-id="{{row.rowId}}"
+                            data-delta="1">+</button>
+                    <button type="button"
+                            class="dg-builder__mini-del"
+                            data-action="removeInventoryItem"
+                            data-row-id="{{row.rowId}}">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              {{else}}
+                <div class="dg-builder__empty-hint">{{localize "DG.Builder.CartDropHint"}}</div>
+              {{/each}}
+            </div>
+
+            <div class="dg-builder-cart__custom">
+              <input type="text"
+                     name="quickCustomGearName"
+                     value="{{state.quickCustomGearName}}"
+                     placeholder="{{localize 'DG.Builder.QuickGearNamePlaceholder'}}" />
+              <input type="text"
+                     name="quickCustomGearNotes"
+                     value="{{state.quickCustomGearNotes}}"
+                     placeholder="{{localize 'DG.Builder.QuickGearNotesPlaceholder'}}" />
+              <button type="button" class="dg-builder__dice-btn" data-action="addQuickCustomGear">
+                <i class="fas fa-plus"></i> {{localize "DG.Builder.QuickGearAddBtn"}}
+              </button>
+            </div>
+          </div>
         </div>
       {{/if}}
 
@@ -406,8 +746,34 @@
         </div>
       {{/if}}
 
+      {{#if isNpc}}
+        <h4 class="dg-builder__heading" style="margin-top:12px;">{{localize "DG.Builder.SquadSpawnHeading"}}</h4>
+        <div class="dg-builder__squad-box">
+          <label class="dg-builder__compact-select">
+            <span>{{localize "DG.Builder.SquadCountLabel"}}:</span>
+            <select name="spawnCount">
+              {{#each spawnCountOptions as |opt|}}
+                <option value="{{opt.value}}" {{#if opt.selected}}selected{{/if}}>{{opt.value}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label class="dg-builder__inline-chk">
+            <input type="checkbox" name="varySquadMembers" {{checked state.varySquadMembers}} />
+            <span>{{localize "DG.Builder.VarySquadMembersLabel"}}</span>
+          </label>
+        </div>
+      {{/if}}
+
       <div class="dg-builder__summary-box">
-        <strong>{{localize "DG.Builder.PreviewTitle"}}: {{state.name}}</strong>
+        <strong>
+          {{localize "DG.Builder.PreviewTitle"}}: {{state.name}}
+          {{#if isMultiSpawn}} (×{{state.spawnCount}}){{/if}}
+        </strong>
+        {{#if isNpc}}
+          <div class="dg-builder__summary-meta">
+            {{state.profession}} · {{localize "DG.Attributes.HP"}} {{npcDerived.hp}} · {{localize "DG.Attributes.WP"}} {{npcDerived.wp}} · {{localize "DG.Attributes.SAN"}} {{npcDerived.san}} · {{localize "DG.Builder.CartPanelTitle"}}: {{inventoryCount}}
+          </div>
+        {{/if}}
         {{#if activeTraitsPreview.length}}
           <div class="dg-builder__summary-traits">
             {{#each activeTraitsPreview as |lbl|}}
@@ -430,7 +796,12 @@
 
     {{#if isStep4}}
       <button type="button" class="dg-builder__nav-btn is-primary" data-action="finishBuild">
-        <i class="fas fa-check"></i> {{localize "DG.Builder.FinishBtn"}}
+        <i class="fas fa-check"></i>
+        {{#if isMultiSpawn}}
+          {{localize "DG.Builder.FinishSquadBtn"}} ({{state.spawnCount}})
+        {{else}}
+          {{localize "DG.Builder.FinishBtn"}}
+        {{/if}}
       </button>
     {{else}}
       <button type="button" class="dg-builder__nav-btn is-primary" data-action="nextStep">
