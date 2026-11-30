@@ -5042,6 +5042,7 @@ table.dg-roll-target-tooltip td:last-child {
   display: flex;
   flex-direction: column;
   height: 100%;
+  overflow-y: auto;
   gap: 8px;
 }
 
@@ -5166,6 +5167,25 @@ table.dg-roll-target-tooltip td:last-child {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.dg-pool-mgr__archetypes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 4px;
+}
+
+.dg-pool-mgr__archetype-editor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px;
+}
+.dg-pool-mgr__archetype-editor .dg-pool-mgr__field {
+  flex: 1 1 180px;
 }
 
 /* v2.1.0-ru.13: Vehicle Crew Tab, Interactive Chase Tracker, Called Shot HUD & Tactical Chat Actions */

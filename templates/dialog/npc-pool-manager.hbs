@@ -15,6 +15,34 @@
     </div>
   </header>
 
+  <section class="dg-pool-mgr__archetypes">
+    <label class="dg-pool-mgr__field">
+      <span>{{localize 'DG.Builder.PoolManager.ArchetypeScope'}}</span>
+      <select name="archetypeScope">
+        <option value="" {{#if isGlobalScope}}selected{{/if}}>{{localize 'DG.Builder.PoolManager.GlobalScope'}}</option>
+        {{#each profileOptions}}<option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>{{/each}}
+      </select>
+    </label>
+    <p class="dg-pool-mgr__format-hint">{{localize 'DG.Builder.PoolManager.ScopeHint'}}</p>
+    <div class="dg-pool-mgr__archetype-editor">
+      <label class="dg-pool-mgr__field">
+        <span>{{localize 'DG.Builder.PoolManager.ArchetypeName'}}</span>
+        <input type="text" name="archetypeName" maxlength="100" value="{{selectedArchetypeName}}" placeholder="{{localize 'DG.Builder.PoolManager.ArchetypeNamePlaceholder'}}" />
+      </label>
+      <label class="dg-pool-mgr__field">
+        <span>{{localize 'DG.Builder.PoolManager.ArchetypeBase'}}</span>
+        <select name="archetypeBase">
+          {{#each profileOptions}}{{#unless this.isCustom}}<option value="{{this.id}}" {{#if this.baseSelected}}selected{{/if}}>{{this.label}}</option>{{/unless}}{{/each}}
+        </select>
+      </label>
+      <button type="button" class="dg-builder-btn dg-builder-btn--sm" data-action="createArchetype">{{localize 'DG.Builder.PoolManager.CreateArchetype'}}</button>
+      {{#if isCustomArchetype}}
+        <button type="button" class="dg-builder-btn dg-builder-btn--sm" data-action="renameArchetype">{{localize 'DG.Builder.PoolManager.RenameArchetype'}}</button>
+        <button type="button" class="dg-builder-btn dg-builder-btn--sm dg-builder-btn--danger" data-action="deleteArchetype">{{localize 'DG.Builder.PoolManager.DeleteArchetype'}}</button>
+      {{/if}}
+    </div>
+  </section>
+
   <div class="dg-pool-mgr__selector-row">
     <label class="dg-pool-mgr__field">
       <span>{{localize 'DG.Builder.PoolManager.SelectBucket'}}</span>

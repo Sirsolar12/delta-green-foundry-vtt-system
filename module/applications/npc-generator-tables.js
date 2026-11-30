@@ -2345,6 +2345,123 @@ export const CUSTOM_POOL_CATEGORIES = /** @type {const} */ ([
   },
 ]);
 
+// Scoped buckets remain flat, so older world settings and pool exports stay compatible.
+export function scopedPoolKey(poolKey, archetypeId) {
+  return archetypeId ? `archetype:${archetypeId}:${poolKey}` : poolKey;
+}
+
+let memoryCustomArchetypes = [];
+
+export function getCustomNpcArchetypes() {
+  let stored;
+  try {
+    stored = globalThis.game?.settings?.get?.(
+      "deltagreen",
+      "npcCustomArchetypes",
+    );
+  } catch (_err) {
+    /* setting unavailable in headless tests */
+  }
+  const source = Array.isArray(stored) ? stored : memoryCustomArchetypes;
+  const seen = new Set();
+  return source
+    .filter((entry) => {
+      if (
+        !entry ||
+        !/^custom_[a-z0-9_]+$/.test(entry.id) ||
+        typeof entry.name !== "string" ||
+        !entry.name.trim() ||
+        !NPC_ARCHETYPE_PROFILES.some((p) => p.id === entry.baseId) ||
+        seen.has(entry.id)
+      )
+        return false;
+      seen.add(entry.id);
+      return true;
+    })
+    .map(({ id, name, baseId }) => ({
+      id,
+      name: name.trim().slice(0, 100),
+      baseId,
+    }));
+}
+
+export async function saveCustomNpcArchetypes(entries) {
+  const old = memoryCustomArchetypes;
+  memoryCustomArchetypes = entries;
+  // Validate independently of the current world setting.
+  const savedGame = globalThis.game;
+  let clean;
+  try {
+    // The validation logic is shared, but the stored setting takes precedence when present.
+    clean = entries
+      .filter(
+        (entry, index) =>
+          entry &&
+          /^custom_[a-z0-9_]+$/.test(entry.id) &&
+          typeof entry.name === "string" &&
+          entry.name.trim() &&
+          NPC_ARCHETYPE_PROFILES.some((p) => p.id === entry.baseId) &&
+          entries.findIndex((other) => other?.id === entry.id) === index,
+      )
+      .map(({ id, name, baseId }) => ({
+        id,
+        name: name.trim().slice(0, 100),
+        baseId,
+      }));
+    if (savedGame?.settings?.set)
+      await savedGame.settings.set("deltagreen", "npcCustomArchetypes", clean);
+    memoryCustomArchetypes = clean;
+    return clean;
+  } catch (error) {
+    memoryCustomArchetypes = old;
+    throw error;
+  }
+}
+
+export async function createCustomNpcArchetype(name, baseId) {
+  const cleanName = String(name ?? "").trim();
+  if (!cleanName || !NPC_ARCHETYPE_PROFILES.some((p) => p.id === baseId))
+    throw new Error("Invalid archetype");
+  const entries = getCustomNpcArchetypes();
+  let id;
+  const existingIds = new Set(entries.map((entry) => entry.id));
+  do {
+    id = `custom_${Date.now().toString(36)}_${Math.random()
+      .toString(36)
+      .slice(2, 9)}`;
+  } while (existingIds.has(id));
+  const entry = { id, name: cleanName.slice(0, 100), baseId };
+  await saveCustomNpcArchetypes([...entries, entry]);
+  return entry;
+}
+
+export async function renameCustomNpcArchetype(id, name) {
+  const clean = String(name ?? "").trim();
+  const entries = getCustomNpcArchetypes();
+  if (!clean || !entries.some((entry) => entry.id === id))
+    throw new Error("Invalid archetype");
+  return saveCustomNpcArchetypes(
+    entries.map((entry) =>
+      entry.id === id ? { ...entry, name: clean } : entry,
+    ),
+  );
+}
+
+export function getAllNpcArchetypeProfiles() {
+  const custom = getCustomNpcArchetypes().map((entry) => {
+    const base = NPC_ARCHETYPE_PROFILES.find((p) => p.id === entry.baseId);
+    return {
+      ...base,
+      id: entry.id,
+      baseId: base.id,
+      labelKey: "",
+      fallbackLabel: entry.name,
+      defaultName: entry.name,
+    };
+  });
+  return [...NPC_ARCHETYPE_PROFILES, ...custom];
+}
+
 let memoryCustomPools = {};
 
 function sanitizePoolLines(list) {
@@ -2397,19 +2514,27 @@ export async function saveCustomGeneratorPools(nextPools = {}) {
     const clean = sanitizePoolLines(arr);
     if (clean.length > 0) sanitized[k] = clean;
   }
-  memoryCustomPools = sanitized;
-  try {
-    if (globalThis.game?.settings?.set) {
-      await game.settings.set(
-        "deltagreen",
-        "npcCustomGeneratorPools",
-        sanitized,
-      );
-    }
-  } catch (_err) {
-    // Keep memoryCustomPools when world setting is not registered in headless tests
+  if (globalThis.game?.settings?.set) {
+    await game.settings.set("deltagreen", "npcCustomGeneratorPools", sanitized);
   }
+  memoryCustomPools = sanitized;
   return sanitized;
+}
+
+export async function deleteCustomNpcArchetype(id) {
+  const entries = getCustomNpcArchetypes();
+  if (!entries.some((entry) => entry.id === id)) return;
+  const originalPools = getCustomGeneratorPools();
+  const pools = { ...originalPools };
+  for (const key of Object.keys(pools))
+    if (key.startsWith(`archetype:${id}:`)) delete pools[key];
+  await saveCustomGeneratorPools(pools);
+  try {
+    await saveCustomNpcArchetypes(entries.filter((entry) => entry.id !== id));
+  } catch (error) {
+    await saveCustomGeneratorPools(originalPools);
+    throw error;
+  }
 }
 
 /**
@@ -2452,7 +2577,10 @@ export async function setCustomPoolBucketFromText(poolKey, multilineText) {
  * Export all custom pools as formatted JSON.
  */
 export function exportCustomPoolsJson() {
-  return JSON.stringify(getCustomGeneratorPools(), null, 2);
+  const pools = getCustomGeneratorPools();
+  const archetypes = getCustomNpcArchetypes();
+  if (archetypes.length) pools.__archetypes = archetypes;
+  return JSON.stringify(pools, null, 2);
 }
 
 /**
@@ -2463,26 +2591,67 @@ export async function importCustomPoolsJson(jsonText, { merge = true } = {}) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error("Invalid custom pools JSON object");
   }
+  if (parsed.__archetypes !== undefined && !Array.isArray(parsed.__archetypes))
+    throw new Error("Invalid archetypes");
+  const previousArchetypes = getCustomNpcArchetypes();
+  const existing = merge ? [...previousArchetypes] : [];
+  const imported = parsed.__archetypes ?? [];
+  for (const entry of imported) {
+    if (
+      !entry ||
+      !/^custom_[a-z0-9_]+$/.test(entry.id) ||
+      typeof entry.name !== "string" ||
+      !entry.name.trim() ||
+      !NPC_ARCHETYPE_PROFILES.some((p) => p.id === entry.baseId)
+    )
+      throw new Error("Invalid archetype");
+    const duplicate = existing.find((item) => item.id === entry.id);
+    if (
+      duplicate &&
+      (duplicate.name !== entry.name || duplicate.baseId !== entry.baseId)
+    )
+      throw new Error("Conflicting archetype ID");
+    if (!duplicate) existing.push(entry);
+  }
   const base = merge ? getCustomGeneratorPools() : {};
   for (const [k, val] of Object.entries(parsed)) {
-    if (Array.isArray(val)) {
+    if (
+      k !== "__archetypes" &&
+      !["__proto__", "constructor", "prototype"].includes(k) &&
+      Array.isArray(val)
+    ) {
       base[k] = sanitizePoolLines([...(base[k] ?? []), ...val]);
     }
   }
-  return saveCustomGeneratorPools(base);
+  const saveArchetypes = parsed.__archetypes !== undefined || !merge;
+  if (saveArchetypes) await saveCustomNpcArchetypes(existing);
+  try {
+    return await saveCustomGeneratorPools(base);
+  } catch (error) {
+    if (saveArchetypes) await saveCustomNpcArchetypes(previousArchetypes);
+    throw error;
+  }
 }
 
 /**
  * Return built-in array for any `CUSTOM_POOL_CATEGORIES` key so UI can show exact built-in counts.
  */
-export function getBuiltInPoolForKey(poolKey) {
+export function getBuiltInPoolForKey(poolKey, archetypeId = null) {
+  const profile = archetypeId
+    ? getAllNpcArchetypeProfiles().find((p) => p.id === archetypeId) ??
+      NPC_ARCHETYPE_PROFILES[0]
+    : null;
   if (poolKey === "dossier_hooks") return [...NPC_SECRET_HOOKS];
   if (poolKey === "dossier_appearances") return [...NPC_APPEARANCE_DETAILS];
   if (poolKey === "dossier_occupations_any") {
-    return NPC_ARCHETYPE_PROFILES.flatMap((p) => p.occupations);
+    return profile
+      ? [...profile.occupations]
+      : NPC_ARCHETYPE_PROFILES.flatMap((p) => p.occupations);
   }
   if (poolKey === "dossier_concepts_any") {
-    return NPC_ARCHETYPE_PROFILES.flatMap((p) => p.concepts);
+    return profile
+      ? [...profile.concepts]
+      : NPC_ARCHETYPE_PROFILES.flatMap((p) => p.concepts);
   }
   const featMatch =
     /^features_(str|con|dex|int|pow|cha)_(high|low|neutral)$/.exec(poolKey);
@@ -2499,7 +2668,7 @@ export function getBuiltInPoolForKey(poolKey) {
     return [...(NPC_NAME_POOLS[lang]?.[field] ?? [])];
   }
   if (poolKey === "typed_skills") {
-    return NPC_ARCHETYPE_PROFILES.flatMap((p) =>
+    return (profile ? [profile] : NPC_ARCHETYPE_PROFILES).flatMap((p) =>
       (p.typedPool ?? []).map((t) => `${t.group}:${t.label}`),
     );
   }
@@ -2509,14 +2678,18 @@ export function getBuiltInPoolForKey(poolKey) {
 /**
  * Merge built-in pool items with custom GM entries for one or more custom pool keys.
  */
-export function getMergedPoolList(baseList = [], customKeys = []) {
+export function getMergedPoolList(
+  baseList = [],
+  customKeys = [],
+  archetypeId = null,
+) {
   const custom = getCustomGeneratorPools();
   const keys = Array.isArray(customKeys) ? customKeys : [customKeys];
   const merged = [...baseList];
   for (const k of keys) {
-    if (custom[k]?.length) {
-      merged.push(...custom[k]);
-    }
+    if (custom[k]?.length) merged.push(...custom[k]);
+    if (archetypeId && custom[scopedPoolKey(k, archetypeId)]?.length)
+      merged.push(...custom[scopedPoolKey(k, archetypeId)]);
   }
   return sanitizePoolLines(merged);
 }
@@ -2558,7 +2731,7 @@ function roundToFive(val, min = 10, max = 95) {
 
 export function getNpcArchetypeProfile(archetypeId) {
   return (
-    NPC_ARCHETYPE_PROFILES.find((p) => p.id === archetypeId) ??
+    getAllNpcArchetypeProfiles().find((p) => p.id === archetypeId) ??
     NPC_ARCHETYPE_PROFILES[0]
   );
 }
@@ -2673,24 +2846,38 @@ export function shuffleStatsObject(
 export function rollSingleDistinguishingFeature(
   statKey,
   statValue,
-  { rng = Math.random, avoidValue = undefined, forceNonEmpty = false } = {},
+  {
+    rng = Math.random,
+    avoidValue = undefined,
+    forceNonEmpty = false,
+    archetypeId = null,
+  } = {},
 ) {
   const val = Number(statValue) || 10;
   const table = DISTINGUISHING_FEATURES_BY_STAT[statKey];
   if (!table) return "";
 
   if (val >= 13) {
-    const list = getMergedPoolList(table.high, `features_${statKey}_high`);
+    const list = getMergedPoolList(
+      table.high,
+      `features_${statKey}_high`,
+      archetypeId,
+    );
     return pickOne(list, rng, avoidValue) || "";
   }
   if (val <= 8) {
-    const list = getMergedPoolList(table.low, `features_${statKey}_low`);
+    const list = getMergedPoolList(
+      table.low,
+      `features_${statKey}_low`,
+      archetypeId,
+    );
     return pickOne(list, rng, avoidValue) || "";
   }
   if (forceNonEmpty) {
     const list = getMergedPoolList(
       table.neutral ?? [],
       `features_${statKey}_neutral`,
+      archetypeId,
     );
     return pickOne(list, rng, avoidValue) || "";
   }
@@ -2703,7 +2890,7 @@ export function rollSingleDistinguishingFeature(
 export function generateDistinguishingFeatures(
   stats = {},
   rng = Math.random,
-  { currentFeatures = {}, lockedFeatures = {} } = {},
+  { currentFeatures = {}, lockedFeatures = {}, archetypeId = null } = {},
 ) {
   const features = {};
   for (const k of ["str", "con", "dex", "int", "pow", "cha"]) {
@@ -2714,6 +2901,7 @@ export function generateDistinguishingFeatures(
         rng,
         avoidValue: currentFeatures?.[k],
         forceNonEmpty: false,
+        archetypeId,
       });
     }
   }
@@ -2774,6 +2962,7 @@ export function rollSingleDossierField(
       const firstList = getMergedPoolList(
         isFemale ? baseNamePool.femaleFirst : baseNamePool.maleFirst,
         `names_${lang}_${isFemale ? "femaleFirst" : "maleFirst"}`,
+        archetypeId,
       );
       const lastKey =
         lang === "ru"
@@ -2790,10 +2979,12 @@ export function rollSingleDossierField(
       const lastList = getMergedPoolList(
         baseNamePool[lastKey] ?? baseNamePool.maleLast,
         lastCustomKeys,
+        archetypeId,
       );
       const callsignList = getMergedPoolList(
         baseNamePool.callsigns,
         `names_${lang}_callsigns`,
+        archetypeId,
       );
 
       const first = pickOne(firstList, rng) || "Алексей";
@@ -2808,21 +2999,24 @@ export function rollSingleDossierField(
   }
 
   if (field === "profession") {
-    const occList = getMergedPoolList(profile.occupations, [
-      `dossier_occupations_${profile.id}`,
-      "dossier_occupations_any",
-    ]);
+    const occList = getMergedPoolList(
+      profile.occupations,
+      [`dossier_occupations_${profile.id}`, "dossier_occupations_any"],
+      archetypeId,
+    );
     return pickOne(occList, rng, avoidValue) || profile.fallbackLabel;
   }
 
   if (field === "shortDescription") {
-    const conceptList = getMergedPoolList(profile.concepts, [
-      `dossier_concepts_${profile.id}`,
-      "dossier_concepts_any",
-    ]);
+    const conceptList = getMergedPoolList(
+      profile.concepts,
+      [`dossier_concepts_${profile.id}`, "dossier_concepts_any"],
+      archetypeId,
+    );
     const appList = getMergedPoolList(
       NPC_APPEARANCE_DETAILS,
       "dossier_appearances",
+      archetypeId,
     );
     for (let attempt = 0; attempt < 8; attempt += 1) {
       const concept = pickOne(conceptList, rng) || "";
@@ -2835,7 +3029,11 @@ export function rollSingleDossierField(
   }
 
   if (field === "npcHook" || field === "secretHook") {
-    const hookList = getMergedPoolList(NPC_SECRET_HOOKS, "dossier_hooks");
+    const hookList = getMergedPoolList(
+      NPC_SECRET_HOOKS,
+      "dossier_hooks",
+      archetypeId,
+    );
     return pickOne(hookList, rng, avoidValue) || "";
   }
 
@@ -2923,7 +3121,9 @@ export function generateNpcSkillsForArchetype({
     if (!lockedSkillKeys?.[sk]) {
       if (sk === "unnatural") {
         skills.unnatural =
-          archetypeId === "cult_priest" ? 20 + Math.floor(rng() * 3) * 5 : 10;
+          (profile.baseId ?? archetypeId) === "cult_priest"
+            ? 20 + Math.floor(rng() * 3) * 5
+            : 10;
       } else {
         const raw = cMin + rng() * (cMax - cMin);
         skills[sk] = roundToFive(raw, 20, 95);
@@ -2952,7 +3152,7 @@ export function generateNpcSkillsForArchetype({
     .map((t) => ({ ...t }));
 
   // Merge custom typed skills (`Group:Label`) into candidate pool
-  const customTypedRaw = getCustomGeneratorPools().typed_skills ?? [];
+  const customTypedRaw = getMergedPoolList([], "typed_skills", archetypeId);
   const parsedCustomTyped = customTypedRaw
     .map((entry) => {
       const idx = entry.indexOf(":");
@@ -3046,7 +3246,10 @@ export function rollRandomLoadoutUuids({
     if (d) picks.push({ uid: d, equipped: true, quantity: 1 });
   }
 
-  if (includeHypergeometry || archetypeId === "cult_priest") {
+  if (
+    includeHypergeometry ||
+    (profile.baseId ?? archetypeId) === "cult_priest"
+  ) {
     const hPool = lp.hyper?.length
       ? lp.hyper
       : [
@@ -3054,7 +3257,7 @@ export function rollRandomLoadoutUuids({
           "builtin:ritual:mind_veil",
           "builtin:ritual:breach",
         ];
-    const count = archetypeId === "cult_priest" ? 2 : 1;
+    const count = (profile.baseId ?? archetypeId) === "cult_priest" ? 2 : 1;
     for (const h of sampleUnique(hPool, count, rng)) {
       picks.push({ uid: h, equipped: true, quantity: 1 });
     }
@@ -3130,6 +3333,7 @@ export function createVariedSquadMemberState(
       }
     }
     const feats = generateDistinguishingFeatures(clone.stats, rng, {
+      archetypeId: clone.presetId,
       currentFeatures: clone.npcStatFeatures,
       lockedFeatures: locks.statFeatures,
     });

@@ -1518,5 +1518,17 @@
   "DG.Builder.PoolCat.names_intl_maleLast": "Names (INTL): Surnames",
   "DG.Builder.PoolCat.names_intl_femaleFirst": "Names (INTL): Female First Names",
   "DG.Builder.PoolCat.names_intl_callsigns": "Names (INTL): Callsigns",
-  "DG.Builder.PoolCat.typed_skills": "Skills: Specializations (Group:Label)"
+  "DG.Builder.PoolCat.typed_skills": "Skills: Specializations (Group:Label)",
+  "DG.Builder.PoolManager.ArchetypeScope": "Archetype pool",
+  "DG.Builder.PoolManager.GlobalScope": "Global entries (all archetypes)",
+  "DG.Builder.PoolManager.ScopeHint": "Global entries apply to all archetypes; entries in the selected archetype apply only to it. Built-in tables remain available.",
+  "DG.Builder.PoolManager.ArchetypeName": "Custom archetype name",
+  "DG.Builder.PoolManager.ArchetypeNamePlaceholder": "For example, Arctic researcher",
+  "DG.Builder.PoolManager.ArchetypeBase": "Base for stats, skills and equipment",
+  "DG.Builder.PoolManager.CreateArchetype": "Create",
+  "DG.Builder.PoolManager.RenameArchetype": "Rename",
+  "DG.Builder.PoolManager.DeleteArchetype": "Delete archetype",
+  "DG.Builder.PoolManager.InvalidArchetype": "Enter a name and select a base archetype.",
+  "DG.Builder.PoolManager.ConfirmDeleteArchetype": "Delete this custom archetype and all its scoped pools? This cannot be undone.",
+  "DG.Builder.PoolManager.DiscardChanges": "Pool changes are unsaved. Discard them?"
 }

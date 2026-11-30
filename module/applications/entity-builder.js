@@ -6,6 +6,9 @@ import {
   NPC_NAME_POOLS,
   NPC_STAT_ARRAYS,
   getNpcArchetypeProfile,
+  getAllNpcArchetypeProfiles,
+  getMergedPoolList,
+  scopedPoolKey,
   roll4d6DropLowest,
   generateNpcStats,
   shuffleStatsObject,
@@ -18,7 +21,6 @@ import {
   rollRandomLoadoutUuids,
   createVariedSquadMemberState,
   appendCustomPoolEntry,
-  getCustomGeneratorPools,
 } from "./npc-generator-tables.js";
 import {
   countTotalCustomPoolEntries,
@@ -85,8 +87,9 @@ export const TYPED_SKILL_GROUPS = /** @type {const} */ ([
   "Other",
 ]);
 
-const NPC_PRESET_LIST = NPC_ARCHETYPE_PROFILES.map((arch) => {
-  const defaultTier = arch.id === "civilian" ? "civilian" : "regular";
+function makeNpcPreset(arch) {
+  const baseId = arch.baseId ?? arch.id;
+  const defaultTier = baseId === "civilian" ? "civilian" : "regular";
   const defaultStats = generateNpcStats({
     mode: "array",
     arrayId: "balanced",
@@ -98,19 +101,20 @@ const NPC_PRESET_LIST = NPC_ARCHETYPE_PROFILES.map((arch) => {
   for (const sk of arch.coreSkills ?? []) {
     defaultSkills[sk] =
       sk === "unnatural"
-        ? arch.id === "cult_priest"
+        ? baseId === "cult_priest"
           ? 20
           : 10
-        : arch.id === "civilian"
+        : baseId === "civilian"
         ? 40
         : 60;
   }
   for (const sk of (arch.secondaryPool ?? []).slice(0, 3)) {
     defaultSkills[sk] =
-      sk === "unnatural" ? 10 : arch.id === "civilian" ? 30 : 45;
+      sk === "unnatural" ? 10 : baseId === "civilian" ? 30 : 45;
   }
   return {
     id: arch.id,
+    baseId: arch.baseId,
     labelKey: arch.labelKey,
     fallbackLabel: arch.fallbackLabel,
     name: arch.defaultName || arch.fallbackLabel,
@@ -140,7 +144,9 @@ const NPC_PRESET_LIST = NPC_ARCHETYPE_PROFILES.map((arch) => {
     },
     traits: { regeneration: 0, ...(arch.traits ?? {}) },
   };
-});
+}
+
+const NPC_PRESET_LIST = NPC_ARCHETYPE_PROFILES.map(makeNpcPreset);
 
 export const ENTITY_BUILDER_PRESETS = /** @type {const} */ ({
   unnatural: [
@@ -575,6 +581,16 @@ export const ENTITY_BUILDER_PRESETS = /** @type {const} */ ({
   ],
 });
 
+export function getBuilderPresets(category) {
+  if (category !== "npc") return ENTITY_BUILDER_PRESETS[category] ?? [];
+  return [
+    ...NPC_PRESET_LIST,
+    ...getAllNpcArchetypeProfiles()
+      .filter((p) => p.baseId)
+      .map(makeNpcPreset),
+  ];
+}
+
 /**
  * Create a clean initial wizard state for a chosen category (`unnatural`, `npc`, `vehicle`, `item`).
  *
@@ -589,8 +605,9 @@ export function createInitialWizardState(
   const validCategory = ENTITY_BUILDER_PRESETS[category]
     ? category
     : "unnatural";
-  const presets = ENTITY_BUILDER_PRESETS[validCategory];
+  const presets = getBuilderPresets(validCategory);
   const chosen = presets.find((p) => p.id === presetId) ?? presets[0];
+  const chosenBaseId = chosen.baseId ?? chosen.id;
 
   const stats = {
     str: chosen.stats?.str ?? 12,
@@ -607,7 +624,7 @@ export function createInitialWizardState(
     npcDossier = generateNpcDossier({
       archetypeId: chosen.id,
       namePool: "ru",
-      withCallsign: chosen.id === "specops",
+      withCallsign: chosenBaseId === "specops",
     });
     const syncCatalog = getBuilderCatalogSnapshotSync();
     const arch = getNpcArchetypeProfile(chosen.id);
@@ -634,7 +651,7 @@ export function createInitialWizardState(
         equipped: true,
       });
     }
-    if (lp.armor?.[0] && chosen.id !== "civilian") {
+    if (lp.armor?.[0] && chosenBaseId !== "civilian") {
       deterministicPicks.push({
         uid: lp.armor[0],
         quantity: 1,
@@ -644,7 +661,7 @@ export function createInitialWizardState(
     for (const eqUid of (lp.gear ?? []).slice(0, 2)) {
       deterministicPicks.push({ uid: eqUid, quantity: 1, equipped: true });
     }
-    if (chosen.id === "cult_priest" && lp.hyper?.[0]) {
+    if (chosenBaseId === "cult_priest" && lp.hyper?.[0]) {
       deterministicPicks.push({
         uid: lp.hyper[0],
         quantity: 1,
@@ -661,9 +678,9 @@ export function createInitialWizardState(
     step: 1,
     category: validCategory,
     presetId: chosen.id,
-    threatTier: chosen.id === "civilian" ? "civilian" : "regular",
+    threatTier: chosenBaseId === "civilian" ? "civilian" : "regular",
     nameCulture: "ru",
-    includeCallsign: chosen.id === "specops",
+    includeCallsign: chosenBaseId === "specops",
     name: npcDossier ? npcDossier.name : chosen.name || "Новый объект",
     profession: npcDossier ? npcDossier.profession : chosen.profession || "",
     shortDescription: npcDossier
@@ -675,7 +692,9 @@ export function createInitialWizardState(
     stats,
     npcStatFeatures:
       validCategory === "npc"
-        ? generateDistinguishingFeatures(stats)
+        ? generateDistinguishingFeatures(stats, Math.random, {
+            archetypeId: chosen.id,
+          })
         : { str: "", con: "", dex: "", int: "", pow: "", cha: "" },
     hp: chosen.hp ?? 14,
     wp: chosen.wp ?? 12,
@@ -704,8 +723,8 @@ export function createInitialWizardState(
     catalogCategory: "all",
     catalogExpense: "all",
     includeRandomDisorder:
-      chosen.id === "cultist" || chosen.id === "cult_priest",
-    includeRandomHypergeometry: chosen.id === "cult_priest",
+      chosenBaseId === "cultist" || chosenBaseId === "cult_priest",
+    includeRandomHypergeometry: chosenBaseId === "cult_priest",
     quickCustomGearName: "",
     quickCustomGearNotes: "",
     locks: {
@@ -949,6 +968,7 @@ export function applyRollStatsToWizardState(
           rng,
           avoidValue: state.npcStatFeatures[singleStatKey],
           forceNonEmpty: false,
+          archetypeId: state.presetId,
         },
       );
     }
@@ -981,6 +1001,7 @@ export function applyRollStatsToWizardState(
     );
   }
   state.npcStatFeatures = generateDistinguishingFeatures(state.stats, rng, {
+    archetypeId: state.presetId,
     currentFeatures: state.npcStatFeatures,
     lockedFeatures: combinedFeatureLocks,
   });
@@ -1007,6 +1028,7 @@ export function applyRollFeaturesToWizardState(
         rng,
         avoidValue: state.npcStatFeatures[singleStatKey],
         forceNonEmpty: true,
+        archetypeId: state.presetId,
       },
     );
     return true;
@@ -1018,6 +1040,7 @@ export function applyRollFeaturesToWizardState(
   if (allFeatLocked) return false;
 
   state.npcStatFeatures = generateDistinguishingFeatures(state.stats, rng, {
+    archetypeId: state.presetId,
     currentFeatures: state.npcStatFeatures,
     lockedFeatures: locks.statFeatures,
   });
@@ -1056,7 +1079,7 @@ export function applyRollSkillsToWizardState(
   if (singleTypedIndex !== null && singleTypedIndex !== undefined) {
     const ts = state.npcTypedSkills?.[singleTypedIndex];
     if (!ts || ts.locked) return false;
-    const customTyped = (getCustomGeneratorPools().typed_skills ?? [])
+    const customTyped = getMergedPoolList([], "typed_skills", state.presetId)
       .map((entry) => {
         const idx = entry.indexOf(":");
         if (idx > 0) {
@@ -1149,10 +1172,8 @@ export function applyFullRandomNpcToWizardState(
   if (state.category !== "npc") return state;
 
   if (isChaos) {
-    state.presetId =
-      NPC_ARCHETYPE_PROFILES[
-        Math.floor(rng() * NPC_ARCHETYPE_PROFILES.length)
-      ].id;
+    const profiles = getAllNpcArchetypeProfiles();
+    state.presetId = profiles[Math.floor(rng() * profiles.length)].id;
     const tierIds = Object.keys(NPC_THREAT_TIERS);
     state.threatTier = tierIds[Math.floor(rng() * tierIds.length)];
   }
@@ -2683,7 +2704,7 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
       const locOrFallback = (key, fallback) =>
         game.i18n.localize(key) !== key ? game.i18n.localize(key) : fallback;
 
-      const presets = (ENTITY_BUILDER_PRESETS[st.category] ?? []).map((p) => ({
+      const presets = getBuilderPresets(st.category).map((p) => ({
         id: p.id,
         label: locOrFallback(p.labelKey, p.fallbackLabel),
         selected: p.id === st.presetId,
@@ -2905,7 +2926,15 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
       const initialPoolKey = target.dataset.poolKey || "dossier_hooks";
       await openNpcPoolManager({
         initialPoolKey,
+        initialArchetypeId: this.wizardState.presetId,
         onSaved: () => {
+          const state = this.wizardState;
+          if (
+            state.category === "npc" &&
+            !getBuilderPresets("npc").some((p) => p.id === state.presetId)
+          ) {
+            this.wizardState = applySelectPresetToWizardState(state, "specops");
+          }
           this.render();
         },
       });
@@ -2953,7 +2982,10 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         return;
       }
 
-      const res = await appendCustomPoolEntry(poolKey, clean);
+      const res = await appendCustomPoolEntry(
+        scopedPoolKey(poolKey, st.presetId),
+        clean,
+      );
       if (res.added) {
         ui?.notifications?.info(
           game.i18n.format("DG.Builder.QuickPoolSavedToast", {
