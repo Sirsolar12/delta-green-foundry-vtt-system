@@ -616,9 +616,6 @@
             <button type="button" class="dg-builder__dice-btn is-accent" data-action="rollArchetypeSkills">
               <i class="fas fa-dice"></i> {{localize "DG.Builder.RollSkillsByRoleBtn"}}
             </button>
-            <button type="button" class="dg-builder__dice-btn" data-action="addNpcTypedSkill">
-              <i class="fas fa-plus"></i> {{localize "DG.Builder.AddTypedSkillBtn"}}
-            </button>
           </div>
         </div>
 
@@ -667,17 +664,38 @@
           </div>
         {{/if}}
 
+        <h4 class="dg-builder__subheading">{{localize "DG.Builder.TypedSkillsHeading"}}</h4>
+        <p class="dg-builder__typed-hint">{{localize "DG.Builder.TypedSkillsHint"}}</p>
+        <div class="dg-builder__typed-add">
+          <label><span>{{localize "DG.Builder.TypedGroupLabel"}}</span>
+            <select name="newNpcTypedGroup">
+              {{#each newTypedGroupOptions as |option|}}
+                <option value="{{option.id}}" {{#if option.selected}}selected{{/if}}>{{option.label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label><span>{{localize "DG.Builder.TypedNameLabel"}}</span>
+            <input type="text" name="newNpcTypedLabel" value="{{state.newNpcTypedSkill.label}}" placeholder="{{localize 'DG.Builder.TypedSkillPlaceholder'}}" />
+          </label>
+          <label><span>{{localize "DG.Builder.TypedProficiencyLabel"}}</span>
+            <input type="number" name="newNpcTypedProficiency" min="0" max="99" value="{{state.newNpcTypedSkill.proficiency}}" />
+          </label>
+          <button type="button" class="dg-builder__dice-btn" data-action="addNpcTypedSkill">
+            <i class="fas fa-plus"></i> {{localize "DG.Builder.AddTypedSkillBtn"}}
+          </button>
+        </div>
+
         {{#if npcTypedSkillRows.length}}
           <div class="dg-builder__typed-skills-list">
             {{#each npcTypedSkillRows as |ts|}}
-              <div class="dg-builder__inline-row {{#if ts.locked}}is-locked{{/if}}">
+              <div class="dg-builder__typed-row {{#if ts.locked}}is-locked{{/if}}">
                 <select name="ntskill_group_{{ts.index}}">
                   {{#each ts.groupOptions as |gOpt|}}
                     <option value="{{gOpt.id}}" {{#if gOpt.selected}}selected{{/if}}>{{gOpt.label}}</option>
                   {{/each}}
                 </select>
                 <input type="text" name="ntskill_label_{{ts.index}}" value="{{ts.label}}" placeholder="{{localize 'DG.Builder.TypedSkillPlaceholder'}}" />
-                <input type="number" name="ntskill_prof_{{ts.index}}" value="{{ts.proficiency}}" min="0" max="99" style="width:62px;" />
+                <input type="number" name="ntskill_prof_{{ts.index}}" value="{{ts.proficiency}}" min="0" max="99" aria-label="{{localize 'DG.Builder.TypedProficiencyLabel'}}" />
                 <button type="button"
                         class="dg-builder__mini-lock {{#if ts.locked}}is-locked{{/if}} {{#if ../state.locks.skills}}is-section-locked{{/if}}"
                         data-action="toggleTypedSkillLock"
@@ -700,7 +718,7 @@
                         title="{{localize 'DG.Builder.QuickSaveToPoolHint'}}">
                   <i class="fas fa-plus"></i>
                 </button>
-                <button type="button" class="dg-builder__icon-del" data-action="removeNpcTypedSkill" data-index="{{ts.index}}">
+                <button type="button" class="dg-builder__mini-del" data-action="removeNpcTypedSkill" data-index="{{ts.index}}" title="{{localize 'DG.Generic.DeleteItem'}}" aria-label="{{localize 'DG.Generic.DeleteItem'}}">
                   <i class="fas fa-trash"></i>
                 </button>
               </div>

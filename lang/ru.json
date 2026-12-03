@@ -1409,7 +1409,7 @@
   "DG.Builder.DistinguishingFeaturePlaceholder": "Отличительная черта (при ≤8 или ≥13)",
   "DG.Builder.StatSumLabel": "Сумма",
   "DG.Builder.RollSkillsByRoleBtn": "По роли",
-  "DG.Builder.AddTypedSkillBtn": "Специализация",
+  "DG.Builder.AddTypedSkillBtn": "Добавить специализацию",
   "DG.Builder.AddStandardSkillBtn": "Добавить навык",
   "DG.Builder.TypedSkillPlaceholder": "Специализация / Язык",
   "DG.Builder.IncludeDisorderToggle": "+ Расстройство",
@@ -1530,5 +1530,12 @@
   "DG.Builder.PoolManager.DeleteArchetype": "Удалить архетип",
   "DG.Builder.PoolManager.InvalidArchetype": "Введите название и выберите базовый архетип.",
   "DG.Builder.PoolManager.ConfirmDeleteArchetype": "Удалить свой архетип и все его персональные пулы? Это действие нельзя отменить.",
-  "DG.Builder.PoolManager.DiscardChanges": "Изменения пула не сохранены. Отбросить их?"
+  "DG.Builder.PoolManager.DiscardChanges": "Изменения пула не сохранены. Отбросить их?",
+  "DG.Builder.TypedSkillsHeading": "Навыки со специализациями",
+  "DG.Builder.TypedSkillsHint": "Выберите группу, укажите специализацию и процент, затем нажмите «Добавить специализацию».",
+  "DG.Builder.TypedGroupLabel": "Группа навыка",
+  "DG.Builder.TypedNameLabel": "Специализация",
+  "DG.Builder.TypedProficiencyLabel": "Навык, %",
+  "DG.Builder.TypedSkillNameRequired": "Укажите название специализации.",
+  "DG.Builder.TypedSkillDuplicate": "Такая специализация уже добавлена в эту группу."
 }

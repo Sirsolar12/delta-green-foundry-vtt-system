@@ -1,5 +1,10 @@
 # Release/Patch Notes
 
+## Version 2.1.0-ru.17 - 2026-11-28
+
+- Fixed NPC constructor button sizing, overflowing text, and responsive layouts.
+- Added an explicit specialized skill picker with validation and preserved zero-percent specializations in created NPCs.
+
 ## Version 2.1.0-ru.16 - 2026-11-28
 
 - Added global and per-archetype NPC generator pools, including scoped quick saves and legacy pool compatibility.
