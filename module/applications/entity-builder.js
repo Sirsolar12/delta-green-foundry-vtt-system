@@ -718,6 +718,7 @@ export function createInitialWizardState(
       locked: Boolean(t.locked),
     })),
     addNpcSkillKey: "athletics",
+    newNpcTypedSkill: { group: "ForeignLanguage", label: "", proficiency: 40 },
     inventoryItems,
     catalogQuery: "",
     catalogCategory: "all",
@@ -1869,12 +1870,12 @@ export function buildEntityPayloadFromWizardState(state) {
         0,
         Math.min(99, Math.trunc(Number(ts?.proficiency) || 0)),
       );
-      if (label && prof > 0) {
+      if (label) {
         typedSkills[`tskill_${idx + 1}`] = {
           label,
           group: String(ts?.group || "Other").trim(),
           proficiency: prof,
-          failureImprove: false,
+          failure: false,
         };
       }
     });
@@ -2518,6 +2519,15 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
       if (has("addNpcSkillKey")) {
         st.addNpcSkillKey = val("addNpcSkillKey") || st.addNpcSkillKey;
       }
+      if (has("newNpcTypedGroup"))
+        st.newNpcTypedSkill.group = val("newNpcTypedGroup") || "Other";
+      if (has("newNpcTypedLabel"))
+        st.newNpcTypedSkill.label = val("newNpcTypedLabel") ?? "";
+      if (has("newNpcTypedProficiency"))
+        st.newNpcTypedSkill.proficiency = Math.max(
+          0,
+          Math.min(99, Number(val("newNpcTypedProficiency")) || 0),
+        );
       if (has("catalogQuery")) st.catalogQuery = val("catalogQuery") ?? "";
       if (has("catalogExpense")) {
         st.catalogExpense = val("catalogExpense") || "all";
@@ -2777,7 +2787,9 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         index: idx,
         group: ts.group || "Other",
         label: ts.label || "",
-        proficiency: Number(ts.proficiency) || 40,
+        proficiency: Number.isFinite(Number(ts.proficiency))
+          ? Number(ts.proficiency)
+          : 40,
         locked: Boolean(ts.locked),
         groupOptions: TYPED_SKILL_GROUPS.map((g) => ({
           id: g,
@@ -2873,6 +2885,11 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
         availableNpcSkills,
         hasAvailableNpcSkills: availableNpcSkills.length > 0,
         npcTypedSkillRows,
+        newTypedGroupOptions: TYPED_SKILL_GROUPS.map((g) => ({
+          id: g,
+          label: game.i18n.localize(`DG.TypeSkills.${g}`),
+          selected: g === st.newNpcTypedSkill.group,
+        })),
         catalogCategories,
         expenseOptions,
         catalogRows,
@@ -3289,12 +3306,39 @@ export async function openEntityBuilder(initialCategory = "unnatural") {
     static _onAddNpcTypedSkill(event) {
       event.preventDefault();
       this._captureDomInputs();
-      this.wizardState.npcTypedSkills.push({
-        group: "ForeignLanguage",
-        label: "Английский",
-        proficiency: 50,
+      const st = this.wizardState;
+      if (ensureWizardLocks(st).skills) {
+        DGEntityBuilderApp._notifyLockedTarget();
+        return;
+      }
+      const draft = st.newNpcTypedSkill;
+      const label = String(draft.label ?? "").trim();
+      if (!label) {
+        ui?.notifications?.warn(
+          game.i18n.localize("DG.Builder.TypedSkillNameRequired"),
+        );
+        return;
+      }
+      if (
+        st.npcTypedSkills.some(
+          (skill) =>
+            skill.group === draft.group &&
+            String(skill.label).trim().toLocaleLowerCase() ===
+              label.toLocaleLowerCase(),
+        )
+      ) {
+        ui?.notifications?.warn(
+          game.i18n.localize("DG.Builder.TypedSkillDuplicate"),
+        );
+        return;
+      }
+      st.npcTypedSkills.push({
+        group: draft.group,
+        label,
+        proficiency: draft.proficiency,
         locked: false,
       });
+      st.newNpcTypedSkill = { ...draft, label: "" };
       this.render();
     }
 

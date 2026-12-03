@@ -1972,6 +1972,167 @@
   flex: 1 1 180px;
 }
 
+/* Foundry's form defaults make buttons full-width and give them a large line-height.
+   Scope compact controls to the builder so their icons stay inside their boxes. */
+.dg-entity-builder-app .dg-builder {
+  container-type: inline-size;
+  min-width: 0;
+  min-height: 0;
+}
+.dg-entity-builder-app .dg-builder button {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dg-entity-builder-app .dg-builder button i {
+  flex: 0 0 auto;
+  margin: 0;
+  line-height: 1;
+}
+.dg-entity-builder-app .dg-builder input,
+.dg-entity-builder-app .dg-builder select {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+.dg-entity-builder-app .dg-builder .dg-builder__mini-lock,
+.dg-entity-builder-app .dg-builder .dg-builder__mini-dice,
+.dg-entity-builder-app .dg-builder .dg-builder__mini-pool,
+.dg-entity-builder-app .dg-builder .dg-builder__mini-del,
+.dg-entity-builder-app .dg-builder .dg-builder__icon-del,
+.dg-entity-builder-app .dg-builder .dg-builder__equip-btn,
+.dg-entity-builder-app .dg-builder .dg-builder__qty-btn,
+.dg-entity-builder-app .dg-builder .dg-builder__add-item-btn,
+.dg-entity-builder-app .dg-builder .dg-builder__lock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font-size: 0.75rem;
+}
+.dg-entity-builder-app .dg-builder .dg-builder__cat-card,
+.dg-entity-builder-app .dg-builder .dg-builder__preset-btn,
+.dg-entity-builder-app .dg-builder .dg-builder__step-btn {
+  width: 100%;
+}
+
+.dg-builder__npc-topbar-btns {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.dg-builder__stepper,
+.dg-builder__categories {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.dg-builder__grid-2col {
+  grid-template-columns: minmax(110px, 185px) minmax(0, 1fr);
+}
+
+.dg-builder__npc-stat-line {
+  grid-template-columns: minmax(60px, 88px) 52px 26px 26px minmax(44px, 58px) minmax(0, 1fr) 26px 26px 26px;
+}
+
+.dg-builder__skill-field,
+.dg-builder__skill-label,
+.dg-builder__field-with-tools,
+.dg-builder-catalog,
+.dg-builder-cart {
+  min-width: 0;
+}
+
+.dg-builder__typed-hint {
+  margin: 0 0 5px;
+  font-size: 0.78rem;
+}
+
+.dg-builder__typed-add,
+.dg-builder__typed-row {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(120px, 1fr) minmax(120px, 1.3fr) 65px auto;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.dg-builder__typed-add label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+  font-size: 0.75rem;
+}
+
+.dg-builder__typed-row {
+  align-items: center;
+  grid-template-columns: minmax(120px, 1fr) minmax(120px, 1.3fr) 65px repeat(4, 26px);
+  padding: 3px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  border-radius: 4px;
+}
+.dg-builder__typed-row.is-locked {
+  border-color: rgba(255, 183, 77, 0.55);
+  background: rgba(245, 124, 0, 0.08);
+}
+
+@container (max-width: 650px) {
+  .dg-builder__stepper,
+  .dg-builder__categories,
+  .dg-builder__skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dg-builder__skills-grid,
+  .dg-builder-loadout-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dg-builder__npc-stat-line {
+    grid-template-columns: minmax(60px, 1fr) 52px 26px 26px minmax(48px, auto) repeat(3, 26px);
+  }
+  .dg-builder__npc-stat-feat {
+    grid-column: 1/6;
+    grid-row: 2;
+  }
+  .dg-builder__npc-stat-line > :nth-child(7) {
+    grid-column: 6;
+    grid-row: 2;
+  }
+  .dg-builder__npc-stat-line > :nth-child(8) {
+    grid-column: 7;
+    grid-row: 2;
+  }
+  .dg-builder__npc-stat-line > :nth-child(9) {
+    grid-column: 8;
+    grid-row: 2;
+  }
+  .dg-builder__typed-add,
+  .dg-builder__typed-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .dg-builder__typed-add label {
+    flex: 1 1 130px;
+  }
+  .dg-builder__typed-row select,
+  .dg-builder__typed-row input[type=text] {
+    flex: 1 1 140px;
+    width: 0;
+  }
+  .dg-builder__typed-row input[type=number] {
+    flex: 0 0 60px;
+    width: 60px;
+  }
+}
 /* v2.1.0-ru.13: Vehicle Crew Tab, Interactive Chase Tracker, Called Shot HUD & Tactical Chat Actions */
 .dg-mini-hud__weapon-called-shot {
   cursor: pointer;

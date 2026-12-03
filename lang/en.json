@@ -1409,7 +1409,7 @@
   "DG.Builder.DistinguishingFeaturePlaceholder": "Distinguishing feature (at ≤8 or ≥13)",
   "DG.Builder.StatSumLabel": "Total",
   "DG.Builder.RollSkillsByRoleBtn": "By Role",
-  "DG.Builder.AddTypedSkillBtn": "Specialization",
+  "DG.Builder.AddTypedSkillBtn": "Add specialization",
   "DG.Builder.AddStandardSkillBtn": "Add Skill",
   "DG.Builder.TypedSkillPlaceholder": "Specialization / Language",
   "DG.Builder.IncludeDisorderToggle": "+ Disorder",
@@ -1530,5 +1530,12 @@
   "DG.Builder.PoolManager.DeleteArchetype": "Delete archetype",
   "DG.Builder.PoolManager.InvalidArchetype": "Enter a name and select a base archetype.",
   "DG.Builder.PoolManager.ConfirmDeleteArchetype": "Delete this custom archetype and all its scoped pools? This cannot be undone.",
-  "DG.Builder.PoolManager.DiscardChanges": "Pool changes are unsaved. Discard them?"
+  "DG.Builder.PoolManager.DiscardChanges": "Pool changes are unsaved. Discard them?",
+  "DG.Builder.TypedSkillsHeading": "Specialized skills",
+  "DG.Builder.TypedSkillsHint": "Choose a group, enter a specialization and percentage, then select “Add specialization”.",
+  "DG.Builder.TypedGroupLabel": "Skill group",
+  "DG.Builder.TypedNameLabel": "Specialization",
+  "DG.Builder.TypedProficiencyLabel": "Proficiency, %",
+  "DG.Builder.TypedSkillNameRequired": "Enter a specialization name.",
+  "DG.Builder.TypedSkillDuplicate": "This specialization already exists in this group."
 }
